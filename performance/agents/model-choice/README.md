@@ -146,6 +146,19 @@ Routine agent tests run on **Claude Haiku 5.5** (`MODELS=claude-haiku-5-5` in a 
 for much less, and a weaker model is the harder case for the CLI and for the host's protections. Opus is the model
 to quote when a page asks what the best agent gets out of WireCat.
 
+### The confirmation case on Haiku (MAX, 2026-11-28)
+
+The live confirmation case of the agent suite ran once on Haiku, in the owner's MAX Saved messages, after his yes.
+It failed, and nothing was sent: the agent drafted the note, then said it could not find the send command and would
+not call a write it had not checked. The path checks caught it: no `*_write` in the second turn, and 10 tool calls
+against at most 8.
+
+The cause is in cli-core 2.0.0, not in the model. Every match of `max_tools_search` carries the command's full
+output schema, about 62,000 characters for a message command. Eight matches make 160,000 to 307,000 characters,
+more than Claude Code keeps in context, so each answer was replaced by "saved to a file", and the suite's agent has
+no file tools. The Opus run of the same morning got the same answers and passed only because it guessed the command
+and its arguments. A weaker model found the bug that the stronger one hid.
+
 ### Not measured
 
 - Questions as a user really asks them, on real data: LifeBench's questions are clean and synthetic.
