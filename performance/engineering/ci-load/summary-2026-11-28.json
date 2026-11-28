@@ -1,0 +1,72 @@
+{
+  "since": "2026-11-27T16:38:33Z",
+  "until": "2026-11-28T16:38:33Z",
+  "repos": 35,
+  "runs": 1083,
+  "jobs": 3940,
+  "jobs_dropped": 39,
+  "os": {
+    "linux": {
+      "jobs": 3786,
+      "job_min": 2846,
+      "p50_min": 0.3,
+      "p90_min": 1.4,
+      "max_min": 12
+    },
+    "mac": {
+      "jobs": 61,
+      "job_min": 71,
+      "p50_min": 1.0,
+      "p90_min": 2.0,
+      "max_min": 4
+    },
+    "windows": {
+      "jobs": 93,
+      "job_min": 201,
+      "p50_min": 1.8,
+      "p90_min": 3.5,
+      "max_min": 15
+    }
+  },
+  "concurrency_all": {
+    "peak": 25,
+    "average": 2.2,
+    "hours_at_15": 1.5,
+    "hours_at_20": 0.6
+  },
+  "concurrency_linux": {
+    "peak": 21,
+    "average": 2.0,
+    "hours_at_15": 1.1,
+    "hours_at_20": 0.3
+  },
+  "queue_min": {
+    "p50": 0.0,
+    "p90": 0.6,
+    "p99": 2.2,
+    "max": 4
+  },
+  "job_min_by_repo": [
+    ["cli-core", 1638],
+    ["wirecat-desktop", 222],
+    ["bitrix24-cli", 173],
+    ["cli-template", 88],
+    ["cli-base", 86],
+    ["wirecat", 77],
+    ["cli-docs", 67],
+    ["notion-cli", 63],
+    ["other", 704]
+  ],
+  "linux_job_min_by_job": [
+    ["validation / ci / check", 625],
+    ["validation / ci / test", 591],
+    ["validation / parity / downstream", 257],
+    ["standards", 153],
+    ["validation / ci / bun", 143],
+    ["validation / node-22", 119],
+    ["bundle", 72],
+    ["validation / old-runtimes", 67],
+    ["other", 819]
+  ],
+  "top_repo_share": 53
+}

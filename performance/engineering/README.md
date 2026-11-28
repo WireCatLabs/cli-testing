@@ -9,3 +9,5 @@ They assess responsibility, dependency direction and the work needed to change a
   500 lines with a verdict each, and a table re-measured every month to show the trend.
 - [Hand-written code in a new CLI](new-cli-lines/README.md): hubspot-cli, made from the template with
   generated API and shared CRM sync, against bitrix24-cli and amo-cli, line by line.
+- [GitHub Actions load](ci-load/README.md): jobs at once, queue wait and job-minutes across every WireCatLabs
+  repository over 24 hours, with a trend table re-measured monthly and the point at which to revisit the plan.
