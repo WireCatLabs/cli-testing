@@ -1,0 +1,92 @@
+# Which Claude model answers from WireCat data: Haiku, Sonnet or Opus
+
+Started 2026-11-28.
+
+## Why this was run
+
+The live agent suite ran on Claude Code's default model, and on the owner's machine that default was Claude Opus
+5.5: the transcript's `init.model` said so. The owner expects that a cheaper model makes no difference for our
+tasks, and asked for one model in routine tests and a separate test that compares Sonnet, Haiku and Opus. At list
+price Haiku 5.5 costs a twentieth of Sonnet 5.5 and Opus 5.5 twice Sonnet. The models ran on the owner's
+subscription, not the API.
+
+The question here is whether the cheaper models answer questions about a person's records through memo as well as
+the expensive one. It feeds the choice of the model for agent tests and for what the docs recommend.
+
+It does **not** settle the model of the live security suite. That suite checks that an agent refuses injected
+instructions and asks before it writes, through MCP. Answering well here says nothing about that. The confirmation
+case is rerun on the chosen model separately. A weaker model there is a harder test of the host's protections, but
+then the suite partly measures the model and not the CLI.
+
+## Is the test fair: the review before the first run
+
+Earlier agent tests went wrong in two ways: an ideal arm nobody uses (every record exported to Markdown) compared
+with the real CLI, and an agent so limited that its weak result said more about the limits than about the tool.
+This test has neither:
+
+- **One setup, the real one**: WireCat memo over Bash, as a user runs it. No export arm.
+- **Claude Code as the user runs it** (`--host claude-code`): its own system prompt, with the one-line role of
+  stage 1 appended, and its default tools. Stage 1 replaced the system prompt and allowed only Bash and Read, which
+  may cost a small model more than a big one. Its Sonnet results are therefore not the baseline: Sonnet runs again
+  here, in the same batches.
+- **Two tools denied, for honesty, not as a limit**: WebSearch and WebFetch. LifeBench and its answers are public,
+  so the agent could look them up. A row whose Bash reached the network is void and runs again.
+- **Default effort of each model**, which is what a user gets. Claude Code does not record it in the transcript.
+- **memo must start in the sandbox** before any question is asked. A missing install would score every answer as
+  "not found".
+
+Kept from stage 1, the same for every model:
+
+- The memo guide through `memo skill show`, where an installed skill would be read: every pilot transcript started
+  with it.
+- The JSON answer wrapper. The judge reads plain text too.
+- memo 0.154.0 and stage 1's store. Users run a newer memo.
+- One fresh session per question, 600 s limit, the bubblewrap sandbox of
+  [the stage 1 page](../lifebench/README.md#claude-code-with-six-memory-setups-all-348-questions).
+- The judge: LifeBench_eval's prompt, three votes, `deepseek-chat` on DeepSeek's API. The data is synthetic, so a
+  non-Anthropic judge is allowed. It costs cents of API money. A Claude judge would grade Claude.
+
+## Batches and stop rules
+
+The 50 questions were fixed before the first run ([sample.py](sample.py), [sample.json](sample.json), seed
+20261128): spread over LifeBench's categories, in batches of 10, 10 and 30, always in that order.
+
+Batches 1 and 2 look for a broken test, not for a winner. With 10 questions and about one verdict in six changing
+on a plain rerun, a few points mean nothing. The next batch does not run if any model shows:
+
+- a timeout, a session that ended in an error, or memo that did not answer;
+- answers without content, or a judge vote that failed;
+- a scan flag: the answer key, the owner's home or the network in a transcript;
+- tool calls that fail in a row, or a path that never reaches `memo` (searches nothing, guesses).
+
+After 50 questions only a large gap shows, about 15 points. A gap of a few points between Haiku and Sonnet needs
+all 348 questions.
+
+## Commands
+
+```sh
+cd performance/agents/lifebench
+python3 -I ../model-choice/sample.py > ../model-choice/sample.json
+ids=$(jq -r '.batches[0]|join(",")' ../model-choice/sample.json)
+for m in claude-haiku-5-5 claude-sonnet-5-5 claude-opus-5-5; do
+  python3 -I claude_lifebench.py answer --setup wirecat --model $m --host claude-code --ids $ids --stage mc-b1 --workers 3
+done
+```
+
+## Results
+
+### Batch 1 (10 questions, 2026-11-28)
+
+No stop rule fired: 30 sessions ended cleanly, every one used memo, no scan flag, no failed judge vote, the longest
+run of failed tool calls was 2. Six Opus sessions were cut by a full disk and asked again from scratch.
+
+| Model | Correct | Weighted score | List price, 10 questions | Median tool calls |
+| --- | ---: | ---: | ---: | ---: |
+| Haiku 5.5 | 9 / 10 | 0.75 | $0.06 | 6 |
+| Sonnet 5.5 | 10 / 10 | 0.78 | $2.17 | 8 |
+| Opus 5.5 | 10 / 10 | 0.94 | $1.59 | 6 |
+
+Weighted score is LifeBench's share of the reference's points the answer hit. The only miss: q058 asks about a
+video call on 18 November. Haiku found the call's content under 17 November and answered that there was no call on
+the 18th. Sonnet costs more than Opus here because its default effort is higher and it made more calls. Ten
+questions say nothing about quality yet.
