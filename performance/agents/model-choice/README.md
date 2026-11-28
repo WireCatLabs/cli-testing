@@ -105,3 +105,51 @@ q321 is a broken LifeBench question, and every model and every stage 1 setup mis
 31 December" about a dinner planned for 16 December, and the reference answers as if that evening were still ahead.
 It stays in the count, the same for every model. The other two misses split: q077 only Sonnet answered, q166 only
 Sonnet missed.
+
+### All 50 questions (batch 3 added, 2026-11-28)
+
+No stop rule fired in batch 3 either: 90 clean sessions, all used memo, no scan flag, no failed vote, no usage limit
+hit. Over the whole test 150 sessions, 450 judge votes and none failed.
+
+| Model | Batch 3 | Correct, 50 | Weighted score | List price, 50 | $ a question | Median s (max) | Median tool calls |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Haiku 5.5 | 26 / 30 | 43 / 50 | 0.79 | $0.35 | 0.007 | 33 (276) | 7 |
+| Sonnet 5.5 | 25 / 30 | 43 / 50 | 0.78 | $4.75 | 0.095 | 28 (222) | 5 |
+| Opus 5.5 | 30 / 30 | 48 / 50 | 0.89 | $8.83 | 0.177 | 39 (177) | 6 |
+
+Paired differences in points, with a 95% bootstrap interval over the 50 questions (10,000 draws, seed 20261128).
+The interval takes every verdict as fixed, so judge noise is not in it.
+
+| Pair | Correct | Weighted score | Right only in the first / only in the second |
+| --- | --- | --- | ---: |
+| Haiku − Sonnet | +0.0 (−10.0…+12.0) | +0.9 (−8.4…+9.8) | 4 / 4 |
+| Opus − Sonnet | +10.0 (0.0…+20.0) | +10.9 (+2.7…+19.2) | 6 / 1 |
+| Haiku − Opus | −10.0 (−18.0…−2.0) | −10.0 (−16.8…−3.8) | 0 / 5 |
+
+By category (7 questions each, Knowledge_update 1): Opus missed one Multi_hop and one Temporal question, and q321,
+the broken one, is the only question every model missed.
+
+### What it showed
+
+- **Haiku answers as well as Sonnet** on these 50 questions, at a fourteenth of the list price. The interval is wide,
+  about ±10 points: a gap of a few points would not show here.
+- **Opus is better than both, by about 10 points**, and fully answers more of each reference. Against Haiku the
+  interval stays below zero, and on no question was Haiku right where Opus was wrong. Against Sonnet it only just
+  touches zero.
+- **Opus costs the most in total**: in batch 1 Sonnet was the dearer one, over 50 questions Opus costs about twice
+  Sonnet, as its price says.
+- Every model went through memo the same way: the guide, a few searches, then `memo notes show` on the hits.
+
+### Decision
+
+Routine agent tests run on **Claude Haiku 5.5** (`MODELS=claude-haiku-5-5` in a cast). It answers as well as Sonnet
+for much less, and a weaker model is the harder case for the CLI and for the host's protections. Opus is the model
+to quote when a page asks what the best agent gets out of WireCat.
+
+### Not measured
+
+- Questions as a user really asks them, on real data: LifeBench's questions are clean and synthetic.
+- Other tasks than answering: writes, confirmation, refusing injected instructions.
+- Effort levels other than each model's default, other hosts than Claude Code, a newer memo than 0.154.0.
+- A second run of the same questions: the stage 1 noise check found about one verdict in six changing on a plain
+  rerun of another flow.
