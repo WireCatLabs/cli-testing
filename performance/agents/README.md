@@ -60,6 +60,13 @@ A test on the owner's real data follows [Testing agents on real data](../../docs
   6 of 13 commands when every word had to match, 13 of 13 when ranked by the words that match; short phrases
   unchanged at 13 of 13 (2026-11-12).
 
+- [full-use-round](full-use-round/README.md): memo as it is built (every kind imported, projects, the whole CLI)
+  against Memory Bank, Mem0 and OpenViking on one synthetic Russian company, Hermes with gpt-5.6-terra. At 1x memo
+  and OpenViking both reach 77 of 78 checks and 14 of 15 questions with a dated source, Memory Bank 72 and 10, Mem0
+  66 and 13. memo costs the most input tokens per task of the real rivals (332K against 126K to 157K). A raw export
+  searched with rg is the ceiling row, 78 and 15. Claude Code replication: memo 78 and 15. 10x and 100x follow
+  (2026-11-28).
+
 - [agent-memory-trials](agent-memory-trials/README.md): Danil Pismenny's agent memory design on synthetic Russian
   rules, Hermes with gpt-5.6-terra: with one frozen top-5 search memo applies 30 of 78 known rules (Mem0 and
   OpenViking with Agent Evolution 54, files with every rule 78). When the agent searches memory itself every engine
