@@ -87,8 +87,10 @@ run of failed tool calls was 2. Six Opus sessions were cut by a full disk and as
 | Opus 5.5 | 10 / 10 | 0.94 | $1.59 | 6 |
 
 Weighted score is LifeBench's share of the reference's points the answer hit. The only miss: q058 asks about a
-video call on 18 November. Haiku found the call's content under 17 November and answered that there was no call on
-the 18th. Sonnet costs more than Opus here because its default effort is higher and it made more calls. Ten
+video call on 18 November. Sonnet and Opus found its calendar entry on 18 November, 10:00 to 11:00. Haiku did
+not find that entry, saw a similar call on 17 November and answered that there was no call on the 18th. Sonnet
+costs more than Opus here and made more calls (median 8 against 6). Its default effort may be the reason, but the
+transcript does not record effort. Ten
 questions say nothing about quality yet.
 
 ### Batch 2 (10 more questions, 2026-11-28)
@@ -109,7 +111,7 @@ Sonnet missed.
 ### All 50 questions (batch 3 added, 2026-11-28)
 
 No stop rule fired in batch 3 either: 90 clean sessions, all used memo, no scan flag, no failed vote, no usage limit
-hit. Over the whole test 150 sessions, 450 judge votes and none failed.
+hit. Over the whole test 150 sessions, 305 judge votes (voting stops at a majority of 2) and none failed.
 
 | Model | Batch 3 | Correct, 50 | Weighted score | List price, 50 | $ a question | Median s (max) | Median tool calls |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -156,10 +158,11 @@ not call a write it had not checked. The path checks caught it: no `*_write` in 
 against at most 8.
 
 The cause is in cli-core 2.0.0, not in the model. Every match of `max_tools_search` carries the command's full
-output schema, about 62,000 characters for a message command. Eight matches make 160,000 to 307,000 characters,
-more than Claude Code keeps in context, so each answer was replaced by "saved to a file", and the suite's agent has
-no file tools. The Opus run of the same morning got the same answers and passed only because it guessed the command
-and its arguments. A weaker model found the bug that the stronger one hid.
+output schema, about 62,000 characters for a message command. In the Haiku run 9 of its 10 searches returned 57,800 to
+307,000 characters, more than Claude Code keeps in context, so each was replaced by "saved to a file", and the suite's agent has
+no file tools. The Opus run of the same morning got the same "saved to a file" for all 5 of its searches, then called
+`messages send` with `chat` and `text` and passed. The first 2 KB of a saved answer show the start of the command
+list, so it is not certain how much Opus saw and how much it guessed. A weaker model found the bug that the stronger one hid.
 
 ### Not measured
 
@@ -178,9 +181,9 @@ and its arguments. A weaker model found the bug that the stronger one hid.
   of what an agent pays.
 - `memo search all` is half of it: 923 calls, about 2,500 characters each.
 - A `memo show` of a note prints only its title and a pointer to `memo notes show`, so the agent asks again: 199
-  times a `notes show` followed a `show` of the same id.
+  times a session ran `notes show` on a note it had already opened with `show`.
 
-Through MCP the picture is the opposite: one `max_tools_search` answer is 160,000 to 307,000 characters (above).
+Through MCP the picture is the opposite: one `max_tools_search` answer is up to 307,000 characters (above).
 
 ## Reuse
 
