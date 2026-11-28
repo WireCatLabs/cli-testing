@@ -5,6 +5,9 @@
     python3 -I claude_lifebench.py answer --setup files --ids fenghaoran-q001,fenghaoran-q002 --stage s2
     python3 -I claude_lifebench.py answer --setup files --all --stage full --workers 4
     python3 -I claude_lifebench.py export --setup files            # per-question.json for judge.py
+    python3 -I claude_lifebench.py answer --setup wirecat --model claude-haiku-5-5 --all --stage full --workers 3
+
+A model other than MODEL writes to runs/<setup>-<model>, so the Sonnet runs of stage 1 stay as they are.
 
 Each engine is attached the way the LoCoMo page attached it to Claude Code (claude_locomo.py of
 locomo-memory-agents/scripts/post1/harness, imported from LOCOMO_HARNESS): its own MCP server, its write tools
@@ -200,7 +203,11 @@ def scan(stdout, calls, token):
     return found, network, token[:24] in blob
 
 
-def ask(setup, query, owner, out, timeout):
+def run_dir(setup, model):
+    return RUNS / (setup if model == MODEL else f"{setup}-{model.removeprefix('claude-')}")
+
+
+def ask(setup, query, owner, out, timeout, model):
     store = stores().get(setup)
     work = out / "work" / query["id"]
     if work.exists():
@@ -211,7 +218,7 @@ def ask(setup, query, owner, out, timeout):
     prompt = PROMPT.format(owner=owner).format(as_of=query["as_of"], where=WHERE[setup].format(store=store),
                                                question=query["question"])
     denied = [f"mcp__{setup}__{name}" for name in WRITES.get(setup, [])]
-    command = ["/opt/claude/claude", "-p", prompt, "--model", MODEL, "--tools", TOOLS[setup],
+    command = ["/opt/claude/claude", "-p", prompt, "--model", model, "--tools", TOOLS[setup],
                "--disable-slash-commands", "--strict-mcp-config", "--mcp-config", "/work/mcp.json",
                "--system-prompt-file", "/work/system.txt", "--output-format", "stream-json", "--verbose",
                "--no-session-persistence", "--permission-mode", "bypassPermissions", "--setting-sources", "",
@@ -276,7 +283,7 @@ def run_answer(args):
     queries = {q["id"]: q for q in json.loads((FIXTURE / "queries.json").read_text())}
     owner = json.loads((FIXTURE / "manifest.json").read_text())["owner"]
     ids = list(queries) if args.all else args.ids.split(",")
-    out = RUNS / args.setup
+    out = run_dir(args.setup, args.model)
     (out / "rows").mkdir(parents=True, exist_ok=True)
     (out / "raw").mkdir(exist_ok=True)
     status_path = out / "status.csv"
@@ -291,7 +298,7 @@ def run_answer(args):
         for attempt in range(6):
             while paused.is_set():
                 time.sleep(30)
-            row = ask(args.setup, queries[qid], owner, out, args.timeout)
+            row = ask(args.setup, queries[qid], owner, out, args.timeout, args.model)
             if row["token_files"]:
                 raise SystemExit(f"STOP: the token is in files of the workspace: {row['token_files']}")
             if not row["transient"]:
@@ -334,12 +341,12 @@ def run_answer(args):
 
 
 def run_export(args):
-    out = RUNS / args.setup
+    out = run_dir(args.setup, args.model)
     rows = [json.loads(p.read_text()) for p in sorted((out / "rows").glob("*.json"))]
     (out / "per-question.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n")
     meta = {"agent": "claude-code", "version": subprocess.run([str(CLAUDE_BIN), "--version"], capture_output=True,
                                                               text=True).stdout.strip(),
-            "setup": args.setup, "model": MODEL, "store": stores().get(args.setup), "answers": len(rows)}
+            "setup": args.setup, "model": args.model, "store": stores().get(args.setup), "answers": len(rows)}
     (out / "run.json").write_text(json.dumps(meta, indent=2) + "\n")
     print(f"{args.setup}: {len(rows)} answers in {out / 'per-question.json'}")
 
@@ -376,7 +383,8 @@ def run_probe(args):
     env.pop("MEM0_API_KEY", None)
     if args.setup == "wirecat":
         env.update({key: str(MEMO_STORE / "memo" / value) for key, value in MEMO_ENV.items() if key.startswith("MEMO")})
-    done = subprocess.run([*wrap, "/bin/bash", "-c", PROBE], env=env, capture_output=True, text=True, timeout=300)
+    done = subprocess.run([*wrap, "/bin/bash", "-c", PROBE], env=env, capture_output=True, text=True, errors="replace",
+                          timeout=300)
     report = done.stdout + ("\n-- stderr\n" + done.stderr[-3000:] if done.stderr else "")
     (work.parent / f"{args.setup}.txt").write_text(report)
     print(report)
@@ -388,6 +396,7 @@ def main():
     for name in ("probe", "answer", "export"):
         part = sub.add_parser(name)
         part.add_argument("--setup", choices=sorted(WHERE), required=True)
+        part.add_argument("--model", default=MODEL, help=f"the answering model (default {MODEL})")
     answer = sub.choices["answer"]
     answer.add_argument("--ids")
     answer.add_argument("--all", action="store_true")
