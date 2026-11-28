@@ -1,0 +1,68 @@
+{
+  "sessions": 150,
+  "result_chars_per_session": 29609,
+  "input_tokens_per_session": 220058,
+  "show_then_notes_show": 199,
+  "verbs": {
+    "search all": {
+      "calls": 923,
+      "chars": 2280889,
+      "chars_per_call": 2471
+    },
+    "notes show": {
+      "calls": 474,
+      "chars": 792237,
+      "chars_per_call": 1671
+    },
+    "skill show": {
+      "calls": 163,
+      "chars": 467664,
+      "chars_per_call": 2869
+    },
+    "show": {
+      "calls": 344,
+      "chars": 225887,
+      "chars_per_call": 657
+    },
+    "search notes": {
+      "calls": 93,
+      "chars": 172107,
+      "chars_per_call": 1851
+    },
+    "(other)": {
+      "calls": 25,
+      "chars": 139922,
+      "chars_per_call": 5597
+    },
+    "search": {
+      "calls": 160,
+      "chars": 119650,
+      "chars_per_call": 748
+    },
+    "search mail": {
+      "calls": 49,
+      "chars": 88309,
+      "chars_per_call": 1802
+    },
+    "notes list": {
+      "calls": 10,
+      "chars": 49544,
+      "chars_per_call": 4954
+    },
+    "messages show": {
+      "calls": 40,
+      "chars": 43149,
+      "chars_per_call": 1079
+    },
+    "events list": {
+      "calls": 42,
+      "chars": 42848,
+      "chars_per_call": 1020
+    },
+    "search messages": {
+      "calls": 33,
+      "chars": 19120,
+      "chars_per_call": 579
+    }
+  }
+}
