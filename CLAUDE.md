@@ -41,7 +41,9 @@ README, and from `PROCESS.md` where the area keeps one. A run on the owner's rea
 queries, names and per-item rows go to `cli-private` (rule 3).
 
 A test of an agent on the owner's real data follows [docs/dev/AGENT-TESTS.md](docs/dev/AGENT-TESTS.md) (rules from
-Experiment B: realistic questions and data, every contestant at its best, blind scoring).
+Experiment B: realistic questions and data, every contestant at its best, blind scoring). Every benchmark round, on
+real or synthetic data, follows [docs/dev/BENCHMARK-RUNBOOK.md](docs/dev/BENCHMARK-RUNBOOK.md): real rivals only, a
+frozen judge, cost per stage told to the owner first, a pilot and an independent review before scaling.
 
 ## Local datasets
 

@@ -70,7 +70,9 @@ and the on-demand Linux/macOS/Windows workflow.
 
 Before you design or score a test of an agent that answers from the owner's messages, mail or notes, read
 [docs/dev/AGENT-TESTS.md](docs/dev/AGENT-TESTS.md): realistic questions and data, every contestant at its best, blind
-scoring, and the five mistakes of Experiment B it comes from.
+scoring, and the five mistakes of Experiment B it comes from. To run any benchmark round, follow
+[docs/dev/BENCHMARK-RUNBOOK.md](docs/dev/BENCHMARK-RUNBOOK.md): what to settle before data, pricing, the pilot and the
+independent review before scaling, and the checks before a number is published.
 
 ## Search experiments
 
