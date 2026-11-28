@@ -45,8 +45,14 @@ behind its p = 0.045 counts every verdict as fixed.
   no processing at load time here, so this should not matter much, but it is not the leaderboard's flow.
 - English data, 20 whole records as context, this fixture's record text, and the ask time added to the question.
 
-Spent on the whole page: about $17.8 (the agent pilot $9.54 at list price, the rest billed by OpenRouter). The
-sections below are the full record, in the order they were run.
+**Claude Code, six setups, all 348 of fenghaoran's questions** (2026-11-27, [section](#claude-code-with-six-memory-setups-all-348-questions)):
+files 88.8, WireCat 85.3 (−3.4 against files, interval −6.3…−0.6), Hindsight 88.5 (−0.3), Honcho 91.4 (+2.6, 0.0…+5.2).
+Mem0 stalled while it extracted and Supermemory was out of credits, so neither ran. At this level the setups are within
+about 6 points, and WireCat is the one below files.
+
+Spent on the whole page: about $17.8 before the Claude Code section (the agent pilot $9.54 at list price, the rest billed
+by OpenRouter), and for that section about $1 of judge on DeepSeek's API and $4.44 of gpt-4o-mini for Hindsight (Honcho's
+spend not measured). The sections below are the full record, in the order they were run.
 
 The first part, search recall alone, was measured 2026-11-08 on one LifeBench persona. No answer model, no paid API call: only search, and how many of the
 records LifeBench marks as the evidence for a question come back in the first 1, 5 and 10 hits.
@@ -850,3 +856,178 @@ stopped are not in this sum; OpenRouter may have billed them.
 5. **The Gemma against e5-small comparison** (78% against 74% pooled, p = 0.045) is a paired test that counts every
    verdict as fixed. Random flips probably add disagreements to both sides alike, so the lead is probably real, but
    small next to the noise; a second run of all 700 questions would settle it.
+
+## Claude Code with six memory setups, all 348 questions
+
+Run 2026-11-27 (answers 01:13 to 09:30 UTC, judge to 2026-11-28 12:57). Stage 1 of the owner's ruling
+NEED-126 A: one person in full, Claude Code answering.
+
+### Why this was run
+
+The owner wants to know whether memory engines differ when a strong agent answers on a set that looks like a real
+life: one person's phone over a year, not a chat. The LoCoMo round (Claude Code + Claude Sonnet 5.5) found no
+engine above plain files, but LoCoMo histories are small enough for grep. The agent pilot above put memo and files
+at 93% and 96% on 46 questions, too close to tell apart. This run asks all 348 of fenghaoran's questions of six
+setups with the same agent and model, to see whether the setups separate at all at this level.
+
+### Setup
+
+- **Agent**: Claude Code 2.1.332, `claude -p`, model `claude-sonnet-5-5`, on the owner's subscription. One fresh
+  session per question, 600 s limit, up to 7 sessions at a time across setups.
+- **Prompt**: the agent pilot's ([openclaw_lifebench.py](openclaw_lifebench.py), `PROMPT`): the owner's name,
+  "Today is <ask time>" (the date LifeBench gives), records dated later did not exist yet, a JSON answer or a
+  refusal. Only the sentence on where the records are changes per setup ([claude_lifebench.py](claude_lifebench.py),
+  `WHERE`).
+- **Setups**, each holding the whole year (4,986 records), as in the pilot:
+  - **files**: one Markdown file per record (`date:` line, then the record), `Bash` and `Read`.
+  - **WireCat**: memo 0.154.0, EmbeddingGemma, the store built with [memo_clean.py](memo_clean.py)'s real senders
+    and titles ([memo_store.py](memo_store.py): its loading steps alone, 18 minutes to embed), `Bash` and `Read`,
+    the cli-memo skill through `memo skill show`. The notes and mbox the store was built from are not mounted:
+    memo searches and shows without them, so the agent cannot grep around memo.
+  - **Hindsight** 1.2.3 (Docker), extraction with OpenAI gpt-4o-mini, one bank, one retain item per record with its
+    time, **auto-consolidation off** (see below). Its MCP server, write tools denied.
+  - **Honcho** 3.6.1 (Docker), every model call gpt-4o-mini, one workspace, the owner as the only peer, one session
+    per record source, one message per record dated to the record. Its MCP package (stdio), write tools denied.
+  - **Mem0** and **Supermemory**: not run, see below.
+- **Engine attachment** as on the LoCoMo page's `claude_locomo.py` (its `TOOLS`, `WRITES` and `mcp_config` are
+  imported; that page is on branch `perf/locomo-memory-agents`): only the engine's MCP server
+  (`--strict-mcp-config`), its write tools in `--disallowedTools`, `--setting-sources ""`, no other tools.
+- **Sandbox**: every session runs in bubblewrap with `/usr`, `/etc`, the claude binary and a fresh workspace as
+  `HOME`, plus per setup the files folder, memo and its store (writes go to a throwaway overlay), or bun and
+  Honcho's MCP source. The owner's home, `/var/tmp` (the LifeBench download with the gold answers, the fixtures,
+  other benchmarks) and `/tmp` are not mounted. The environment is an allowlist with D-Bus off. A probe with no
+  model listed every one of those paths as absent and found no `QA.json` anywhere. The sign-in is the owner's
+  access token, passed through a pipe (`CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR`), so it is in no process
+  environment. A model probe showed that `CLAUDE_CODE_OAUTH_TOKEN` would be readable from `/proc/<pid>/environ`,
+  and that `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` cannot be used here (it wraps Bash in a second bubblewrap, which
+  cannot nest). Every transcript and workspace was scanned for the token and for words of the answer key, the
+  download and the owner's home: none in 1,392 answers. No tool call went to the network.
+- **Stages**: 2 questions per setup (`q002`, `q221`), then 5 more (`q065`, `q164`, `q173`, `q300`, `q333`), then the
+  other 341. The same ids for every setup. The staged answers are part of the 348.
+- **Judge**: LifeBench_eval's prompt and three votes as in the pilot ([judge.py](judge.py)), the language line set to
+  English, with two changes. Voting stops once one label has two of the three votes (`--stop-at-majority`): the
+  verdict is the same, the call count about two thirds. And the model ran on **DeepSeek's own API**
+  (`deepseek-chat`, the name `llm_judge.py` falls back to), not OpenRouter: the OpenRouter account ran out of
+  credit (HTTP 402) after two 7-question smoke judgements with `deepseek/deepseek-chat`, and every vote of the
+  first full judging failed. On DeepSeek's API the judge labelled all 22 hand-labelled answers of
+  [judge-validation.json](judge-validation.json) as a careful reader would, with no split vote. DeepSeek's
+  `deepseek-chat` is not certain to be the same model as OpenRouter's `deepseek/deepseek-chat`, so the judge is not
+  identical to the pilot's. No vote failed.
+- **A reply without the JSON wrapper** (files 9, WireCat 5, Honcho 6, all complete answers in plain text) is judged
+  on its text, as `judge.py` does. These were not rerun: a second try only for them would favour those questions.
+- **Cost**: answers at Anthropic's list price as `claude -p` reports it (`total_cost_usd`). They ran on the
+  subscription, so this is not money spent.
+
+```sh
+python3 -I adapter.py --data <LifeBench>/life_bench_data/version2/data_en --persona fenghaoran --output <fixture>
+python3 -I pilot.py --fixture <fixture> --qa <...>/fenghaoran/QA_all/QA.json --size 348 --seed 20261108 \
+  --min-per-stratum 0 --unanswerable 60 --output <fenghaoran-348>
+python3 -I -B memo_store.py --baseline <kg 2a59831>/memo_baseline.py --fixture <fixture> --output <store> \
+  --memo memo --mail mail --model embeddinggemma
+python3 -I engine_server.py hindsight start && python3 -I ingest_hindsight.py --no-consolidation
+python3 -I engine_server.py honcho start && python3 -I ingest_honcho.py
+python3 -I claude_lifebench.py probe --setup files
+python3 -I claude_lifebench.py answer --setup files --ids fenghaoran-q002,fenghaoran-q221 --stage s2
+python3 -I claude_lifebench.py answer --setup files --all --stage full --workers 3
+python3 -I judge.py judge --provider deepseek --stop-at-majority --workers 8 --fixture <fenghaoran-348> \
+  --run files=<answers> --output <judge.json>
+python3 -I claude_report.py --fixture <fenghaoran-348> --run files=<answers>:<judge.json> ... \
+  --output claude-stage1-results.json --answers claude-stage1-answers.jsonl
+```
+
+The paths at the top of each script are this run's (`/var/tmp/wcat-lb1`). Change them for a rerun.
+
+| File | What it does |
+| --- | --- |
+| [claude_lifebench.py](claude_lifebench.py) | sandbox, prompt, one session per question, scans, resume, status CSV |
+| [memo_store.py](memo_store.py) | memo_clean's store without the recall passes |
+| [engine_server.py](engine_server.py) | this run's Hindsight and Honcho containers, under their own names |
+| [ingest_hindsight.py](ingest_hindsight.py), [ingest_honcho.py](ingest_honcho.py), [ingest_mem0.py](ingest_mem0.py) | the corpus into each engine |
+| [claude_report.py](claude_report.py) | the tables below and the answer file |
+| [claude-stage1-results.json](claude-stage1-results.json) | every number below |
+| [claude-stage1-answers.jsonl](claude-stage1-answers.jsonl) | 1,392 answers: setup, id, categories, answer, verdict, votes, seconds, cost, tool calls |
+
+### Results (348 questions)
+
+Accuracy in percent. Micro is over all questions, macro the mean of the nine categories. The paired column is the
+setup minus files, with a 95% bootstrap interval over questions (10,000 draws, seed 20261127). The interval counts
+every verdict as fixed, so judge noise is not in it (the noise section above found about 1 verdict in 6 changing on
+a plain rerun in another flow).
+
+| Setup | Micro | Macro | vs files, micro | vs files, macro | Right only here / only files | Answers, list price | $ a question | Median s (max) | Median tool calls |
+| --- | ---: | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| files | 88.8 | 81.1 | | | | $16.51 | 0.047 | 15 (145) | 7 |
+| WireCat | 85.3 | 78.1 | **−3.4 (−6.3…−0.6)** | −3.0 (−7.7…+1.9) | 8 / 20 | $18.42 | 0.053 | 29 (377) | 7 |
+| Hindsight | 88.5 | 81.1 | −0.3 (−3.2…+2.6) | 0.0 (−6.1…+6.4) | 13 / 14 | $71.81 | 0.206 | 43 (559) | 6 |
+| Honcho | 91.4 | 85.4 | +2.6 (0.0…+5.2) | +4.3 (−0.7…+9.6) | 16 / 7 | $34.65 | 0.100 | 15 (150) | 5 |
+
+By category (questions can be in several, so the counts add up to more than 348):
+
+| Category | Questions | files | WireCat | Hindsight | Honcho |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Single-hop | 175 | 90.9 | 88.0 | 89.1 | 91.4 |
+| Multi-hop | 104 | 79.8 | 73.1 | 81.7 | 87.5 |
+| Temporal | 46 | 84.8 | 78.3 | 89.1 | 82.6 |
+| Pattern recognition | 49 | 75.5 | 67.3 | 75.5 | 81.6 |
+| Knowledge update | 48 | 75.0 | 77.1 | 83.3 | 79.2 |
+| Causal | 39 | 79.5 | 79.5 | 76.9 | 89.7 |
+| Conflict | 49 | 95.9 | 89.8 | 93.9 | 98.0 |
+| Hidden information | 12 | 50.0 | 50.0 | 41.7 | 58.3 |
+| Unanswerable | 60 | 98.3 | 100.0 | 98.3 | 100.0 |
+
+Engine spend, OpenAI gpt-4o-mini at list price ($0.15 in, $0.075 cached in, $0.60 out per million tokens), from the
+tokens Hindsight reports:
+
+| Engine | Ingest | During the answers | Time to ingest |
+| --- | ---: | ---: | ---: |
+| Hindsight | $2.40 (15.4M in, 13.8M of it cached, 1.9M out), plus $0.17 for the 150-record slice with consolidation on | $1.87 (`reflect` calls an LLM) | 16 min |
+| Honcho | not measured | not measured (`chat` and `workspace_chat`, 147 calls) | 1 h 48 min |
+| memo | none (local model) | none | 18 min to embed |
+
+Honcho reports no token counts in its logs or database, and the OpenAI key has no usage scope, so its spend is not
+known. It made about 920 deriver calls plus summaries at ingest.
+
+Skipped:
+
+- **Mem0**: the 4,986 records were added (fact extraction on, each with its own time, 7 minutes to send). Mem0
+  extracted 1,488 memories, then stalled: 41 of 50 sampled add events still read RUNNING 36 hours after the send,
+  and the memory count was the same as 5.5 hours after it. An answer run on a fifth of the year would measure the stall, not Mem0.
+- **Supermemory**: its search returned HTTP 402 ("Search query limit reached ... out of credits") on the first
+  probe.
+- **Hindsight's observations**: with auto-consolidation on (its default), a 150-record slice made 439 facts and
+  consolidated about 18 a minute, one at a time (every record is in one tag group). The year would have taken about
+  13 hours and about $8. So Hindsight ran with `HINDSIGHT_API_ENABLE_AUTO_CONSOLIDATION=false`: recall searches the
+  13,348 extracted facts, with no observations on top. This is not its default setup.
+
+### What it showed
+
+1. **At this level the setups mostly do not separate.** Files 88.8, Hindsight 88.5, Honcho 91.4, WireCat 85.3. Every
+   setup declines almost every unanswerable question. The spread is about 6 points on 348 questions.
+2. **WireCat is below files**, −3.4 points micro with an interval that stays below 0 (20 questions right only with
+   files, 8 only with WireCat). Macro it is −3.0 and the interval crosses 0. The gap is in Multi-hop (−6.7),
+   Temporal (−6.5), Pattern (−8.2) and Conflict (−6.1). WireCat is also slower (median 29 s against 15 s) and costs
+   about the same. In a sample of the misses the agent found records next to the gold and stopped there, or said the
+   record was missing. One search that has a colon in it fails: memo reads "check: on" as the field `check` and
+   rejects the query (`query.unknown-field`). How often the agent hit that was not counted.
+3. **Honcho is the only setup above files**, +2.6 micro with an interval from 0.0 to +5.2, so at the edge of noise.
+   Its lead is in Multi-hop (+7.7), Causal (+10.2) and Pattern (+6.1). Its search returns the stored records as
+   messages, close to the files, plus conclusions the deriver drew about the owner, and the agent called
+   Honcho's own `chat` (an LLM answer from those conclusions) 147 times.
+4. **Hindsight ties files** but costs four times as much per question at list price ($0.21 against $0.05) and takes
+   three times as long at the median, with $1.87 of gpt-4o-mini during the answers on top.
+5. **Compared with the pilot** (OpenClaw + Sonnet 5.5, 46 questions, memo 93%, files 96%): the same order between
+   WireCat and files, now on all 348 questions and with an interval that excludes a tie.
+
+### What was not measured
+
+- **Mem0 and Supermemory**, see above. **Hindsight with observations.**
+- **Engine spend for Honcho**, and the billed (not list) cost of the answers: they ran on a subscription.
+- **Run-to-run spread**: one run per setup. The noise section above shows a single verdict is not stable.
+- **The judge as published**: DeepSeek's API, not OpenRouter, and voting stopped at a majority. The weighted score
+  is left out: with two votes a score point needs both.
+- **The other nine people**, a store that grows day by day, a model other than Sonnet 5.5, and tuned engine
+  settings (every engine ran with its defaults except Hindsight's consolidation).
+- **Seconds** were measured with up to 7 sessions running at once on a shared machine, so they are rough.
+- **Spend on this section**: the judge on DeepSeek's API, about 1.2M input and 0.12M output tokens per setup (the
+  account fell from $9.05 to $8.02 while it ran, but other jobs share that key), and $0.02 on OpenRouter for the two
+  smoke judgements. Hindsight $4.44 of gpt-4o-mini. Honcho unknown.

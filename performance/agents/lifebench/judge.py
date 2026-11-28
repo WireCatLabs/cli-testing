@@ -19,7 +19,8 @@ LifeBench_eval has no English prompt. judge-prompt.txt is an English translation
 Haiku 5.5 refuses a non-default temperature and always thinks, so it runs at effort low, and a refusal or a reply
 cut at max_tokens is a failed vote.
 
-Keys are keyring entries, read in-process and never printed: openrouter/AIX125, or cli-memo/anthropic.
+Keys are keyring entries, read in-process and never printed: openrouter/AIX125, deepseek (user token) or
+cli-memo/anthropic.
 """
 
 import argparse
@@ -46,7 +47,11 @@ PRICES = {"claude-haiku-5-5": (0.10, 0.50), "deepseek/deepseek-chat": (0.32, 0.8
 PROVIDERS = {"openrouter": {"model": "deepseek/deepseek-chat", "key": ("openrouter", "AIX125"),
                             "prompt": "judge-prompt-zh.txt"},
              "anthropic": {"model": "claude-haiku-5-5", "key": ("cli-memo", "anthropic"),
-                           "prompt": "judge-prompt-zh.txt"}}
+                           "prompt": "judge-prompt-zh.txt"},
+             # DeepSeek's own API: deepseek-chat is the name llm_judge.py falls back to. Used when OpenRouter's
+             # credits ran out (HTTP 402, 2026-11-27). Billed cost is read from the account balance, not per reply.
+             "deepseek": {"model": "deepseek-chat", "key": ("deepseek", "token", "user"),
+                          "prompt": "judge-prompt-zh.txt", "url": "https://api.deepseek.com/chat/completions"}}
 OPENROUTER = "https://openrouter.ai/api/v1/chat/completions"
 # Before any smoke run: v3 OpenClaw + memo averaged $0.038 to $0.044 a question (max $0.12); LifeBench records are
 # longer and its questions multi-part, so three times that until a smoke run measures it.
@@ -60,8 +65,8 @@ def prompts(name):
     return parts["system"].strip(), parts["user"].strip(), parts["no score points"].strip()
 
 
-def api_key(service, account):
-    done = subprocess.run(["secret-tool", "lookup", "service", service, "account", account], capture_output=True,
+def api_key(service, account, attribute="account"):
+    done = subprocess.run(["secret-tool", "lookup", "service", service, attribute, account], capture_output=True,
                           text=True, check=False)
     if done.returncode != 0 or not done.stdout.strip():
         raise SystemExit(f"no keyring entry for service {service!r} account {account!r}")
@@ -91,7 +96,7 @@ def parse(content):
 
 def client_for(args):
     key = api_key(*PROVIDERS[args.provider]["key"])
-    if args.provider == "openrouter":
+    if args.provider in ("openrouter", "deepseek"):
         return key
     import anthropic
 
@@ -99,7 +104,7 @@ def client_for(args):
 
 
 def vote(args, client, system, user):
-    return (vote_openrouter if args.provider == "openrouter" else vote_anthropic)(args, client, system, user)
+    return (vote_anthropic if args.provider == "anthropic" else vote_openrouter)(args, client, system, user)
 
 
 def vote_openrouter(args, key, system, user):
@@ -109,7 +114,8 @@ def vote_openrouter(args, key, system, user):
                        "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]})
     reason = ""
     for attempt in range(1, 4):
-        request = urllib.request.Request(OPENROUTER, data=body.encode(), method="POST",
+        request = urllib.request.Request(PROVIDERS[args.provider].get("url", OPENROUTER), data=body.encode(),
+                                         method="POST",
                                          headers={"Content-Type": "application/json",
                                                   "Authorization": f"Bearer {key}"})
         try:
@@ -178,7 +184,13 @@ def judge_one(args, client, templates, truth, generated):
                                 question_types=", ".join(truth["categories"]) or "（未标注）",
                                 reference_answer=truth["answer"],
                                 score_points=rendered, generated_answer=generated)
-    votes = [vote(args, client, system, user) for _ in range(args.votes)]
+    votes = []
+    for _ in range(args.votes):
+        votes.append(vote(args, client, system, user))
+        # Once one label holds a majority of all votes, the rest cannot change the verdict.
+        labels = [label for label, *_ in votes]
+        if args.stop_at_majority and max(labels.count("CORRECT"), labels.count("WRONG")) * 2 > args.votes:
+            break
     correct = sum(label == "CORRECT" for label, *_ in votes)
     is_correct = correct * 2 >= args.votes
     hits = []
@@ -338,6 +350,8 @@ def main():
         part.add_argument("--prompt", help="default judge-prompt-zh.txt; judge-prompt.txt is the English copy")
         part.add_argument("--effort", default="low", choices=("low", "medium", "high"), help="anthropic only")
         part.add_argument("--votes", type=int, default=3)
+        part.add_argument("--stop-at-majority", action="store_true",
+                          help="stop asking once one label has a majority of --votes: same verdict, fewer calls")
         part.add_argument("--price-in", type=float, default=0.32, help="USD per million input tokens, unknown model")
         part.add_argument("--price-out", type=float, default=0.89, help="USD per million output tokens")
     for name in ("judge", "validate"):

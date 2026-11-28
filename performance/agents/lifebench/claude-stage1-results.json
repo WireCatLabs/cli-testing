@@ -1,0 +1,137 @@
+{
+  "setups": {
+    "files": {
+      "questions": 348,
+      "micro": 0.8879310344827587,
+      "macro": 0.8107739201217462,
+      "categories": {
+        "Single_hop": [159, 175],
+        "Pattern_recognition(Non-declarative)": [37, 49],
+        "Knowledge_update": [36, 48],
+        "Multi_hop": [83, 104],
+        "Temporal": [39, 46],
+        "Causal": [31, 39],
+        "Hidden_info": [6, 12],
+        "Conflict": [47, 49],
+        "Unanswerable": [59, 60]
+      },
+      "refused": [],
+      "flagged": [],
+      "answers_usd_list": 16.511460800000002,
+      "usd_per_question": 0.04744672643678161,
+      "median_seconds": 14.85,
+      "max_seconds": 144.8,
+      "median_tool_calls": 7.0,
+      "tool_calls": 2913,
+      "no_json": 9,
+      "judge_usd_billed": 0.0
+    },
+    "wirecat": {
+      "questions": 348,
+      "micro": 0.853448275862069,
+      "macro": 0.7811679584505672,
+      "categories": {
+        "Single_hop": [154, 175],
+        "Pattern_recognition(Non-declarative)": [33, 49],
+        "Knowledge_update": [37, 48],
+        "Multi_hop": [76, 104],
+        "Temporal": [36, 46],
+        "Causal": [31, 39],
+        "Hidden_info": [6, 12],
+        "Conflict": [44, 49],
+        "Unanswerable": [60, 60]
+      },
+      "refused": [],
+      "flagged": [],
+      "answers_usd_list": 18.4239249,
+      "usd_per_question": 0.052942312931034484,
+      "median_seconds": 28.7,
+      "max_seconds": 377.4,
+      "median_tool_calls": 7.0,
+      "tool_calls": 2720,
+      "no_json": 5,
+      "judge_usd_billed": 0.0
+    },
+    "hindsight": {
+      "questions": 348,
+      "micro": 0.8850574712643678,
+      "macro": 0.8107202516829846,
+      "categories": {
+        "Single_hop": [156, 175],
+        "Pattern_recognition(Non-declarative)": [37, 49],
+        "Knowledge_update": [40, 48],
+        "Multi_hop": [85, 104],
+        "Temporal": [41, 46],
+        "Causal": [30, 39],
+        "Hidden_info": [5, 12],
+        "Conflict": [46, 49],
+        "Unanswerable": [59, 60]
+      },
+      "refused": [],
+      "flagged": [],
+      "answers_usd_list": 71.8056316,
+      "usd_per_question": 0.20633802183908045,
+      "median_seconds": 43.05,
+      "max_seconds": 558.7,
+      "median_tool_calls": 6.0,
+      "tool_calls": 3080,
+      "no_json": 0,
+      "judge_usd_billed": 0.0
+    },
+    "honcho": {
+      "questions": 348,
+      "micro": 0.9137931034482759,
+      "macro": 0.85374743728781,
+      "categories": {
+        "Single_hop": [160, 175],
+        "Pattern_recognition(Non-declarative)": [40, 49],
+        "Knowledge_update": [38, 48],
+        "Multi_hop": [91, 104],
+        "Temporal": [38, 46],
+        "Causal": [35, 39],
+        "Hidden_info": [7, 12],
+        "Conflict": [48, 49],
+        "Unanswerable": [60, 60]
+      },
+      "refused": [],
+      "flagged": [],
+      "answers_usd_list": 34.6501908,
+      "usd_per_question": 0.09956951379310344,
+      "median_seconds": 15.350000000000001,
+      "max_seconds": 150.2,
+      "median_tool_calls": 5.0,
+      "tool_calls": 2087,
+      "no_json": 6,
+      "judge_usd_billed": 0.0
+    }
+  },
+  "paired": {
+    "wirecat": {
+      "micro": -0.034482758620689655,
+      "micro_95": [-0.06321839080459771, -0.005747126436781609],
+      "macro": -0.029605961671179015,
+      "macro_95": [-0.07724409329169724, 0.01943380161770969],
+      "a_only": 8,
+      "b_only": 20,
+      "questions": 348
+    },
+    "hindsight": {
+      "micro": -0.0028735632183908046,
+      "micro_95": [-0.031609195402298854, 0.02586206896551724],
+      "macro": -5.366843876164484e-5,
+      "macro_95": [-0.06090299918120756, 0.0643515628220831],
+      "a_only": 13,
+      "b_only": 14,
+      "questions": 348
+    },
+    "honcho": {
+      "micro": 0.02586206896551724,
+      "micro_95": [0.0, 0.05172413793103448],
+      "macro": 0.04297351716606379,
+      "macro_95": [-0.007019889352939068, 0.09634896495816403],
+      "a_only": 16,
+      "b_only": 7,
+      "questions": 348
+    }
+  }
+}

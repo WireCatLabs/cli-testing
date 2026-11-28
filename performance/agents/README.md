@@ -30,6 +30,8 @@ A test on the owner's real data follows [Testing agents on real data](../../docs
   memo EmbeddingGemma 80% (published: gold 97.3%, Hindsight 72.0%, Mem0 61.5%), $0.34.
   All 348 questions, 20 records: gold 97%, memo Gemma 80%, memo e5-small 76% ($2.77).
   Two persons, 700 questions: memo Gemma 78%, e5-small 74% (paired p 0.045), gold 98%.
+  Claude Code + Sonnet 5.5, all 348 questions, six setups (2026-11-27): files 88.8%, WireCat 85.3% (−3.4, interval
+  −6.3…−0.6), Hindsight 88.5%, Honcho 91.4% (+2.6). Mem0 and Supermemory did not run.
   With search limited to records from before each question: Gemma 77.7% micro, 74.5% macro (unchanged).
   Run-to-run noise: 49 of 280 verdicts change on a plain rerun (17.5%), the total holds to about a point.
 
