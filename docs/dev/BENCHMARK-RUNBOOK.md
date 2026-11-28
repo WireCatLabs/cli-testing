@@ -47,10 +47,9 @@ Each rule below names the mistake it prevents.
   total before the first paid call. A stage over $10, or a total over the round's cap, needs the owner's yes.
 - **Never pay for a stage whose data may still change.** Build bigger sizes only after the review of the smallest one
   passes. (A $9 OpenViking ingest at 10× was thrown away when the review changed the noise.)
-- **Subscriptions are shared with the owner.** A benchmark on the owner's Codex or Claude subscription blocks his own
-  use when the limit runs out, and a Claude benchmark on the subscription the coordinating session runs on stops that
-  session too. Plan for it: Codex first with a hand-over to the API on HTTP 429, never Claude sessions on the
-  coordinator's subscription. Record the provider on every row and compare wall time only within one provider.
+- **Subscriptions are shared with the owner.** A benchmark on the owner's Codex or Claude subscription uses up his
+  own limit. Ask him which subscription or API key a stage may use. Plan for a refusal: Codex first, with a hand-over
+  to the API on HTTP 429. Record the provider on every row, and compare wall time only within one provider.
 - **Disk.** Every output under `/home`. Check `df -h / /home` before a build. The scheduler pauses when `/` is under
   2 GB (`/` reached 0 B twice in one day: commands lose their output and sessions fail).
 
@@ -75,7 +74,8 @@ Each rule below names the mistake it prevents.
 - Every number names its size, its denominator, its agent and provider, and one run or many. A difference of 1 or 2
   items is a tie unless the pre-registered noise rule says otherwise.
 - Every deviation from "each at its best" is named on the page.
-- A post repeats only what the page states. Harness mistakes go on the page, not into the post.
+- A post repeats only what the page states. Harness mistakes and set-aside sessions go into the page's technical
+  notes, not into its headline tables or the post, unless they change a result.
 
 ## 5. Reporting to the owner
 
