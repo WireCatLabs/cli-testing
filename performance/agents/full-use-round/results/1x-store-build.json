@@ -1,0 +1,45 @@
+[
+  {
+    "contestant": "memo-full",
+    "run": "r2",
+    "seconds": 29.2,
+    "model_calls": "0 to a provider (local EmbeddingGemma)",
+    "api_usd": 0.0,
+    "data_goes_to": "stays on the computer",
+    "source": "stores-r2/1x/memo-full/built.json"
+  },
+  {
+    "contestant": "mem0-oss",
+    "run": "r2",
+    "seconds": 3487.2,
+    "model_calls": "180 gpt-5-mini, 359 text-embedding-3-small",
+    "api_usd": 1.12,
+    "data_goes_to": "OpenAI",
+    "source": "stores-r2/1x/mem0-oss/ledger.jsonl, full-use/usage.jsonl (first line, the ingest)"
+  },
+  {
+    "contestant": "openviking",
+    "run": "r2",
+    "seconds": 123.0,
+    "model_calls": "not logged by OpenViking",
+    "api_usd": null,
+    "api_usd_estimate": 1.0,
+    "data_goes_to": "OpenAI",
+    "source": "stores-r2/1x/openviking/ledger.jsonl"
+  },
+  {
+    "contestant": "memory-bank",
+    "run": "r1",
+    "seconds": 608.5,
+    "model_calls": "one agent session",
+    "tokens": {
+      "input_uncached": 977532,
+      "cached": 884224,
+      "output": 23236
+    },
+    "api_usd": 0.0,
+    "api_usd_at_api_prices": 2.41,
+    "data_goes_to": "OpenAI (the agent's provider, on the Codex sign-in)",
+    "source": "stores/1x/memory-bank/curated.json"
+  }
+]

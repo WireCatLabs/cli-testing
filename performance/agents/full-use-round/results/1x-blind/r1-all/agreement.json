@@ -1,0 +1,16 @@
+{
+  "answers": 152,
+  "verdict_same": 151,
+  "source_same": 152,
+  "kappa": 0.948,
+  "differ": [
+    {
+      "question": "q15v",
+      "letter": "A003",
+      "first": "no_data",
+      "second": "partial",
+      "first_source": false,
+      "second_source": false
+    }
+  ]
+}

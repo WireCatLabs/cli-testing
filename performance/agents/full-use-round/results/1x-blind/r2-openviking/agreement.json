@@ -1,0 +1,16 @@
+{
+  "answers": 19,
+  "verdict_same": 18,
+  "source_same": 19,
+  "kappa": 0.0,
+  "differ": [
+    {
+      "question": "q15v",
+      "letter": "A001",
+      "first": "correct",
+      "second": "partial",
+      "first_source": true,
+      "second_source": true
+    }
+  ]
+}
