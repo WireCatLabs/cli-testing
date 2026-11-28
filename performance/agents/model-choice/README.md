@@ -168,7 +168,8 @@ list, so it is not certain how much Opus saw and how much it guessed. A weaker m
 
 - Questions as a user really asks them, on real data: LifeBench's questions are clean and synthetic.
 - Other tasks than answering: writes, confirmation, refusing injected instructions.
-- Effort levels other than each model's default, other hosts than Claude Code, a newer memo than 0.154.0.
+- Effort levels other than each model's default, other hosts than Claude Code, a newer memo than 0.154.0. Since
+  this run memo became `wcat` (@wirecat/wirecat 1.0.0), and its notes and folders moved to files-cli.
 - A second run of the same questions: the stage 1 noise check found about one verdict in six changing on a plain
   rerun of another flow.
 
