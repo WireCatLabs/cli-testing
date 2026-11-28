@@ -90,3 +90,18 @@ Weighted score is LifeBench's share of the reference's points the answer hit. Th
 video call on 18 November. Haiku found the call's content under 17 November and answered that there was no call on
 the 18th. Sonnet costs more than Opus here because its default effort is higher and it made more calls. Ten
 questions say nothing about quality yet.
+
+### Batch 2 (10 more questions, 2026-11-28)
+
+No stop rule fired: 30 clean sessions, all used memo, no scan flag, no failed vote.
+
+| Model | Batch 2 correct | 20 questions correct | Weighted score, 20 | List price, 20 |
+| --- | ---: | ---: | ---: | ---: |
+| Haiku 5.5 | 8 / 10 | 17 / 20 | 0.76 | $0.13 |
+| Sonnet 5.5 | 8 / 10 | 18 / 20 | 0.79 | $2.75 |
+| Opus 5.5 | 8 / 10 | 18 / 20 | 0.89 | $3.16 |
+
+q321 is a broken LifeBench question, and every model and every stage 1 setup missed it: it is asked "today,
+31 December" about a dinner planned for 16 December, and the reference answers as if that evening were still ahead.
+It stays in the count, the same for every model. The other two misses split: q077 only Sonnet answered, q166 only
+Sonnet missed.
