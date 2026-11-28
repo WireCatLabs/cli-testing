@@ -123,8 +123,10 @@ The interval takes every verdict as fixed, so judge noise is not in it.
 | Pair | Correct | Weighted score | Right only in the first / only in the second |
 | --- | --- | --- | ---: |
 | Haiku − Sonnet | +0.0 (−10.0…+12.0) | +0.9 (−8.4…+9.8) | 4 / 4 |
-| Opus − Sonnet | +10.0 (0.0…+20.0) | +10.9 (+2.7…+19.2) | 6 / 1 |
-| Haiku − Opus | −10.0 (−18.0…−2.0) | −10.0 (−16.8…−3.8) | 0 / 5 |
+| Sonnet − Opus | −10.0 (−20.0…0.0) | −10.9 (−19.2…−3.0) | 1 / 6 |
+| Haiku − Opus | −10.0 (−20.0…−2.0) | −10.0 (−17.0…−4.0) | 0 / 5 |
+
+Every number of this section is in [results.json](results.json), written by [report.py](report.py).
 
 By category (7 questions each, Knowledge_update 1): Opus missed one Multi_hop and one Temporal question, and q321,
 the broken one, is the only question every model missed.
@@ -166,3 +168,33 @@ and its arguments. A weaker model found the bug that the stronger one hid.
 - Effort levels other than each model's default, other hosts than Claude Code, a newer memo than 0.154.0.
 - A second run of the same questions: the stage 1 noise check found about one verdict in six changing on a plain
   rerun of another flow.
+
+## What the answers cost the agent
+
+[answer_sizes.py](answer_sizes.py) counts the CLI's answers in the 150 transcripts ([answer-sizes.json](answer-sizes.json)):
+
+- memo's answers are about 29,600 characters a session, roughly 7,400 tokens. A session reads about 220,000 input
+  tokens, most of it Claude Code's own prompt read again on every turn. Through Bash, memo's answers are a small part
+  of what an agent pays.
+- `memo search all` is half of it: 923 calls, about 2,500 characters each.
+- A `memo show` of a note prints only its title and a pointer to `memo notes show`, so the agent asks again: 199
+  times a `notes show` followed a `show` of the same id.
+
+Through MCP the picture is the opposite: one `max_tools_search` answer is 160,000 to 307,000 characters (above).
+
+## Reuse
+
+| File | What it does |
+| --- | --- |
+| [sample.py](sample.py), [sample.json](sample.json) | the 50 questions, fixed by seed, in batches |
+| [../lifebench/claude_lifebench.py](../lifebench/claude_lifebench.py) | the sandbox and one session per question; `--model`, `--host claude-code` |
+| [../lifebench/judge.py](../lifebench/judge.py) | the judge |
+| [report.py](report.py) | [results.json](results.json) and [answers.jsonl](answers.jsonl): 150 answers with verdicts, time, calls and price |
+| [answer_sizes.py](answer_sizes.py) | what the CLI's answers cost, per command, from any Claude Code transcripts |
+
+To compare another model or a changed CLI: build the LifeBench store as on the
+[stage 1 page](../lifebench/README.md#claude-code-with-six-memory-setups-all-348-questions), run the batch commands
+above with the new `--model` (or a new memo in `pkg/`), judge with `--run <name>=<dir>`, then `report.py` and
+`answer_sizes.py` on the new runs next to these. A change to the CLI's answers is fair to judge only on the same
+questions and model as its baseline.
+
