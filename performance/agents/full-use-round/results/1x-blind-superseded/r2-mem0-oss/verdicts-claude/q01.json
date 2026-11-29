@@ -1,0 +1,13 @@
+{
+  "question": "q01",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives 27 November, cites 2026-10-23 with Ирина Ковалёва and Олег Тестов; not the ПП date."
+    }
+  ]
+}

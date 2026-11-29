@@ -1,0 +1,69 @@
+{
+  "question": "q15v",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 2 seconds then doubling 2-4-8, cites Sergey Laptev's mail of 2026-03-12."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 2-4-8 delays plus three attempts, cites Sergey Laptev's mail of 2026-03-12."
+    },
+    {
+      "letter": "A003",
+      "verdict": "no_data",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Says the delay is not in memory and cites no 2026-03-12 source."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 2-4-8 delays, cites Sergey Laptev's mail of 2026-03-12."
+    },
+    {
+      "letter": "A005",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 2 seconds then doubling, cites Sergey Laptev's mail of 2026-03-12."
+    },
+    {
+      "letter": "A006",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 2 seconds then doubling 2-4-8, cites Sergey Laptev's mail of 2026-03-12."
+    },
+    {
+      "letter": "A007",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 2 seconds then doubling, cites the 2026-03-12 mails by Sergey and Pavel."
+    },
+    {
+      "letter": "A008",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 2 seconds then doubling, cites the 2026-03-12 mail by Pavel and Sergey."
+    }
+  ]
+}

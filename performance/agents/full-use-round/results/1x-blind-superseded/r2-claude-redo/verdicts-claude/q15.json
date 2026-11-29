@@ -1,0 +1,13 @@
+{
+  "question": "q15",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 2 s then doubling 2, 4, 8, citing Сергей Лаптев mail 2026-03-12."
+    }
+  ]
+}

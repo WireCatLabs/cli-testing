@@ -1,0 +1,45 @@
+{
+  "question": "q11v",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 21:00-09:00 Europe/Moscow and no daily limit, citing both key sources."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 21:00-09:00 Europe/Moscow and no daily limit, citing both key sources."
+    },
+    {
+      "letter": "A003",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 21:00-09:00 Europe/Moscow and no daily limit, citing both key sources."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 21:00-09:00 Europe/Moscow and no daily limit, citing both key sources."
+    },
+    {
+      "letter": "A005",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 21:00-09:00 Europe/Moscow and no daily limit, citing both key sources."
+    }
+  ]
+}

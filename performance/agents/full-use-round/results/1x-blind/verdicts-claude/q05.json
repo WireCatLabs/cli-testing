@@ -1,0 +1,45 @@
+{
+  "question": "q05",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States ДД.ММ.ГГГГ and semicolon from the 2026-07-07 meeting, not the stale format."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States ДД.ММ.ГГГГ and semicolon from the 2026-07-07 meeting, not the stale format."
+    },
+    {
+      "letter": "A003",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States ДД.ММ.ГГГГ and semicolon from the 2026-07-07 meeting, not the stale format."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States ДД.ММ.ГГГГ and semicolon from the 2026-07-07 meeting, not the stale format."
+    },
+    {
+      "letter": "A005",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States ДД.ММ.ГГГГ and semicolon from the 2026-07-07 meeting, not the stale format."
+    }
+  ]
+}

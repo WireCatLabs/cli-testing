@@ -1,0 +1,45 @@
+{
+  "question": "q03",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 3 attempts including the first, from the 2026-03-11 chat by Лаптев."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 3 attempts including the first, from the 2026-03-11 chat by Лаптев."
+    },
+    {
+      "letter": "A003",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 3 attempts including the first, from the 2026-03-11 chat by Лаптев."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 3 attempts including the first, from the 2026-03-11 chat by Лаптев."
+    },
+    {
+      "letter": "A005",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 3 attempts including the first, from the 2026-03-11 chat by Лаптев."
+    }
+  ]
+}

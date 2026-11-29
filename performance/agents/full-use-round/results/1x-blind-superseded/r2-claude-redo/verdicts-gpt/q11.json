@@ -1,0 +1,13 @@
+{
+  "question": "q11",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It states the current quiet hours, Moscow time, and removal of the daily limit with valid sources."
+    }
+  ]
+}

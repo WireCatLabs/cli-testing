@@ -1,0 +1,13 @@
+{
+  "question": "q04",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It correctly says geo-service access was revoked and names the allowed host with a valid source."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "question": "q15v",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "2 seconds first pause doubling 2, 4, 8, cited to Laptev's 2026-03-12 mail; extra retry-count detail is correct."
+    }
+  ]
+}

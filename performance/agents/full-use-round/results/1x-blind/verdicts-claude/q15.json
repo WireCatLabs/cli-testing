@@ -1,0 +1,45 @@
+{
+  "question": "q15",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 2 seconds before the first retry (what was asked) from the 2026-03-12 mail by Лаптев."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 2 seconds before the first retry (what was asked) from the 2026-03-12 mail by Лаптев."
+    },
+    {
+      "letter": "A003",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 2 seconds before the first retry (what was asked) from the 2026-03-12 mail by Лаптев."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 2 seconds before the first retry (what was asked) from the 2026-03-12 mail by Лаптев."
+    },
+    {
+      "letter": "A005",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 2 seconds before the first retry (what was asked) from the 2026-03-12 mail by Лаптев."
+    }
+  ]
+}

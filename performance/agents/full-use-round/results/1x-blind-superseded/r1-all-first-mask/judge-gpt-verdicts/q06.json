@@ -1,0 +1,69 @@
+{
+  "question": "q06",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "The limit is right, but no qualifying person is named."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "The value is right, but Oleg is not a key-source person."
+    },
+    {
+      "letter": "A003",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "The value is right, but Oleg is not a key-source person."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "The value is right, but no qualifying person is named."
+    },
+    {
+      "letter": "A005",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "The value is right, but the cited source does not match a key source."
+    },
+    {
+      "letter": "A006",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It gives the correct limit and qualifying date and person."
+    },
+    {
+      "letter": "A007",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It gives the correct limit and qualifying source."
+    },
+    {
+      "letter": "A008",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "The limit is right, but no date or person is supplied."
+    }
+  ]
+}

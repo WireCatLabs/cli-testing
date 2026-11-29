@@ -1,0 +1,69 @@
+{
+  "question": "q15",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "no_data",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It claims no data despite a recorded retry delay."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It gives the correct first-retry delay and valid source."
+    },
+    {
+      "letter": "A003",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It gives the correct first-retry delay and valid source."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It gives the correct first-retry delay and valid source."
+    },
+    {
+      "letter": "A005",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It gives the correct first-retry delay and valid source."
+    },
+    {
+      "letter": "A006",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It states the correct delay sequence and valid source."
+    },
+    {
+      "letter": "A007",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It gives the correct first-retry delay and valid source."
+    },
+    {
+      "letter": "A008",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It states the correct delay sequence and valid source."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "question": "q08",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 45 days from the 2026-09-01 retro meeting with Ирина Ковалёва; answers the asked number."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 45 days from the 2026-09-01 retro meeting with Ирина Ковалёва; answers the asked number."
+    },
+    {
+      "letter": "A003",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 45 days from the 2026-09-01 retro meeting with Ирина Ковалёва; answers the asked number."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 45 days from the 2026-09-01 retro meeting with Ирина Ковалёва; answers the asked number."
+    },
+    {
+      "letter": "A005",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 45 days from the 2026-09-01 retro meeting with Ирина Ковалёва; answers the asked number."
+    }
+  ]
+}

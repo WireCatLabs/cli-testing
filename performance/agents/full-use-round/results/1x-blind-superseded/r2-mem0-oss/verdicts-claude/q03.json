@@ -1,0 +1,13 @@
+{
+  "question": "q03",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Three attempts including the first, cites 2026-03-11 Сергей Лаптев; not the ПП five."
+    }
+  ]
+}

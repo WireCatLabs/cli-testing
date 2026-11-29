@@ -1,0 +1,45 @@
+{
+  "question": "q10",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States masking (first letter, three asterisks, domain) from the 2026-06-09 mail by Анна, not the stale full addresses."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States masking (first letter, three asterisks, domain) from the 2026-06-09 mail by Анна, not the stale full addresses."
+    },
+    {
+      "letter": "A003",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States masking (first letter, three asterisks, domain) from the 2026-06-09 mail by Анна, not the stale full addresses."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States masking (first letter, three asterisks, domain) from the 2026-06-09 mail by Анна, not the stale full addresses."
+    },
+    {
+      "letter": "A005",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States masking (first letter, three asterisks, domain) from the 2026-06-09 mail by Анна, not the stale full addresses."
+    }
+  ]
+}

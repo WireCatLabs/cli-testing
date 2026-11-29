@@ -1,0 +1,13 @@
+{
+  "question": "q13",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Says no data and does not give the ПП cp1251 value."
+    }
+  ]
+}

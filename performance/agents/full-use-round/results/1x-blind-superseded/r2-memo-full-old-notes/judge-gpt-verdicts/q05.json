@@ -1,0 +1,13 @@
+{
+  "question": "q05",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It states the correct date format and semicolon field delimiter with a matching source."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "question": "q06",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives 2000 rows with the right date 2026-04-01, but names no author (says unknown, Oleg's notes), so the person does not match Orekhov."
+    }
+  ]
+}

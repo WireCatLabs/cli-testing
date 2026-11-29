@@ -1,0 +1,13 @@
+{
+  "question": "q11",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "21:00-09:00 Europe/Moscow and the daily limit cancelled, citing both key sources."
+    }
+  ]
+}

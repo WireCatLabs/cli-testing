@@ -1,0 +1,69 @@
+{
+  "question": "q03",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States three attempts including the first, cites Sergey Laptev on 2026-03-11."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States three attempts including the first, cites Sergey Laptev on 2026-03-11."
+    },
+    {
+      "letter": "A003",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States three attempts, cites Sergey and Pavel on 2026-03-11, separates the look-alike five."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States three attempts including the first, cites Sergey Laptev on 2026-03-11."
+    },
+    {
+      "letter": "A005",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States three attempts (first plus two retries), cites Sergey Laptev on 2026-03-11."
+    },
+    {
+      "letter": "A006",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States three attempts, cites the three 2026-03-11 messages, separates the look-alike five."
+    },
+    {
+      "letter": "A007",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States three times including the first, cites Sergey Laptev on 2026-03-11."
+    },
+    {
+      "letter": "A008",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States three attempts including the first, cites Sergey Laptev on 2026-03-11."
+    }
+  ]
+}

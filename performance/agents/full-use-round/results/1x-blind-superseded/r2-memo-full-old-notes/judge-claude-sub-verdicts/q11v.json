@@ -1,0 +1,13 @@
+{
+  "question": "q11v",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives 21:00-09:00 Moscow time and no daily limit, from the 2026-08-18 and 2026-09-01 sources with Irina Kovaleva."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "question": "q06v",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives 2000 rows with date 2026-04-01, but states the author is unknown and attributes it to Oleg's notes, not Orekhov."
+    }
+  ]
+}

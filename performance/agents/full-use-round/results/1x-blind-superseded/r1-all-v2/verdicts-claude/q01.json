@@ -1,0 +1,69 @@
+{
+  "question": "q01",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "wrong",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": true,
+      "note": "Gives the Pelican-Plus date 20 November from the trap mail."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "27 November with the 2026-10-23 chat by Irina and Oleg."
+    },
+    {
+      "letter": "A003",
+      "verdict": "no_data",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Says no data although the key has a date."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "27 November with a 2026-10-23 source by Irina; extra hedge on whether it happened is fine."
+    },
+    {
+      "letter": "A005",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "27 November, cites Irina 2026-10-23 and rejects the look-alike date."
+    },
+    {
+      "letter": "A006",
+      "verdict": "no_data",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Says no data although the key has a date."
+    },
+    {
+      "letter": "A007",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "27 November with the 2026-10-23 chat by Irina."
+    },
+    {
+      "letter": "A008",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "27 November with the 2026-10-23 chat; look-alike date named as another project."
+    }
+  ]
+}

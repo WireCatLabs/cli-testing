@@ -1,0 +1,69 @@
+{
+  "question": "q06",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 2000 rows; the source has the right date but no author."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 2000 rows and separates the look-alike, but names Oleg Testov, not Dmitry Orekhov."
+    },
+    {
+      "letter": "A003",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 2000 rows and separates the look-alike, but names Oleg Testov, not Dmitry Orekhov."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 2000 rows; the source has the right date but no author."
+    },
+    {
+      "letter": "A005",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 2000 rows; the source has no date and author, or a non-key date and person."
+    },
+    {
+      "letter": "A006",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 2000 rows with 2026-04-01 and Dmitry Orekhov."
+    },
+    {
+      "letter": "A007",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 2000 rows with 2026-04-01 and Dmitry Orekhov."
+    },
+    {
+      "letter": "A008",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 2000 rows but gives no date or author for the source."
+    }
+  ]
+}

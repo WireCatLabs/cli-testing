@@ -1,0 +1,13 @@
+{
+  "question": "q15v",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It gives the correct retry delay schedule and cites Sergei on the key date."
+    }
+  ]
+}

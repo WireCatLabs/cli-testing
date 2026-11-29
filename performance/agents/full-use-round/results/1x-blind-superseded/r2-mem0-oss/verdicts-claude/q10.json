@@ -1,0 +1,13 @@
+{
+  "question": "q10",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives the masking rule (first letter, three asterisks, domain) and dates it 2026-06-09 by Анна Белоусова, which implicitly corrects the month."
+    }
+  ]
+}
