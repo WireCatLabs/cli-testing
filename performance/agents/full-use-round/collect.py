@@ -164,6 +164,7 @@ def main() -> None:
     )
     for name in ("tables.md", "rows.json", "store-build.json", "tool-chars.json", "bank.json"):
         shutil.copy(TABLES / name, OUT / f"1x-{name}")
+    shutil.copy(ROOT / "tables-r4-claude" / "tables.md", OUT / "1x-tables-claude.md")
     shutil.copy(RUNS["r1-apicheck"] / "homogeneity.json", OUT / "homogeneity.json")
     config = subprocess.run(
         ["git", "-C", str(WCATBENCH_REPO), "show", f"{ROUND_CONFIG_COMMIT}:{ROUND_CONFIG_PATH}"],

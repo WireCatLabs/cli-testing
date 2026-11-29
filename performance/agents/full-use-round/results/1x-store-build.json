@@ -47,12 +47,13 @@
     "files": 135,
     "model_calls": "one agent session",
     "tokens": {
-      "input_uncached": 1144390,
+      "input_all": 1144390,
+      "input_uncached": 85062,
       "cached": 1059328,
       "output": 19465
     },
     "api_usd": 0.0,
-    "api_usd_at_api_prices": 2.73,
+    "api_usd_at_api_prices": 0.62,
     "data_goes_to": "OpenAI (the agent's provider, on the Codex sign-in)",
     "source": "stores-r4/1x/memory-bank/curated.json"
   }

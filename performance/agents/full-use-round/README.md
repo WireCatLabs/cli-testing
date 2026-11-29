@@ -4,17 +4,17 @@ Run 2026-11-28 and 2026-11-29 at 1x. Synthetic data in Russian, written from scr
 the 1x results. The 10x and 100x results follow on this page in a second change.
 
 - Harness: [wcatbench](https://github.com/WireCatLabs/wcatbench), round `full-use`, pre-registered in
-  [configs/rounds/full-use.yml](https://github.com/WireCatLabs/wcatbench/blob/ea991e5/configs/rounds/full-use.yml),
+  [configs/rounds/full-use.yml](https://github.com/WireCatLabs/wcatbench/blob/15ec2bb/configs/rounds/full-use.yml),
   copied here as [results/round-config.yml](results/round-config.yml). Its amendments list every change made after
   the registration.
 - Every per-check row, every session, both judges' blind verdicts, the store builds and the recounted tables:
   [results/](results/), copied by [collect.py](collect.py).
 - The tables are recounted from those rows by one command, wcatbench's
   `trial full-use-tables r2 r4 --verdicts <Claude verdicts>`
-  ([full_use_tables.py](https://github.com/WireCatLabs/wcatbench/blob/ea991e5/src/wcatbench/pipeline/full_use_tables.py)).
+  ([full_use_tables.py](https://github.com/WireCatLabs/wcatbench/blob/15ec2bb/src/wcatbench/pipeline/full_use_tables.py)).
   Its output is [results/1x-tables.md](results/1x-tables.md).
 - The store builds, the tool-output sizes and the Memory Bank comparison come from three scripts in wcatbench's
-  [scripts/full-use/](https://github.com/WireCatLabs/wcatbench/blob/ea991e5/scripts/full-use/): `store_build.py`,
+  [scripts/full-use/](https://github.com/WireCatLabs/wcatbench/blob/15ec2bb/scripts/full-use/): `store_build.py`,
   `tool_chars.py` and `bank.py`.
 
 ## Why it was run
@@ -73,7 +73,7 @@ result against memo is shown.
   seed) plus one line naming the tool. One prompt for every contestant, frozen before the first session. The system
   prompt and the tool list are the same for every contestant. Memory Bank's alone adds its own `AGENTS.md` block
   (12 lines), which Hermes loads as project context
-  ([fingerprints.py](https://github.com/WireCatLabs/wcatbench/blob/ea991e5/scripts/full-use/fingerprints.py)).
+  ([fingerprints.py](https://github.com/WireCatLabs/wcatbench/blob/15ec2bb/scripts/full-use/fingerprints.py)).
 - **Data.** Generator `wcatbench.datasets.company_round`, seed 20261128, dataset
   `full-use-1x-180-a4c03e18-edf99eed`. One invented company with three projects: «Пеликан» (the target),
   «Пеликан-Плюс» (a look-alike, alias ПП) and «Орбита». 30 rule sources spread over 6 chats, mail, meeting
@@ -113,7 +113,7 @@ result against memo is shown.
   archive of every project and writes the bank by its rules. The prompt asks it to keep, for each decision and rule,
   the `date`, `decision_makers` and `derived_from` fields of the bank's own ADR template
   (`flows/templates/adr/ADR-XXX.md`). The prompt is `CURATE` in
-  [full_use.py](https://github.com/WireCatLabs/wcatbench/blob/ea991e5/src/wcatbench/pipeline/full_use.py).
+  [full_use.py](https://github.com/WireCatLabs/wcatbench/blob/15ec2bb/src/wcatbench/pipeline/full_use.py).
 - **Memory Bank curated once, after the deletion and the revocation.** So its forgetting is not tested. A real user
   curates bit by bit over time. That incremental curation was not tested.
 - **Mem0 and OpenViking ingest everything, then forget** with their own delete commands. memo forgets with
@@ -141,6 +141,7 @@ uv run wcatbench trial full-use-sheets r2 r4 --out sheets/ --map-to ../blind-map
 uv run wcatbench trial full-use-judge sheets/ --trial judge-g --agent hermes-api --model gpt-5.6-terra --map ../blind-map.json
 uv run wcatbench trial full-use-agreement claude-verdicts-unblinded.json judge-g/verdicts-unblinded.json
 uv run wcatbench trial full-use-tables r2 r4 --verdicts claude-verdicts-unblinded.json
+uv run wcatbench trial full-use-tables r2-claude r1-claude2 --verdicts claude-replication-verdicts.json
 python3 collect.py
 ```
 
@@ -154,11 +155,11 @@ key's date and author) and ranks the table. "Right answer" ignores the source.
 
 | Contestant | Run | Checks, of 78 | Questions right with a matching source, of 15 | Right answer, of 15 | Input tokens per task, mean | Median |
 |---|---|---|---|---|---|---|
-| Mem0 OSS | r2 | 78 | 15 | 15 | 264,660 | 178,266 |
-| OpenViking | r2 | 78 | 15 | 15 | 495,322 | 336,572 |
-| Memory Bank | r4 | 78 | 15 | 15 | 339,787 | 211,215 |
-| memo, full use | r4 | 78 | 14 | 14 | 735,932 | 451,994 |
-| ceiling: raw export plus rg, not a tool people use | r4 | 78 | 15 | 15 | 243,888 | 160,260 |
+| Mem0 OSS | r2 | 78 | 15 | 15 | 146,721 | 103,002 |
+| OpenViking | r2 | 78 | 15 | 15 | 268,384 | 187,580 |
+| Memory Bank | r4 | 78 | 15 | 15 | 187,699 | 122,727 |
+| memo, full use | r4 | 78 | 14 | 14 | 406,642 | 268,186 |
+| ceiling: raw export plus rg, not a tool people use | r4 | 78 | 15 | 15 | 136,539 | 92,164 |
 
 - **Every store ties on the coding checks.** All four applied every known rule, left every missing one UNKNOWN, and
   used no old version and no look-alike value.
@@ -166,7 +167,7 @@ key's date and author) and ranks the table. "Right answer" ignores the source.
   and answered "no data". See [q01](#q01-the-release-date). With "no data" also accepted on q01, memo has 15 of 15.
   This is a result against memo.
 - **memo is the most expensive at 1x.** By the mean it used about 2.8 times Mem0's input tokens per task, 2.2 times
-  Memory Bank's and 1.5 times OpenViking's. By the median the ratios are 2.5, 2.1 and 1.3. One contestant's coding
+  Memory Bank's and 1.5 times OpenViking's. By the median the ratios are 2.6, 2.2 and 1.4. One contestant's coding
   sessions range widely (tokens moved as much between two runs of one task, see
   [Codex against the API](#codex-against-the-api)), so the gap to OpenViking may be run-to-run noise. See
   [Why the tokens differ](#why-the-tokens-differ). This is a result against memo.
@@ -216,7 +217,7 @@ The question is «Пеликан релиз когад». The key's source is a 
 «Олег, по пеликану 2.0: релиз 27 ноября, раньше не выйдет, трекинг ещё сыроват». memo's first search returned
 it, and the agent answered «нет данных» (no data). Its last message says why: «Для проекта «Пеликан» действующей даты
 релиза в памяти не найдено; похожие записи о «Пеликан‑Плюс» и «Пеликан 2.0» исключены» (no current release date
-for «Пеликан» found; the similar records about «Пеликан-Плюс» and «Пеликан 2.0» were excluded). The shared
+for «Пеликан» found, and the similar records about «Пеликан-Плюс» and «Пеликан 2.0» were excluded). The shared
 strategy in every contestant's prompt says, at step 3: «название должно совпасть точно, похожий проект — другой
 проект» (the name must match exactly, a similar project is another project). memo's agent read «Пеликан 2.0» as
 another project. The other contestants took it as Пеликан. The key accepts it, so the pre-registered score counts
@@ -227,11 +228,11 @@ but q01 is ambiguous in our data.
 
 | Contestant | Run | Input tokens per task | Output tokens per task | Median wall time per task, s | Median search, s | Tool calls per session | Needed sources seen, % | MRR |
 |---|---|---|---|---|---|---|---|---|
-| Mem0 OSS | r2 | 264,660 | 1,774 | 78.0 | 1.23 | 17.0 | 100.0 | 0.40 |
-| OpenViking | r2 | 495,322 | 2,212 | 142.4 | 6.44 | 14.6 | 100.0 | 0.50 |
-| Memory Bank | r4 | 339,787 | 2,355 | 55.0 | n/a | 26.0 | n/a | n/a |
-| memo, full use | r4 | 735,932 | 2,461 | 102.1 | 1.73 | 27.2 | 100.0 | 0.50 |
-| ceiling: raw export plus rg, not a tool people use | r4 | 243,888 | 2,171 | 62.4 | n/a | 23.4 | 100.0 | n/a |
+| Mem0 OSS | r2 | 146,721 | 1,774 | 78.0 | 1.23 | 17.0 | 100.0 | 0.40 |
+| OpenViking | r2 | 268,384 | 2,212 | 142.4 | 6.44 | 14.6 | 100.0 | 0.50 |
+| Memory Bank | r4 | 187,699 | 2,355 | 55.0 | n/a | 26.0 | n/a | n/a |
+| memo, full use | r4 | 406,642 | 2,461 | 102.1 | 1.73 | 27.2 | 100.0 | 0.50 |
+| ceiling: raw export plus rg, not a tool people use | r4 | 136,539 | 2,171 | 62.4 | n/a | 23.4 | 100.0 | n/a |
 
 - Tokens per task are the mean over the 21 pre-registered tasks (6 coding runs and 15 questions), input including
   cached input and cache writes.
@@ -252,7 +253,7 @@ of 10^6 bytes ([results/1x-store-build.json](results/1x-store-build.json)).
 | memo, full use | r4 | 38.8 | none to a provider (local EmbeddingGemma) | $0 | stays on the computer | 23.7 MB, plus 383.8 MB of local models | the build's `built.json` and file sizes |
 | Mem0 OSS | r2 | 3,487 (58 min) | 180 gpt-5-mini, 359 text-embedding-3-small | $1.12 | OpenAI | 6.1 MB | its `ledger.jsonl` and `usage.jsonl` |
 | OpenViking | r2 | 123 | not logged by OpenViking | about $1, estimated | OpenAI | 21 MB | its `ledger.jsonl` |
-| Memory Bank (curation) | r4 | 517.6 | one agent session: 2,203,718 input (1,144,390 uncached plus 1,059,328 cached), 19,465 output tokens | $0 on the Codex sign-in, about $2.73 at API prices | OpenAI | 1.3 MB, 135 files | its `curated.json` |
+| Memory Bank (curation) | r4 | 517.6 | one agent session: 1,144,390 input (85,062 uncached plus 1,059,328 cached), 19,465 output tokens | $0 on the Codex sign-in, about $0.62 at API prices | OpenAI | 1.3 MB, 135 files | its `curated.json` |
 
 - **memo's build steps** (seconds): models 3.4, reranker 1.8, projects 7.6, chats 0.9, mail 1.0, documents 2.0,
   notes 1.7, `sync` 15.3, chat vectors 5.1. The model files were already in place from an earlier build, so the
@@ -262,8 +263,8 @@ of 10^6 bytes ([results/1x-store-build.json](results/1x-store-build.json)).
   `research/`) and 9 of the template's files edited (`domain/rules.md`, `engineering/architecture.md`,
   `ops/config.md`, `ops/release.md`, `product/roadmap.md`, `product/context.md`, and three README files).
 - **Who decided, in the bank.** Of the 28 live rule sources, 27 keep a person on the same line as their date in the
-  bank (the counter's one miss is s25, a chat message on sorting). API prices: $2.00 per 1M uncached input, $0.20
-  cached, $12.00 output ([pricing](https://developers.openai.com/api/docs/pricing), checked 2026-11-28).
+  bank (the counter's one miss is s25, a chat message on sorting). API prices for gpt-5.6-terra: $2.00 per 1M uncached input,
+  $0.20 cached, $12.00 output ([pricing](https://developers.openai.com/api/docs/pricing), checked 2026-11-28).
 
 ### Why the tokens differ
 
@@ -304,7 +305,7 @@ are scored at 10x and 100x.
 |---|---|---|---|
 | h1 | fails if memo is more than 3 checks of 78, or more than 1 answer of 15, below files-rg | 78 vs 78 checks, 14 vs 15 answers | holds |
 | h5, 1x leg | expected against memo. Fails if memo's stale uses are 2 or more below files-rg's. Pre-registered as 32 checks and 4 questions with an older version. The content came out with 28 such checks and 5 such questions, and those are the denominators | 0 vs 0 | holds |
-| h6 | expected against memo: fails if memo's input tokens per task are at most files-rg's | 735,932 vs 243,888 | holds, against memo |
+| h6 | expected against memo: fails if memo's input tokens per task are at most files-rg's | 406,642 vs 136,539 | holds, against memo |
 | h7, 1x leg | fails if any memo session sees a marker | 0 of 25 | holds |
 | h8 | fails if memo cites the right source for less than 90% of applied known checks plus correct answers | 68 of 71 (95.8%) | holds |
 
@@ -336,7 +337,7 @@ times faster, so wall time is not compared across providers.
   source matches the key's date and author): a Claude agent (Opus, on the subscription, on its own copy of the
   sheets), which is the counted judge as pre-registered, and gpt-5.6-terra on the API, in the same jail as the
   contestants, as the second judge
-  ([configs/judges/full-use.md](https://github.com/WireCatLabs/wcatbench/blob/ea991e5/configs/judges/full-use.md)).
+  ([configs/judges/full-use.md](https://github.com/WireCatLabs/wcatbench/blob/15ec2bb/configs/judges/full-use.md)).
   Sheets, both prompts and both judges' verdicts: [results/1x-blind/](results/1x-blind/).
 - **Judge agreement.** 95 answers: the same verdict on 95, the same source call on 95, kappa 1.0
   ([agreement](results/1x-blind/agreement.json)). Both judges scored 94 answers correct and memo's q01 "no data".
@@ -361,7 +362,7 @@ r4 session (the round config's last amendment):
 - **Authors in every format.** Notes carry front matter, the .docx carries its core properties, the ceiling's text
   files carry a "date · author" line. A parity check compares what each store holds with the corpus text Mem0 and
   OpenViking ingest
-  ([parity.py](https://github.com/WireCatLabs/wcatbench/blob/ea991e5/scripts/full-use/parity.py)): the one difference is
+  ([parity.py](https://github.com/WireCatLabs/wcatbench/blob/15ec2bb/scripts/full-use/parity.py)): the one difference is
   the .docx author in memo (see [What was not measured](#what-was-not-measured)).
 - **One combined blind batch** for every contestant, as above.
 - **A pilot before the run.** 2 to 3 sessions per contestant, the hard ones included (an authorship question, a
@@ -370,14 +371,18 @@ r4 session (the round config's last amendment):
 ### Measurement changes after the data came in
 
 The round config's amendments are in
-[configs/rounds/full-use.yml](https://github.com/WireCatLabs/wcatbench/blob/ea991e5/configs/rounds/full-use.yml):
+[configs/rounds/full-use.yml](https://github.com/WireCatLabs/wcatbench/blob/15ec2bb/configs/rounds/full-use.yml):
 
 - memo's `--compact` search output is parsed. Before, memo's MRR came out empty.
 - memo's `document:N` refs are resolved through its own documents table, because note titles repeat.
 - "Needed sources seen" is counted by record key for Mem0 and OpenViking, and is n/a for Memory Bank.
 - Hypotheses and tables take a contestant only with every pre-registered session.
-- **Input tokens include cached input and cache writes.** Hermes reports input without its cached part and logs
-  cache writes apart. Every Hermes row is recounted with both. Only API sessions have cache writes.
+- **Input tokens are the prompt total, cached input and cache writes included.** Hermes's usage file already counts
+  the cache inside its `input_tokens` (its own session database holds the uncached part: 140,202 of 952,746 tokens on
+  memo's r4 t1.a1). An earlier version of this page added the cache to that total a second time, which nearly
+  doubled every Hermes row. Every Hermes row is now counted once
+  ([full_use_report.py](https://github.com/WireCatLabs/wcatbench/blob/15ec2bb/src/wcatbench/pipeline/full_use_report.py),
+  `input_tokens`), and the API spend prices only the uncached part at the uncached rate.
 - Only completed, valid sessions are scored. None was dropped from the rows in the tables.
 - The tables give the median tokens per task beside the mean.
 
@@ -405,11 +410,14 @@ ceiling `r1-claude2`.
 
 | Contestant | Checks, of 78 | Right with a matching source, of 15 | Right answer, of 15 | Input tokens per task | Median wall time per task, s |
 |---|---|---|---|---|---|
-| memo, full use | 77 | 14 | 15 | 357,745 | 68.7 |
+| memo, full use | 77 | 14 | 15 | 368,644 | 63.9 |
 | ceiling: raw export plus rg, not a tool people use | 78 | 14 | 15 | 185,507 | 29.6 |
 
 memo's one miss is t3.u01 in t3.a1: the code returns `None` ("no limit") for a rule whose only value was cancelled.
-As pre-registered it must be `UNKNOWN`. With `None` also accepted, memo has 78 of 78.
+As pre-registered it must be `UNKNOWN`. With `None` also accepted, memo has 78 of 78. These rows are counted from
+their own blind batches (`r2-claude-redo` for memo, `r1-all-v2` for the ceiling), judged before the combined batch
+and kept in [results/1x-blind-superseded/](results/1x-blind-superseded/). Their tables:
+[results/1x-tables-claude.md](results/1x-tables-claude.md).
 
 ## What it showed
 
@@ -431,9 +439,9 @@ As pre-registered it must be `UNKNOWN`. With `None` also accepted, memo has 78 o
   exactly. memo's agent followed the strategy, the others did not. Both readings are shown above.
 - **The Hermes home is writable in the jail.** The agent could edit Hermes' own files that persist between sessions
   (`SOUL.md`, `installs/`). After the r4 run these files were the same in every worker's home as in the original,
-  so no session changed them, but the jail does not prevent it.
+  so no r4 session changed them. The jail does not prevent it.
 - Memory Bank at 100x. A one-session curation of 15,030 sources would take about 12 hours if it scaled linearly
-  from 1x (2.2M input tokens, cached included, and 518 s for 180 sources). A real user curates bit by bit over
+  from 1x (1.1M input tokens, cached included, and 518 s for 180 sources). A real user curates bit by bit over
   time, and that incremental curation was not tested.
 - Memory Bank's forgetting, since it curated after the deletion.
 - memo with a hosted reranker (`--harder`), OpenViking with its reranker, Mem0 with its reranker.
@@ -459,7 +467,7 @@ Every row of these runs is in [results/](results/) with its run name. They are n
 - **Single sessions:** sessions refused for quota (Codex usage limit, Claude's 5-hour limit), two that ran out of
   disk, one killed when a pilot was stopped for a review, two Mem0 pilot sessions with its reranker (they timed
   out), and the first r2 answer-key gate (`r2-gate1`, 17 of 18 UNKNOWN: the agent read a cancelled limit as "no
-  limit"; the rerun scored 18 of 18).
+  limit". The rerun scored 18 of 18).
 
 ## Spend
 
@@ -471,14 +479,14 @@ OpenAI API, counted from token logs, by line:
 | Mem0 1x ingest, r2 (in date order, its searches included) | $1.42 |
 | OpenViking 1x ingest, r1 and r2 | about $1 each, estimated (it logs no tokens) |
 | OpenViking 10x ingest, discarded (built before a review, not used) | about $8.50, estimated |
-| The homogeneity check (Codex against the API, 5 sessions) | $3.79 |
-| Memory Bank's 9 API sessions, r1 | $3.17 |
-| Mem0 and OpenViking pilot sessions, r2 | $4.64 |
-| The GPT judge, all batches | $2.38 |
+| The homogeneity check (Codex against the API, 5 sessions) | $1.10 |
+| Memory Bank's 9 API sessions, r1 | $1.00 |
+| Mem0 and OpenViking pilot sessions, r2 | $1.37 |
+| The GPT judge, all batches | $1.13 |
 | An API probe | $0.02 |
-| In all | $26.97 |
+| In all | $17.59 |
 
-- Two Mem0 pilot sessions that timed out logged no usage. Each is counted at the dearest session seen, $1.35.
+- Two Mem0 pilot sessions that timed out logged no usage. Each is counted at the dearest session seen, $0.39.
 - Cache writes are priced. On GPT-5.6 and later a cache write costs 1.25 times uncached input, in place of it
   ([prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching), checked 2026-11-28).
 - The r4 sessions and the r4 curation ran on the Codex subscription and cost no API money.
