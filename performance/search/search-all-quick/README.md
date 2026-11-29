@@ -2,8 +2,8 @@
 
 Measured 2026-11-29 on cli-core `origin/main` at `3e19f1118` (3.4.1), for the search parity work (cli-core
 [#3157](https://github.com/WireCatLabs/cli-core/issues/3157), package P3). Script:
-[`bench/search-all-quick/bench.ts`](https://github.com/WireCatLabs/cli-core/blob/main/bench/search-all-quick/bench.ts)
-in cli-core ([#3494](https://github.com/WireCatLabs/cli-core/pull/3494)).
+[`bench/search-all-quick/bench.ts`](https://github.com/WireCatLabs/cli-core/blob/2abc4e036c36eced4ccdc1ce3912e0cc564a2cd1/bench/search-all-quick/bench.ts)
+in cli-core ([#3494](https://github.com/WireCatLabs/cli-core/pull/3494), merged as `2abc4e036`).
 
 ## Why we ran it
 
