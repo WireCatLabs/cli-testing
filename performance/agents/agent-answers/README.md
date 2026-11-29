@@ -1,6 +1,7 @@
 # Do leaner answers make agents worse? wcat before and after, over Bash and MCP
 
-Run 2026-11-29: before (wcat 1.0.0) and after (cli-core 3.1.0 from `release/agent-answers`, wcat on it).
+Run 2026-11-29 in three rounds: before (wcat 1.0.0), after (cli-core 3.1.0, wcat on it), and after2 (the fixes
+the after round asked for, MCP only).
 
 ## Why this was run
 
@@ -94,6 +95,7 @@ python3 -I run.py all --name after \
   --pkg /var/tmp/wcat-lb1/tarballs/wirecat-files-cli-0.2.0-main-5bff999.tgz \
   --override @wirecat/cli-core=file:/var/tmp/wcat-lb1/tarballs/wirecat-cli-core-3.1.0.tgz
 python3 -I run.py rerun --setup wcat-mcp      # the noise rule, when a setup is 1 or 2 correct below
+# one setup only, against before: --setups wcat-mcp on all, --names before,<name> on rerun
 ```
 
 `all` runs the same steps as the before run:
@@ -227,6 +229,53 @@ the same transcripts.
 - No change in calls or price. The answers are a little longer (39,105 characters in context against 36,525):
   wcat now prints JSON into a pipe, and `show` returns the content.
 
+## Results: after2, MCP only (the fixes for the after round, 2026-11-29)
+
+The after round failed the rule over MCP by 2, so the causes in its transcripts were fixed:
+
+- cli-core `release/agent-answers` at c7bc2b636:
+  - the ranking of `tools_search` ("who reports to whom" finds `relationships list` again);
+  - `ref` taken as the reference of every one-record read over MCP;
+  - `leansRead` exported.
+- wcat `fix/agent-answers` at 9e6ad40c:
+  - `ref` on 14 show commands;
+  - cli-core's `leansRead` instead of a hand list;
+  - server instructions that name the real arguments.
+- files-cli is the same 0.2.0 package as in the after round.
+
+Only `wcat-mcp` ran: the 50 questions, the pilot gate (passed, transcripts read), the same judge. 50 sessions, no
+error, no scan flag, no failed vote.
+
+| Run | Correct | Correct, majority of 3 for changed | Weighted | Median tool calls | Median s (max) | List price, 50 | Saved to a file | Failed calls (median) | Of them `ref` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| wcat-mcp before | 42 / 50 | 44 | 0.72 | 27.5 | 36 (108) | $1.50 | 169 | 521 (10) | 275 |
+| wcat-mcp after | 40 / 50 | 42 | 0.70 | 13 | 24 (87) | $0.98 | 1 | 88 (1) | 66 |
+| **wcat-mcp after2** | 44 / 50 | 44 | 0.80 | 9 | 20 (385) | $0.93 | 0 | 22 (0) | 6 |
+
+- "Of them `ref`" counts a failed call that passed `ref` or whose error names it: before mostly `documents show`
+  with `ref` and the missing `notes show`.
+- The majority column for after2 comes from its own rerun: 6 questions changed verdict against before, and each
+  ran twice more in both packages ([rerun-wcat-mcp-before-after2.json](rerun-wcat-mcp-before-after2.json)).
+  - The before reruns of q062, q194 and q086 are the rows of the first rerun, the same package.
+  - Both packages reach 44 by majority. Across the 18 runs of the 6 questions, before was right 10 times and after2
+    12 times.
+- Numbers: [results-before-after2.json](results-before-after2.json).
+
+**The pass rule: after2 passes over MCP.** Correct: 44 against 44 by majority, and 44 against 42 in the main run.
+Path: median 9 calls against 27.5. With Bash passing in the after round, both setups now pass. Bash did not run
+again with the after2 packages.
+
+What is left in the MCP path:
+
+- 11 `search all` calls stopped at the 2 s search limit (7 in after, 0 before), 7 of them in q062 and q081.
+  - The limit and the search code did not change. In this sandbox one search takes 1.7 to 1.9 s with either
+    package, run alone. With 2 sessions at once it crosses 2 s.
+  - The after agents send more `search all` by meaning (with `timezone`), where the before agent sent `search notes`.
+  - So the risk is the 2 s limit on a loaded machine, not the change.
+- 3 `documents show` calls passed a list in `ref`: `show` takes many references, `documents show` one.
+- 2 `show` calls passed another key than `ref`.
+- One session took 385 s.
+
 ## Reuse
 
 | File | What it does |
@@ -238,3 +287,4 @@ the same transcripts.
 | [results-before.json](results-before.json) | the before numbers, per-question verdicts and the characters per kind of call |
 | [results-before-after.json](results-before-after.json) | before and after, with the pass rule per setup |
 | [rerun-wcat-mcp-before-after.json](rerun-wcat-mcp-before-after.json) | the noise rule's three runs of the changed questions |
+| [results-before-after2.json](results-before-after2.json), [rerun-wcat-mcp-before-after2.json](rerun-wcat-mcp-before-after2.json) | the after2 round over MCP and its rerun |

@@ -141,10 +141,14 @@ def answer(args):
              store_dir(args.name), "--workers", args.workers])
 
 
-def pilot_gate(name):
+def chosen(args):
+    return getattr(args, "setups", ",".join(SETUPS)).split(",")
+
+
+def pilot_gate(name, setups=SETUPS):
     """Stop before the 48 other questions when a pilot session failed, was flagged, or never reached wcat."""
     problems = []
-    for setup in SETUPS:
+    for setup in setups:
         for qid in ids(True):
             row = json.loads((run_dir(setup, name) / "rows" / f"{qid}.json").read_text())
             reached = any(k.startswith("mcp__wcat__") for k in row["tools"]) if setup == "wcat-mcp" else \
@@ -162,11 +166,11 @@ def judge(args):
     output = JUDGE / f"agent-answers-{args.name}.json"
     if output.exists():
         judged = json.loads(output.read_text())["runs"]
-        if all(len(judged.get(s, {}).get("results", [])) == len(ids(False)) for s in SETUPS):
+        if all(len(judged.get(s, {}).get("results", [])) == len(ids(False)) for s in chosen(args)):
             print(f"{output} exists with all answers: kept")
             return
         raise SystemExit(f"{output} misses answers: move it aside, then judge again")
-    runs = [part for setup in SETUPS for part in ("--run", f"{setup}={run_dir(setup, args.name)}")]
+    runs = [part for setup in chosen(args) for part in ("--run", f"{setup}={run_dir(setup, args.name)}")]
     run([sys.executable, "-I", LIFEBENCH / "judge.py", "judge", "--provider", "deepseek", "--stop-at-majority",
          "--fixture", FIXTURE, *runs, "--output", output, "--workers", "3"], cwd=LIFEBENCH)
 
@@ -247,16 +251,16 @@ def report(args):
     results[REFERENCE["label"]] = summary({r["id"]: r for r in ref}, REFERENCE["dir"], qids)
     for name in args.names.split(","):
         judged = json.loads((JUDGE / f"agent-answers-{name}.json").read_text())["runs"]
-        for setup in SETUPS:
+        for setup in (s for s in SETUPS if s in judged):
             verdicts = {r["id"]: r for r in judged[setup]["results"]}
             results[f"{setup} {name}"] = summary(verdicts, run_dir(setup, name), qids) | {
                 "versions": json.loads((store_dir(name) / "store.json").read_text())["versions"]}
             results[f"{setup} {name}"]["verdicts"] = {q: int(verdicts[q]["is_correct"]) for q in qids}
     names = args.names.split(",")
-    if len(names) == 2:
-        for setup in SETUPS:
-            a, b = results[f"{setup} {names[0]}"], results[f"{setup} {names[1]}"]
-            results[f"{setup} {names[0]}→{names[1]}"] = {
+    for later in names[1:]:
+        for setup in (s for s in SETUPS if f"{s} {names[0]}" in results and f"{s} {later}" in results):
+            a, b = results[f"{setup} {names[0]}"], results[f"{setup} {later}"]
+            results[f"{setup} {names[0]}→{later}"] = {
                 "correct_not_fewer": b["correct"] >= a["correct"],
                 "path_not_longer": b["median_tool_calls"] <= a["median_tool_calls"],
                 "right_only_before": sum(a["verdicts"][q] > b["verdicts"][q] for q in qids),
@@ -292,13 +296,16 @@ def rerun(args):
                  MODEL, "--host", "claude-code", "--ids", ",".join(changed), "--stage",
                  f"agent-answers-{name}-r{repeat}",
                  "--run-name", label, "--wcat-pkg", pkg_dir(name), "--wcat-store", store_dir(name), "--workers", "2"])
-            output = JUDGE / f"agent-answers-{label}.json"
+            # One judge file per comparison: a rerun folder keeps the rows of an earlier comparison of the package.
+            output = JUDGE / f"agent-answers-{label}.json" if names == ["before", "after"] else \
+                JUDGE / f"agent-answers-{label}-for-{'-'.join(names)}.json"
             if not output.exists():
                 run([sys.executable, "-I", LIFEBENCH / "judge.py", "judge", "--provider", "deepseek",
                      "--stop-at-majority", "--fixture", FIXTURE, "--run", f"{label}={RUNS / label}", "--output", output,
                      "--workers", "3"], cwd=LIFEBENCH)
             for row in json.loads(output.read_text())["runs"][label]["results"]:
-                votes[name][row["id"]].append(int(row["is_correct"]))
+                if row["id"] in votes[name]:
+                    votes[name][row["id"]].append(int(row["is_correct"]))
     final = {}
     for name in names:
         whole = dict(first[f"{args.setup} {name}"]["verdicts"])
@@ -324,7 +331,7 @@ def main():
             part.add_argument("--setups", default=",".join(SETUPS))
             part.add_argument("--workers", default="2")
             part.add_argument("--pilot", action="store_true", help="the first 2 questions only")
-    sub.add_parser("report").add_argument("--names", required=True, help="before or before,after")
+    sub.add_parser("report").add_argument("--names", required=True, help="before,after...: each against the first")
     again = sub.add_parser("rerun")
     again.add_argument("--names", default="before,after")
     again.add_argument("--setup", required=True, choices=SETUPS)
@@ -334,7 +341,7 @@ def main():
         prepare(args)
         args.pilot = True
         answer(args)
-        pilot_gate(args.name)
+        pilot_gate(args.name, chosen(args))
         args.pilot = False
         answer(args)
         judge(args)
