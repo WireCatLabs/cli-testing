@@ -2,14 +2,35 @@
 
 The order of work for any benchmark or comparison of agents, memory systems or search: what to settle before data,
 how to scale, what to check before a number leaves the run folder. [AGENT-TESTS.md](AGENT-TESTS.md) covers how to
-write questions and data for an agent test; this page covers how to run the round. Read both before you design one.
+write questions and data for an agent test. This page covers how to run the round. Read both before you design one.
+
+## Before you start a round
+
+Tick every line before the first session. Each links to the rule and its reason.
+
+- [ ] The order is design, independent review, show the owner, then run. Nothing is built over pilot size before
+  that ([stages](#3-pilot-then-review-then-scale)).
+- [ ] Each contestant is the current product, not deprecated, pinned and frozen from stage 1
+  ([as it ships](#1-before-any-data)).
+- [ ] The contestant's output, skill and help are audited, and the tool is fixed first ([audit](#1-before-any-data)).
+- [ ] The shared prompt is the task plus one line on the memory. No search procedure ([prompt](#1-before-any-data)).
+- [ ] Each contestant sees only its own store, with fresh state per session ([environment](#1-before-any-data)).
+- [ ] The archive size is known in records and tokens, against the agent's context
+  ([size](AGENT-TESTS.md#data)).
+- [ ] The data checks run as code and pass ([data checks](AGENT-TESTS.md#data)).
+- [ ] Memory calls are counted from the transcript, and a canary session tried every bypass
+  ([counting](AGENT-TESTS.md#scoring), [canary](#3-pilot-then-review-then-scale)).
+- [ ] The pilot transcript shows the skill reached the agent ([skill](#3-pilot-then-review-then-scale)).
+- [ ] Spend is counted from the agent's usage without counting the cache twice ([spend](#2-price-and-place-it)).
 
 ## Why this page exists
 
 The full-use round of the memory trials (2026-11-28) ran 150+ sessions at 1×, built 10× and 100× stores and spent about
 $12 before an independent review found that the test favoured WireCat memo and handicapped its rivals. Everything at 1×
 had to be rerun. The earlier rules-trial round measured memo on a non-default embedding model and with the wrong binary.
-Each rule below names the mistake it prevents.
+The design of the next round (2026-11-29) and its review found more: a search procedure in the prompt, an archive
+small enough to read whole, a call count that a pipe could escape and a skill that never reached the agent. Each rule
+below names the mistake it prevents.
 
 ## 1. Before any data
 
@@ -21,19 +42,38 @@ Each rule below names the mistake it prevents.
   grep or rg is the **ceiling row**: label it "ceiling, not a tool people use", never rank it, and never call a gap to
   it a loss.
 - **Each contestant as it ships.** Check against its own docs and code, and write it into the round config:
-  - the product's default model for the version under test (memo ran on e5-small while its default was
-    EmbeddingGemma);
-  - the pinned install, never a binary from `PATH` (a global memo 0.156.0 built a store that 0.154.0 could not read);
-  - its documented retrieval: reranker, browse and read commands, filters (OpenViking first got only top-k search);
-  - its native ingestion: memo reads chats, mail, meetings and documents as their own kinds, linked to projects;
-    feeding everything as notes in one folder tests one feature, not the product;
-  - records fed in date order (Mem0 settles conflicts when a record is added).
+  - The current product: run `npm view <package> deprecated` before you pick it (memo was deprecated in favour of
+    wcat, so a round on memo measured a product nobody should install).
+  - The product's default model for the version under test (memo ran on e5-small while its default was
+    EmbeddingGemma).
+  - The pinned install, never a binary from `PATH` (a global memo 0.156.0 built a store that 0.154.0 could not read).
+    The versions are frozen from stage 1. A later release is a new row and an amendment, never a silent swap,
+    because a tool tuned during the round is tuned to its questions.
+  - Its documented retrieval: reranker, browse and read commands, filters (OpenViking first got only top-k search).
+  - Its native ingestion: memo reads chats, mail, meetings and documents as their own kinds, linked to projects.
+    Feeding everything as notes in one folder tests one feature, not the product.
+  - Records fed in date order (Mem0 settles conflicts when a record is added).
+- **Audit each contestant's output, skill and help before the round, and fix the tool first.** Measure the size of
+  one search result, repeated lines, junk fields and hints that push the agent to more calls. wcat printed
+  `# more: raise --limit` after every search, so agents asked for `--limit` 50 and 100 and read pages they did not
+  need. The skill is small and gives details step by step, and `--help` does not print every command at once. Write
+  pass or fail thresholds, and fill the same table for every rival. A flaw found here is fixed and released before
+  stage 1, not explained after the result.
+- **The shared prompt is the task, with no search procedure.** It holds the task and one line on which memory exists
+  and where its own instructions are. No "search each value separately", no "one search is not enough", no "verify
+  with another search". The full-use round put a six-step procedure in the prompt, and agents made 15 to 27 tool
+  calls per session ([full-use round](../../performance/agents/full-use-round/README.md#cost-and-retrieval)). That
+  measures the procedure, not the memory. A heavy procedure is a separate test with its own label, never ranked with
+  the normal one.
 - **The same environment for everyone.** Diff the environment, mounts and prompt per contestant and justify every
   difference in the round config:
-  - one `TZ` for all (memo-full got `Europe/Moscow`, which was a key answer, and memo printed it in every search);
-  - a contestant mounts only its own store, never the raw sources (memo-full could read the revoked folder);
-  - a fresh agent cache per session (Hermes shared terminal logs across contestants);
-  - no generator ids in any identifier a contestant can see: file names, message ids, Message-IDs.
+  - One `TZ` for all (memo-full got `Europe/Moscow`, which was a key answer, and memo printed it in every search).
+  - A contestant sees only its own store. No raw export or source folder, and only the ceiling row gets the raw
+    export (memo-full could read the revoked folder, so it could answer from files no memory held).
+  - A fresh copy of the agent's home, state and cache for every session, so one session cannot learn from another
+    (Hermes shared terminal logs across contestants).
+  - The store's database read-only, so a session cannot change what the next one finds.
+  - No generator ids in any identifier a contestant can see: file names, message ids, Message-IDs.
 - **Freeze the judge before data.** Commit the judge prompt, one source rule for every contestant, masked tool
   references in the sheets, and a second judge from another model family. (The first judge invented a "kind of place"
   rule mid-scoring and applied it unevenly.)
@@ -45,8 +85,13 @@ Each rule below names the mistake it prevents.
 
 - **Estimate cost and time per stage before it starts**, from a measured session where one exists. Tell the owner the
   total before the first paid call. A stage over $10, or a total over the round's cap, needs the owner's yes.
-- **Never pay for a stage whose data may still change.** Build bigger sizes only after the review of the smallest one
-  passes. (A $9 OpenViking ingest at 10× was thrown away when the review changed the noise.)
+- **Count spend from the agent's own usage, and count the cache once.** Hermes `input_tokens` already includes cache
+  reads and writes. Never add the cache to it again. Price only the uncached part at the uncached rate. An earlier
+  version of the full-use page added the cache twice
+  ([measurement changes](../../performance/agents/full-use-round/README.md#measurement-changes-after-the-data-came-in)).
+- **Never pay for a stage whose data may still change.** Paid builds wait for the free stages in
+  [section 3](#3-pilot-then-review-then-scale). (A $9 OpenViking ingest at 10× was thrown away when the review changed
+  the noise.)
 - **Subscriptions are shared with the owner.** A benchmark on the owner's Codex or Claude subscription uses up his
   own limit. Ask him which subscription or API key a stage may use. Plan for a refusal: Codex first, with a hand-over
   to the API on HTTP 429. Record the provider on every row, and compare wall time only within one provider.
@@ -55,24 +100,36 @@ Each rule below names the mistake it prevents.
 
 ## 3. Pilot, then review, then scale
 
-1. **Admission gates by score, not only mechanics.** An answer-key agent must score full marks, a no-memory agent must
+1. **Design, independent review, show the owner, then run.** No store is built over pilot size and no full run starts
+   before the owner has seen the reviewed design. A design flaw found after the runs costs the whole round.
+2. **Admission gates by score, not only mechanics.** An answer-key agent must score full marks, a no-memory agent must
    score low. The scheduler checks the scores, not just "the session completed".
-2. **Input parity before the first session.** A script compares, record by record, what each contestant's store
+3. **Input parity before the first session.** A script compares, record by record, what each contestant's store
    holds against the dataset, and hashes the system prompt and tool list each contestant's agent receives. The only
    allowed differences are the tool line and the product's own skill or instruction block. In the full-use round a
    store without document authors and a curation prompt that covered one project of three went unnoticed until a
    review after the full run, and the run was thrown away.
-3. **Pilot:** 2 sessions per contestant, one coding task and one question. Pick the hard ones: a question about who
-   wrote something and when, and a rule with an old or cancelled version. Easy sessions pass on a broken setup.
-4. **Provider limits before the stage.** Check the subscription's remaining quota and its reset time before a stage
+4. **Prove the skill reaches the agent.** In a pilot transcript of the "with skill" variant the skill must be listed or
+   loaded. For Hermes this means its skills tools are on. If it is not there, the "with skill" and "no skill" variants
+   are the same test.
+5. **A canary session before stage 1.** A scripted session tries every way around the memory-call count on every row
+   and asserts each is counted as the rules say: a shell builtin read, an absolute path, two commands on one line, a
+   loop, a pipe into `head` or `awk`, `sqlite3` on the store, and a launcher that starts another binary. The counting
+   rule is in [AGENT-TESTS.md](AGENT-TESTS.md#scoring).
+6. **Stages of 2, 5 and 15 questions, on the free rows first.** Stage 1, the pilot, is 2 questions per contestant.
+   Pick the hard ones: a question about who wrote something and when, and a rule with an old or cancelled version.
+   Easy sessions pass on a broken setup. Each stage has go and no-go checks written before it runs, and the next stage
+   starts only when a review file says go. Rivals that cost money to build join only after the free rows pass all
+   three stages and the data is frozen.
+7. **Provider limits before the stage.** Check the subscription's remaining quota and its reset time before a stage
    starts, and price the API fallback. An agent may cache "quota exhausted" in its own sign-in file and stop calling
    the provider even after the plan changes (Hermes `auth.json`, `last_status`).
-5. **Independent review** by an agent that did not build the round, given the code and the data, not a summary:
+8. **Independent review** by an agent that did not build the round, given the code and the data, not a summary:
    - the harness diff since the last reviewed commit;
    - the environment, mount and prompt diff per contestant;
    - the pilot transcripts: tools used, refused commands, empty results, anything the contestant should not have seen;
    - leakage: answer keys, hidden tests, generator ids.
-6. **Fix, rerun the pilot, review the fix.** Only then run the full stage. A harness fix later means rerunning the
+9. **Fix, rerun the pilot, review the fix.** Only then run the full stage. A harness fix later means rerunning the
    contestants it touches, with both rows kept.
 
 ## 4. Before a number leaves the run folder
