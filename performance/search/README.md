@@ -33,6 +33,12 @@ The [robustness validation](validation/README.md) challenges negation, condition
 reply context. It shows why the first feature model is not ready for production and distinguishes
 cheap ranking from reliable answer-availability decisions.
 
+[Search all while typing](search-all-quick/README.md) (29 November) is the baseline for Desktop's Ctrl+K: on a 175 MB
+synthetic store, cli-core answers 3 letters in 21 ms (p50) with `--exact` and 53 ms without, but wcat as Desktop runs
+it takes 0.6–0.9 s per query, mostly process start. With `--exact`, 3 letters find only notes. A store written since its
+last upkeep makes the next writable search 5 to 10 times slower; wcat cannot open a store read-only. Run it with
+`pnpm bench:search-all-quick` in cli-core.
+
 [Experiment B, rounds 12–14](experiment-b-rounds-12-14/README.md) (19–24 November) tuned `tg search conversations`
 on a copy of one person's Telegram store, totals only. Ranking words by rarity inside each chat gave more than every
 meaning tweak together: shown answers went from 19 to 24 of 30. A fresh set and a held-out set from a separate writer

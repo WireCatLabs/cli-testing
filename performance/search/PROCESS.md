@@ -462,3 +462,15 @@ the whole query starts words at any length; inside a longer query function words
 little, because the word tables keep a `prefix='3'` index. A 1-letter start has none: `в` took 141 ms, in proportion
 to the 44% of messages it matches, and ranking newest first saved only about 20%. A typing mode needs a cap for 1–2
 letters. `--exact` kept its speed and hits ([word-starts](word-starts/README.md), 2026-11-29).
+
+## Search all while typing (the Ctrl+K baseline, before P1 and P2)
+
+Measured on cli-core `3e19f1118`, before the two sections above merged. Desktop's quick search runs `wcat search all`
+once per query and wants results after 3 letters. On a 175 MB synthetic store (100k messages, 20k mail, every `search
+all` kind), cli-core's `search all` took 21–32 ms p50 for 1–3 letters with `--exact` and 46–108 ms without, warm. wcat
+as Desktop runs it took 0.6–0.9 s, most of it starting the process. With `--exact` every 3-letter and 1–2 letter hit was
+a note, through the notes title tier: no messages, mail or meetings. A fresh writable copy with 1,000 rows written since
+the last upkeep took 244–361 ms, against 4 ms for a read-only open; wcat fails on a store it cannot write. Cold, whole
+words took about 0.8 s and sometimes hit the 2 s limit. The search parity packages re-run it before their pull requests
+([search-all-quick](search-all-quick/README.md), 2026-11-29).
+
