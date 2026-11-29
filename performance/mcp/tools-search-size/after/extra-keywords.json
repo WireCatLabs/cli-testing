@@ -1,0 +1,7 @@
+{
+  "mail-cli-wt-inbox-gaps/inbox": ["unread"],
+  "notion-cli/documents show": ["page"],
+  "hubspot-cli-wt-manifest/activities create": ["note"],
+  "attio-cli-wt-review/activities create": ["note"],
+  "bitrix24-cli/people list": ["find", "contact"]
+}

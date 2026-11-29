@@ -1,0 +1,151 @@
+{
+  "cli": "mail-cli-wt-inbox-gaps",
+  "server": "app",
+  "commands": 74,
+  "rows": [
+    {
+      "query": "(no words)",
+      "right": [],
+      "before": {
+        "chars": 10370,
+        "matches": [
+          "account check",
+          "account inspect",
+          "attachments download",
+          "attachments list",
+          "commands",
+          "commands info",
+          "config migrate",
+          "config repair"
+        ]
+      },
+      "after": {
+        "chars": 4868,
+        "matches": [
+          "account check",
+          "account inspect",
+          "attachments download",
+          "attachments list",
+          "conversations list",
+          "conversations show",
+          "drafts create",
+          "drafts delete",
+          "drafts list",
+          "drafts send",
+          "drafts update",
+          "folders create",
+          "folders delete",
+          "folders list",
+          "folders rename",
+          "inbox",
+          "messages acknowledge",
+          "messages copy",
+          "messages delete",
+          "messages export",
+          "messages forward",
+          "messages import",
+          "messages mark-read",
+          "messages mark-unread",
+          "messages move",
+          "messages reset",
+          "messages restore",
+          "messages send",
+          "messages show",
+          "messages star",
+          "messages unstar",
+          "messages update",
+          "review",
+          "rules add",
+          "rules apply",
+          "rules export",
+          "rules import",
+          "rules list",
+          "rules remove",
+          "search messages",
+          "stats messages show",
+          "stats messages top",
+          "status",
+          "tags add",
+          "tags list",
+          "tags remove",
+          "<service>"
+        ]
+      }
+    },
+    {
+      "query": "unread mail",
+      "right": ["inbox"],
+      "before": {
+        "chars": 90631,
+        "matches": [
+          "messages mark-unread",
+          "inbox",
+          "stats messages top",
+          "messages star",
+          "messages unstar",
+          "search messages",
+          "messages mark-read",
+          "review"
+        ],
+        "top": false,
+        "found": true
+      },
+      "after": {
+        "chars": 2824,
+        "matches": ["messages mark-unread", "inbox", "stats messages top", "messages star", "search messages"],
+        "top": false,
+        "found": true
+      }
+    },
+    {
+      "query": "send email",
+      "right": ["messages send"],
+      "before": {
+        "chars": 94033,
+        "matches": [
+          "messages send",
+          "account inspect",
+          "drafts create",
+          "messages forward",
+          "drafts send",
+          "attachments download",
+          "attachments list",
+          "conversations list"
+        ],
+        "top": true,
+        "found": true
+      },
+      "after": {
+        "chars": 5317,
+        "matches": ["messages send", "drafts create", "messages forward", "account inspect", "drafts send"],
+        "top": true,
+        "found": true
+      }
+    },
+    {
+      "query": "search mail",
+      "right": ["search messages"],
+      "before": {
+        "chars": 90139,
+        "matches": [
+          "search messages",
+          "stats messages show",
+          "messages star",
+          "messages unstar",
+          "tags list",
+          "messages mark-read",
+          "messages mark-unread",
+          "inbox"
+        ],
+        "top": true,
+        "found": true
+      },
+      "after": {
+        "chars": 3113,
+        "matches": ["search messages", "stats messages show", "messages star", "messages unstar", "tags list"],
+        "top": true,
+        "found": true
+      }
+    }
+  ]
+}

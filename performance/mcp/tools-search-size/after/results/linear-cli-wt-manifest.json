@@ -1,0 +1,163 @@
+{
+  "cli": "linear-cli-wt-manifest",
+  "server": "app",
+  "commands": 572,
+  "rows": [
+    {
+      "query": "(no words)",
+      "right": [],
+      "before": {
+        "chars": 95516,
+        "matches": [
+          "api administrable-teams",
+          "api agent-activities",
+          "api agent-activity",
+          "api agent-activity-create",
+          "api agent-session",
+          "api agent-session-create-on-comment",
+          "api agent-session-create-on-issue",
+          "api agent-session-update"
+        ]
+      },
+      "after": {
+        "chars": 5713,
+        "matches": [
+          "catalog import",
+          "catalog list",
+          "catalog search",
+          "catalog show",
+          "catalog tags add",
+          "catalog tags list",
+          "catalog tags remove",
+          "catalog tree",
+          "changes",
+          "documents context",
+          "documents export",
+          "documents history",
+          "documents list",
+          "documents show",
+          "facts add",
+          "facts confirm",
+          "facts list",
+          "facts reverse",
+          "facts show",
+          "folders add",
+          "folders list",
+          "folders remove",
+          "identities link",
+          "identities list",
+          "issues assign",
+          "issues comments create",
+          "issues create",
+          "issues list",
+          "issues search",
+          "issues show",
+          "issues update",
+          "labels list",
+          "memories add",
+          "memories confirm",
+          "memories extract",
+          "memories list",
+          "memories search",
+          "memories show",
+          "memories stale",
+          "notes add",
+          "notes edit",
+          "notes list",
+          "notes remove",
+          "notes show",
+          "projects list",
+          "relationships add",
+          "relationships list",
+          "relationships remove",
+          "search",
+          "sprints list",
+          "states list",
+          "status",
+          "tags add",
+          "tags list",
+          "tags remove",
+          "teams list",
+          "users list",
+          "<service>",
+          "<api>"
+        ]
+      }
+    },
+    {
+      "query": "create issue",
+      "right": ["issues create"],
+      "before": {
+        "chars": 91870,
+        "matches": [
+          "issues create",
+          "api issue-create",
+          "issues comments create",
+          "api issue-batch-create",
+          "api issue-label-create",
+          "api issue-relation-create",
+          "api issue-import-create-asana",
+          "api issue-import-create-clubhouse"
+        ],
+        "top": true,
+        "found": true
+      },
+      "after": {
+        "chars": 2680,
+        "matches": ["issues create", "issues comments create", "issues assign", "issues list", "issues search"],
+        "top": true,
+        "found": true
+      }
+    },
+    {
+      "query": "list my issues",
+      "right": ["issues list"],
+      "before": {
+        "chars": 92751,
+        "matches": [
+          "issues list",
+          "api issues",
+          "api issue-unarchive",
+          "api issue-to-releases",
+          "api issue-archive",
+          "api issue-update",
+          "api attachment-sources",
+          "api sla-configurations"
+        ],
+        "top": true,
+        "found": true
+      },
+      "after": {
+        "chars": 2330,
+        "matches": ["issues list", "catalog list", "documents list", "facts list", "folders list"],
+        "top": true,
+        "found": true
+      }
+    },
+    {
+      "query": "comment on issue",
+      "right": ["issues comments create"],
+      "before": {
+        "chars": 89000,
+        "matches": [
+          "issues comments create",
+          "issues search",
+          "issues show",
+          "issues create",
+          "api comment-create",
+          "api agent-session-create-on-comment",
+          "api agent-session-create-on-issue",
+          "api reaction-create"
+        ],
+        "top": true,
+        "found": true
+      },
+      "after": {
+        "chars": 2451,
+        "matches": ["issues comments create", "issues search", "issues show", "issues create", "sync"],
+        "top": true,
+        "found": true
+      }
+    }
+  ]
+}

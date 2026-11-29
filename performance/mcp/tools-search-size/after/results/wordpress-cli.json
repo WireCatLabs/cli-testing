@@ -1,0 +1,117 @@
+{
+  "cli": "wordpress-cli",
+  "server": "app",
+  "commands": 181,
+  "rows": [
+    {
+      "query": "(no words)",
+      "right": [],
+      "before": {
+        "chars": 27238,
+        "matches": [
+          "api block-directory-search-list",
+          "api block-patterns-categories-list",
+          "api block-patterns-patterns-list",
+          "api block-types-get",
+          "api block-types-list",
+          "api block-types-list-namespace",
+          "api blocks-autosaves-create",
+          "api blocks-autosaves-get"
+        ]
+      },
+      "after": {
+        "chars": 1954,
+        "matches": [
+          "channels list",
+          "posts create",
+          "posts delete",
+          "posts list",
+          "posts publish",
+          "posts search",
+          "posts show",
+          "posts stats",
+          "posts unpublish",
+          "posts update",
+          "tags list",
+          "users list",
+          "<service>",
+          "<api>"
+        ]
+      }
+    },
+    {
+      "query": "create post",
+      "right": ["posts create"],
+      "before": {
+        "chars": 86263,
+        "matches": [
+          "posts create",
+          "api posts-create",
+          "api posts-autosaves-create",
+          "api blocks-create",
+          "api categories-create",
+          "api comments-create",
+          "api media-create",
+          "api menus-create"
+        ],
+        "top": true,
+        "found": true
+      },
+      "after": {
+        "chars": 1873,
+        "matches": ["posts create", "posts delete", "posts list", "posts publish", "posts search"],
+        "top": true,
+        "found": true
+      }
+    },
+    {
+      "query": "list posts",
+      "right": ["posts list"],
+      "before": {
+        "chars": 98448,
+        "matches": [
+          "posts list",
+          "api posts-list",
+          "api posts-autosaves-list",
+          "api posts-revisions-list",
+          "api categories-list",
+          "api comments-list",
+          "api menus-list",
+          "api tags-list"
+        ],
+        "top": true,
+        "found": true
+      },
+      "after": {
+        "chars": 2066,
+        "matches": ["posts list", "posts create", "posts delete", "posts publish", "posts search"],
+        "top": true,
+        "found": true
+      }
+    },
+    {
+      "query": "upload media",
+      "right": ["api media-create"],
+      "before": {
+        "chars": 78160,
+        "matches": [
+          "api media-create",
+          "api media-delete",
+          "api media-edit",
+          "api media-get",
+          "api media-list",
+          "api media-update",
+          "api media-post-process"
+        ],
+        "top": true,
+        "found": true
+      },
+      "after": {
+        "chars": 863,
+        "matches": ["api media-create", "api media-delete"],
+        "top": true,
+        "found": true
+      }
+    }
+  ]
+}

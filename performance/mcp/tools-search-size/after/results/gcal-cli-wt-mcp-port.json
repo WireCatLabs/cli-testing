@@ -1,0 +1,141 @@
+{
+  "cli": "gcal-cli-wt-mcp-port",
+  "server": "app",
+  "commands": 97,
+  "rows": [
+    {
+      "query": "(no words)",
+      "right": [],
+      "before": {
+        "chars": 15287,
+        "matches": [
+          "api calendar-acl-delete",
+          "api calendar-acl-get",
+          "api calendar-acl-insert",
+          "api calendar-acl-list",
+          "api calendar-acl-patch",
+          "api calendar-acl-update",
+          "api calendar-calendar-list-delete",
+          "api calendar-calendar-list-get"
+        ]
+      },
+      "after": {
+        "chars": 3991,
+        "matches": [
+          "calendars busy",
+          "calendars list",
+          "calendars sync",
+          "calendars unsync",
+          "events create",
+          "events delete",
+          "events export",
+          "events import",
+          "events list",
+          "events move",
+          "events prepare",
+          "events respond",
+          "events show",
+          "events update",
+          "links resolve",
+          "links review",
+          "meetings create",
+          "meetings export",
+          "meetings list",
+          "meetings people",
+          "meetings repair",
+          "meetings show",
+          "meetings sync",
+          "meetings transcript",
+          "meetings update",
+          "people link",
+          "people list",
+          "search all",
+          "search events",
+          "<service>",
+          "<api>"
+        ]
+      }
+    },
+    {
+      "query": "list events",
+      "right": ["events list"],
+      "before": {
+        "chars": 97481,
+        "matches": [
+          "events list",
+          "api calendar-events-list",
+          "people list",
+          "api calendar-events-get",
+          "api show",
+          "api list",
+          "calendars list",
+          "events create"
+        ],
+        "top": true,
+        "found": true
+      },
+      "after": {
+        "chars": 2691,
+        "matches": ["events list", "people list", "calendars list", "events create", "events delete"],
+        "top": true,
+        "found": true
+      }
+    },
+    {
+      "query": "create event",
+      "right": ["events create"],
+      "before": {
+        "chars": 95282,
+        "matches": [
+          "events create",
+          "api calendar-events-insert",
+          "api calendar-events-quick-add",
+          "events delete",
+          "events export",
+          "events import",
+          "events list",
+          "events move"
+        ],
+        "top": true,
+        "found": true
+      },
+      "after": {
+        "chars": 3842,
+        "matches": ["events create", "events delete", "events export", "events import", "events list"],
+        "top": true,
+        "found": true
+      }
+    },
+    {
+      "query": "free time",
+      "right": ["calendars busy", "api calendar-freebusy-query"],
+      "before": {
+        "chars": 90285,
+        "matches": [
+          "api calendar-freebusy-query",
+          "schedule command",
+          "schedule pause",
+          "schedule remove",
+          "schedule resume",
+          "schedule run",
+          "calendars busy",
+          "events update"
+        ],
+        "top": true,
+        "found": true
+      },
+      "after": {
+        "chars": 3933,
+        "matches": [
+          "calendars busy",
+          "events update",
+          "schedule command",
+          "schedule pause",
+          "api calendar-freebusy-query"
+        ],
+        "top": true,
+        "found": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "cli": "bitrix24-cli",
+  "server": "app",
+  "commands": 92,
+  "rows": [
+    {
+      "query": "(no words)",
+      "right": [],
+      "before": {
+        "chars": 13893,
+        "matches": [
+          "api list",
+          "api show",
+          "calls export",
+          "changes list",
+          "commands",
+          "commands info",
+          "config migrate",
+          "config repair"
+        ]
+      },
+      "after": {
+        "chars": 5876,
+        "matches": [
+          "calls export",
+          "changes list",
+          "deals close",
+          "deals create",
+          "deals delete",
+          "deals list",
+          "deals move",
+          "deals show",
+          "deals update",
+          "events list",
+          "fields list",
+          "files download",
+          "files list",
+          "files sync",
+          "leads close",
+          "leads create",
+          "leads delete",
+          "leads list",
+          "leads move",
+          "leads show",
+          "leads update",
+          "meetings export",
+          "meetings list",
+          "meetings people",
+          "meetings repair",
+          "meetings show",
+          "meetings sync",
+          "meetings transcribe",
+          "meetings transcript",
+          "organizations create",
+          "organizations list",
+          "organizations show",
+          "organizations update",
+          "people create",
+          "people list",
+          "people show",
+          "people update",
+          "pipelines list",
+          "pipelines show",
+          "products list",
+          "products show",
+          "search all",
+          "stages list",
+          "users list",
+          "users show",
+          "<service>",
+          "<api>"
+        ]
+      }
+    },
+    {
+      "query": "create deal",
+      "right": ["deals create"],
+      "before": {
+        "chars": 90334,
+        "matches": [
+          "deals create",
+          "deals close",
+          "deals delete",
+          "deals list",
+          "deals move",
+          "deals show",
+          "deals update",
+          "leads create"
+        ],
+        "top": true,
+        "found": true
+      },
+      "after": {
+        "chars": 2430,
+        "matches": ["deals create", "deals close", "deals delete", "deals list", "deals move"],
+        "top": true,
+        "found": true
+      }
+    },
+    {
+      "query": "find contact",
+      "right": ["people list", "people show"],
+      "before": {
+        "chars": 87817,
+        "matches": [
+          "calls export",
+          "meetings people",
+          "people list",
+          "people show",
+          "store apply",
+          "sync",
+          "changes list",
+          "files download"
+        ],
+        "top": false,
+        "found": true
+      },
+      "after": {
+        "chars": 2445,
+        "matches": ["calls export", "meetings people", "people list", "people show", "store apply"],
+        "top": false,
+        "found": true
+      }
+    },
+    {
+      "query": "add a note to a deal",
+      "right": [],
+      "before": {
+        "chars": 90035,
+        "matches": [
+          "search all",
+          "changes list",
+          "store tables list",
+          "deals close",
+          "deals create",
+          "deals delete",
+          "deals list",
+          "deals move"
+        ]
+      },
+      "after": {
+        "chars": 3631,
+        "matches": ["search all", "changes list", "store tables list", "deals close", "api show"]
+      }
+    }
+  ]
+}
