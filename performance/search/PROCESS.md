@@ -445,3 +445,12 @@ native session wrote both files, read `/etc/machine-id` and asked for `mobile.ev
 in two 45 s runs. `ORT_DISABLE_TELEMETRY=1` before the binding loads stops all of it. Under Bun, a `process.env` write
 does not reach the library, so cli-core also sets it through libc there. Windows reads only `ORT_RUNNING_UNIT_TESTS`.
 With the fix, Node and Bun wrote nothing and opened no socket ([onnx-telemetry](onnx-telemetry/README.md), 2026-11-29).
+
+## A piece inside any title
+
+The owner missed a file called "AsicMinerValue" when typing `miner` in Desktop's Documents page, and ruled that a 3+
+letter piece inside any title or name matches, below whole-word hits. A plain scan of every title took about 120 ms a
+piece on the owner's store and missed capitalised Cyrillic titles, because SQLite's `lower()` folds Latin letters only.
+One trigram index per title column answered in under 2 ms. It cost 35 MB and 1.5 s to build on a 5.3 GB store, and
+about 6 ms per 1,000 synced mails. cli-core store version 81 adds them, and `documents list` and `search events` then
+found pieces they had missed in every case ([title-substring](title-substring/README.md), 2026-11-29).
