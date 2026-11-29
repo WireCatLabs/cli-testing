@@ -462,7 +462,6 @@ the whole query starts words at any length; inside a longer query function words
 little, because the word tables keep a `prefix='3'` index. A 1-letter start has none: `в` took 141 ms, in proportion
 to the 44% of messages it matches, and ranking newest first saved only about 20%. A typing mode needs a cap for 1–2
 letters. `--exact` kept its speed and hits ([word-starts](word-starts/README.md), 2026-11-29).
-||||||| parent of e159bb13 (perf(search): search all while typing, the Ctrl+K p95 baseline)
 
 ## Search all while typing (the Ctrl+K baseline)
 
