@@ -436,3 +436,12 @@ built. Two pieces of maintenance work ran again and again for nothing: the mail 
 email attachment before each of 9 mail queries, and the meeting search read its whole word list for each meeting
 account. Without them a warm search took 1.98 s instead of 2.20 s and read 338 MB instead of 377 MB
 ([search-all-first-run](search-all-first-run/README.md), 2026-11-29).
+
+## What the meaning runtime sent to Microsoft
+
+The owner found `~/.cache/Microsoft/DeveloperTools/.onnxruntime/` (a device id and `onnxruntime.db`) after a search.
+Microsoft's native ONNX Runtime 1.30.0 turns telemetry on by default. In a sandbox where nothing could leave, a single
+native session wrote both files, read `/etc/machine-id` and asked for `mobile.events.data.microsoft.com:443` 8 times
+in two 45 s runs. `ORT_DISABLE_TELEMETRY=1` before the binding loads stops all of it. Under Bun, a `process.env` write
+does not reach the library, so cli-core also sets it through libc there. Windows reads only `ORT_RUNNING_UNIT_TESTS`.
+With the fix, Node and Bun wrote nothing and opened no socket ([onnx-telemetry](onnx-telemetry/README.md), 2026-11-29).

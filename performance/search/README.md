@@ -22,6 +22,9 @@ service. It never imports that project's TypeScript source, opens an existing me
 contacts a messenger. The public CLI/MCP search defaults are unchanged. Explicit discovery is now released; the
 [released-package contract check](released/README.md) verifies both published CLI binaries offline.
 
+The [ONNX Runtime telemetry check](onnx-telemetry/README.md) shows what the native meaning runtime wrote and tried
+to send to Microsoft on a search, and that cli-core's switch stops it under Node and Bun.
+
 The [tool review](TOOL-RESEARCH.md) examines QMD, Meilisearch and Typesense. The
 [lightweight matrix](matrix/README.md) records 23 tested approaches, fresh held-out results and
 small-model resource measurements.
