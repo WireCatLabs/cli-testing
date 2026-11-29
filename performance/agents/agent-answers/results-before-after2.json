@@ -1,0 +1,447 @@
+{
+  "memo 0.154.0 over Bash (model-choice)": {
+    "questions": 50,
+    "correct": 43,
+    "weighted_score": 0.787,
+    "median_tool_calls": 7.0,
+    "median_seconds": 32.65,
+    "max_seconds": 275.7,
+    "list_price_usd": 0.35,
+    "errors": 0,
+    "scan_flags": 0,
+    "failed_votes": 0,
+    "model": "claude-haiku-5-5",
+    "tool_answer_chars_per_session": 33472,
+    "tool_answer_chars_median": 23837.5,
+    "tool_answer_chars_in_context_per_session": 33472,
+    "saved_to_file": 0,
+    "by_call": {
+      "memo search all, memo search all, memo search all": {
+        "calls": 50,
+        "chars": 397566
+      },
+      "memo skill show": {
+        "calls": 50,
+        "chars": 199400
+      },
+      "memo search all, memo search all, memo search all, memo search all": {
+        "calls": 16,
+        "chars": 162231
+      },
+      "memo notes show": {
+        "calls": 22,
+        "chars": 113528
+      },
+      "memo search all, memo search all, memo search all, memo search all, memo search all": {
+        "calls": 6,
+        "chars": 76556
+      },
+      "memo search all, memo search all": {
+        "calls": 9,
+        "chars": 52331
+      },
+      "memo search all": {
+        "calls": 19,
+        "chars": 48647
+      },
+      "memo search all, memo search all, memo search all, memo search all, memo search all, memo search all": {
+        "calls": 2,
+        "chars": 29087
+      },
+      "memo search notes, memo search all": {
+        "calls": 2,
+        "chars": 27583
+      },
+      "memo search all, memo search all, memo events list": {
+        "calls": 6,
+        "chars": 25230
+      },
+      "memo notes show, memo notes show, memo notes show": {
+        "calls": 12,
+        "chars": 24550
+      },
+      "memo search all, memo search all, memo search all, memo notes show, memo notes show": {
+        "calls": 2,
+        "chars": 23027
+      }
+    }
+  },
+  "wcat-bash before": {
+    "questions": 50,
+    "correct": 42,
+    "weighted_score": 0.733,
+    "median_tool_calls": 6.0,
+    "median_seconds": 34.0,
+    "max_seconds": 158.0,
+    "list_price_usd": 0.37,
+    "errors": 0,
+    "scan_flags": 0,
+    "failed_votes": 0,
+    "model": "claude-haiku-5-5",
+    "tool_answer_chars_per_session": 38865,
+    "tool_answer_chars_median": 27013.5,
+    "tool_answer_chars_in_context_per_session": 36525,
+    "saved_to_file": 2,
+    "by_call": {
+      "wcat files notes": {
+        "calls": 26,
+        "chars": 335604
+      },
+      "wcat search all, wcat search all, wcat search all": {
+        "calls": 43,
+        "chars": 335327
+      },
+      "wcat search all, wcat search all, wcat search all, wcat search all": {
+        "calls": 22,
+        "chars": 222379
+      },
+      "wcat skill show": {
+        "calls": 50,
+        "chars": 199800
+      },
+      "wcat search all, wcat search all": {
+        "calls": 9,
+        "chars": 69646
+      },
+      "wcat search all, wcat search all, wcat events list": {
+        "calls": 9,
+        "chars": 50844
+      },
+      "files notes show": {
+        "calls": 3,
+        "chars": 41881
+      },
+      "wcat files notes, wcat files notes, wcat files notes": {
+        "calls": 11,
+        "chars": 40964
+      },
+      "wcat search all, wcat search all, wcat search all, wcat search all, wcat search all": {
+        "calls": 3,
+        "chars": 40023
+      },
+      "wcat files notes, wcat files notes, wcat files notes, wcat files notes": {
+        "calls": 6,
+        "chars": 37085
+      },
+      "wcat search all, wcat search all, wcat search all, wcat search all, wcat search all, wcat search all, wcat search all": {
+        "calls": 2,
+        "chars": 36727
+      },
+      "wcat search all": {
+        "calls": 6,
+        "chars": 35315
+      }
+    },
+    "versions": {
+      "wirecat": "1.0.0",
+      "files-cli": "0.1.0",
+      "cli-core": "3.0.0"
+    },
+    "verdicts": {
+      "fenghaoran-q026": 1,
+      "fenghaoran-q326": 1,
+      "fenghaoran-q338": 1,
+      "fenghaoran-q081": 1,
+      "fenghaoran-q263": 1,
+      "fenghaoran-q335": 1,
+      "fenghaoran-q172": 1,
+      "fenghaoran-q161": 1,
+      "fenghaoran-q058": 0,
+      "fenghaoran-q200": 1,
+      "fenghaoran-q077": 1,
+      "fenghaoran-q233": 1,
+      "fenghaoran-q333": 1,
+      "fenghaoran-q192": 1,
+      "fenghaoran-q166": 1,
+      "fenghaoran-q111": 1,
+      "fenghaoran-q321": 0,
+      "fenghaoran-q080": 1,
+      "fenghaoran-q241": 1,
+      "fenghaoran-q348": 1,
+      "fenghaoran-q183": 1,
+      "fenghaoran-q303": 1,
+      "fenghaoran-q319": 1,
+      "fenghaoran-q090": 1,
+      "fenghaoran-q088": 0,
+      "fenghaoran-q229": 1,
+      "fenghaoran-q345": 1,
+      "fenghaoran-q194": 1,
+      "fenghaoran-q142": 1,
+      "fenghaoran-q036": 1,
+      "fenghaoran-q100": 0,
+      "fenghaoran-q062": 0,
+      "fenghaoran-q246": 1,
+      "fenghaoran-q344": 1,
+      "fenghaoran-q170": 1,
+      "fenghaoran-q143": 1,
+      "fenghaoran-q037": 1,
+      "fenghaoran-q099": 1,
+      "fenghaoran-q063": 1,
+      "fenghaoran-q226": 1,
+      "fenghaoran-q334": 1,
+      "fenghaoran-q168": 1,
+      "fenghaoran-q155": 0,
+      "fenghaoran-q307": 1,
+      "fenghaoran-q167": 1,
+      "fenghaoran-q086": 1,
+      "fenghaoran-q218": 1,
+      "fenghaoran-q325": 0,
+      "fenghaoran-q193": 1,
+      "fenghaoran-q146": 0
+    }
+  },
+  "wcat-mcp before": {
+    "questions": 50,
+    "correct": 42,
+    "weighted_score": 0.717,
+    "median_tool_calls": 27.5,
+    "median_seconds": 35.6,
+    "max_seconds": 107.8,
+    "list_price_usd": 1.5,
+    "errors": 0,
+    "scan_flags": 0,
+    "failed_votes": 0,
+    "model": "claude-haiku-5-5",
+    "tool_answer_chars_per_session": 414911,
+    "tool_answer_chars_median": 395004.0,
+    "tool_answer_chars_in_context_per_session": 97642,
+    "saved_to_file": 169,
+    "by_call": {
+      "mcp__wcat__wcat_tools_search search": {
+        "calls": 38,
+        "chars": 3550454
+      },
+      "mcp__wcat__wcat_read search notes": {
+        "calls": 157,
+        "chars": 1576983
+      },
+      "Read": {
+        "calls": 76,
+        "chars": 785276
+      },
+      "mcp__wcat__wcat_read search all": {
+        "calls": 85,
+        "chars": 747182
+      },
+      "mcp__wcat__wcat_read documents show": {
+        "calls": 525,
+        "chars": 664995
+      },
+      "mcp__wcat__wcat_read documents list": {
+        "calls": 59,
+        "chars": 633770
+      },
+      "mcp__wcat__wcat_tools_search search messages notes calendar": {
+        "calls": 5,
+        "chars": 497060
+      },
+      "mcp__wcat__wcat_tools_search search notes": {
+        "calls": 5,
+        "chars": 483610
+      },
+      "mcp__wcat__wcat_tools_search search notes and messages": {
+        "calls": 4,
+        "chars": 395572
+      },
+      "mcp__wcat__wcat_tools_search notes search": {
+        "calls": 3,
+        "chars": 290167
+      },
+      "mcp__wcat__wcat_tools_search search everything": {
+        "calls": 3,
+        "chars": 280485
+      },
+      "mcp__wcat__wcat_tools_search search all messages notes calendar": {
+        "calls": 2,
+        "chars": 198824
+      }
+    },
+    "versions": {
+      "wirecat": "1.0.0",
+      "files-cli": "0.1.0",
+      "cli-core": "3.0.0"
+    },
+    "verdicts": {
+      "fenghaoran-q026": 1,
+      "fenghaoran-q326": 1,
+      "fenghaoran-q338": 1,
+      "fenghaoran-q081": 1,
+      "fenghaoran-q263": 1,
+      "fenghaoran-q335": 1,
+      "fenghaoran-q172": 1,
+      "fenghaoran-q161": 1,
+      "fenghaoran-q058": 0,
+      "fenghaoran-q200": 1,
+      "fenghaoran-q077": 1,
+      "fenghaoran-q233": 1,
+      "fenghaoran-q333": 1,
+      "fenghaoran-q192": 1,
+      "fenghaoran-q166": 1,
+      "fenghaoran-q111": 1,
+      "fenghaoran-q321": 0,
+      "fenghaoran-q080": 1,
+      "fenghaoran-q241": 1,
+      "fenghaoran-q348": 1,
+      "fenghaoran-q183": 1,
+      "fenghaoran-q303": 1,
+      "fenghaoran-q319": 1,
+      "fenghaoran-q090": 1,
+      "fenghaoran-q088": 1,
+      "fenghaoran-q229": 1,
+      "fenghaoran-q345": 1,
+      "fenghaoran-q194": 0,
+      "fenghaoran-q142": 0,
+      "fenghaoran-q036": 1,
+      "fenghaoran-q100": 1,
+      "fenghaoran-q062": 1,
+      "fenghaoran-q246": 1,
+      "fenghaoran-q344": 1,
+      "fenghaoran-q170": 1,
+      "fenghaoran-q143": 1,
+      "fenghaoran-q037": 1,
+      "fenghaoran-q099": 0,
+      "fenghaoran-q063": 1,
+      "fenghaoran-q226": 1,
+      "fenghaoran-q334": 1,
+      "fenghaoran-q168": 1,
+      "fenghaoran-q155": 0,
+      "fenghaoran-q307": 1,
+      "fenghaoran-q167": 1,
+      "fenghaoran-q086": 0,
+      "fenghaoran-q218": 1,
+      "fenghaoran-q325": 0,
+      "fenghaoran-q193": 1,
+      "fenghaoran-q146": 1
+    }
+  },
+  "wcat-mcp after2": {
+    "questions": 50,
+    "correct": 44,
+    "weighted_score": 0.803,
+    "median_tool_calls": 9.0,
+    "median_seconds": 19.55,
+    "max_seconds": 384.9,
+    "list_price_usd": 0.93,
+    "errors": 0,
+    "scan_flags": 0,
+    "failed_votes": 0,
+    "model": "claude-haiku-5-5",
+    "tool_answer_chars_per_session": 74483,
+    "tool_answer_chars_median": 57889.5,
+    "tool_answer_chars_in_context_per_session": 74483,
+    "saved_to_file": 0,
+    "by_call": {
+      "mcp__wcat__wcat_read search all": {
+        "calls": 235,
+        "chars": 2169899
+      },
+      "mcp__wcat__wcat_read show": {
+        "calls": 96,
+        "chars": 496075
+      },
+      "mcp__wcat__wcat_read search notes": {
+        "calls": 41,
+        "chars": 475512
+      },
+      "mcp__wcat__wcat_tools_search search messages notes calendar events": {
+        "calls": 9,
+        "chars": 65268
+      },
+      "mcp__wcat__wcat_read context": {
+        "calls": 4,
+        "chars": 59783
+      },
+      "mcp__wcat__wcat_read documents show": {
+        "calls": 39,
+        "chars": 49637
+      },
+      "mcp__wcat__wcat_tools_search search": {
+        "calls": 20,
+        "chars": 42180
+      },
+      "mcp__wcat__wcat_tools_search search messages notes calendar": {
+        "calls": 6,
+        "chars": 41196
+      },
+      "mcp__wcat__wcat_tools_search search messages notes calendar for keyword": {
+        "calls": 2,
+        "chars": 17300
+      },
+      "mcp__wcat__wcat_tools_search search all": {
+        "calls": 2,
+        "chars": 15689
+      },
+      "mcp__wcat__wcat_tools_search search messages": {
+        "calls": 1,
+        "chars": 11008
+      },
+      "mcp__wcat__wcat_tools_search documents show": {
+        "calls": 1,
+        "chars": 10766
+      }
+    },
+    "versions": {
+      "wirecat": "1.0.0",
+      "files-cli": "0.2.0",
+      "cli-core": "3.1.0"
+    },
+    "verdicts": {
+      "fenghaoran-q026": 1,
+      "fenghaoran-q326": 1,
+      "fenghaoran-q338": 1,
+      "fenghaoran-q081": 1,
+      "fenghaoran-q263": 1,
+      "fenghaoran-q335": 1,
+      "fenghaoran-q172": 1,
+      "fenghaoran-q161": 1,
+      "fenghaoran-q058": 1,
+      "fenghaoran-q200": 1,
+      "fenghaoran-q077": 1,
+      "fenghaoran-q233": 1,
+      "fenghaoran-q333": 1,
+      "fenghaoran-q192": 1,
+      "fenghaoran-q166": 1,
+      "fenghaoran-q111": 1,
+      "fenghaoran-q321": 1,
+      "fenghaoran-q080": 1,
+      "fenghaoran-q241": 1,
+      "fenghaoran-q348": 1,
+      "fenghaoran-q183": 1,
+      "fenghaoran-q303": 1,
+      "fenghaoran-q319": 1,
+      "fenghaoran-q090": 1,
+      "fenghaoran-q088": 0,
+      "fenghaoran-q229": 1,
+      "fenghaoran-q345": 1,
+      "fenghaoran-q194": 1,
+      "fenghaoran-q142": 0,
+      "fenghaoran-q036": 1,
+      "fenghaoran-q100": 1,
+      "fenghaoran-q062": 0,
+      "fenghaoran-q246": 1,
+      "fenghaoran-q344": 1,
+      "fenghaoran-q170": 1,
+      "fenghaoran-q143": 1,
+      "fenghaoran-q037": 1,
+      "fenghaoran-q099": 0,
+      "fenghaoran-q063": 1,
+      "fenghaoran-q226": 1,
+      "fenghaoran-q334": 1,
+      "fenghaoran-q168": 1,
+      "fenghaoran-q155": 0,
+      "fenghaoran-q307": 1,
+      "fenghaoran-q167": 1,
+      "fenghaoran-q086": 1,
+      "fenghaoran-q218": 1,
+      "fenghaoran-q325": 0,
+      "fenghaoran-q193": 1,
+      "fenghaoran-q146": 1
+    }
+  },
+  "wcat-mcp before→after2": {
+    "correct_not_fewer": true,
+    "path_not_longer": true,
+    "right_only_before": 2,
+    "right_only_after": 4
+  }
+}
