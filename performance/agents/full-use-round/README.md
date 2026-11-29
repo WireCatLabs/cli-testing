@@ -128,7 +128,7 @@ result against memo is shown.
 - **The ceiling and the Memory Bank curator read the .docx as text.** The raw export holds the Word file's text as
   a .txt with a "date · author" line. memo imports the .docx itself.
 - **Chat messages imported into memo get vectors only from `tg conversations embed`.** `memo sync` leaves them
-  words-only. Filed as [cli-memo#907](https://github.com/WireCatLabs/cli-memo/issues/907).
+  words-only. Filed as [wirecat#907](https://github.com/WireCatLabs/wirecat/issues/907).
 
 Commands, from a wcatbench checkout:
 
