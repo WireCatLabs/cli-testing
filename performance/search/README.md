@@ -61,6 +61,11 @@ byte limits and a stable merge, while keeping production model-free.
 The [image search levels](images/README.md) compare caption, context and picture models (CLIP, SigLIP2) on one
 person's images, totals only.
 
+[A piece inside any title](title-substring/README.md) (29 November): scanning every title for a 3-letter piece took
+about 120 ms on the owner's store, and missed capitalised Cyrillic titles. A trigram index per title column answers in
+under 2 ms, costs 35 MB and 1.5 s once, and lets `documents list` and `search events` find `miner` in
+"AsicMinerValue".
+
 [Notes by part of a word](substring-notes/README.md): today's notes search missed two thirds of mixed-case Cyrillic
 matches and read every row; a trigram index over the normalized text finds them all in milliseconds.
 
@@ -110,6 +115,7 @@ archive copy, and released `memo search all` 6.6 s → 1.4 s with identical resu
 | Path | Purpose |
 |---|---|
 | [message-search/](message-search/README.md) | Synthetic corpus, question supplement, benchmark runners, pinned model manifest and historical JSON reports |
+| [title-substring/](title-substring/README.md) | A 3+ letter piece inside any title: a trigram index per title column, sized on the owner's store (35 MB, 1.5 s) and timed before and after cli-core store version 81 (2026-11-29) |
 | [substring-notes/](substring-notes/README.md) | Notes, documents, annotations and contact notes found by any part of a word in any letter case: five indexes compared, then cli-core store version 39 measured (2026-10-30) |
 | [coverage-step/](coverage-step/README.md) | The coverage step every message search paid, and word-end patterns checked only up to the page, before and after at 100k and 1M (2026-11-11) |
 | [infix-chat-text/](infix-chat-text/README.md) | `*word*` in chat-message text through `messages_fts`, timed through `searchStore` at 100k and 1M, before and after (2026-11-11) |
