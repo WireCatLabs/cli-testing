@@ -1,0 +1,184 @@
+{
+  "cli": "notion-cli",
+  "server": "app",
+  "commands": 161,
+  "rows": [
+    {
+      "query": "(no words)",
+      "right": [],
+      "before": {
+        "chars": 22882,
+        "matches": [
+          "api agent-batch",
+          "api cancel-session",
+          "api complete-file-upload",
+          "api create-a-comment",
+          "api create-a-database",
+          "api create-database",
+          "api create-file",
+          "api create-meeting-note"
+        ]
+      },
+      "after": {
+        "chars": 7672,
+        "matches": [
+          "catalog import",
+          "catalog list",
+          "catalog search",
+          "catalog show",
+          "catalog tags add",
+          "catalog tags list",
+          "catalog tags remove",
+          "catalog tree",
+          "changes",
+          "comments create",
+          "comments delete",
+          "comments edit",
+          "comments list",
+          "comments reply",
+          "databases list",
+          "databases show",
+          "documents check",
+          "documents context",
+          "documents create",
+          "documents delete",
+          "documents export",
+          "documents get",
+          "documents history",
+          "documents list",
+          "documents move",
+          "documents rename",
+          "documents restore",
+          "documents show",
+          "documents update",
+          "events list",
+          "facts add",
+          "facts confirm",
+          "facts list",
+          "facts reverse",
+          "facts show",
+          "files upload",
+          "folders add",
+          "folders browse",
+          "folders list",
+          "folders remove",
+          "identities link",
+          "identities list",
+          "meetings export",
+          "meetings list",
+          "meetings people",
+          "meetings repair",
+          "meetings show",
+          "meetings summary",
+          "meetings sync",
+          "meetings transcript",
+          "memories add",
+          "memories confirm",
+          "memories extract",
+          "memories list",
+          "memories search",
+          "memories show",
+          "memories stale",
+          "mirrors conflicts list",
+          "mirrors conflicts resolve",
+          "mirrors conflicts show",
+          "mirrors list",
+          "mirrors preview",
+          "mirrors status",
+          "mirrors sync",
+          "notes add",
+          "notes edit",
+          "notes list",
+          "notes remove",
+          "notes show",
+          "relationships add",
+          "relationships list",
+          "relationships remove",
+          "rows list",
+          "search",
+          "status",
+          "tags add",
+          "tags list",
+          "tags remove",
+          "<service>",
+          "<api>"
+        ]
+      }
+    },
+    {
+      "query": "search pages",
+      "right": ["search"],
+      "before": {
+        "chars": 87159,
+        "matches": [
+          "search",
+          "catalog search",
+          "memories search",
+          "api move-page",
+          "api patch-page",
+          "api post-page",
+          "api post-search",
+          "api retrieve-a-page"
+        ],
+        "top": true,
+        "found": true
+      },
+      "after": {
+        "chars": 2170,
+        "matches": ["search", "catalog search", "memories search", "comments create", "comments list"],
+        "top": true,
+        "found": true
+      }
+    },
+    {
+      "query": "show page",
+      "right": ["documents show"],
+      "before": {
+        "chars": 87505,
+        "matches": [
+          "documents show",
+          "identities list",
+          "comments list",
+          "documents create",
+          "documents move",
+          "api show",
+          "catalog show",
+          "config show"
+        ],
+        "top": true,
+        "found": true
+      },
+      "after": {
+        "chars": 2122,
+        "matches": ["documents show", "identities list", "documents create", "comments list", "catalog show"],
+        "top": true,
+        "found": true
+      }
+    },
+    {
+      "query": "create page",
+      "right": ["documents create"],
+      "before": {
+        "chars": 87759,
+        "matches": [
+          "comments create",
+          "documents create",
+          "api post-page",
+          "api create-database",
+          "api create-file",
+          "api create-view",
+          "api move-page",
+          "api patch-page"
+        ],
+        "top": false,
+        "found": true
+      },
+      "after": {
+        "chars": 3291,
+        "matches": ["documents create", "comments create", "doctor reports create", "comments list", "documents check"],
+        "top": true,
+        "found": true
+      }
+    }
+  ]
+}

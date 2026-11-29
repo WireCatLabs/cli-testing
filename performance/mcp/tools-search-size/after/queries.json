@@ -1,0 +1,134 @@
+{
+  "max-cli": {
+    "program": "program.js",
+    "server": "messenger",
+    "queries": [
+      ["messages send", ["messages send"]],
+      ["unread messages", ["inbox"]],
+      ["search messages", ["search messages"]]
+    ]
+  },
+  "tg-cli": {
+    "program": "whole-program.js",
+    "server": "messenger",
+    "queries": [
+      ["send message", ["messages send"]],
+      ["unread messages", ["inbox"]],
+      ["search messages", ["search messages"]]
+    ]
+  },
+  "whatsapp-cli": {
+    "program": "program.js",
+    "server": "messenger",
+    "queries": [
+      ["send message", ["messages send"]],
+      ["unread messages", ["inbox"]],
+      ["search messages", ["search messages"]]
+    ]
+  },
+  "slack-cli-wt-desktop-manifest": {
+    "program": "program.js",
+    "server": "app",
+    "queries": [
+      ["send message", ["messages send"]],
+      ["unread messages", ["inbox"]],
+      ["search messages", ["search messages"]]
+    ]
+  },
+  "cli-memo": {
+    "program": "program.js",
+    "server": "memo",
+    "queries": [
+      ["search notes", ["search notes"]],
+      ["show document", ["documents show"]],
+      ["add a note", ["notes add"]]
+    ]
+  },
+  "zoom-cli": {
+    "program": "program.js",
+    "server": "app",
+    "queries": [
+      ["list meetings", ["meetings list"]],
+      ["meeting transcript", ["meetings transcript"]],
+      ["search recordings", ["search recordings"]]
+    ]
+  },
+  "hubspot-cli-wt-manifest": {
+    "program": "program.js",
+    "server": "app",
+    "queries": [
+      ["create deal", ["deals create"]],
+      ["find contact", ["people list", "people show"]],
+      ["add a note to a deal", ["activities create"]]
+    ]
+  },
+  "attio-cli-wt-review": {
+    "program": "program.js",
+    "server": "app",
+    "queries": [
+      ["create deal", ["deals create"]],
+      ["find contact", ["people list", "people show"]],
+      ["add a note to a deal", ["activities create"]]
+    ]
+  },
+  "amo-cli-wt-manifest": {
+    "program": "program.js",
+    "server": "app",
+    "queries": [
+      ["create deal", ["deals create"]],
+      ["find contact", ["people list", "people show"]],
+      ["add a note to a deal", []]
+    ]
+  },
+  "bitrix24-cli": {
+    "program": "program.js",
+    "server": "app",
+    "queries": [
+      ["create deal", ["deals create"]],
+      ["find contact", ["people list", "people show"]],
+      ["add a note to a deal", []]
+    ]
+  },
+  "linear-cli-wt-manifest": {
+    "program": "program.js",
+    "server": "app",
+    "queries": [
+      ["create issue", ["issues create"]],
+      ["list my issues", ["issues list"]],
+      ["comment on issue", ["issues comments create"]]
+    ]
+  },
+  "notion-cli": {
+    "program": "program.js",
+    "server": "app",
+    "queries": [["search pages", ["search"]], ["show page", ["documents show"]], ["create page", ["documents create"]]]
+  },
+  "yandex-disk-cli": {
+    "program": "program.js",
+    "server": "app",
+    "queries": [["list files", ["files list"]], ["upload file", ["files upload"]], ["search files", ["search"]]]
+  },
+  "gcal-cli-wt-mcp-port": {
+    "program": "program.js",
+    "server": "app",
+    "queries": [
+      ["list events", ["events list"]],
+      ["create event", ["events create"]],
+      ["free time", ["calendars busy", "api calendar-freebusy-query"]]
+    ]
+  },
+  "mail-cli-wt-inbox-gaps": {
+    "program": "program.js",
+    "server": "app",
+    "queries": [["unread mail", ["inbox"]], ["send email", ["messages send"]], ["search mail", ["search messages"]]]
+  },
+  "wordpress-cli": {
+    "program": "program.js",
+    "server": "app",
+    "queries": [
+      ["create post", ["posts create"]],
+      ["list posts", ["posts list"]],
+      ["upload media", ["api media-create"]]
+    ]
+  }
+}

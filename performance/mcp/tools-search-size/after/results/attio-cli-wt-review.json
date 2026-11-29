@@ -1,0 +1,121 @@
+{
+  "cli": "attio-cli-wt-review",
+  "server": "app",
+  "commands": 175,
+  "rows": [
+    {
+      "query": "(no words)",
+      "right": [],
+      "before": {
+        "chars": 26436,
+        "matches": [
+          "activities close",
+          "activities create",
+          "activities list",
+          "api activities-create",
+          "api activities-delete",
+          "api activities-get",
+          "api activities-list",
+          "api activities-records-create"
+        ]
+      },
+      "after": {
+        "chars": 3622,
+        "matches": [
+          "activities close",
+          "activities create",
+          "activities list",
+          "changes list",
+          "deals close",
+          "deals create",
+          "deals delete",
+          "deals list",
+          "deals move",
+          "deals show",
+          "deals update",
+          "fields list",
+          "organizations list",
+          "organizations show",
+          "people create",
+          "people list",
+          "people show",
+          "people update",
+          "pipelines list",
+          "pipelines show",
+          "search all",
+          "stages list",
+          "users list",
+          "users show",
+          "<service>",
+          "<api>"
+        ]
+      }
+    },
+    {
+      "query": "create deal",
+      "right": ["deals create"],
+      "before": {
+        "chars": 90138,
+        "matches": [
+          "deals create",
+          "activities create",
+          "deals close",
+          "deals delete",
+          "deals list",
+          "deals move",
+          "deals show",
+          "deals update"
+        ],
+        "top": true,
+        "found": true
+      },
+      "after": {
+        "chars": 3483,
+        "matches": ["deals create", "activities create", "deals close", "deals delete", "deals list"],
+        "top": true,
+        "found": true
+      }
+    },
+    {
+      "query": "find contact",
+      "right": ["people list", "people show"],
+      "before": {
+        "chars": 67036,
+        "matches": ["people list", "people show", "store apply", "sync", "changes list", "search all"],
+        "top": true,
+        "found": true
+      },
+      "after": {
+        "chars": 2303,
+        "matches": ["people list", "people show", "store apply", "sync", "changes list"],
+        "top": true,
+        "found": true
+      }
+    },
+    {
+      "query": "add a note to a deal",
+      "right": ["activities create"],
+      "before": {
+        "chars": 91001,
+        "matches": [
+          "changes list",
+          "search all",
+          "activities create",
+          "store tables list",
+          "deals close",
+          "deals create",
+          "deals delete",
+          "deals list"
+        ],
+        "top": false,
+        "found": true
+      },
+      "after": {
+        "chars": 3601,
+        "matches": ["changes list", "search all", "activities create", "store tables list", "api notes-create"],
+        "top": false,
+        "found": true
+      }
+    }
+  ]
+}

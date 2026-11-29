@@ -1,0 +1,134 @@
+{
+  "cli": "hubspot-cli-wt-manifest",
+  "server": "app",
+  "commands": 229,
+  "rows": [
+    {
+      "query": "(no words)",
+      "right": [],
+      "before": {
+        "chars": 35049,
+        "matches": [
+          "activities close",
+          "activities create",
+          "activities list",
+          "api account-info-api-usage-daily-private-apps-list",
+          "api account-info-details-list",
+          "api associations-batch-archive",
+          "api associations-batch-associate-default",
+          "api associations-batch-create"
+        ]
+      },
+      "after": {
+        "chars": 4135,
+        "matches": [
+          "activities close",
+          "activities create",
+          "activities list",
+          "changes list",
+          "deals close",
+          "deals create",
+          "deals delete",
+          "deals list",
+          "deals move",
+          "deals show",
+          "deals update",
+          "fields list",
+          "leads list",
+          "leads show",
+          "organizations create",
+          "organizations list",
+          "organizations show",
+          "organizations update",
+          "people create",
+          "people list",
+          "people show",
+          "people update",
+          "pipelines list",
+          "pipelines show",
+          "search all",
+          "stages list",
+          "users list",
+          "users show",
+          "<service>",
+          "<api>"
+        ]
+      }
+    },
+    {
+      "query": "create deal",
+      "right": ["deals create"],
+      "before": {
+        "chars": 88509,
+        "matches": [
+          "deals create",
+          "api deals-create",
+          "api deals-batch-create",
+          "api deals-batch-upsert",
+          "activities create",
+          "deals close",
+          "deals delete",
+          "deals list"
+        ],
+        "top": true,
+        "found": true
+      },
+      "after": {
+        "chars": 3505,
+        "matches": ["deals create", "activities create", "deals close", "deals delete", "deals list"],
+        "top": true,
+        "found": true
+      }
+    },
+    {
+      "query": "find contact",
+      "right": ["people list", "people show"],
+      "before": {
+        "chars": 88288,
+        "matches": [
+          "api contacts-create",
+          "api contacts-delete",
+          "api contacts-get",
+          "api contacts-list",
+          "api contacts-merge",
+          "api contacts-search",
+          "api contacts-update",
+          "api contacts-batch-archive"
+        ],
+        "top": false,
+        "found": false
+      },
+      "after": {
+        "chars": 2209,
+        "matches": ["people list", "people show", "store apply", "sync", "api contacts-create"],
+        "top": true,
+        "found": true
+      }
+    },
+    {
+      "query": "add a note to a deal",
+      "right": ["activities create"],
+      "before": {
+        "chars": 91073,
+        "matches": [
+          "activities create",
+          "search all",
+          "changes list",
+          "store tables list",
+          "deals close",
+          "deals create",
+          "deals delete",
+          "deals list"
+        ],
+        "top": true,
+        "found": true
+      },
+      "after": {
+        "chars": 4106,
+        "matches": ["activities create", "search all", "changes list", "store tables list"],
+        "top": true,
+        "found": true
+      }
+    }
+  ]
+}

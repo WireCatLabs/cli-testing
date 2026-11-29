@@ -1,0 +1,177 @@
+{
+  "cli": "yandex-disk-cli",
+  "server": "app",
+  "commands": 114,
+  "rows": [
+    {
+      "query": "(no words)",
+      "right": [],
+      "before": {
+        "chars": 16306,
+        "matches": [
+          "api disk-get",
+          "api list",
+          "api operations-get",
+          "api public-resources-get",
+          "api public-resources-save-to-disk",
+          "api public-settings-update",
+          "api resources-copy",
+          "api resources-create"
+        ]
+      },
+      "after": {
+        "chars": 7144,
+        "matches": [
+          "catalog import",
+          "catalog list",
+          "catalog search",
+          "catalog show",
+          "catalog tags add",
+          "catalog tags list",
+          "catalog tags remove",
+          "catalog tree",
+          "changes",
+          "documents context",
+          "documents export",
+          "documents history",
+          "documents list",
+          "documents show",
+          "facts add",
+          "facts confirm",
+          "facts list",
+          "facts reverse",
+          "facts show",
+          "files copy",
+          "files create",
+          "files delete",
+          "files documents create",
+          "files documents show",
+          "files documents update",
+          "files download",
+          "files history",
+          "files list",
+          "files move",
+          "files publish",
+          "files restore",
+          "files sheets create",
+          "files sheets show",
+          "files sheets update",
+          "files show",
+          "files unpublish",
+          "files update",
+          "files upload",
+          "folders add",
+          "folders browse",
+          "folders list",
+          "folders remove",
+          "identities link",
+          "identities list",
+          "memories add",
+          "memories confirm",
+          "memories extract",
+          "memories list",
+          "memories search",
+          "memories show",
+          "memories stale",
+          "mirrors conflicts list",
+          "mirrors conflicts resolve",
+          "mirrors conflicts show",
+          "mirrors list",
+          "mirrors preview",
+          "mirrors status",
+          "mirrors sync",
+          "notes add",
+          "notes edit",
+          "notes list",
+          "notes remove",
+          "notes show",
+          "relationships add",
+          "relationships list",
+          "relationships remove",
+          "search",
+          "status",
+          "tags add",
+          "tags list",
+          "tags remove",
+          "<service>",
+          "<api>"
+        ]
+      }
+    },
+    {
+      "query": "list files",
+      "right": ["files list"],
+      "before": {
+        "chars": 88130,
+        "matches": [
+          "files list",
+          "api resources-files-list",
+          "catalog list",
+          "documents list",
+          "files history",
+          "catalog tags list",
+          "files restore",
+          "files documents create"
+        ],
+        "top": true,
+        "found": true
+      },
+      "after": {
+        "chars": 1957,
+        "matches": ["files list", "catalog list", "documents list", "files history", "catalog tags list"],
+        "top": true,
+        "found": true
+      }
+    },
+    {
+      "query": "upload file",
+      "right": ["files upload"],
+      "before": {
+        "chars": 85978,
+        "matches": [
+          "files upload",
+          "files copy",
+          "files create",
+          "files delete",
+          "files download",
+          "files history",
+          "files list",
+          "files move"
+        ],
+        "top": true,
+        "found": true
+      },
+      "after": {
+        "chars": 2207,
+        "matches": ["files upload", "files copy", "files delete", "files download", "files history"],
+        "top": true,
+        "found": true
+      }
+    },
+    {
+      "query": "search files",
+      "right": ["search"],
+      "before": {
+        "chars": 86156,
+        "matches": [
+          "search",
+          "catalog search",
+          "files copy",
+          "files create",
+          "files delete",
+          "files download",
+          "files history",
+          "files list"
+        ],
+        "top": true,
+        "found": true
+      },
+      "after": {
+        "chars": 2109,
+        "matches": ["search", "catalog search", "files copy", "files delete", "api resources-files-list"],
+        "top": true,
+        "found": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "cli": "amo-cli-wt-manifest",
+  "server": "app",
+  "commands": 68,
+  "rows": [
+    {
+      "query": "(no words)",
+      "right": [],
+      "before": {
+        "chars": 10347,
+        "matches": [
+          "activities list",
+          "api list",
+          "api show",
+          "changes list",
+          "commands",
+          "commands info",
+          "config migrate",
+          "config repair"
+        ]
+      },
+      "after": {
+        "chars": 3509,
+        "matches": [
+          "activities list",
+          "changes list",
+          "deals close",
+          "deals create",
+          "deals list",
+          "deals move",
+          "deals show",
+          "deals update",
+          "fields list",
+          "organizations create",
+          "organizations list",
+          "organizations show",
+          "organizations update",
+          "people create",
+          "people list",
+          "people show",
+          "people update",
+          "pipelines list",
+          "pipelines show",
+          "search all",
+          "stages list",
+          "users list",
+          "users show",
+          "<service>",
+          "<api>"
+        ]
+      }
+    },
+    {
+      "query": "create deal",
+      "right": ["deals create"],
+      "before": {
+        "chars": 91579,
+        "matches": [
+          "deals create",
+          "deals close",
+          "deals list",
+          "deals move",
+          "deals show",
+          "deals update",
+          "organizations create",
+          "people create"
+        ],
+        "top": true,
+        "found": true
+      },
+      "after": {
+        "chars": 2594,
+        "matches": ["deals create", "deals close", "deals list", "deals move", "deals show"],
+        "top": true,
+        "found": true
+      }
+    },
+    {
+      "query": "find contact",
+      "right": ["people list", "people show"],
+      "before": {
+        "chars": 67010,
+        "matches": ["people list", "people show", "store apply", "sync", "changes list", "search all"],
+        "top": true,
+        "found": true
+      },
+      "after": {
+        "chars": 2277,
+        "matches": ["people list", "people show", "store apply", "sync", "changes list"],
+        "top": true,
+        "found": true
+      }
+    },
+    {
+      "query": "add a note to a deal",
+      "right": [],
+      "before": {
+        "chars": 90174,
+        "matches": [
+          "changes list",
+          "search all",
+          "store tables list",
+          "deals close",
+          "deals create",
+          "deals list",
+          "deals move",
+          "deals show"
+        ]
+      },
+      "after": {
+        "chars": 3540,
+        "matches": ["changes list", "search all", "store tables list", "deals close", "deals create"]
+      }
+    }
+  ]
+}

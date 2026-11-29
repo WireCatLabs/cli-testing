@@ -1,0 +1,171 @@
+{
+  "cli": "zoom-cli",
+  "server": "app",
+  "commands": 82,
+  "rows": [
+    {
+      "query": "(no words)",
+      "right": [],
+      "before": {
+        "chars": 12273,
+        "matches": [
+          "app",
+          "batch",
+          "commands",
+          "commands info",
+          "complete",
+          "config migrate",
+          "config set",
+          "config show"
+        ]
+      },
+      "after": {
+        "chars": 6750,
+        "matches": [
+          "app",
+          "batch",
+          "complete",
+          "contacts list",
+          "contacts show",
+          "events list",
+          "meetings cancel",
+          "meetings context",
+          "meetings create",
+          "meetings embeddings",
+          "meetings evidence",
+          "meetings export",
+          "meetings import",
+          "meetings invitation",
+          "meetings link",
+          "meetings list",
+          "meetings passage",
+          "meetings people",
+          "meetings prepare",
+          "meetings projects evidence",
+          "meetings projects scan",
+          "meetings repair",
+          "meetings scheduled",
+          "meetings show",
+          "meetings status",
+          "meetings summary",
+          "meetings sync",
+          "meetings task-proposal",
+          "meetings transcribe",
+          "meetings transcript",
+          "meetings update",
+          "mentions list",
+          "recordings archive check",
+          "recordings archive import",
+          "recordings archive locks",
+          "recordings archive recover",
+          "recordings archive show",
+          "recordings archive transcript",
+          "recordings download",
+          "recordings list",
+          "recordings schedule create",
+          "recordings schedule disable",
+          "recordings schedule list",
+          "recordings schedule run",
+          "recordings schedule show",
+          "recordings show",
+          "recordings status",
+          "review",
+          "search all",
+          "search meetings",
+          "search recordings",
+          "searches create",
+          "searches delete",
+          "searches list",
+          "searches run",
+          "searches show",
+          "stats meetings history",
+          "stats meetings show",
+          "stats meetings top",
+          "zoom search",
+          "<service>"
+        ]
+      }
+    },
+    {
+      "query": "list meetings",
+      "right": ["meetings list"],
+      "before": {
+        "chars": 88544,
+        "matches": [
+          "meetings list",
+          "mentions list",
+          "searches list",
+          "zoom search",
+          "contacts list",
+          "events list",
+          "meetings cancel",
+          "meetings context"
+        ],
+        "top": true,
+        "found": true
+      },
+      "after": {
+        "chars": 2523,
+        "matches": ["meetings list", "mentions list", "searches list", "zoom search", "contacts list"],
+        "top": true,
+        "found": true
+      }
+    },
+    {
+      "query": "meeting transcript",
+      "right": ["meetings transcript"],
+      "before": {
+        "chars": 87642,
+        "matches": [
+          "meetings transcript",
+          "meetings evidence",
+          "meetings export",
+          "meetings import",
+          "meetings repair",
+          "meetings show",
+          "meetings transcribe",
+          "stats meetings history"
+        ],
+        "top": true,
+        "found": true
+      },
+      "after": {
+        "chars": 1879,
+        "matches": [
+          "meetings transcript",
+          "meetings evidence",
+          "stats meetings history",
+          "recordings archive import",
+          "recordings archive transcript"
+        ],
+        "top": true,
+        "found": true
+      }
+    },
+    {
+      "query": "search recordings",
+      "right": ["search recordings"],
+      "before": {
+        "chars": 91927,
+        "matches": [
+          "search recordings",
+          "zoom search",
+          "recordings download",
+          "recordings list",
+          "recordings show",
+          "recordings status",
+          "search all",
+          "search meetings"
+        ],
+        "top": true,
+        "found": true
+      },
+      "after": {
+        "chars": 2094,
+        "matches": ["search recordings", "zoom search", "search all", "searches create", "searches delete"],
+        "top": true,
+        "found": true
+      }
+    }
+  ]
+}
