@@ -210,3 +210,7 @@ word and widened to garbled spellings (store version 29), on a copy of one perso
 10.7 s and a repeat 3.7 s. Pushing only the store out of the OS cache took a search from 3.4 s to 7.2 s, and it read
 430 MB of the store back, a third of it the `vec0` meaning index. Two repeated maintenance reads were removed
 (cli-core#3476): warm 2.20 → 1.98 s, 377 → 338 MB of distinct store pages per search.
+
+[Word starts](word-starts/README.md) (29 November): a word of 3 letters or more finds the words it begins in every
+engine, and a 1–2 letter query matches word starts. On 100,000 synthetic messages a 3-letter start cost a few ms more
+(median 3.7 → 12.6 ms); a 1-letter start took 141 ms, so a typing mode needs a cap; `--exact` did not change.
