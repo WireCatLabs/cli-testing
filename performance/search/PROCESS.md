@@ -426,3 +426,13 @@ front of a comment found more comments (63% → 81%, 75% → 94%), but it turned
 Leaving short comments out as well scored best or equal for both models, by one to three queries; with e5-small the
 prefix still cost issue targets a little. Two accounts on one workspace show every hit twice, so ten results hold about
 five items ([tracker-meaning](tracker-meaning/README.md), 2026-11-23).
+
+## The first search all of the day
+
+The owner's first `wcat search all` took 10.7 s, a repeat 3.7 s. With only the store pushed out of the OS cache, a
+search took 7.2 s instead of 3.4 s and read 430 MB of the store back; the model, the runtime and the code cost nothing
+measurable cold. A third of the reads is the `vec0` meaning index, and most of the rest is needed by the lanes as
+built. Two pieces of maintenance work ran again and again for nothing: the mail index drain read the text of every
+email attachment before each of 9 mail queries, and the meeting search read its whole word list for each meeting
+account. Without them a warm search took 1.98 s instead of 2.20 s and read 338 MB instead of 377 MB
+([search-all-first-run](search-all-first-run/README.md), 2026-11-29).
