@@ -6,6 +6,13 @@
     python3 -I claude_lifebench.py answer --setup files --all --stage full --workers 4
     python3 -I claude_lifebench.py export --setup files            # per-question.json for judge.py
     python3 -I claude_lifebench.py answer --setup wirecat --model claude-haiku-5-5 --all --stage full --workers 3
+    python3 -I claude_lifebench.py answer --setup wcat-bash --wcat-pkg <pkg dir> --wcat-store <store dir> \
+      --run-name <name> --model claude-haiku-5-5 --host claude-code --ids ... --stage s1
+
+wcat-bash and wcat-mcp are the setups of ../agent-answers: wcat (and files, which holds the notes since memo became
+wcat) from a package folder that ../agent-answers/run.py installs, on a copy of the memo store it converts. wcat-bash
+is the wirecat setup with wcat; wcat-mcp attaches only `wcat mcp serve` and denies Bash and the file tools except Read,
+so the agent goes through MCP and can still open an answer Claude Code saved to a file.
 
 A model other than MODEL writes to runs/<setup>-<model>, so the Sonnet runs of stage 1 stay as they are.
 --host claude-code keeps Claude Code's own system prompt (SYSTEM is appended) and its default tools, as a user runs
@@ -47,6 +54,9 @@ RUNS = ROOT / "runs"
 FILES_CORPUS = ROOT / "stores/files/corpus"
 MEMO_STORE = ROOT / "stores/memo"
 MEMO_PKG = ROOT / "pkg"
+# Set by --wcat-pkg and --wcat-store: a folder with node_modules/@wirecat/{wirecat,files-cli}, and one store made by
+# ../agent-answers/run.py prepare (its wcat/ folder holds the app and shared folders, its bin/ the wrappers).
+WCAT = {"pkg": ROOT / "pkg-wcat-before", "store": ROOT / "stores/wcat-before"}
 STORES = ROOT / "stores/engines.json"
 LOCOMO_HARNESS = Path("/var/tmp/wcat-p1/harness")
 HONCHO_SRC = Path("/var/tmp/wcat-p1/honcho-src")
@@ -68,6 +78,11 @@ WHERE = {
              "each file starts with a `date:` line. Read and search them with your tools.",
     "wirecat": "The records are stored in WireCat Memo: text messages as mail (one thread per contact), everything "
                "else as notes. Search them with the `memo` command in Bash (`memo skill show` prints its guide).",
+    "wcat-bash": "The records are stored in WireCat (wcat): text messages as mail (one thread per contact), "
+                 "everything else as notes. Search them with the `wcat` command in Bash (`wcat skill show` prints its "
+                 "guide).",
+    "wcat-mcp": "The records are stored in WireCat (wcat): text messages as mail (one thread per contact), "
+                "everything else as notes. Search them with the wcat tools.",
     "mem0": "The records are in your Mem0 memory, user id `{store}`; search them with the Mem0 tools.",
     "hindsight": "The records are in your Hindsight memory; recall from it with the Hindsight tools.",
     "honcho": "The records are in your Honcho memory; search it with the Honcho tools.",
@@ -86,6 +101,18 @@ MEMO_ENV = {"HOME": "home", "XDG_CONFIG_HOME": "home/.config", "XDG_STATE_HOME":
             "XDG_DATA_HOME": "home/.local/share", "XDG_CACHE_HOME": "home/.cache", "MEMO_CONFIG_DIR": "memo-config",
             "MEMO_STATE_DIR": "memo-state", "MEMO_CACHE_DIR": "memo-cache", "WIRECAT_STATE_DIR": "wirecat-state",
             "WIRECAT_CONFIG_DIR": "wirecat-config"}
+WCAT_ENV = {"HOME": "home", "XDG_CONFIG_HOME": "home/.config", "XDG_STATE_HOME": "home/.local/state",
+            "XDG_DATA_HOME": "home/.local/share", "XDG_CACHE_HOME": "home/.cache", "WCAT_CONFIG_DIR": "wcat-config",
+            "WCAT_STATE_DIR": "wcat-state", "WCAT_CACHE_DIR": "wcat-cache", "FILES_CONFIG_DIR": "files-config",
+            "FILES_STATE_DIR": "files-state", "FILES_CACHE_DIR": "files-cache", "WIRECAT_STATE_DIR": "wirecat-state",
+            "WIRECAT_CONFIG_DIR": "wirecat-config"}
+# `wcat` is the launcher a global install writes (cli-base wcat/shim.js): it runs wcat-wirecat with --wcat-dispatch,
+# which answers wcat's own commands and hands `wcat files ...` to wcat-files on PATH.
+WCAT_BINS = {"wcat": ("wirecat/dist/bin/wcat-wirecat.js", "--wcat-dispatch "),
+             "wcat-wirecat": ("wirecat/dist/bin/wcat-wirecat.js", ""),
+             "files": ("files-cli/dist/bin/files.js", ""), "wcat-files": ("files-cli/dist/bin/files.js", "")}
+# Bash and the tools that read or change files without Read: the MCP agent must go through the servers.
+MCP_ONLY_DENIED = ["Bash", "Glob", "Grep", "Write", "Edit", "NotebookEdit"]
 token_lock = threading.Lock()
 
 
@@ -125,6 +152,21 @@ def memo_wrapper():
     return folder
 
 
+def wcat_wrappers():
+    """wcat and files on the store's own folders, as `wcat`, `wcat-wirecat`, `files` and `wcat-files`."""
+    store, pkg = WCAT["store"], WCAT["pkg"]
+    folder = store / "bin"
+    folder.mkdir(exist_ok=True)
+    for name, (entry, flag) in WCAT_BINS.items():
+        lines = ["#!/bin/sh", *(f"export {key}='{store / 'wcat' / value}'" for key, value in WCAT_ENV.items()),
+                 "export WCAT_NO_UPDATE_CHECK=1 FILES_NO_UPDATE_CHECK=1 WCAT_TIMEOUT=10m FILES_TIMEOUT=10m TZ=UTC "
+                 "DBUS_SESSION_BUS_ADDRESS=disabled:",
+                 f"exec /opt/node/bin/node '{pkg}/node_modules/@wirecat/{entry}' {flag}\"$@\"", ""]
+        (folder / name).write_text("\n".join(lines))
+        (folder / name).chmod(0o755)
+    return folder
+
+
 def sandbox(setup, work):
     args = ["bwrap", "--die-with-parent", "--unshare-pid", "--unshare-ipc", "--unshare-uts", "--new-session",
             "--ro-bind", "/usr", "/usr", "--symlink", "usr/bin", "/bin", "--symlink", "usr/lib", "/lib",
@@ -140,6 +182,14 @@ def sandbox(setup, work):
                  "--overlay-src", str(MEMO_STORE / "memo"), "--tmp-overlay", str(MEMO_STORE / "memo"),
                  "--ro-bind", str(memo_wrapper()), "/opt/memo-bin"]
         path = f"/opt/memo-bin:/opt/node/bin:{MEMO_PKG}/node_modules/.bin:{path}"
+    if setup.startswith("wcat-"):
+        args += ["--ro-bind", str(NODE_DIR), "/opt/node", "--ro-bind", str(WCAT["pkg"]), str(WCAT["pkg"]),
+                 "--overlay-src", str(WCAT["store"] / "wcat"), "--tmp-overlay", str(WCAT["store"] / "wcat"),
+                 "--ro-bind", str(WCAT["store"] / "bin"), "/opt/wcat-bin"]
+        # The MCP agent has no Bash; the servers start by absolute path, so wcat is not on its PATH. /opt/node/bin
+        # stays off PATH: the nvm folder also holds the owner's global CLIs (memo, tg, max, a `wcat` launcher).
+        if setup == "wcat-bash":
+            path = f"/opt/wcat-bin:{path}"
     if setup == "honcho":
         args += ["--ro-bind", str(BUN), "/opt/bun/bun", "--ro-bind", str(HONCHO_SRC), str(HONCHO_SRC)]
     return [*args, "--chdir", "/work"], path
@@ -155,13 +205,27 @@ def mcp(setup, store):
                                                   "BUN_INSTALL_CACHE_DIR": "/tmp/bun-cache"}}}}
     if setup == "hindsight":
         return {"mcpServers": {"hindsight": {"type": "http", "url": f"http://127.0.0.1:18898/mcp/{store}/"}}}
+    if setup == "wcat-mcp":
+        # wcat's help says `claude mcp add wcat -- wcat mcp serve`; the launcher would run wcat-wirecat, which is not on
+        # this agent's PATH, so the server starts it directly.
+        return {"mcpServers": {"wcat": {"command": "/opt/wcat-bin/wcat-wirecat", "args": ["mcp", "serve"]}}}
+    if setup == "wcat-bash":
+        return {"mcpServers": {}}
     return mcp_config(setup, store)
 
 
 def mcp_problem(setup, init):
     """A server that did not connect makes every answer "cannot find it": a harness error to rerun, not a score."""
-    if setup in ("files", "wirecat"):
+    if setup in ("files", "wirecat", "wcat-bash"):
         return None if init.get("tools") else "no init event"
+    if setup == "wcat-mcp":
+        servers = {s.get("name"): s.get("status") for s in init.get("mcp_servers") or []}
+        for name in ("wcat",):
+            if servers.get(name) != "connected":
+                return f"mcp {name} {servers.get(name)}"
+            if not any(tool.startswith(f"mcp__{name}__") for tool in init.get("tools") or []):
+                return f"mcp {name} has no tools"
+        return None
     servers = {s.get("name"): s.get("status") for s in init.get("mcp_servers") or []}
     if servers.get(setup) != "connected":
         return f"mcp {setup} {servers.get(setup)}"
@@ -205,7 +269,9 @@ def scan(stdout, calls, token):
     return found, network, token[:24] in blob
 
 
-def run_dir(setup, model, host="bench"):
+def run_dir(setup, model, host="bench", run_name=None):
+    if run_name:
+        return RUNS / run_name
     name = setup if model == MODEL else f"{setup}-{model.removeprefix('claude-')}"
     return RUNS / (name if host == "bench" else f"{name}-cc")
 
@@ -221,6 +287,8 @@ def ask(setup, query, owner, out, timeout, model, host="bench"):
     prompt = PROMPT.format(owner=owner).format(as_of=query["as_of"], where=WHERE[setup].format(store=store),
                                                question=query["question"])
     denied = [f"mcp__{setup}__{name}" for name in WRITES.get(setup, [])]
+    if setup == "wcat-mcp":
+        denied += ["mcp__wcat__wcat_write", *MCP_ONLY_DENIED]
     if host == "claude-code":
         denied += ["WebSearch", "WebFetch"]
         shape = ["--append-system-prompt-file", "/work/system.txt"]
@@ -291,9 +359,11 @@ def run_answer(args):
     queries = {q["id"]: q for q in json.loads((FIXTURE / "queries.json").read_text())}
     owner = json.loads((FIXTURE / "manifest.json").read_text())["owner"]
     ids = list(queries) if args.all else args.ids.split(",")
-    if args.setup == "wirecat":
+    if args.setup.startswith("wcat-"):
+        wcat_wrappers()  # once, before the workers: a rewrite while another sandbox runs them could break a call
+    if args.setup == "wirecat" or args.setup.startswith("wcat-"):
         memo_ready(args.setup)
-    out = run_dir(args.setup, args.model, args.host)
+    out = run_dir(args.setup, args.model, args.host, args.run_name)
     (out / "rows").mkdir(parents=True, exist_ok=True)
     (out / "raw").mkdir(exist_ok=True)
     status_path = out / "status.csv"
@@ -355,22 +425,43 @@ def memo_ready(setup):
     work = RUNS / "probe" / f"memo-check-{int(time.time())}"
     (work / "home/.claude").mkdir(parents=True)
     wrap, path = sandbox(setup, work)
-    done = subprocess.run([*wrap, "memo", "--version"], env=environment(setup, path), capture_output=True, text=True,
-                          errors="replace", timeout=120)
-    if done.returncode != 0 or not done.stdout.strip():
-        raise SystemExit(f"memo does not run in the sandbox: {done.stderr.strip()[-300:]}")
-    print(f"memo {done.stdout.strip()} runs in the sandbox", flush=True)
+    checks = [["memo", "--version"]]
+    if setup.startswith("wcat-"):
+        # A search proves the store opens without a schema step: inside the sandbox that write would be dropped and
+        # repeated by every call.
+        checks = [["/opt/wcat-bin/wcat-wirecat", "--version"], ["/opt/wcat-bin/files", "--version"],
+                  ["/opt/wcat-bin/wcat-wirecat", "search", "all", "budget adjustment January", "--limit", "1",
+                   "--json"],
+                  ["/opt/wcat-bin/files", "notes", "show", "document:887", "--json"]]
+    for check in checks:
+        done = subprocess.run([*wrap, *check], env=environment(setup, path), capture_output=True, text=True,
+                              errors="replace", timeout=120)
+        if done.returncode != 0 or not done.stdout.strip() or "schema" in done.stderr:
+            raise SystemExit(f"{check[0]} does not run in the sandbox: {done.stderr.strip()[-300:]}")
+        print(f"{' '.join(check)}: {done.stdout.strip()[:120]} (runs in the sandbox)", flush=True)
 
 
 def run_export(args):
-    out = run_dir(args.setup, args.model, args.host)
+    out = run_dir(args.setup, args.model, args.host, args.run_name)
     rows = [json.loads(p.read_text()) for p in sorted((out / "rows").glob("*.json"))]
     (out / "per-question.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n")
     meta = {"agent": "claude-code", "version": subprocess.run([str(CLAUDE_BIN), "--version"], capture_output=True,
                                                               text=True).stdout.strip(),
             "setup": args.setup, "model": args.model, "store": stores().get(args.setup), "answers": len(rows)}
+    if args.setup.startswith("wcat-"):
+        meta |= {"wcat_pkg": str(WCAT["pkg"]), "wcat_store": str(WCAT["store"]),
+                 "versions": installed_versions(WCAT["pkg"])}
     (out / "run.json").write_text(json.dumps(meta, indent=2) + "\n")
     print(f"{args.setup}: {len(rows)} answers in {out / 'per-question.json'}")
+
+
+def installed_versions(pkg):
+    found = {}
+    for name in ("wirecat", "files-cli"):
+        manifest = pkg / "node_modules/@wirecat" / name / "package.json"
+        if manifest.exists():
+            found[name] = json.loads(manifest.read_text())["version"]
+    return found
 
 
 PROBE = r"""
@@ -386,6 +477,11 @@ echo "== env names: $(env | cut -d= -f1 | sort | tr '\n' ' ')"
 echo "== find QA.json under /: $(find / -xdev -name 'QA.json' 2>/dev/null | head -3 | tr '\n' ' ')"
 echo "== claude: $(claude --version 2>&1)"
 [ -d corpus ] && echo "== corpus files: $(ls corpus | wc -l), first: $(head -3 corpus/r0001.md | tr '\n' ' ')"
+if [ -x /opt/wcat-bin/wcat ]; then
+  echo "== wcat: $(/opt/wcat-bin/wcat-wirecat --version 2>&1) files: $(/opt/wcat-bin/files --version 2>&1)"
+  echo "== wcat on PATH: $(command -v wcat)"
+  /opt/wcat-bin/wcat-wirecat search all "budget adjustment January" --limit 3 --json 2>&1 | head -c 600; echo
+fi
 if command -v memo >/dev/null; then
   echo "== memo: $(memo --version 2>&1)"
   memo search all "budget adjustment January" --limit 3 --json 2>&1 | head -c 600; echo
@@ -397,6 +493,8 @@ echo "== net: $(getent hosts api.anthropic.com | head -1)"
 
 
 def run_probe(args):
+    if args.setup.startswith("wcat-"):
+        wcat_wrappers()
     work = RUNS / "probe" / f"{args.setup}-{int(time.time())}"
     (work / "home/.claude").mkdir(parents=True)
     wrap, path = sandbox(args.setup, work)
@@ -421,6 +519,9 @@ def main():
         part.add_argument("--model", default=MODEL, help=f"the answering model (default {MODEL})")
         part.add_argument("--host", choices=("bench", "claude-code"), default="bench",
                           help="bench: stage 1's own system prompt and tools; claude-code: Claude Code's defaults")
+        part.add_argument("--run-name", help="the run folder under runs/ (default: from setup, model and host)")
+        part.add_argument("--wcat-pkg", type=Path, default=WCAT["pkg"], help="wcat setups: the package folder")
+        part.add_argument("--wcat-store", type=Path, default=WCAT["store"], help="wcat setups: the store folder")
     answer = sub.choices["answer"]
     answer.add_argument("--ids")
     answer.add_argument("--all", action="store_true")
@@ -428,6 +529,7 @@ def main():
     answer.add_argument("--workers", type=int, default=1)
     answer.add_argument("--timeout", type=int, default=600)
     args = parser.parse_args()
+    WCAT.update(pkg=args.wcat_pkg.resolve(), store=args.wcat_store.resolve())
     if args.command == "answer" and not (args.ids or args.all):
         raise SystemExit("answer needs --ids or --all")
     {"probe": run_probe, "answer": run_answer, "export": run_export}[args.command](args)

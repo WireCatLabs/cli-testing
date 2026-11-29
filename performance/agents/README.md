@@ -44,6 +44,11 @@ A test on the owner's real data follows [Testing agents on real data](../../docs
 - [mcp-short-listing](mcp-short-listing/README.md) — an agent succeeds as often with the short MCP answer schema
   (3,323 characters for the three tools) as with the full one (17,278), on half the input tokens (2026-11-09).
 
+- [agent-answers](agent-answers/README.md) — the before/after test for leaner agent answers (cli-core
+  `tools_search` without output schemas, wcat JSON into a pipe): the same 50 LifeBench questions on Haiku 5.5 with
+  wcat 1.0.0. Before (2026-11-29): over Bash 42/50, median 6 calls, $0.37; over MCP 42/50 but median 27.5 calls,
+  $1.50, and 169 of 173 `wcat_tools_search` answers saved to a file. The after run is one command.
+
 - [model-choice](model-choice/README.md) — Claude Haiku, Sonnet and Opus 5.5 through memo in Claude Code, 50
   LifeBench questions: 43, 43 and 48 correct, Haiku at a fourteenth of Sonnet's list price; routine agent tests move
   to Haiku, whose confirmation run found oversized `tools_search` answers (2026-11-28).
