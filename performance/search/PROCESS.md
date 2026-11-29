@@ -454,3 +454,11 @@ piece on the owner's store and missed capitalised Cyrillic titles, because SQLit
 One trigram index per title column answered in under 2 ms. It cost 35 MB and 1.5 s to build on a 5.3 GB store, and
 about 6 ms per 1,000 synced mails. cli-core store version 81 adds them, and `documents list` and `search events` then
 found 14 and 13 of 15 pieces that had found nothing ([title-substring](title-substring/README.md), 2026-11-29).
+
+## Word starts from 3 letters, and 1–2 letter queries
+
+The engines matched a word's start from 4 letters, from 3, or never. Now every engine takes 3 letters, and a word that is
+the whole query starts words at any length; inside a longer query function words and 1–2 letter words stay whole. On 100,000 synthetic messages 3-letter starts cost
+little, because the word tables keep a `prefix='3'` index. A 1-letter start has none: `в` took 141 ms, in proportion
+to the 44% of messages it matches, and ranking newest first saved only about 20%. A typing mode needs a cap for 1–2
+letters. `--exact` kept its speed and hits ([word-starts](word-starts/README.md), 2026-11-29).
