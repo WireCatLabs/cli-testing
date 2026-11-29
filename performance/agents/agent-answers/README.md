@@ -1,6 +1,6 @@
 # Do leaner answers make agents worse? wcat before and after, over Bash and MCP
 
-Started 2026-11-29. The before run is done; the after run waits for the change.
+Run 2026-11-29: before (wcat 1.0.0) and after (cli-core 3.1.0 from `release/agent-answers`, wcat on it).
 
 ## Why this was run
 
@@ -83,14 +83,17 @@ python3 -I run.py judge --name before
 python3 -I run.py report --names before
 ```
 
-The after run, in one command, once wcat (and files) are built from the branches with the changed cli-core:
+The after run, in one command. wcat and files bundle their own code but load cli-core from its package, so an
+unreleased cli-core goes in as an npm override:
 
 ```sh
-# in each repository, on the branch, with the changed cli-core linked before the build (both bundle cli-core):
-pnpm build && pnpm pack --pack-destination /var/tmp/wcat-lb1/tarballs
+# cli-core, wcat and files: each built (pnpm build) and packed (pnpm pack) from its branch; wcat and files with
+# "@wirecat/cli-core": file:<cli-core tarball> in pnpm-workspace.yaml overrides, so they typecheck and test on it
 python3 -I run.py all --name after \
-  --pkg /var/tmp/wcat-lb1/tarballs/wirecat-wirecat-<version>.tgz \
-  --pkg /var/tmp/wcat-lb1/tarballs/wirecat-files-cli-<version>.tgz
+  --pkg /var/tmp/wcat-lb1/tarballs/wirecat-wirecat-1.0.0-agent-answers-b2b5ed12.tgz \
+  --pkg /var/tmp/wcat-lb1/tarballs/wirecat-files-cli-0.2.0-main-5bff999.tgz \
+  --override @wirecat/cli-core=file:/var/tmp/wcat-lb1/tarballs/wirecat-cli-core-3.1.0.tgz
+python3 -I run.py rerun --setup wcat-mcp      # the noise rule, when a setup is 1 or 2 correct below
 ```
 
 `all` runs the same steps as the before run:
@@ -167,6 +170,63 @@ Judge cost (DeepSeek's list price, by token count): $0.08 for wcat-bash, $0.07 f
   into `node` and read it with `head` instead.
 - The MCP prompt says "the wcat tools" instead of naming `memo skill show`, which MCP does not have.
 
+## Results: after (cli-core 3.1.0, wcat on it, files-cli 0.2.0, 2026-11-29)
+
+The packages:
+
+- cli-core 3.1.0 from `release/agent-answers` (cli-core PR #3462, commit 0f00448ef), not on npm;
+- wcat from `fix/agent-answers` (wirecat PR #921) plus one commit (b2b5ed12): its MCP server answers through
+  cli-core's exported `answered`, with the lean agent view on reads;
+- files-cli 0.2.0 from `main` (5bff999) on the same cli-core. Before it was 0.1.0, so files changed in more than
+  cli-core. Only the Bash agent reads notes through files.
+
+The pilot gate passed and the pilot transcripts were read. 100 sessions, no error, no scan flag, no failed vote.
+
+| Run | Correct | Weighted | Median tool calls | Median s (max) | List price, 50 | Tool answer chars a session: produced (in context) | Saved to a file | Failed tool calls (median a session) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| wcat-bash before | 42 / 50 | 0.73 | 6 | 34 (158) | $0.37 | 38,865 (36,525) | 2 | 3 (0) |
+| **wcat-bash after** | 43 / 50 | 0.79 | 6 | 35 (187) | $0.37 | 41,423 (39,105) | 3 | 6 (0) |
+| wcat-mcp before | 42 / 50 | 0.72 | 27.5 | 36 (108) | $1.50 | 414,911 (97,642) | 169 | 521 (10) |
+| **wcat-mcp after** | 40 / 50 | 0.70 | 13 | 24 (87) | $0.98 | 76,440 (75,203) | 1 | 88 (1) |
+
+Every number is in [results-before-after.json](results-before-after.json); the failed calls were counted from
+the same transcripts.
+
+### The pass rule
+
+- **wcat-bash passes**: 43 against 42 correct, median 6 calls against 6. Right only before: 2 questions; only
+  after: 3.
+- **wcat-mcp: the path passes, correctness fails by the written rule.**
+  - The path is about half: median 13 calls against 27.5, and 24 s against 36.
+  - The first run was 40 against 42. That is a drop of 2, so the noise rule ran: the 6 questions whose verdict
+    changed ran twice more in both packages ([rerun-wcat-mcp-before-after.json](rerun-wcat-mcp-before-after.json)).
+  - By majority of three runs: before 44, after 42. Over the 6 questions the 18 runs were right 13 times before and
+    12 times after.
+  - The two questions behind the gap read as noise, not as a lost path:
+    - q062 (put six moments in order): right 2 of 3 times before, 1 of 3 after;
+    - q167 (why the April health routine): also 2 of 3 before, 1 of 3 after.
+    - The answers of both packages name the same records and dates. The verdict flips between near-identical
+      answers inside one package too.
+  - The rule as written says no fewer correct answers, so this is the owner's decision.
+
+### What changed in the MCP path
+
+- `wcat_tools_search` answers fell from 80,000 to 100,000 characters (169 of 173 saved to a file) to a median of
+  4,400. One answer of 101 was still saved to a file.
+- Failed calls fell from 521 to 88. `notes show` attempts fell from 138 to 5: the new server instructions name
+  `show`, and `show` now returns the note's text.
+- The most common failure left is `documents show` with `ref` instead of `document` (55 calls), and `messages show`
+  with `ref` (6). Over MCP the agent now opens notes with `show`, which takes `ref`. It then guesses that name for
+  the other commands.
+- 7 `search all` calls stopped at the 2 s search limit. None did in the before run. The run had 2 workers on a
+  loaded machine (3 to 7 GB free), so this is not yet a finding.
+- The MCP agent costs a third less ($0.98 against $1.50), mostly from fewer turns.
+
+### What the after run showed over Bash
+
+- No change in calls or price. The answers are a little longer (39,105 characters in context against 36,525):
+  wcat now prints JSON into a pipe, and `show` returns the content.
+
 ## Reuse
 
 | File | What it does |
@@ -176,3 +236,5 @@ Judge cost (DeepSeek's list price, by token count): $0.08 for wcat-bash, $0.07 f
 | [../lifebench/judge.py](../lifebench/judge.py) | the judge |
 | [../model-choice/sample.json](../model-choice/sample.json) | the 50 questions |
 | [results-before.json](results-before.json) | the before numbers, per-question verdicts and the characters per kind of call |
+| [results-before-after.json](results-before-after.json) | before and after, with the pass rule per setup |
+| [rerun-wcat-mcp-before-after.json](rerun-wcat-mcp-before-after.json) | the noise rule's three runs of the changed questions |

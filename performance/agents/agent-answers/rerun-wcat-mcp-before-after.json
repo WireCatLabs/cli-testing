@@ -1,0 +1,25 @@
+{
+  "before": {
+    "correct": 44,
+    "runs_of_changed": {
+      "fenghaoran-q263": [1, 1, 1],
+      "fenghaoran-q194": [0, 1, 1],
+      "fenghaoran-q062": [1, 0, 1],
+      "fenghaoran-q167": [1, 0, 1],
+      "fenghaoran-q086": [0, 1, 1],
+      "fenghaoran-q146": [1, 1, 0]
+    }
+  },
+  "after": {
+    "correct": 42,
+    "runs_of_changed": {
+      "fenghaoran-q263": [0, 1, 1],
+      "fenghaoran-q194": [1, 1, 1],
+      "fenghaoran-q062": [0, 0, 1],
+      "fenghaoran-q167": [0, 1, 0],
+      "fenghaoran-q086": [1, 1, 1],
+      "fenghaoran-q146": [0, 1, 1]
+    }
+  },
+  "correct_not_fewer": false
+}

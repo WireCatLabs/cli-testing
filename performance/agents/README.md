@@ -47,7 +47,8 @@ A test on the owner's real data follows [Testing agents on real data](../../docs
 - [agent-answers](agent-answers/README.md) — the before/after test for leaner agent answers (cli-core
   `tools_search` without output schemas, wcat JSON into a pipe): the same 50 LifeBench questions on Haiku 5.5 with
   wcat 1.0.0. Before (2026-11-29): over Bash 42/50, median 6 calls, $0.37; over MCP 42/50 but median 27.5 calls,
-  $1.50, and 169 of 173 `wcat_tools_search` answers saved to a file. The after run is one command.
+  $1.50, and 169 of 173 `wcat_tools_search` answers saved to a file. After (cli-core 3.1.0): Bash 43/50, same path;
+  MCP median 13 calls, $0.98, 1 answer saved to a file, but 42 against 44 correct by majority of three runs.
 
 - [model-choice](model-choice/README.md) — Claude Haiku, Sonnet and Opus 5.5 through memo in Claude Code, 50
   LifeBench questions: 43, 43 and 48 correct, Haiku at a fourteenth of Sonnet's list price; routine agent tests move

@@ -81,14 +81,20 @@ def prepare(args):
     pkg, store = pkg_dir(args.name), store_dir(args.name)
     if not args.pkg:
         raise SystemExit("prepare needs --pkg: an npm spec or an absolute path to a tarball, for wcat and files")
+    overrides = dict(spec.split("=", 1) for spec in args.override or [])
+    wanted = {"packages": args.pkg, "overrides": overrides}
     if pkg.exists():
-        asked = json.loads((store / "store.json").read_text())["packages"] if (store / "store.json").exists() else None
-        if asked != args.pkg:
-            raise SystemExit(f"{pkg} holds {asked}, not {args.pkg}: give the run another --name")
+        record = json.loads((store / "store.json").read_text()) if (store / "store.json").exists() else {}
+        asked = {"packages": record.get("packages"), "overrides": record.get("overrides", {})}
+        if asked != wanted:
+            raise SystemExit(f"{pkg} holds {asked}, not {wanted}: give the run another --name")
         print(f"{pkg} exists with the same packages: kept")
     else:
         pkg.mkdir(parents=True)
-        (pkg / "package.json").write_text(json.dumps({"name": f"wcat-{args.name}", "private": True}) + "\n")
+        # wcat and files load cli-core from its package, not from their bundle: an unreleased cli-core goes in as an
+        # override, so both run on it whatever version they pin.
+        manifest = {"name": f"wcat-{args.name}", "private": True} | ({"overrides": overrides} if overrides else {})
+        (pkg / "package.json").write_text(json.dumps(manifest) + "\n")
         # The postinstall scripts only finish a global install (skill and launcher); nothing to do here.
         run(["npm", "install", "--no-audit", "--no-fund", "--ignore-scripts", *args.pkg], cwd=pkg,
             env={"PATH": f"{NODE}:/usr/bin:/bin", "HOME": str(pkg)})
@@ -116,9 +122,9 @@ def prepare(args):
         if done.returncode != 0:
             raise SystemExit("the store does not open")
     versions = {n: json.loads((pkg / "node_modules/@wirecat" / n / "package.json").read_text())["version"]
-                for n in ("wirecat", "files-cli")}
-    (store / "store.json").write_text(json.dumps({"from": str(MEMO_STORE), "packages": args.pkg,
-                                                  "versions": versions}, indent=2) + "\n")
+                for n in ("wirecat", "files-cli", "cli-core")}
+    (store / "store.json").write_text(json.dumps({"from": str(MEMO_STORE), **wanted, "versions": versions},
+                                                 indent=2) + "\n")
     print(f"store {store} ready for {versions}")
 
 
@@ -270,6 +276,40 @@ def report(args):
     print(f"\n{output}")
 
 
+def rerun(args):
+    """The noise rule: when the after run is 1 or 2 correct below the before run, the questions whose verdict changed
+    run twice more in both packages, and each verdict is the majority of its three runs."""
+    names = args.names.split(",")
+    first = json.loads((HERE / f"results-{'-'.join(names)}.json").read_text())
+    before, after = (first[f"{args.setup} {name}"]["verdicts"] for name in names)
+    changed = [q for q in ids(False) if before[q] != after[q]]
+    print(f"{args.setup}: {len(changed)} questions changed verdict: {', '.join(changed)}")
+    votes = {name: {q: [first[f"{args.setup} {name}"]["verdicts"][q]] for q in changed} for name in names}
+    for name in names:
+        for repeat in range(2, 2 + args.repeats):
+            label = f"{args.setup}-{name}-r{repeat}"
+            run([sys.executable, "-I", LIFEBENCH / "claude_lifebench.py", "answer", "--setup", args.setup, "--model",
+                 MODEL, "--host", "claude-code", "--ids", ",".join(changed), "--stage",
+                 f"agent-answers-{name}-r{repeat}",
+                 "--run-name", label, "--wcat-pkg", pkg_dir(name), "--wcat-store", store_dir(name), "--workers", "2"])
+            output = JUDGE / f"agent-answers-{label}.json"
+            if not output.exists():
+                run([sys.executable, "-I", LIFEBENCH / "judge.py", "judge", "--provider", "deepseek",
+                     "--stop-at-majority", "--fixture", FIXTURE, "--run", f"{label}={RUNS / label}", "--output", output,
+                     "--workers", "3"], cwd=LIFEBENCH)
+            for row in json.loads(output.read_text())["runs"][label]["results"]:
+                votes[name][row["id"]].append(int(row["is_correct"]))
+    final = {}
+    for name in names:
+        whole = dict(first[f"{args.setup} {name}"]["verdicts"])
+        whole |= {q: int(sum(v) * 2 > len(v)) for q, v in votes[name].items()}
+        final[name] = {"correct": sum(whole.values()), "runs_of_changed": votes[name]}
+    final["correct_not_fewer"] = final[names[1]]["correct"] >= final[names[0]]["correct"]
+    output = HERE / f"rerun-{args.setup}-{'-'.join(names)}.json"
+    output.write_text(json.dumps(final, indent=2) + "\n")
+    print(json.dumps(final, indent=2))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -278,11 +318,17 @@ def main():
         part.add_argument("--name", required=True, help="before, after, ...: names the package, store and runs")
         if command in ("prepare", "all"):
             part.add_argument("--pkg", action="append", help="npm spec or absolute tarball path; repeat")
+            part.add_argument("--override", action="append", metavar="NAME=SPEC",
+                              help="an npm override, such as @wirecat/cli-core=file:/abs/cli-core.tgz; repeat")
         if command in ("answer", "all"):
             part.add_argument("--setups", default=",".join(SETUPS))
             part.add_argument("--workers", default="2")
             part.add_argument("--pilot", action="store_true", help="the first 2 questions only")
     sub.add_parser("report").add_argument("--names", required=True, help="before or before,after")
+    again = sub.add_parser("rerun")
+    again.add_argument("--names", default="before,after")
+    again.add_argument("--setup", required=True, choices=SETUPS)
+    again.add_argument("--repeats", type=int, default=2)
     args = parser.parse_args()
     if args.command == "all":
         prepare(args)
@@ -295,7 +341,7 @@ def main():
         args.names = f"before,{args.name}" if args.name != "before" else "before"
         report(args)
     else:
-        {"prepare": prepare, "answer": answer, "judge": judge, "report": report}[args.command](args)
+        {"prepare": prepare, "answer": answer, "judge": judge, "report": report, "rerun": rerun}[args.command](args)
 
 
 sys.path.insert(0, str(LIFEBENCH))
