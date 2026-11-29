@@ -196,3 +196,8 @@ passage.
 
 [Message garbled words](message-garbled/README.md): voice-note transcripts in message search found in any form of a
 word and widened to garbled spellings (store version 29), on a copy of one person's store, totals only.
+
+[Search all, first search](search-all-first-run/README.md) (29 November): why the owner's first `wcat search all` took
+10.7 s and a repeat 3.7 s. Pushing only the store out of the OS cache took a search from 3.4 s to 7.2 s, and it read
+430 MB of the store back, a third of it the `vec0` meaning index. Two repeated maintenance reads were removed
+(cli-core#3476): warm 2.20 → 1.98 s, 377 → 338 MB of distinct store pages per search.
