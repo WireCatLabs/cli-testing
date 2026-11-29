@@ -1,0 +1,69 @@
+{
+  "question": "q08",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "45 days; meeting with the right date, person not named."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives the key value with a matching source."
+    },
+    {
+      "letter": "A003",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "45 days; cites the meeting record document:23 with the right date."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives the key value with a matching source."
+    },
+    {
+      "letter": "A005",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives the key value with a matching source."
+    },
+    {
+      "letter": "A006",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives the key value with a matching source."
+    },
+    {
+      "letter": "A007",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives the key value with a matching source."
+    },
+    {
+      "letter": "A008",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives the key value with a matching source."
+    }
+  ]
+}

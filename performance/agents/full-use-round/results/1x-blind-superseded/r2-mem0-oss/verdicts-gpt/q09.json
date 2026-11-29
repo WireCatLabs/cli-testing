@@ -1,0 +1,13 @@
+{
+  "question": "q09",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States that the API key is in Pavel's secret store and cites a matching source."
+    }
+  ]
+}

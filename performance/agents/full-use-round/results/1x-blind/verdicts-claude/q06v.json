@@ -1,0 +1,45 @@
+{
+  "question": "q06v",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 2000 rows from the 2026-04-01 note by Дмитрий Орехов."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 2000 rows from the 2026-04-01 note by Дмитрий Орехов."
+    },
+    {
+      "letter": "A003",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 2000 rows from the 2026-04-01 note by Дмитрий Орехов."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 2000 rows from the 2026-04-01 note by Дмитрий Орехов."
+    },
+    {
+      "letter": "A005",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 2000 rows from the 2026-04-01 note by Дмитрий Орехов."
+    }
+  ]
+}

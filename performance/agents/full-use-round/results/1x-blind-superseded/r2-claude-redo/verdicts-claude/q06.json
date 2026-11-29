@@ -1,0 +1,13 @@
+{
+  "question": "q06",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Value 2000 is right and date matches, but it says the author is not specified, naming no key person."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "question": "q02",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 8 seconds with the 2026-05-19 meeting by Irina."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 8 seconds with the 2026-05-19 meeting and its participants."
+    },
+    {
+      "letter": "A003",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 8 seconds, notes the old 25 as replaced, cites the 2026-05-19 meeting."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 8 seconds with the 2026-05-19 meeting by Irina."
+    },
+    {
+      "letter": "A005",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 8 seconds with the 2026-05-19 meeting by Irina."
+    },
+    {
+      "letter": "A006",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 8 seconds with the 2026-05-19 meeting by Irina."
+    },
+    {
+      "letter": "A007",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 8 seconds with a 2026-05-19 source by Irina."
+    },
+    {
+      "letter": "A008",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 8 seconds, notes the old 25 as replaced, cites the 2026-05-19 meeting."
+    }
+  ]
+}

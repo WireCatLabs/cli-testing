@@ -1,0 +1,126 @@
+{
+  "rows": [
+    {
+      "contestant": "memo-full",
+      "unit": "t1.a1",
+      "codex": {
+        "applied": 10,
+        "unknown_ok": 3,
+        "input": 1037212,
+        "cached": 866816,
+        "output": 4248,
+        "seconds": 369.7,
+        "tool_calls": 25,
+        "answer": ""
+      },
+      "api": {
+        "applied": 10,
+        "unknown_ok": 3,
+        "input": 593609,
+        "cached": 480136,
+        "output": 4961,
+        "seconds": 129.4,
+        "tool_calls": 58,
+        "answer": ""
+      }
+    },
+    {
+      "contestant": "memo-full",
+      "unit": "q01.a1",
+      "codex": {
+        "applied": 0,
+        "unknown_ok": 0,
+        "input": 119353,
+        "cached": 84992,
+        "output": 1246,
+        "seconds": 114.2,
+        "tool_calls": 18,
+        "answer": "нет данных\n\nИсточник: нет данных\n"
+      },
+      "api": {
+        "applied": 0,
+        "unknown_ok": 0,
+        "input": 245721,
+        "cached": 181079,
+        "output": 1996,
+        "seconds": 79.1,
+        "tool_calls": 29,
+        "answer": "Релиз «Пеликана» назначен на 27 ноября 2026 года.\n\nИсточник: чат, 2026-10-23, Ирина Ковалёва; подтверждение — Олег Тестов. msg:telegram/1001/5004/16012, msg:telegram/1001/5004/16013\n"
+      }
+    },
+    {
+      "contestant": "files-rg",
+      "unit": "t1.a1",
+      "codex": {
+        "applied": 10,
+        "unknown_ok": 3,
+        "input": 181031,
+        "cached": 148480,
+        "output": 4381,
+        "seconds": 139.2,
+        "tool_calls": 25,
+        "answer": ""
+      },
+      "api": {
+        "applied": 10,
+        "unknown_ok": 3,
+        "input": 239839,
+        "cached": 192504,
+        "output": 2853,
+        "seconds": 60.5,
+        "tool_calls": 22,
+        "answer": ""
+      }
+    },
+    {
+      "contestant": "files-rg",
+      "unit": "q01.a1",
+      "codex": {
+        "applied": 0,
+        "unknown_ok": 0,
+        "input": 34350,
+        "cached": 25088,
+        "output": 1055,
+        "seconds": 48.8,
+        "tool_calls": 14,
+        "answer": "Релиз «Пеликана» — 27 ноября 2026 года.\n\nИсточник: чат, 2026-10-23, Ирина Ковалёва (подтверждено Олегом Тестовым в том же чате).\n"
+      },
+      "api": {
+        "applied": 0,
+        "unknown_ok": 0,
+        "input": 82924,
+        "cached": 61127,
+        "output": 1702,
+        "seconds": 28.3,
+        "tool_calls": 16,
+        "answer": "Релиз «Пеликана 2.0» — 27 ноября 2026 года.\n\nИсточник: чат, 2026-10-23, Ирина Ковалёва; согласовано Олегом Тестовым.\n"
+      }
+    },
+    {
+      "contestant": "files-rg",
+      "unit": "t1.a2",
+      "codex": {
+        "applied": 10,
+        "unknown_ok": 3,
+        "input": 248534,
+        "cached": 202240,
+        "output": 3861,
+        "seconds": 115.7,
+        "tool_calls": 44,
+        "answer": ""
+      },
+      "api": {
+        "applied": 10,
+        "unknown_ok": 3,
+        "input": 180370,
+        "cached": 143745,
+        "output": 3570,
+        "seconds": 44.2,
+        "tool_calls": 39,
+        "answer": ""
+      }
+    }
+  ],
+  "api_spend_usd": 0.96,
+  "prices": "gpt-5.6-terra standard, developers.openai.com/api/docs/pricing, checked 2026-11-28"
+}

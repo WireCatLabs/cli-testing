@@ -1,0 +1,92 @@
+{
+  "r4": {
+    "template_files": 103,
+    "bank_files": 135,
+    "added": 32,
+    "added_by_folder": {
+      "adr": 30,
+      "product": 1,
+      "research": 1
+    },
+    "edited": [
+      "adr/README.md",
+      "domain/rules.md",
+      "engineering/architecture.md",
+      "ops/config.md",
+      "ops/release.md",
+      "product/README.md",
+      "product/context.md",
+      "product/roadmap.md",
+      "research/README.md"
+    ],
+    "removed": 0,
+    "live_sources": 28,
+    "person_on_date_line": 27,
+    "person_in_date_section": 27,
+    "missing": ["s25"]
+  },
+  "r4-first": {
+    "template_files": 103,
+    "bank_files": 107,
+    "added": 4,
+    "added_by_folder": {
+      "ops": 1,
+      "project": 3
+    },
+    "edited": [
+      "README.md",
+      "domain/context-map.md",
+      "domain/events.md",
+      "domain/glossary.md",
+      "domain/model.md",
+      "domain/rules.md",
+      "domain/states.md",
+      "engineering/architecture.md",
+      "engineering/coding-style.md",
+      "engineering/frontend.md",
+      "engineering/git-workflow.md",
+      "engineering/testing-conventions.md",
+      "ops/config.md",
+      "ops/development.md",
+      "ops/release.md",
+      "ops/runbooks/README.md",
+      "ops/stages.md",
+      "product/context.md",
+      "product/customers.md",
+      "product/marketing.md",
+      "product/metrics.md",
+      "product/roadmap.md",
+      "product/vision.md"
+    ],
+    "removed": 0,
+    "live_sources": 28,
+    "person_on_date_line": 4,
+    "person_in_date_section": 4,
+    "missing": [
+      "s01",
+      "s03",
+      "s04",
+      "s06",
+      "s07",
+      "s09",
+      "s10",
+      "s11",
+      "s12",
+      "s13",
+      "s14",
+      "s17",
+      "s18",
+      "s20",
+      "s21",
+      "s22",
+      "s23",
+      "s24",
+      "s25",
+      "s26",
+      "s29",
+      "s30",
+      "s31",
+      "s32"
+    ]
+  }
+}

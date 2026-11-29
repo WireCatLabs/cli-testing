@@ -1,0 +1,69 @@
+{
+  "question": "q06v",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "2000 rows; note with the right date, author attribution unverifiable."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "2000 rows but no source given."
+    },
+    {
+      "letter": "A003",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives the key value with a matching source."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives the key value with a matching source."
+    },
+    {
+      "letter": "A005",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "2000 rows; note with the right date."
+    },
+    {
+      "letter": "A006",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives the key value with a matching source."
+    },
+    {
+      "letter": "A007",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "2000 rows but the source is a tool context file with no date."
+    },
+    {
+      "letter": "A008",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "2000 rows; note stored as a document with the right date."
+    }
+  ]
+}

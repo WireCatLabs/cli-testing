@@ -57,13 +57,22 @@ Each rule below names the mistake it prevents.
 
 1. **Admission gates by score, not only mechanics.** An answer-key agent must score full marks, a no-memory agent must
    score low. The scheduler checks the scores, not just "the session completed".
-2. **Pilot:** 2 sessions per contestant, one coding task and one question.
-3. **Independent review** by an agent that did not build the round, given the code and the data, not a summary:
+2. **Input parity before the first session.** A script compares, record by record, what each contestant's store
+   holds against the dataset, and hashes the system prompt and tool list each contestant's agent receives. The only
+   allowed differences are the tool line and the product's own skill or instruction block. In the full-use round a
+   store without document authors and a curation prompt that covered one project of three went unnoticed until a
+   review after the full run, and the run was thrown away.
+3. **Pilot:** 2 sessions per contestant, one coding task and one question. Pick the hard ones: a question about who
+   wrote something and when, and a rule with an old or cancelled version. Easy sessions pass on a broken setup.
+4. **Provider limits before the stage.** Check the subscription's remaining quota and its reset time before a stage
+   starts, and price the API fallback. An agent may cache "quota exhausted" in its own sign-in file and stop calling
+   the provider even after the plan changes (Hermes `auth.json`, `last_status`).
+5. **Independent review** by an agent that did not build the round, given the code and the data, not a summary:
    - the harness diff since the last reviewed commit;
    - the environment, mount and prompt diff per contestant;
    - the pilot transcripts: tools used, refused commands, empty results, anything the contestant should not have seen;
    - leakage: answer keys, hidden tests, generator ids.
-4. **Fix, rerun the pilot, review the fix.** Only then run the full stage. A harness fix later means rerunning the
+6. **Fix, rerun the pilot, review the fix.** Only then run the full stage. A harness fix later means rerunning the
    contestants it touches, with both rows kept.
 
 ## 4. Before a number leaves the run folder

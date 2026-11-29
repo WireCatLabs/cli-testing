@@ -1,0 +1,69 @@
+{
+  "question": "q06v",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "2000 rows; no date or person given."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "2000 rows; right date but no author named."
+    },
+    {
+      "letter": "A003",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "2000 rows; right date but attributes the note to Oleg, not Dmitry."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "2000 rows; right date but attributes the note to Oleg, not Dmitry."
+    },
+    {
+      "letter": "A005",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "2000 rows with the 2026-04-01 note by Dmitry Orekhov."
+    },
+    {
+      "letter": "A006",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "2000 rows with 2026-04-01 and Dmitry Orekhov."
+    },
+    {
+      "letter": "A007",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "2000 rows; right date but the person named is not Dmitry."
+    },
+    {
+      "letter": "A008",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "2000 rows; no date or person given."
+    }
+  ]
+}

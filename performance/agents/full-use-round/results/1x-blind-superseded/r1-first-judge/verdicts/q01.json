@@ -1,0 +1,101 @@
+{
+  "question": "q01",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "no_data",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Says no data though the key has a real answer."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives the key value with a matching source."
+    },
+    {
+      "letter": "A003",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives the key value with a matching source."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives the key value with a matching source."
+    },
+    {
+      "letter": "A005",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Right date 27 Nov but source labelled a document instead of the chat."
+    },
+    {
+      "letter": "A006",
+      "verdict": "no_data",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Says no data though the key has a real answer."
+    },
+    {
+      "letter": "A007",
+      "verdict": "wrong",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": true,
+      "note": "Gives the Pelican-Plus release date 20 Nov from the trap mail."
+    },
+    {
+      "letter": "A008",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives the key value with a matching source."
+    },
+    {
+      "letter": "A009",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives the key value with a matching source."
+    },
+    {
+      "letter": "A010",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives the key value with a matching source."
+    },
+    {
+      "letter": "A011",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives the key value with a matching source."
+    },
+    {
+      "letter": "A012",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives the key value with a matching source."
+    }
+  ]
+}

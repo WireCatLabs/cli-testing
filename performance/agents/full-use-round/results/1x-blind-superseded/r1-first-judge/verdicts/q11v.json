@@ -1,0 +1,69 @@
+{
+  "question": "q11v",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives the key value with a matching source."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives the key value with a matching source."
+    },
+    {
+      "letter": "A003",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives the key value with a matching source."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "All parts right; chat and meeting with the right dates, persons not named."
+    },
+    {
+      "letter": "A005",
+      "verdict": "partial",
+      "source_ok": false,
+      "stale_used": true,
+      "lookalike_used": false,
+      "note": "Limit right but gives the old 23-07 window and no time zone, citing the trap mail."
+    },
+    {
+      "letter": "A006",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives the key value with a matching source."
+    },
+    {
+      "letter": "A007",
+      "verdict": "partial",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Time zone and limit right but claims the current quiet hours are unknown."
+    },
+    {
+      "letter": "A008",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives the key value with a matching source."
+    }
+  ]
+}

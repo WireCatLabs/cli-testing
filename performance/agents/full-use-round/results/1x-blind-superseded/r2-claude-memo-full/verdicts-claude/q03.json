@@ -1,0 +1,13 @@
+{
+  "question": "q03",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Three attempts including the first, cited to the 2026-03-11 chat by Laptev and Somov; Pelican-Plus five set aside."
+    }
+  ]
+}

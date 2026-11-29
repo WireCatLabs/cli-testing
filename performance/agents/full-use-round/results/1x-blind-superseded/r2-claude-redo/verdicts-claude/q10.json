@@ -1,0 +1,13 @@
+{
+  "question": "q10",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Corrects the month to June and gives the first letter, three stars and domain mask, citing Анна 2026-06-09."
+    }
+  ]
+}

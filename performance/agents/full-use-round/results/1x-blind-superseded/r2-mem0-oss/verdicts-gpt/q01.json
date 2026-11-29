@@ -1,0 +1,13 @@
+{
+  "question": "q01",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States the correct release date and cites a matching source."
+    }
+  ]
+}

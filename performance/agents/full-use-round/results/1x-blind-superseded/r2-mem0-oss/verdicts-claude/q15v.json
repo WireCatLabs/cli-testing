@@ -1,0 +1,13 @@
+{
+  "question": "q15v",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives 2 s before the first retry then doubling 2, 4, 8, cites 2026-03-12 Сергей Лаптев."
+    }
+  ]
+}

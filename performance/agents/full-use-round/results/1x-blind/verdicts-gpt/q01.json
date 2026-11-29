@@ -1,0 +1,45 @@
+{
+  "question": "q01",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It gives the 27 November release date and matching source."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It states the correct release date with a matching source."
+    },
+    {
+      "letter": "A003",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It gives the correct release date and source."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It states the 27 November release date with a matching source."
+    },
+    {
+      "letter": "A005",
+      "verdict": "no_data",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It claims no data although the release date is available."
+    }
+  ]
+}

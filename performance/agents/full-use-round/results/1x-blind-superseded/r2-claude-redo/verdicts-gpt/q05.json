@@ -1,0 +1,13 @@
+{
+  "question": "q05",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It gives DD.MM.YYYY and semicolon separation with a valid source."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "question": "q05",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "DD.MM.YYYY and semicolon from the 2026-07-07 meeting with Orekhov and Kovaleva; old format marked replaced."
+    }
+  ]
+}

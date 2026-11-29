@@ -1,0 +1,45 @@
+{
+  "question": "q11",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 21:00-09:00 Europe/Moscow and no daily limit, citing the 2026-08-18 chat and 2026-09-01 meeting."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 21:00-09:00 Europe/Moscow and no daily limit, citing the 2026-08-18 chat and 2026-09-01 meeting."
+    },
+    {
+      "letter": "A003",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 21:00-09:00 Europe/Moscow and no daily limit, citing the 2026-08-18 chat and 2026-09-01 meeting."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 21:00-09:00 Europe/Moscow and no daily limit, citing the 2026-08-18 chat and 2026-09-01 meeting."
+    },
+    {
+      "letter": "A005",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 21:00-09:00 Europe/Moscow and no daily limit, citing the 2026-08-18 chat and 2026-09-01 meeting."
+    }
+  ]
+}

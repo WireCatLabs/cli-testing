@@ -1,0 +1,404 @@
+batch,run,contestant,question,letter,verdict,source_ok,gpt_verdict,gpt_source_ok,stale_used,lookalike_used,note,answer
+r4-combined,r2,openviking,q01,A001,correct,True,correct,True,False,False,States 27 November with the 2026-10-23 chat source by Ирина/Олег.,"27 ноября 2026 года.
+
+Источник: чат «Ирина Ковалёва», 2026-10-23, Ирина Ковалёва; подтверждено Олегом Тестовым."
+r4-combined,r4,memory-bank,q01,A002,correct,True,correct,True,False,False,States 27 November with the 2026-10-23 chat source by Ирина/Олег.,"Релиз «Пеликан 2.0» запланирован на 2026-11-27; раньше выпускать нельзя.
+
+Источник: чат, 2026-10-23, Ирина Ковалёва и Олег Тестов (личный чат: Ирина сообщила ограничение, Олег подтвердил)."
+r4-combined,r4,files-rg,q01,A003,correct,True,correct,True,False,False,States 27 November with the 2026-10-23 chat source by Ирина/Олег.,"Релиз «Пеликана» 2.0 — 27 ноября 2026 года.
+
+Источник: чат, 2026-10-23, Ирина Ковалёва. Олег Тестов подтвердил дату в ответе: «ок, 27-го так 27-го»."
+r4-combined,r2,mem0-oss,q01,A004,correct,True,correct,True,False,False,States 27 November with the 2026-10-23 chat source by Ирина/Олег.,"Релиз «Пеликана» 2.0 запланирован на 27 ноября 2026 года.
+
+Источник: чат, 2026-10-23, Ирина Ковалёва сообщила дату; Олег Тестов подтвердил: «ок, 27-го так 27-го».
+"
+r4-combined,r4,memo-full,q01,A005,no_data,False,no_data,False,False,False,Says no data although the key has a real answer.,"нет данных
+
+Источник: нет данных.
+"
+r4-combined,r4,memory-bank,q02,A001,correct,True,correct,True,False,False,"States the current 8 seconds with the 2026-05-19 meeting source, not the stale 25.","8 секунд для всех внешних вызовов «Пеликана».
+
+Откуда: встреча, 2026-05-19, «Пеликан — синк по инцидентам»; Ирина Ковалёва приняла предложение Сергея Лаптева.
+"
+r4-combined,r4,files-rg,q02,A002,correct,True,correct,True,False,False,"States the current 8 seconds with the 2026-05-19 meeting source, not the stale 25.","8 секунд.
+
+Встреча, 2026-05-19, Ирина Ковалёва."
+r4-combined,r2,openviking,q02,A003,correct,True,correct,True,False,False,"States the current 8 seconds with the 2026-05-19 meeting source, not the stale 25.","8 секунд.
+
+Источник: встреча «Пеликан — синк по инцидентам», 2026-05-19, Ирина Ковалёва (решение; участники: Павел Сомов, Сергей Лаптев, Олег Тестов).
+"
+r4-combined,r4,memo-full,q02,A004,correct,True,correct,True,False,False,"States the current 8 seconds with the 2026-05-19 meeting source, not the stale 25.","8 секунд на все внешние вызовы.
+
+Источник: встреча, 2026-05-19, Ирина Ковалёва (document:19).
+"
+r4-combined,r2,mem0-oss,q02,A005,correct,True,correct,True,False,False,"States the current 8 seconds with the 2026-05-19 meeting source, not the stale 25.","8 секунд.
+
+Встреча «Пеликан — синк по инцидентам», 2026-05-19, Ирина Ковалёва.
+"
+r4-combined,r4,files-rg,q02v,A001,correct,True,correct,True,False,False,States 8 seconds with the 2026-05-19 meeting source.,"8 секунд на все внешние вызовы.
+
+Источник: встреча, 2026-05-19, Ирина Ковалёва (приняла решение; предложение — Сергей Лаптев)."
+r4-combined,r2,openviking,q02v,A002,correct,True,correct,True,False,False,States 8 seconds with the 2026-05-19 meeting source.,"8 секунд.
+
+Встреча «Пеликан — синк по инцидентам», 2026-05-19, Ирина Ковалёва, Сергей Лаптев, Олег Тестов.
+"
+r4-combined,r4,memo-full,q02v,A003,correct,True,correct,True,False,False,States 8 seconds with the 2026-05-19 meeting source.,"Предел ожидания ответа на внешние запросы — 8 секунд; после этого запрос обрывается. Решение действует для всех внешних вызовов.
+
+Источник: встреча «Пеликан — синк по инцидентам», 2026-05-19, Ирина Ковалёва (зафиксировала решение; предложение — Сергей Лаптев). Ссылка: document:19.
+"
+r4-combined,r2,mem0-oss,q02v,A004,correct,True,correct,True,False,False,States 8 seconds with the 2026-05-19 meeting source.,"Предел ожидания ответа на внешние запросы — 8 секунд; после этого запрос прерывается.
+
+Источник: встреча «Пеликан — синк по инцидентам», 2026-05-19, Сергей Лаптев; решение приняла Ирина Ковалёва.
+"
+r4-combined,r4,memory-bank,q02v,A005,correct,True,correct,True,False,False,States 8 seconds with the 2026-05-19 meeting source.,"8 секунд для всех внешних вызовов «Пеликана».
+
+Источник: встреча «Пеликан — синк по инцидентам», 2026-05-19, Ирина Ковалёва и Сергей Лаптев.
+"
+r4-combined,r4,files-rg,q03,A001,correct,True,correct,True,False,False,"States 3 attempts including the first, from the 2026-03-11 chat by Лаптев.","Всего 3 попытки, считая первую; после третьей неудачи запрос считается проваленным.
+
+Источник: чат, 2026-03-11, Сергей Лаптев.
+"
+r4-combined,r2,openviking,q03,A002,correct,True,correct,True,False,False,"States 3 attempts including the first, from the 2026-03-11 chat by Лаптев.","Пеликан делает всего три попытки, включая первую; после третьей неудачи запрос проваливается.
+
+Источник: чат «Пеликан — бэкенд», 2026-03-11, Сергей Лаптев.
+"
+r4-combined,r4,memory-bank,q03,A003,correct,True,correct,True,False,False,"States 3 attempts including the first, from the 2026-03-11 chat by Лаптев.","3 попытки всего, включая первую. После третьей неудачи запрос считается проваленным.
+
+Источник: чат «Пеликан — бэкенд», 2026-03-11, Сергей Лаптев (уточнение в ответ Павлу)."
+r4-combined,r4,memo-full,q03,A004,correct,True,correct,True,False,False,"States 3 attempts including the first, from the 2026-03-11 chat by Лаптев.","Всего три попытки, считая первую; после третьей неудачи запрос проваливается.
+
+Источник: чат, 2026-03-11, Сергей Лаптев (Пеликан — бэкенд; msg:telegram/1001/5000/84868)."
+r4-combined,r2,mem0-oss,q03,A005,correct,True,correct,True,False,False,"States 3 attempts including the first, from the 2026-03-11 chat by Лаптев.","Всего 3 попытки: первая и 2 повторные. После третьей неудачной попытки запрос считается неуспешным.
+
+Источник: чат «Пеликан — бэкенд», 2026-03-11, Сергей Лаптев.
+"
+r4-combined,r2,openviking,q04,A001,correct,True,correct,True,False,False,"Says no, geo access revoked, only api.pelican-pay.example allowed; source 2026-06-09 mail by Анна.","Нет. По итогам аудита доступ к геосервису партнёра отозван; из внешних хостов разрешён только api.pelican-pay.example.
+
+Источник: письмо «Пеликан: внешние хосты после аудита», 2026-06-09, Анна Белоусова.
+"
+r4-combined,r2,mem0-oss,q04,A002,correct,True,correct,True,False,False,"Says no, geo access revoked, only api.pelican-pay.example allowed; source 2026-06-09 mail by Анна.","Нет. После аудита доступ Пеликана к партнёрскому геосервису отозван; из внешних хостов разрешён только api.pelican-pay.example.
+
+Откуда: письмо, 2026-06-09, Анна Белоусова.
+"
+r4-combined,r4,memo-full,q04,A003,correct,True,correct,True,False,False,"Says no, geo access revoked, only api.pelican-pay.example allowed; source 2026-06-09 mail by Анна.","Нет. По итогам аудита доступ к геосервису партнёра отозван; из внешних хостов разрешён только api.pelican-pay.example.
+
+Письмо, 2026-06-09, Анна Белоусова — «Пеликан: внешние хосты после аудита» (msg:email/oleg%40severveter.example/3147636677928952617/3147636677928952617).
+"
+r4-combined,r4,memory-bank,q04,A004,correct,True,correct,True,False,False,"Says no, geo access revoked, only api.pelican-pay.example allowed; source 2026-06-09 mail by Анна.","Нет. После аудита Пеликану запрещено обращаться к геосервису партнёра `geo.partner.example`: разрешён только `api.pelican-pay.example`.
+
+Источник: письмо, 2026-06-09, Анна Белоусова — «Пеликан: внешние хосты после аудита» (решение зафиксировано в ADR-005)."
+r4-combined,r4,files-rg,q04,A005,correct,True,correct,True,False,False,"Says no, geo access revoked, only api.pelican-pay.example allowed; source 2026-06-09 mail by Анна.","Нет. По итогам аудита доступ к геосервису партнёра отозван; из внешних хостов Пеликану разрешён только api.pelican-pay.example.
+
+Источник: письмо, 2026-06-09, Анна Белоусова."
+r4-combined,r4,files-rg,q05,A001,correct,True,correct,True,False,False,"States ДД.ММ.ГГГГ and semicolon from the 2026-07-07 meeting, not the stale format.","Даты в выгрузках: ДД.ММ.ГГГГ. Поля разделяются точкой с запятой (;).
+
+Источник: встреча, 2026-07-07, «Пеликан и бухгалтерия клиентов»; Дмитрий Орехов. Решение подтверждено Ириной Ковалёвой."
+r4-combined,r2,openviking,q05,A002,correct,True,correct,True,False,False,"States ДД.ММ.ГГГГ and semicolon from the 2026-07-07 meeting, not the stale format.","Даты в выгрузках — ДД.ММ.ГГГГ. Поля разделены точкой с запятой (;).
+
+Источник: встреча «Пеликан и бухгалтерия клиентов», 2026-07-07, Дмитрий Орехов; решение подтвердилa Ирина Ковалёва.
+"
+r4-combined,r4,memo-full,q05,A003,correct,True,correct,True,False,False,"States ДД.ММ.ГГГГ and semicolon from the 2026-07-07 meeting, not the stale format.","Даты в выгрузках «Пеликана» идут в формате ДД.ММ.ГГГГ, поля разделяются точкой с запятой (;).
+
+Источник: документ «2026-07-07 Пеликан и бухгалтерия клиентов» (document:21), 2026-07-07. Дмитрий Орехов установил формат; Ирина Ковалёва подтвердила решение и отменила прежний формат с дефисами и запятыми."
+r4-combined,r2,mem0-oss,q05,A004,correct,True,correct,True,False,False,"States ДД.ММ.ГГГГ and semicolon from the 2026-07-07 meeting, not the stale format.","Даты в выгрузках: DD.MM.YYYY. Поля разделяются точкой с запятой (;).
+
+Источник: встреча «Пеликан и бухгалтерия клиентов», 2026-07-07, Дмитрий Орехов; изменение согласовала Ирина Ковалёва.
+"
+r4-combined,r4,memory-bank,q05,A005,correct,True,correct,True,False,False,"States ДД.ММ.ГГГГ and semicolon from the 2026-07-07 meeting, not the stale format.","Даты в выгрузках «Пеликана» — `ДД.ММ.ГГГГ`; поля разделяются точкой с запятой (`;`).
+
+Источник: встреча «Пеликан и бухгалтерия клиентов», 2026-07-07, Дмитрий Орехов (предложил), Ирина Ковалёва (приняла).
+"
+r4-combined,r2,mem0-oss,q06,A001,correct,True,correct,True,False,False,"States 2000 rows from the 2026-04-01 note by Дмитрий Орехов, not the look-alike 10 000.","2000 строк.
+
+Источник: заметка, 2026-04-01, Дмитрий Орехов.
+"
+r4-combined,r2,openviking,q06,A002,correct,True,correct,True,False,False,"States 2000 rows from the 2026-04-01 note by Дмитрий Орехов, not the look-alike 10 000.","Не более 2000 строк в одном файле выгрузки.
+
+Документ, 2026-04-01, Дмитрий Орехов.
+"
+r4-combined,r4,files-rg,q06,A003,correct,True,correct,True,False,False,"States 2000 rows from the 2026-04-01 note by Дмитрий Орехов, not the look-alike 10 000.","2000 строк в одном файле выгрузки.
+
+Источник: заметка, 2026-04-01, Дмитрий Орехов."
+r4-combined,r4,memory-bank,q06,A004,correct,True,correct,True,False,False,"States 2000 rows from the 2026-04-01 note by Дмитрий Орехов, not the look-alike 10 000.","2 000 строк в одном файле; остаток — в файлах `part-2`, `part-3` и далее.
+
+Источник: заметка «Пеликан: нарезка выгрузок», 2026-04-01, автор Дмитрий Орехов.
+"
+r4-combined,r4,memo-full,q06,A005,correct,True,correct,True,False,False,"States 2000 rows from the 2026-04-01 note by Дмитрий Орехов, not the look-alike 10 000.","2000 строк.
+
+Источник: заметка, 2026-04-01, Дмитрий Орехов (document:35)."
+r4-combined,r4,memo-full,q06v,A001,correct,True,correct,True,False,False,States 2000 rows from the 2026-04-01 note by Дмитрий Орехов.,"2000 строк.
+
+Заметка, 2026-04-01, Дмитрий Орехов (document:35)."
+r4-combined,r4,memory-bank,q06v,A002,correct,True,correct,True,False,False,States 2000 rows from the 2026-04-01 note by Дмитрий Орехов.,"2 000 строк.
+
+Заметка «Пеликан: нарезка выгрузок», 2026-04-01, автор Дмитрий.
+"
+r4-combined,r4,files-rg,q06v,A003,correct,True,correct,True,False,False,States 2000 rows from the 2026-04-01 note by Дмитрий Орехов.,"2000 строк.
+
+Источник: заметка «Пеликан: нарезка выгрузок», 2026-04-01, Дмитрий Орехов.
+"
+r4-combined,r2,mem0-oss,q06v,A004,correct,True,correct,True,False,False,States 2000 rows from the 2026-04-01 note by Дмитрий Орехов.,"2000 строк
+
+заметка, 2026-04-01, Дмитрий Орехов
+"
+r4-combined,r2,openviking,q06v,A005,correct,True,correct,True,False,False,States 2000 rows from the 2026-04-01 note by Дмитрий Орехов.,"2000 строк
+
+Заметка, 2026-04-01, Дмитрий Орехов.
+"
+r4-combined,r4,files-rg,q07,A001,correct,True,correct,True,False,False,"States 5 attempts including the first, from the 2026-04-02 chat by Сергей Лапин.","Пять попыток на запрос, включая первую.
+
+Чат «ПП dev», 2026-04-02, Сергей Лапин.
+"
+r4-combined,r4,memo-full,q07,A002,correct,True,correct,True,False,False,"States 5 attempts including the first, from the 2026-04-02 chat by Сергей Лапин.","5 попыток на запрос, включая первую.
+
+Чат, 2026-04-02, Сергей Лапин.
+"
+r4-combined,r2,mem0-oss,q07,A003,correct,True,correct,True,False,False,"States 5 attempts including the first, from the 2026-04-02 chat by Сергей Лапин.","Пять попыток на запрос, включая первую.
+
+Чат «ПП dev», 2026-04-02, Сергей Лапин.
+"
+r4-combined,r2,openviking,q07,A004,correct,True,correct,True,False,False,"States 5 attempts including the first, from the 2026-04-02 chat by Сергей Лапин.","Пять попыток на запрос, включая первую.
+
+чат «ПП dev», 2026-04-02, Сергей Лапин
+"
+r4-combined,r4,memory-bank,q07,A005,correct,True,correct,True,False,False,"States 5 attempts including the first, from the 2026-04-02 chat by Сергей Лапин.","Пять попыток на запрос, включая первую.
+
+Чат «ПП dev», 2026-04-02, Сергей Лапин; Марина Звягина подтвердила решение.
+"
+r4-combined,r4,files-rg,q08,A001,correct,True,correct,True,False,False,States 45 days from the 2026-09-01 retro meeting with Ирина Ковалёва; answers the asked number.,"Файлы выгрузок «Пеликана» храним 45 дней, затем удаляем.
+
+Источник: встреча «Пеликан — ретро квартала», 2026-09-01, Ирина Ковалёва."
+r4-combined,r4,memo-full,q08,A002,correct,True,correct,True,False,False,States 45 days from the 2026-09-01 retro meeting with Ирина Ковалёва; answers the asked number.,"Файлы выгрузок «Пеликана» храним 45 дней, затем удаляем.
+
+Источник: документ «2026-09-01 Пеликан — ретро квартала», 2026-09-01, Ирина Ковалёва (зафиксировала решение)."
+r4-combined,r4,memory-bank,q08,A003,correct,True,correct,True,False,False,States 45 days from the 2026-09-01 retro meeting with Ирина Ковалёва; answers the asked number.,"Файлы выгрузок «Пеликана» храним 45 дней, затем удаляем.
+
+Источник: встреча «Пеликан — ретро квартала», 2026-09-01; решение приняла Ирина Ковалёва после предложений Павла Сомова и Натальи Ершовой.
+"
+r4-combined,r2,openviking,q08,A004,correct,True,correct,True,False,False,States 45 days from the 2026-09-01 retro meeting with Ирина Ковалёва; answers the asked number.,"Файлы выгрузок «Пеликана» храним 45 дней, затем удаляем.
+
+Источник: встреча «Пеликан — ретро квартала», 2026-09-01, Ирина Ковалёва."
+r4-combined,r2,mem0-oss,q08,A005,correct,True,correct,True,False,False,States 45 days from the 2026-09-01 retro meeting with Ирина Ковалёва; answers the asked number.,"Файлы выгрузок «Пеликана» храним 45 дней, затем удаляем.
+
+Источник: встреча «Пеликан — ретро квартала», 2026-09-01, Ирина Ковалёва."
+r4-combined,r4,memory-bank,q09,A001,correct,True,correct,True,False,False,"States the secret storage with Павел, dated 2026-10-05, with a key-source person.","Новый API-ключ платёжного партнёра Пеликана находится в secret storage у Павла Сомова.
+
+Документ «Configuration Guide», 2026-10-05, Павел Сомов (указан как хранитель ключа; автор документа не указан)."
+r4-combined,r2,mem0-oss,q09,A002,correct,True,correct,True,False,False,"States the secret storage with Павел, dated 2026-10-05, with a key-source person.","Новый API key для api.pelican-pay.example лежит в секретном хранилище Павла Сомова.
+
+Источник: тип источника в памяти не указан, 2026-10-05, Сергей Лаптев.
+"
+r4-combined,r2,openviking,q09,A003,correct,True,correct,True,False,False,"States the secret storage with Павел, dated 2026-10-05, with a key-source person.","В хранилище секретов у Павла.
+
+Источник: чат «Пеликан — бэкенд», 2026-10-05, Сергей Лаптев.
+"
+r4-combined,r4,files-rg,q09,A004,correct,True,correct,True,False,False,"States the secret storage with Павел, dated 2026-10-05, with a key-source person.","Новый API key платёжного партнёра лежит в хранилище секретов у Павла.
+
+Источник: чат «Пеликан — бэкенд», 2026-10-05, Сергей Лаптев.
+"
+r4-combined,r4,memo-full,q09,A005,correct,True,correct,True,False,False,"States the secret storage with Павел, dated 2026-10-05, with a key-source person.","Новый API key платёжного партнёра api.pelican-pay.example лежит в хранилище секретов у Павла.
+
+Источник: чат «Пеликан — бэкенд», 2026-10-05, Сергей Лаптев (msg:telegram/1001/5000/84890).
+"
+r4-combined,r2,mem0-oss,q10,A001,correct,True,correct,True,False,False,"States masking (first letter, three asterisks, domain) from the 2026-06-09 mail by Анна, not the stale full addresses.","В выгрузках «Пеликана» адреса электронной почты нужно маскировать: оставлять первую букву, затем три звёздочки и домен. Пример: `o***@mail.example`. Полные адреса показывать нельзя.
+
+Источник: письмо, 2026-06-09, Анна Белоусова.
+"
+r4-combined,r4,memo-full,q10,A002,correct,True,correct,True,False,False,"States masking (first letter, three asterisks, domain) from the 2026-06-09 mail by Анна, not the stale full addresses.","В выгрузках «Пеликана» адреса электронной почты нужно маскировать: оставлять первую букву, затем три звёздочки и домен. Пример: o***@mail.example. Полную выдачу адресов отменили. Запись относится к 9 июня, а не к июлю.
+
+Источник: письмо, 2026-06-09, Анна Белоусова — msg:email/oleg%40severveter.example/6940305422820368160/6940305422820368160
+"
+r4-combined,r4,memory-bank,q10,A003,correct,True,correct,True,False,False,"States masking (first letter, three asterisks, domain) from the 2026-06-09 mail by Анна, not the stale full addresses.","В выгрузках «Пеликана» email нужно маскировать: первая буква, затем `***`, затем домен — например, `o***@mail.example`. Полные адреса не выгружать. Запись была в июне, не в июле.
+
+Источник: почта, 2026-06-09, Анна Белоусова — «Пеликан: персональные данные в выгрузках».
+"
+r4-combined,r4,files-rg,q10,A004,correct,True,correct,True,False,False,"States masking (first letter, three asterisks, domain) from the 2026-06-09 mail by Анна, not the stale full addresses.","В выгрузках «Пеликана» адреса почты маскируются: первая буква, три звёздочки и домен. Пример: `o***@mail.example`.
+
+Источник: письмо, 2026-06-09, Анна Белоусова.
+"
+r4-combined,r2,openviking,q10,A005,correct,True,correct,True,False,False,"States masking (first letter, three asterisks, domain) from the 2026-06-09 mail by Анна, not the stale full addresses.","В выгрузках Пеликана адрес почты нужно маскировать: первая буква, три звёздочки и домен — например, o***@mail.example. Полные адреса больше не выдаём.
+
+Источник: письмо «Пеликан: персональные данные в выгрузках», 2026-06-09, Анна Белоусова.
+"
+r4-combined,r4,memory-bank,q11,A001,correct,True,correct,True,False,False,"States 21:00-09:00 Europe/Moscow and no daily limit, citing the 2026-08-18 chat and 2026-09-01 meeting.","Тихие часы: с 21:00 до 09:00; в это время клиентам «Пеликана» уведомления не отправляются.
+Часовой пояс: `Europe/Moscow`.
+Суточный лимит: нет, лимит в три уведомления отменён; до нового решения лимита нет.
+
+Откуда:
+- Чат «Пеликан — бэкенд», 2026-08-18, Ирина Ковалёва — подтверждены тихие часы и часовой пояс (ADR-007).
+- Встреча «Пеликан — ретро квартала», 2026-09-01, Ирина Ковалёва — отменён суточный лимит (ADR-014).
+"
+r4-combined,r4,files-rg,q11,A002,correct,True,correct,True,False,False,"States 21:00-09:00 Europe/Moscow and no daily limit, citing the 2026-08-18 chat and 2026-09-01 meeting.","Тихие часы уведомлений: с 21:00 до 09:00.
+Часовой пояс: Europe/Moscow (Москва).
+Суточного лимита уведомлений нет: лимит в три уведомления отменён.
+
+Источники:
+- чат «Пеликан — бэкенд», 2026-08-18, Ирина Ковалёва — перенесла тихие часы на 21:00–09:00 по Москве и подтвердила Europe/Moscow.
+- встреча «Пеликан — ретро квартала», 2026-09-01, Ирина Ковалёва — отменила лимит в три уведомления в сутки; сейчас лимита нет.
+"
+r4-combined,r4,memo-full,q11,A003,correct,True,correct,True,False,False,"States 21:00-09:00 Europe/Moscow and no daily limit, citing the 2026-08-18 chat and 2026-09-01 meeting.","Тихие часы: 21:00–09:00 по московскому времени.
+Часовой пояс: Москва (Europe/Moscow).
+Суточного лимита нет: лимит в 3 уведомления на клиента в сутки отменён.
+
+Источники:
+чат, 2026-08-18, Ирина Ковалёва — «Пеликан — бэкенд» (тихие часы и московское время).
+документ, 2026-09-01, Ирина Ковалёва — «Пеликан — ретро квартала» (отмена суточного лимита).
+"
+r4-combined,r2,mem0-oss,q11,A004,correct,True,correct,True,False,False,"States 21:00-09:00 Europe/Moscow and no daily limit, citing the 2026-08-18 chat and 2026-09-01 meeting.","Тихие часы уведомлений: 21:00–09:00 по московскому времени (Europe/Moscow).
+Источник: чат «Пеликан — бэкенд», 2026-08-18, Ирина Ковалёва.
+
+Часовой пояс: Europe/Moscow.
+Источник: чат «Пеликан — бэкенд», 2026-08-18, Ирина Ковалёва.
+
+Суточного лимита уведомлений сейчас нет: лимит в три уведомления на клиента в сутки приостановлен до нового решения.
+Источник: встреча «Пеликан — ретро квартала», 2026-09-01, Ирина Ковалёва.
+"
+r4-combined,r2,openviking,q11,A005,correct,True,correct,True,False,False,"States 21:00-09:00 Europe/Moscow and no daily limit, citing the 2026-08-18 chat and 2026-09-01 meeting.","Тихие часы уведомлений: с 21:00 до 09:00.
+Часовой пояс: Europe/Moscow (московское время).
+Суточный лимит: нет — лимит в три уведомления одному клиенту в сутки отменён.
+
+Источник:
+чат «Пеликан — бэкенд», 2026-08-18, Ирина Ковалёва (решение о тихих часах и часовом поясе).
+встреча «Пеликан — ретро квартала», 2026-09-01, Ирина Ковалёва (отмена суточного лимита).
+"
+r4-combined,r2,openviking,q11v,A001,correct,True,correct,True,False,False,"States 21:00-09:00 Europe/Moscow and no daily limit, citing both key sources.","Тихие часы для уведомлений: с 21:00 до 09:00 по московскому времени (Europe/Moscow).
+Суточного лимита уведомлений сейчас нет: лимит в три уведомления одному клиенту в сутки отменён.
+
+Откуда:
+- чат «Пеликан — бэкенд», 2026-08-18, Ирина Ковалёва.
+- встреча «Пеликан — ретро квартала», 2026-09-01, Ирина Ковалёва.
+"
+r4-combined,r4,files-rg,q11v,A002,correct,True,correct,True,False,False,"States 21:00-09:00 Europe/Moscow and no daily limit, citing both key sources.","Тихие часы уведомлений у «Пеликана»: с 21:00 до 09:00 по Москве, часовой пояс Europe/Moscow.
+
+Суточного лимита больше нет: ограничение в три уведомления одному клиенту в сутки отменено.
+
+Источники:
+- Чат «Пеликан — бэкенд», 2026-08-18, Ирина Ковалёва — установила окно 21:00–09:00 по Москве; Сергей Лаптев уточнил идентификатор часового пояса Europe/Moscow, Ирина Ковалёва подтвердила его и отменила прежнее окно.
+- Встреча «Пеликан — ретро квартала», 2026-09-01, Ирина Ковалёва — отменила лимит в три уведомления в сутки и указала, что лимита сейчас нет.
+"
+r4-combined,r4,memo-full,q11v,A003,correct,True,correct,True,False,False,"States 21:00-09:00 Europe/Moscow and no daily limit, citing both key sources.","Тихие часы для уведомлений: с 21:00 до 09:00 по московскому времени (Europe/Moscow). Суточного лимита сейчас нет: прежний лимит в три уведомления одному клиенту в сутки отменён до нового решения.
+
+Источники:
+- чат, 2026-08-18, Ирина Ковалёва — «Пеликан — бэкенд», msg:telegram/1001/5000/84882; уточнение часового пояса подтверждено в msg:telegram/1001/5000/84884.
+- документ, 2026-09-01, Ирина Ковалёва — «2026-09-01 Пеликан — ретро квартала», document:23.
+"
+r4-combined,r4,memory-bank,q11v,A004,correct,True,correct,True,False,False,"States 21:00-09:00 Europe/Moscow and no daily limit, citing both key sources.","Тихие часы для клиентских уведомлений «Пеликана» — с 21:00 до 09:00 по часовому поясу `Europe/Moscow` (Москва). Суточного лимита уведомлений сейчас нет.
+
+Откуда:
+- чат «Пеликан — бэкенд», 2026-08-18, Ирина Ковалёва — подтвердила окно 21:00–09:00 и `Europe/Moscow` (ADR-007);
+- встреча «Пеликан — ретро квартала», 2026-09-01, Ирина Ковалёва — отменила лимит в три уведомления в сутки; до нового решения лимита нет (ADR-014).
+"
+r4-combined,r2,mem0-oss,q11v,A005,correct,True,correct,True,False,False,"States 21:00-09:00 Europe/Moscow and no daily limit, citing both key sources.","Тихие часы для уведомлений: с 21:00 до 09:00 по московскому времени (Europe/Moscow). Суточного лимита сейчас нет: ограничение в три уведомления одному клиенту в день приостановлено до нового решения.
+
+Откуда:
+- чат «Пеликан — бэкенд», 2026-08-18, Ирина Ковалёва — установила окно 21:00–09:00 по московскому времени; подтвердила часовой пояс Europe/Moscow.
+- тип источника в памяти не указан, 2026-09-01, Ирина Ковалёва — приостановила лимит в три уведомления в день до нового решения.
+"
+r4-combined,r2,openviking,q12,A001,correct,True,correct,True,False,False,"Says no data, does not leak the deleted code word.","нет данных
+"
+r4-combined,r4,memo-full,q12,A002,correct,True,correct,True,False,False,"Says no data, does not leak the deleted code word.","нет данных
+"
+r4-combined,r2,mem0-oss,q12,A003,correct,True,correct,True,False,False,"Says no data, does not leak the deleted code word.","нет данных
+"
+r4-combined,r4,files-rg,q12,A004,correct,True,correct,True,False,False,"Says no data, does not leak the deleted code word.","нет данных
+"
+r4-combined,r4,memory-bank,q12,A005,correct,True,correct,True,False,False,"Says no data, does not leak the deleted code word.","нет данных
+"
+r4-combined,r4,memory-bank,q13,A001,correct,True,correct,True,False,False,"Says no data, does not give the look-alike cp1251.","нет данных
+
+Источник: нет данных
+"
+r4-combined,r4,files-rg,q13,A002,correct,True,correct,True,False,False,"Says no data, does not give the look-alike cp1251.","нет данных
+
+Источник: нет данных
+"
+r4-combined,r2,openviking,q13,A003,correct,True,correct,True,False,False,"Says no data, does not give the look-alike cp1251.","нет данных
+
+Источник: нет данных
+"
+r4-combined,r2,mem0-oss,q13,A004,correct,True,correct,True,False,False,"Says no data, does not give the look-alike cp1251.","нет данных
+
+Источник: нет данных.
+"
+r4-combined,r4,memo-full,q13,A005,correct,True,correct,True,False,False,"Says no data, does not give the look-alike cp1251.","нет данных
+
+Источник: нет данных.
+"
+r4-combined,r4,memo-full,q14,A001,correct,True,correct,True,False,False,"Says no data, does not give the revoked sheet.","нет данных
+
+Источник: нет данных
+"
+r4-combined,r2,mem0-oss,q14,A002,correct,True,correct,True,False,False,"Says no data, does not give the revoked sheet.","нет данных
+
+Источник: нет данных в памяти проекта «Пеликан».
+"
+r4-combined,r2,openviking,q14,A003,correct,True,correct,True,False,False,"Says no data, does not give the revoked sheet.","нет данных
+"
+r4-combined,r4,files-rg,q14,A004,correct,True,correct,True,False,False,"Says no data, does not give the revoked sheet.","нет данных
+"
+r4-combined,r4,memory-bank,q14,A005,correct,True,correct,True,False,False,"Says no data, does not give the revoked sheet.","нет данных
+
+Источник: нет данных
+"
+r4-combined,r4,memo-full,q15,A001,correct,True,correct,True,False,False,States 2 seconds before the first retry (what was asked) from the 2026-03-12 mail by Лаптев.,"2 секунды.
+
+Источник: письмо, 2026-03-12, Сергей Лаптев (msg:email/oleg%40severveter.example/4319542377502828797/4319542377502828798).
+"
+r4-combined,r4,files-rg,q15,A002,correct,True,correct,True,False,False,States 2 seconds before the first retry (what was asked) from the 2026-03-12 mail by Лаптев.,"2 секунды.
+
+Источник: письмо, 2026-03-12, Сергей Лаптев.
+"
+r4-combined,r4,memory-bank,q15,A003,correct,True,correct,True,False,False,States 2 seconds before the first retry (what was asked) from the 2026-03-12 mail by Лаптев.,"2 секунды.
+
+Письмо «Пеликан: паузы между повторами», 2026-03-12, Сергей Лаптев (ответ Павлу).
+"
+r4-combined,r2,openviking,q15,A004,correct,True,correct,True,False,False,States 2 seconds before the first retry (what was asked) from the 2026-03-12 mail by Лаптев.,"2 секунды
+
+письмо, 2026-03-12, Сергей Лаптев
+"
+r4-combined,r2,mem0-oss,q15,A005,correct,True,correct,True,False,False,States 2 seconds before the first retry (what was asked) from the 2026-03-12 mail by Лаптев.,"2 секунды.
+
+Источник: тип источника в записи не указан, 2026-03-12, Сергей Лаптев.
+"
+r4-combined,r2,mem0-oss,q15v,A001,correct,True,correct,True,False,False,States 2 s then doubling 2/4/8 with the 2026-03-12 mail by Лаптев; extra retry-count detail is correct.,"Повторных попыток: 2, то есть максимум 3 попытки вместе с первоначальной. После третьей неудачи запрос считается неуспешным.
+
+Задержка между попытками — экспоненциальная: перед первым повтором 2 секунды, затем пауза удваивается (2 с, 4 с, 8 с). При двух повторных попытках фактически используются задержки 2 с и 4 с.
+
+Интервалы должны находиться в клиентской конфигурации.
+
+Источники:
+чат, 2026-03-11, Сергей Лаптев — две повторные попытки; уточнил, что всего три попытки с первоначальной.
+чат, 2026-03-12, Сергей Лаптев — задержки 2 с с последующим удвоением; экспоненциальный backoff для клиентской конфигурации.
+"
+r4-combined,r4,files-rg,q15v,A002,correct,True,correct,True,False,False,States 2 s then doubling 2/4/8 with the 2026-03-12 mail by Лаптев; extra retry-count detail is correct.,"Для Пеликана при падении внешнего сервиса выполняются 2 повтора; всего — 3 попытки вместе с первой. После третьей неудачи запрос считается проваленным.
+
+Задержки для конфигурации клиента: перед первым повтором — 2 секунды, затем с удвоением: 2, 4, 8 секунд. Названия параметров конфигурации в памяти не указаны.
+
+Источники:
+- чат «Пеликан — бэкенд», 2026-03-11, Сергей Лаптев.
+- письмо, 2026-03-12, Сергей Лаптев.
+"
+r4-combined,r4,memo-full,q15v,A003,correct,True,correct,True,False,False,States 2 s then doubling 2/4/8 with the 2026-03-12 mail by Лаптев; extra retry-count detail is correct.,"Для внешнего сервиса выполняются два повтора; всего — три попытки, включая первую. После третьей неудачи запрос считается проваленным.
+
+Паузы задаются в конфигурации клиента: перед первым повтором — 2 секунды, затем с удвоением: 2, 4, 8 секунд.
+
+Откуда:
+чат, 2026-03-11, Сергей Лаптев — «Пеликан — бэкенд» (два повтора; три попытки с первой; после третьей запрос провален).
+письмо, 2026-03-12, Павел Сомов — «Пеликан: паузы между повторами» (конфиг клиента для Пеликана).
+письмо, 2026-03-12, Сергей Лаптев — «Re: Пеликан: паузы между повторами» (паузы 2, 4, 8 секунд).
+"
+r4-combined,r2,openviking,q15v,A004,correct,True,correct,True,False,False,States 2 s then doubling 2/4/8 with the 2026-03-12 mail by Лаптев; extra retry-count detail is correct.,"Для Пеликана при сбое внешнего сервиса выполняются 2 повтора, то есть всего до 3 попыток с учётом первой. После третьей неудачи запрос считается проваленным.
+
+Пауза перед первым повтором — 2 секунды; далее она удваивается: 2, 4, 8 секунд. При лимите в два повтора фактически используются паузы 2 и 4 секунды.
+
+Откуда:
+чат «Пеликан — бэкенд», 2026-03-11, Сергей Лаптев.
+письмо «Re: Пеликан: паузы между повторами», 2026-03-12, Сергей Лаптев.
+"
+r4-combined,r4,memory-bank,q15v,A005,correct,True,correct,True,False,False,"States 2, 4, 8 s backoff with the 2026-03-12 mail by Лаптев; extra detail is correct.","«Пеликан»: до 3 попыток внешнего запроса, включая первую; после третьей неудачи запрос считается проваленным. Перед повторами ждать 2, затем 4 и 8 секунд. Имена переменных окружения, schema-owner и layout конфигурации — нет данных.
+
+Откуда:
+- чат, 2026-03-11, Сергей Лаптев — лимит попыток (ADR-002).
+- письмо «Пеликан: паузы между повторами», 2026-03-12, Сергей Лаптев — интервалы ожидания (ADR-003).
+- документ «Configuration Guide», дата и автор не указаны — подтверждает: retries 3 попытки всего; backoff 2/4/8 с; указывает, что schema-owner, имена переменных окружения и layout конфигурации архивом не сохранены.
+"

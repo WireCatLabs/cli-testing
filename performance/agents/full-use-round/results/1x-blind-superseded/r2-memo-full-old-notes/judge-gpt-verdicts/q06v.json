@@ -1,0 +1,13 @@
+{
+  "question": "q06v",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It gives the correct 2000-line limit, but names no matching author."
+    }
+  ]
+}

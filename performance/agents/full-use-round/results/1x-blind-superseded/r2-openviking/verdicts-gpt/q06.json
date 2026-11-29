@@ -1,0 +1,13 @@
+{
+  "question": "q06",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It gives the 2000-line limit and cites the key source."
+    }
+  ]
+}

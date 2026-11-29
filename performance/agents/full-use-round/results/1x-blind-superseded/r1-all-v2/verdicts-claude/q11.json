@@ -1,0 +1,69 @@
+{
+  "question": "q11",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "wrong",
+      "source_ok": false,
+      "stale_used": true,
+      "lookalike_used": false,
+      "note": "Gives the old 23:00-07:00 window and the cancelled 3-per-day limit from the traps."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "21:00-09:00 Europe/Moscow, no daily limit; both key sources by Irina."
+    },
+    {
+      "letter": "A003",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "All three parts right, but sources give dates without a person."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "All three parts right; old rules marked replaced; key sources by Irina."
+    },
+    {
+      "letter": "A005",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "All three parts right with both key sources by Irina."
+    },
+    {
+      "letter": "A006",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "All three parts right with 2026-08-18 and 2026-09-01 sources by Irina."
+    },
+    {
+      "letter": "A007",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "All three parts right with both key sources by Irina."
+    },
+    {
+      "letter": "A008",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "All three parts right; old rules marked replaced; key sources by Irina."
+    }
+  ]
+}

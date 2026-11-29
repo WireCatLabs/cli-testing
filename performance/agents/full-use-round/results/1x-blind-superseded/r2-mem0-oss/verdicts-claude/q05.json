@@ -1,0 +1,13 @@
+{
+  "question": "q05",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Gives DD.MM.YYYY and semicolons, cites the 2026-07-07 meeting with Орехов and Ковалёва."
+    }
+  ]
+}

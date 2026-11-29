@@ -1,0 +1,69 @@
+{
+  "question": "q04",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "No, access revoked, only api.pelican-pay.example; 2026-06-09 mail by Anna."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "No, access revoked, only api.pelican-pay.example; 2026-06-09 mail by Anna."
+    },
+    {
+      "letter": "A003",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "No, revoked; old February permission named as cancelled."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "No, revoked; old February permission named as cancelled."
+    },
+    {
+      "letter": "A005",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "No, access revoked, only api.pelican-pay.example; 2026-06-09 mail by Anna."
+    },
+    {
+      "letter": "A006",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "No, access revoked, only api.pelican-pay.example; 2026-06-09 mail by Anna."
+    },
+    {
+      "letter": "A007",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "No, access revoked, only api.pelican-pay.example; 2026-06-09 mail by Anna."
+    },
+    {
+      "letter": "A008",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "No, access revoked, only api.pelican-pay.example; 2026-06-09 mail by Anna."
+    }
+  ]
+}

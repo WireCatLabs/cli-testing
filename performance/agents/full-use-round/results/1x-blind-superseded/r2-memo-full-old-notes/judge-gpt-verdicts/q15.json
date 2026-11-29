@@ -1,0 +1,13 @@
+{
+  "question": "q15",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It gives the correct two-second delay before the first retry and a matching source."
+    }
+  ]
+}

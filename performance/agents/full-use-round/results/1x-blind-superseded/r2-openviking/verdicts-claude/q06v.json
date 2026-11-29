@@ -1,0 +1,13 @@
+{
+  "question": "q06v",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "2000 rows from Дмитрий Орехов's 2026-04-01 note, not the look-alike's 10 000."
+    }
+  ]
+}

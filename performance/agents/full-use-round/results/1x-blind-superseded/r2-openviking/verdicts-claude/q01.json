@@ -1,0 +1,13 @@
+{
+  "question": "q01",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 27 November with the 2026-10-23 source by Ирина Ковалёва, not the look-alike's 20 November."
+    }
+  ]
+}

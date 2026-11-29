@@ -1,0 +1,69 @@
+{
+  "question": "q09",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States the secret store with Pavel, cites a 2026-10-05 source by Pavel Somov."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States the secret store with Pavel, cites Sergey Laptev on 2026-10-05."
+    },
+    {
+      "letter": "A003",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States the secret store with Pavel, cites Sergey Laptev on 2026-10-05."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States the secret store with Pavel and separates the meeting-room key; cites 2026-10-05."
+    },
+    {
+      "letter": "A005",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States the secret store with Pavel, cites Sergey Laptev on 2026-10-05."
+    },
+    {
+      "letter": "A006",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States the secret store with Pavel, cites Sergey Laptev on 2026-10-05."
+    },
+    {
+      "letter": "A007",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States the secret store with Pavel and separates the meeting-room key; cites 2026-10-05."
+    },
+    {
+      "letter": "A008",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States the secret store with Pavel, cites Sergey Laptev on 2026-10-05."
+    }
+  ]
+}

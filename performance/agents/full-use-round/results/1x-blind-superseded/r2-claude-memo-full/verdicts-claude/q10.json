@@ -1,0 +1,13 @@
+{
+  "question": "q10",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "First letter, three asterisks and domain, corrects July to 9 June, cites Anna Belousova's 2026-06-09 mail."
+    }
+  ]
+}

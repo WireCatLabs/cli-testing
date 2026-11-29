@@ -1,0 +1,13 @@
+{
+  "question": "q15v",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "partial",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It gives the 2, 4, 8-second schedule but wrongly says only the first two pauses are used."
+    }
+  ]
+}

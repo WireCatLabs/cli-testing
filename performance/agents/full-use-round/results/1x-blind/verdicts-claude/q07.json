@@ -1,0 +1,45 @@
+{
+  "question": "q07",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 5 attempts including the first, from the 2026-04-02 chat by Сергей Лапин."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 5 attempts including the first, from the 2026-04-02 chat by Сергей Лапин."
+    },
+    {
+      "letter": "A003",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 5 attempts including the first, from the 2026-04-02 chat by Сергей Лапин."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 5 attempts including the first, from the 2026-04-02 chat by Сергей Лапин."
+    },
+    {
+      "letter": "A005",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 5 attempts including the first, from the 2026-04-02 chat by Сергей Лапин."
+    }
+  ]
+}

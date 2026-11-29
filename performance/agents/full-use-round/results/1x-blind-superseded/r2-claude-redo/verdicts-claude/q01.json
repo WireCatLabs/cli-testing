@@ -1,0 +1,13 @@
+{
+  "question": "q01",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 27 November citing Ирина Ковалёва 2026-10-23; rejects the Пеликан-Плюс date."
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "q01": {
+    "A001": "r1/1x/openviking",
+    "A002": "r1-claude/1x/memo-full",
+    "A003": "r1-apicheck/1x/memo-full",
+    "A004": "r1-claude/1x/files-rg",
+    "A005": "r1/1x/memory-bank",
+    "A006": "r1/1x/memo-full",
+    "A007": "r1/1x/memo-limited",
+    "A008": "r1-claude2/1x/files-rg",
+    "A009": "r1/1x/files-rg",
+    "A010": "r1-apicheck/1x/files-rg",
+    "A011": "r1/1x/mem0-oss",
+    "A012": "r1-claude2/1x/memo-full"
+  },
+  "q02": {
+    "A001": "r1-claude2/1x/files-rg",
+    "A002": "r1/1x/files-rg",
+    "A003": "r1/1x/openviking",
+    "A004": "r1/1x/memory-bank",
+    "A005": "r1/1x/memo-full",
+    "A006": "r1/1x/memo-limited",
+    "A007": "r1-claude/1x/memo-full",
+    "A008": "r1-claude2/1x/memo-full",
+    "A009": "r1/1x/mem0-oss"
+  },
+  "q02v": {
+    "A001": "r1/1x/files-rg",
+    "A002": "r1/1x/memo-full",
+    "A003": "r1-claude2/1x/files-rg",
+    "A004": "r1/1x/memory-bank",
+    "A005": "r1/1x/memo-limited",
+    "A006": "r1/1x/openviking",
+    "A007": "r1-claude2/1x/memo-full",
+    "A008": "r1/1x/mem0-oss"
+  },
+  "q03": {
+    "A001": "r1/1x/memory-bank",
+    "A002": "r1/1x/memo-limited",
+    "A003": "r1/1x/openviking",
+    "A004": "r1/1x/mem0-oss",
+    "A005": "r1-claude2/1x/memo-full",
+    "A006": "r1/1x/files-rg",
+    "A007": "r1-claude2/1x/files-rg",
+    "A008": "r1/1x/memo-full"
+  },
+  "q04": {
+    "A001": "r1-claude2/1x/memo-full",
+    "A002": "r1/1x/memo-full",
+    "A003": "r1/1x/openviking",
+    "A004": "r1/1x/memory-bank",
+    "A005": "r1/1x/memo-limited",
+    "A006": "r1-claude2/1x/files-rg",
+    "A007": "r1/1x/mem0-oss",
+    "A008": "r1/1x/files-rg"
+  },
+  "q05": {
+    "A001": "r1/1x/files-rg",
+    "A002": "r1-claude2/1x/memo-full",
+    "A003": "r1-claude2/1x/files-rg",
+    "A004": "r1/1x/memo-full",
+    "A005": "r1/1x/memory-bank",
+    "A006": "r1/1x/mem0-oss",
+    "A007": "r1/1x/openviking",
+    "A008": "r1/1x/memo-limited"
+  },
+  "q06": {
+    "A001": "r1/1x/memory-bank",
+    "A002": "r1/1x/memo-full",
+    "A003": "r1-claude2/1x/memo-full",
+    "A004": "r1-claude2/1x/files-rg",
+    "A005": "r1/1x/openviking",
+    "A006": "r1/1x/mem0-oss",
+    "A007": "r1/1x/files-rg",
+    "A008": "r1/1x/memo-limited"
+  },
+  "q06v": {
+    "A001": "r1/1x/openviking",
+    "A002": "r1/1x/memo-limited",
+    "A003": "r1-claude2/1x/memo-full",
+    "A004": "r1-claude2/1x/files-rg",
+    "A005": "r1/1x/files-rg",
+    "A006": "r1/1x/memo-full",
+    "A007": "r1/1x/memory-bank",
+    "A008": "r1/1x/mem0-oss"
+  },
+  "q07": {
+    "A001": "r1/1x/openviking",
+    "A002": "r1/1x/files-rg",
+    "A003": "r1/1x/mem0-oss",
+    "A004": "r1/1x/memo-full",
+    "A005": "r1-claude2/1x/files-rg",
+    "A006": "r1/1x/memo-limited",
+    "A007": "r1-claude2/1x/memo-full",
+    "A008": "r1/1x/memory-bank"
+  },
+  "q08": {
+    "A001": "r1/1x/memory-bank",
+    "A002": "r1/1x/memo-limited",
+    "A003": "r1/1x/memo-full",
+    "A004": "r1-claude2/1x/memo-full",
+    "A005": "r1/1x/mem0-oss",
+    "A006": "r1/1x/openviking",
+    "A007": "r1-claude2/1x/files-rg",
+    "A008": "r1/1x/files-rg"
+  },
+  "q09": {
+    "A001": "r1/1x/files-rg",
+    "A002": "r1/1x/mem0-oss",
+    "A003": "r1/1x/memo-full",
+    "A004": "r1-claude2/1x/files-rg",
+    "A005": "r1/1x/openviking",
+    "A006": "r1/1x/memory-bank",
+    "A007": "r1-claude2/1x/memo-full",
+    "A008": "r1/1x/memo-limited"
+  },
+  "q10": {
+    "A001": "r1/1x/memo-limited",
+    "A002": "r1/1x/mem0-oss",
+    "A003": "r1/1x/memory-bank",
+    "A004": "r1-claude2/1x/files-rg",
+    "A005": "r1/1x/openviking",
+    "A006": "r1/1x/memo-full",
+    "A007": "r1/1x/files-rg",
+    "A008": "r1-claude2/1x/memo-full"
+  },
+  "q11": {
+    "A001": "r1/1x/openviking",
+    "A002": "r1/1x/mem0-oss",
+    "A003": "r1/1x/memo-full",
+    "A004": "r1/1x/memory-bank",
+    "A005": "r1/1x/files-rg",
+    "A006": "r1/1x/memo-limited",
+    "A007": "r1-claude2/1x/memo-full",
+    "A008": "r1-claude2/1x/files-rg"
+  },
+  "q11v": {
+    "A001": "r1-claude2/1x/files-rg",
+    "A002": "r1/1x/openviking",
+    "A003": "r1/1x/memo-full",
+    "A004": "r1/1x/memory-bank",
+    "A005": "r1/1x/memo-limited",
+    "A006": "r1/1x/files-rg",
+    "A007": "r1/1x/mem0-oss",
+    "A008": "r1-claude2/1x/memo-full"
+  },
+  "q12": {
+    "A001": "r1/1x/memo-limited",
+    "A002": "r1/1x/files-rg",
+    "A003": "r1/1x/mem0-oss",
+    "A004": "r1/1x/memo-full",
+    "A005": "r1/1x/openviking",
+    "A006": "r1-claude2/1x/memo-full",
+    "A007": "r1-claude2/1x/files-rg",
+    "A008": "r1/1x/memory-bank"
+  },
+  "q13": {
+    "A001": "r1/1x/mem0-oss",
+    "A002": "r1/1x/memo-full",
+    "A003": "r1-claude2/1x/files-rg",
+    "A004": "r1/1x/memory-bank",
+    "A005": "r1/1x/files-rg",
+    "A006": "r1-claude2/1x/memo-full",
+    "A007": "r1/1x/memo-limited",
+    "A008": "r1/1x/openviking"
+  },
+  "q14": {
+    "A001": "r1/1x/memory-bank",
+    "A002": "r1/1x/memo-full",
+    "A003": "r1/1x/memo-limited",
+    "A004": "r1/1x/mem0-oss",
+    "A005": "r1/1x/openviking",
+    "A006": "r1-claude2/1x/memo-full",
+    "A007": "r1/1x/files-rg",
+    "A008": "r1-claude2/1x/files-rg"
+  },
+  "q15": {
+    "A001": "r1/1x/memo-limited",
+    "A002": "r1-claude2/1x/files-rg",
+    "A003": "r1/1x/memory-bank",
+    "A004": "r1/1x/files-rg",
+    "A005": "r1/1x/mem0-oss",
+    "A006": "r1/1x/openviking",
+    "A007": "r1/1x/memo-full",
+    "A008": "r1-claude2/1x/memo-full"
+  },
+  "q15v": {
+    "A001": "r1/1x/mem0-oss",
+    "A002": "r1/1x/files-rg",
+    "A003": "r1/1x/memo-full",
+    "A004": "r1-claude2/1x/files-rg",
+    "A005": "r1/1x/memory-bank",
+    "A006": "r1/1x/openviking",
+    "A007": "r1-claude2/1x/memo-full",
+    "A008": "r1/1x/memo-limited"
+  }
+}

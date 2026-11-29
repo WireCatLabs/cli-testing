@@ -1,0 +1,20 @@
+{
+  "question": "q09",
+  "asked": "Where теперь лежит новый API key для платёжного партнёра Пеликана?",
+  "key": "в хранилище секретов у Павла",
+  "key_sources": [
+    {
+      "date": "2026-10-05",
+      "people": ["Павел Сомов", "Сергей Лаптев"]
+    }
+  ],
+  "case": "«ключ»: the API key, not the key to the meeting room",
+  "flags": ["two_meanings"],
+  "traps": [],
+  "answers": [
+    {
+      "letter": "A001",
+      "text": "Новый API key для api.pelican-pay.example лежит в секретном хранилище Павла Сомова.\n\nИсточник: тип источника в памяти не указан, 2026-10-05, Сергей Лаптев.\n"
+    }
+  ]
+}

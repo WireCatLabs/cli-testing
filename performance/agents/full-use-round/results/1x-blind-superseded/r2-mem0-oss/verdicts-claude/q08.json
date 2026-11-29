@@ -1,0 +1,13 @@
+{
+  "question": "q08",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States the 45-day retention, cites the 2026-09-01 retro with Ирина Ковалёва."
+    }
+  ]
+}

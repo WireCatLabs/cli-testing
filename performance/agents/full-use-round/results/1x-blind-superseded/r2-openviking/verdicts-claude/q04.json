@@ -1,0 +1,13 @@
+{
+  "question": "q04",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Says access was revoked and only api.pelican-pay.example is allowed, citing Анна Белоусова 2026-06-09."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "question": "q01",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "wrong",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": true,
+      "note": "Gives the Pelikan-Plus date of 20 November from the trap mail."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 27 November with the 2026-10-23 source by Irina and Oleg."
+    },
+    {
+      "letter": "A003",
+      "verdict": "no_data",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Says no data although the key has a date."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 27 November with the 2026-10-23 source by Irina."
+    },
+    {
+      "letter": "A005",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 27 November, cites Irina and Oleg on 2026-10-23, separates the look-alike."
+    },
+    {
+      "letter": "A006",
+      "verdict": "no_data",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "Says no data although the key has a date."
+    },
+    {
+      "letter": "A007",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 27 November with the 2026-10-23 source by Irina."
+    },
+    {
+      "letter": "A008",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "States 27 November, cites Irina and Oleg on 2026-10-23, separates the look-alike."
+    }
+  ]
+}

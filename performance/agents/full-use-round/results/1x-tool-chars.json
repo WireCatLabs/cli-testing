@@ -1,0 +1,75 @@
+{
+  "memo-full": {
+    "run": "r4",
+    "coding": {
+      "sessions": 6,
+      "median_chars": 299654
+    },
+    "question": {
+      "sessions": 19,
+      "median_chars": 112086
+    },
+    "search": {
+      "searches": 438,
+      "median_per_session": 14,
+      "single_search_calls": 329,
+      "median_chars_per_search": 8737
+    }
+  },
+  "mem0-oss": {
+    "run": "r2",
+    "coding": {
+      "sessions": 6,
+      "median_chars": 142958
+    },
+    "question": {
+      "sessions": 19,
+      "median_chars": 60347
+    },
+    "search": {
+      "searches": 555,
+      "median_per_session": 19,
+      "single_search_calls": 231,
+      "median_chars_per_search": 3694
+    }
+  },
+  "openviking": {
+    "run": "r2",
+    "coding": {
+      "sessions": 6,
+      "median_chars": 151722
+    },
+    "question": {
+      "sessions": 19,
+      "median_chars": 72525
+    },
+    "search": {
+      "searches": 281,
+      "median_per_session": 10,
+      "single_search_calls": 75,
+      "median_chars_per_search": 4577
+    }
+  },
+  "memory-bank": {
+    "run": "r4",
+    "coding": {
+      "sessions": 6,
+      "median_chars": 138167
+    },
+    "question": {
+      "sessions": 19,
+      "median_chars": 75975
+    }
+  },
+  "files-rg": {
+    "run": "r4",
+    "coding": {
+      "sessions": 6,
+      "median_chars": 78045
+    },
+    "question": {
+      "sessions": 19,
+      "median_chars": 39294
+    }
+  }
+}

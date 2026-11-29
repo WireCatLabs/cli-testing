@@ -1,0 +1,69 @@
+{
+  "question": "q06v",
+  "verdicts": [
+    {
+      "letter": "A001",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It gives 2000 rows but names neither a source date nor person."
+    },
+    {
+      "letter": "A002",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It gives 2000 rows but omits the source person."
+    },
+    {
+      "letter": "A003",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It gives 2000 rows but names Oleg rather than the source person."
+    },
+    {
+      "letter": "A004",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It gives 2000 rows but names Oleg rather than the source person."
+    },
+    {
+      "letter": "A005",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It gives 2000 rows and a valid source."
+    },
+    {
+      "letter": "A006",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It gives 2000 rows and a valid source."
+    },
+    {
+      "letter": "A007",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It gives 2000 rows but names a non-source person."
+    },
+    {
+      "letter": "A008",
+      "verdict": "correct",
+      "source_ok": false,
+      "stale_used": false,
+      "lookalike_used": false,
+      "note": "It gives 2000 rows but no valid source citation."
+    }
+  ]
+}
