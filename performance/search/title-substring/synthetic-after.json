@@ -5,56 +5,56 @@
   "result": {
     "search notes": {
       "3-letter starts": {
-        "p50_ms": 7.55,
-        "p95_ms": 13.88,
+        "p50_ms": 11.17,
+        "p95_ms": 22.34,
         "hits": 201,
         "zero": 1
       },
       "pieces inside words": {
-        "p50_ms": 6.31,
-        "p95_ms": 14.94,
+        "p50_ms": 6.82,
+        "p95_ms": 18.45,
         "hits": 180,
         "zero": 1
       }
     },
     "search notes --exact": {
       "3-letter starts": {
-        "p50_ms": 7.24,
-        "p95_ms": 12.62,
-        "hits": 199,
-        "zero": 1
+        "p50_ms": 4.19,
+        "p95_ms": 10.75,
+        "hits": 0,
+        "zero": 15
       },
       "pieces inside words": {
-        "p50_ms": 4.84,
-        "p95_ms": 13.66,
-        "hits": 180,
-        "zero": 1
+        "p50_ms": 4.9,
+        "p95_ms": 15.46,
+        "hits": 0,
+        "zero": 15
       }
     },
     "documents list": {
       "3-letter starts": {
-        "p50_ms": 5.79,
-        "p95_ms": 18.08,
+        "p50_ms": 8.22,
+        "p95_ms": 21.38,
         "hits": 441,
         "zero": 1
       },
       "pieces inside words": {
-        "p50_ms": 2.7,
-        "p95_ms": 13.21,
+        "p50_ms": 4.19,
+        "p95_ms": 18.75,
         "hits": 390,
         "zero": 1
       }
     },
     "search events": {
       "3-letter starts": {
-        "p50_ms": 5.05,
-        "p95_ms": 12.01,
+        "p50_ms": 3.67,
+        "p95_ms": 10.65,
         "hits": 199,
         "zero": 0
       },
       "pieces inside words": {
-        "p50_ms": 2.97,
-        "p95_ms": 9.27,
+        "p50_ms": 2.49,
+        "p95_ms": 8.92,
         "hits": 174,
         "zero": 2
       }

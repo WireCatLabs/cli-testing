@@ -453,4 +453,4 @@ letter piece inside any title or name matches, below whole-word hits. A plain sc
 piece on the owner's store and missed capitalised Cyrillic titles, because SQLite's `lower()` folds Latin letters only.
 One trigram index per title column answered in under 2 ms. It cost 35 MB and 1.5 s to build on a 5.3 GB store, and
 about 6 ms per 1,000 synced mails. cli-core store version 81 adds them, and `documents list` and `search events` then
-found pieces they had missed in every case ([title-substring](title-substring/README.md), 2026-11-29).
+found 14 and 13 of 15 pieces that had found nothing ([title-substring](title-substring/README.md), 2026-11-29).
