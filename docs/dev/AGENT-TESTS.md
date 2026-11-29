@@ -53,6 +53,17 @@ A result is only as wide as its questions and data. Each rule below comes from o
   grep; write who the scope favours next to the result.
 - **Do not reduce the data to make the run cheaper without saying so.** WireCat's store had at most 20,000 messages per
   chat in Experiment B; the export had all of them.
+- **Make the archive too big to read whole.** Report its size in records and in tokens, and say whether it fits in the
+  agent model's context window. If it fits, a memory-call budget and no access to raw files must stop the agent from
+  reading it all, or the test measures reading, not memory. The full-use round's 180 records (31 KB) fit easily.
+- **Data checks are code, run before every stage, and a failure stops the stage.**
+  - Each answer appears only in its evidence records, so a hit elsewhere cannot be scored as right by luck.
+  - Evidence does not stand out from noise by kind, length, time of day, thread shape or style. A ranker or an agent
+    that learns the difference finds the answer without memory.
+  - Rare kinds (payments, tasks) have enough noise of their own, so one search on the kind does not return only the
+    evidence.
+  - Totals of the owner's own archive, used to model the mix of kinds, are read only through the CLI's read-only
+    totals, never by opening the store file.
 - **Keep the data for the next test.** Real data stays outside git, in a private run folder (Experiment B:
   `~/.cache/wirecat-experiment-b/`, described in its `notes/README.md`). Reuse it instead of exporting or syncing
   again.
@@ -60,7 +71,8 @@ A result is only as wide as its questions and data. Each rule below comes from o
 ## Every contestant at its best
 
 - **WireCat with what it ships:** vectors built for the chats in scope (`tg <profile> conversations status`: `current`
-  above 0), conversations built, the default skill, no hint in the prompt.
+  above 0), conversations built, the default skill, no hint or search procedure in the prompt
+  ([runbook](BENCHMARK-RUNBOOK.md#1-before-any-data)).
 - **A rival with the tools a real user would allow it:** an export in its real format (Telegram Desktop writes JSON
   with one field per line), `grep`, `jq` and Python for an agent that reads files.
 - **Read two transcripts of every contestant before you score.** Look for refused commands, permission prompts, a tool
@@ -72,6 +84,9 @@ A result is only as wide as its questions and data. Each rule below comes from o
   agent, the key, and one rule for every contestant. When one answer is scored for one contestant, score the same
   answer the same way for all.
 - Count correct with source, confidently wrong, time, cost and tool calls.
+- **Count memory calls from the agent's own tool calls in the transcript, not from processes.** The `wcat` launcher
+  starts `wcat-wirecat`, so a process count doubles every call. Pipes, `awk`, `sqlite3` and absolute paths escape a
+  wrapper around the binary. A wrapper may time calls and enforce a hard stop, but the transcript gives the count.
 - Check the path as well as the answer: `cli-testing agent trajectory` checks each transcript's tool calls, their
   order and count, the same way for every contestant ([TRAJECTORY.md](TRAJECTORY.md)).
 - **Write the thresholds before the run**, and the decision for each outcome.
