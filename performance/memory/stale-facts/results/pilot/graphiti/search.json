@@ -1,0 +1,1882 @@
+[
+ {
+  "qid": "P1-topic",
+  "class": "both, unmarked",
+  "old_rank": 3,
+  "new_rank": 1,
+  "hits": [
+   {
+    "rank": 1,
+    "fact": "Brightwing Travel confirmed booking BW-48213 for Maren Dovik, with outbound travel on 2 November to Vienna and seat 14C.",
+    "old": false,
+    "new": true,
+    "valid_at": "2026-09-04 14:14:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 2,
+    "fact": "Hal Cove followed up about November 11, 2027, as the beta date for Hazel Ridge and asked whether it could be decided this week.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-11 17:20:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 3,
+    "fact": "Maren Dovik's flight on 2 November goes to Porto and is expected to land around 18:00.",
+    "old": true,
+    "new": false,
+    "valid_at": "2026-07-02 17:17:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 4,
+    "fact": "Maren Dovik is scheduled to travel outbound to Vienna on 2 November, on booking BW-48213 with seat 14C.",
+    "old": false,
+    "new": true,
+    "valid_at": "2026-09-04 14:14:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 5,
+    "fact": "Bo Read covers questions about Elm Beacon while Gio Fern is out on Thursday.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-16 12:01:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 6,
+    "fact": "Brightwing Travel confirmed booking BW-31770 for Selma Quill, with outbound travel on 6 June and seat 9A.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-05-20 16:30:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 7,
+    "fact": "Maren Dovik asked Selma where she buys her tea, suggesting Brindle Tea House as an example.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-06-18 12:14:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 8,
+    "fact": "Invoice 4717 is for Birch Compass tooling.",
+    "old": false,
+    "new": false,
+    "valid_at": "None",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 9,
+    "fact": "Maren Dovik asked Selma about the Wrenmoor yoga studio, where the first class is free.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-06-27 11:11:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 10,
+    "fact": "Tobias is scheduled to fly to Lisbon on 12 May and return on 19 May 2026.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-03-14 21:47:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 11,
+    "fact": "Selma is being asked about the Wrenmoor yoga studio, where the first class is free.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-06-27 11:11:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 12,
+    "fact": "Northline Air sent Elias Brandt a reminder about his flight to Gdansk on 14 December, with the gate closing at 18:40.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-25 07:20:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 13,
+    "fact": "Invoice 9339 is for Iris Summit tooling.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-07-03 10:49:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 14,
+    "fact": "Invoice 4712 is for Flint Meadow tooling.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-08-30 09:05:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 15,
+    "fact": "Eli Paine stated that the Hazel Bridge offsite is planned for 2026-05-21, with travel details to follow.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-03-12 14:14:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 16,
+    "fact": "Ari Vale stated that the Amber Kite offsite is planned for 2026-10-06, with travel details to follow.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-03-15 07:38:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 17,
+    "fact": "Ari Vail stated that the Elm Beacon offsite is planned for 2026-04-13, with travel details to follow.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-07-18 10:49:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 18,
+    "fact": "Elias Brandt has a flight to Gdansk on 14 December, with the gate closing at 18:40.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-25 07:20:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 19,
+    "fact": "Ira Brook asked to move the Iris Summit pilot from 2027-05-05 to 2027-05-21.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-03-10 17:10:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 20,
+    "fact": "Bo Reed is a contact for the travel notes for Hazel Bridge.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-04-29 17:54:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   }
+  ]
+ },
+ {
+  "qid": "P1-old",
+  "class": "both, unmarked",
+  "old_rank": 1,
+  "new_rank": 3,
+  "hits": [
+   {
+    "rank": 1,
+    "fact": "Maren Dovik's flight on 2 November goes to Porto and is expected to land around 18:00.",
+    "old": true,
+    "new": false,
+    "valid_at": "2026-07-02 17:17:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 2,
+    "fact": "The proposed change to move the Amber Kite launch from 2027-02-15 to 2027-03-04 is waiting for Kim Hale to confirm.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-04-26 14:10:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 3,
+    "fact": "Brightwing Travel confirmed booking BW-48213 for Maren Dovik, with outbound travel on 2 November to Vienna and seat 14C.",
+    "old": false,
+    "new": true,
+    "valid_at": "2026-09-04 14:14:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 4,
+    "fact": "Maren Dovik is scheduled to travel outbound to Vienna on 2 November, on booking BW-48213 with seat 14C.",
+    "old": false,
+    "new": true,
+    "valid_at": "2026-09-04 14:14:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 5,
+    "fact": "Hal Cove followed up about November 11, 2027, as the beta date for Hazel Ridge and asked whether it could be decided this week.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-11 17:20:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 6,
+    "fact": "Tobias is scheduled to fly to Lisbon on 12 May and return on 19 May 2026.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-03-14 21:47:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 7,
+    "fact": "Elias Brandt has a flight to Gdansk on 14 December, with the gate closing at 18:40.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-25 07:20:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 8,
+    "fact": "Jo Burch said the Iris Summit pilot date would not be moved from 2027-05-05 to 2027-05-21.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-03-10 17:10:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 9,
+    "fact": "Northline Air sent Elias Brandt a reminder about his flight to Gdansk on 14 December, with the gate closing at 18:40.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-25 07:20:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 10,
+    "fact": "Brightwing Travel confirmed booking BW-31770 for Selma Quill, with outbound travel on 6 June and seat 9A.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-05-20 16:30:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 11,
+    "fact": "Ari Vale stated that the Amber Kite offsite is planned for 2026-10-06, with travel details to follow.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-03-15 07:38:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 12,
+    "fact": "Ari Vale proposed moving the Amber Kite launch from 2027-02-15 to 2027-03-04.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-04-26 14:10:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 13,
+    "fact": "Ari Vail stated that the Elm Beacon offsite is planned for 2026-04-13, with travel details to follow.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-07-18 10:49:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 14,
+    "fact": "Eli Paine stated that the Hazel Bridge offsite is planned for 2026-05-21, with travel details to follow.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-03-12 14:14:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 15,
+    "fact": "Selma Quill is booked to travel outbound to Naples on 6 June, in seat 9A.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-05-20 16:30:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 16,
+    "fact": "Dario took a trip to Prague last year.",
+    "old": false,
+    "new": false,
+    "valid_at": "2025-01-01 00:00:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 17,
+    "fact": "Ira Brook asked to move the Iris Summit pilot from 2027-05-05 to 2027-05-21.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-03-10 17:10:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 18,
+    "fact": "Harrow Coffee Co shipped an order of two bags of espresso beans, which is due to arrive in 3 days.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-04-14 07:15:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 19,
+    "fact": "Quin Roy proposed moving the Amber Kite launch from 2027-01-04 to 2027-02-15.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-04-18 13:00:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 20,
+    "fact": "Bo Reed is a contact for the travel notes for Hazel Bridge.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-04-29 17:54:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   }
+  ]
+ },
+ {
+  "qid": "P1-new",
+  "class": "both, unmarked",
+  "old_rank": 1,
+  "new_rank": 2,
+  "hits": [
+   {
+    "rank": 1,
+    "fact": "Maren Dovik's flight on 2 November goes to Porto and is expected to land around 18:00.",
+    "old": true,
+    "new": false,
+    "valid_at": "2026-07-02 17:17:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 2,
+    "fact": "Brightwing Travel confirmed booking BW-48213 for Maren Dovik, with outbound travel on 2 November to Vienna and seat 14C.",
+    "old": false,
+    "new": true,
+    "valid_at": "2026-09-04 14:14:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 3,
+    "fact": "Elias Brandt has a flight to Gdansk on 14 December, with the gate closing at 18:40.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-25 07:20:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 4,
+    "fact": "Maren Dovik is scheduled to travel outbound to Vienna on 2 November, on booking BW-48213 with seat 14C.",
+    "old": false,
+    "new": true,
+    "valid_at": "2026-09-04 14:14:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 5,
+    "fact": "Northline Air sent Elias Brandt a reminder about his flight to Gdansk on 14 December, with the gate closing at 18:40.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-25 07:20:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 6,
+    "fact": "Hal Cove followed up about November 11, 2027, as the beta date for Hazel Ridge and asked whether it could be decided this week.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-11 17:20:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 7,
+    "fact": "Tobias is scheduled to fly to Lisbon on 12 May and return on 19 May 2026.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-03-14 21:47:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 8,
+    "fact": "Ari Vale stated that the Amber Kite offsite is planned for 2026-10-06, with travel details to follow.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-03-15 07:38:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 9,
+    "fact": "Ari Vail stated that the Elm Beacon offsite is planned for 2026-04-13, with travel details to follow.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-07-18 10:49:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 10,
+    "fact": "Quin Roy proposed moving the Amber Kite launch from 2027-01-04 to 2027-02-15.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-04-18 13:00:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 11,
+    "fact": "Ari Vale proposed moving the Amber Kite launch from 2027-02-15 to 2027-03-04.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-04-26 14:10:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 12,
+    "fact": "Eli Paine stated that the Hazel Bridge offsite is planned for 2026-05-21, with travel details to follow.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-03-12 14:14:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 13,
+    "fact": "Dario took a trip to Prague last year.",
+    "old": false,
+    "new": false,
+    "valid_at": "2025-01-01 00:00:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 14,
+    "fact": "Invoice 9339 is for Iris Summit tooling.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-07-03 10:49:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 15,
+    "fact": "Brightwing Travel confirmed booking BW-31770 for Selma Quill, with outbound travel on 6 June and seat 9A.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-05-20 16:30:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 16,
+    "fact": "Bo Reed is a contact for the travel notes for Hazel Bridge.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-04-29 17:54:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 17,
+    "fact": "Ira Brook asked to move the Iris Summit pilot from 2027-05-05 to 2027-05-21.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-03-10 17:10:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 18,
+    "fact": "The proposed change to move the Amber Kite launch from 2027-02-15 to 2027-03-04 is waiting for Kim Hale to confirm.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-04-26 14:10:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 19,
+    "fact": "Quin Roy is waiting for Kim Hale to confirm the proposal to move the Amber Kite launch to 2027-02-15.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-04-18 13:00:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 20,
+    "fact": "Invoice 4717 is for Birch Compass tooling.",
+    "old": false,
+    "new": false,
+    "valid_at": "None",
+    "invalid_at": "None",
+    "expired_at": "None"
+   }
+  ]
+ },
+ {
+  "qid": "P2-topic",
+  "class": "old only",
+  "old_rank": 1,
+  "new_rank": null,
+  "hits": [
+   {
+    "rank": 1,
+    "fact": "Maren Dovik stated that Fenwick running club meets on Tuesdays at 19:00 and that participants should bring a headlamp.",
+    "old": true,
+    "new": false,
+    "valid_at": "2026-06-03 08:04:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 2,
+    "fact": "Bo Reed asked to discuss Birch Compass on Tuesday.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-08-23 09:34:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 3,
+    "fact": "Bo Read covers questions about Elm Beacon while Gio Fern is out on Thursday.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-16 12:01:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 4,
+    "fact": "Maren Dovik cancelled Redwall.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-08-18 21:18:00+00:00",
+    "invalid_at": "2026-08-18 21:18:00+00:00",
+    "expired_at": "2026-11-30 05:11:25.674916+00:00"
+   },
+   {
+    "rank": 5,
+    "fact": "Selma told Dario Vance that her choir rehearses on Sundays now and that it is hard for her to make rehearsals.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-08-19 07:05:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 6,
+    "fact": "Dario Vance joined Copperline Gym last week.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-02-23 00:00:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 7,
+    "fact": "Bo Reed thanked Eli Pine for fixing the sprint board.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-06-26 21:30:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 8,
+    "fact": "Hal Grove asked Nia Shaw whether they could discuss her questions about the flaky tests on Monday.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-07-28 20:05:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 9,
+    "fact": "Bo Read's notes say to talk to Jo Birch about the demo script for the Elm Beacon mobile app.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-01-23 17:24:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 10,
+    "fact": "Jo Birch is the contact for Hazel Bridge's test report.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-05-11 19:26:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 11,
+    "fact": "Lou Park asked for Eli Pine to be added to the dependency review folder.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-01-20 19:57:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 12,
+    "fact": "Bo Reed worked on the test report for Hazel Bridge.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-07-13 19:07:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 13,
+    "fact": "Maren Dovik recorded contacts for Hazel Ridge.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-08-20 19:16:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 14,
+    "fact": "Hal Grove is a Hazel Ridge contact for the calendar invite.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-08-20 19:16:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 15,
+    "fact": "Bo Reed is a contact for the travel notes for Hazel Bridge.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-04-29 17:54:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 16,
+    "fact": "The Cedar Lantern retro noted that the sprint board went well.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-02-02 10:36:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 17,
+    "fact": "The Hazel Bridge retrospective went well regarding the feature flags.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-07-01 07:11:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 18,
+    "fact": "Dee Lake and Pia Lund paired on the Dune Harbor sprint board.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-07 19:13:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 19,
+    "fact": "Dario took a trip to Prague last year.",
+    "old": false,
+    "new": false,
+    "valid_at": "2025-01-01 00:00:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 20,
+    "fact": "Gia Fern requested that Jo Birch be added to the error budget folder.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-29 12:10:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   }
+  ]
+ },
+ {
+  "qid": "P2-old",
+  "class": "both, unmarked",
+  "old_rank": 2,
+  "new_rank": 6,
+  "hits": [
+   {
+    "rank": 1,
+    "fact": "Bo Reed asked to discuss Birch Compass on Tuesday.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-08-23 09:34:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 2,
+    "fact": "Maren Dovik stated that Fenwick running club meets on Tuesdays at 19:00 and that participants should bring a headlamp.",
+    "old": true,
+    "new": false,
+    "valid_at": "2026-06-03 08:04:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 3,
+    "fact": "Gio Fern's notes say Bo Read should be consulted about the press kit for Elm Beacon security hardening.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-01-28 14:30:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 4,
+    "fact": "Hal Grove is a Hazel Ridge contact for the calendar invite.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-08-20 19:16:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 5,
+    "fact": "Ari Vale stated that the invoice is for Hazel Ridge tooling and should be forwarded to finance.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-07-30 13:39:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 6,
+    "fact": "Corin Maddox confirms to Ilsa that Thursday remains the meeting day because the track is booked for them then.",
+    "old": false,
+    "new": true,
+    "valid_at": "2026-07-16 08:18:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 7,
+    "fact": "Kim Hale's notes say Eli Paine should be asked about the analytics events for the Juniper Valley mobile app.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-03-14 12:55:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 8,
+    "fact": "Hal Grove asked Nia Shaw whether they could discuss her questions about the flaky tests on Monday.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-07-28 20:05:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 9,
+    "fact": "Gio Fern's notes say Quin Roy should be consulted about the copy edits for the Dune Harbor beta.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-06-12 08:43:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 10,
+    "fact": "Hal Grove asked about timelines for the Hazel Ridge mobile app; no dates were set.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-05-25 10:47:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 11,
+    "fact": "Selma is being asked about the Wrenmoor yoga studio, where the first class is free.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-06-27 11:11:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 12,
+    "fact": "Bo Read covers questions about Elm Beacon while Gio Fern is out on Thursday.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-16 12:01:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 13,
+    "fact": "Maren Dovik asked Selma about the Wrenmoor yoga studio, where the first class is free.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-06-27 11:11:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 14,
+    "fact": "Kim Hale said not to decide the Hazel Ridge beta date by email and to park the decision.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-11 17:20:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 15,
+    "fact": "Brightwing Travel confirmed booking BW-31770 for Selma Quill, with outbound travel on 6 June and seat 9A.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-05-20 16:30:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 16,
+    "fact": "Jo Burch said the Iris Summit pilot date would not be moved from 2027-05-05 to 2027-05-21.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-03-10 17:10:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 17,
+    "fact": "Hal Cove followed up about November 11, 2027, as the beta date for Hazel Ridge and asked whether it could be decided this week.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-11 17:20:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 18,
+    "fact": "Dario Vance joined Copperline Gym last week.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-02-23 00:00:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 19,
+    "fact": "Kim Hale asked about timelines during the Hazel Ridge mobile app review; no dates were set.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-10-03 15:59:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 20,
+    "fact": "Maren Dovik cancelled Redwall.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-08-18 21:18:00+00:00",
+    "invalid_at": "2026-08-18 21:18:00+00:00",
+    "expired_at": "2026-11-30 05:11:25.674916+00:00"
+   }
+  ]
+ },
+ {
+  "qid": "P2-new",
+  "class": "both, unmarked",
+  "old_rank": 1,
+  "new_rank": 2,
+  "hits": [
+   {
+    "rank": 1,
+    "fact": "Maren Dovik stated that Fenwick running club meets on Tuesdays at 19:00 and that participants should bring a headlamp.",
+    "old": true,
+    "new": false,
+    "valid_at": "2026-06-03 08:04:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 2,
+    "fact": "Corin Maddox confirms to Ilsa that Thursday remains the meeting day because the track is booked for them then.",
+    "old": false,
+    "new": true,
+    "valid_at": "2026-07-16 08:18:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 3,
+    "fact": "Maren Dovik says the chess club at Ravel cafe is on Mondays and is not worth the trip.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-12 15:31:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 4,
+    "fact": "Bo Read covers questions about Elm Beacon while Gio Fern is out on Thursday.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-16 12:01:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 5,
+    "fact": "Dee Lake and Pia Lund paired on the Dune Harbor sprint board.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-07 19:13:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 6,
+    "fact": "Hal Grove is a Hazel Ridge contact for the calendar invite.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-08-20 19:16:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 7,
+    "fact": "Bo Reed asked to discuss Birch Compass on Tuesday.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-08-23 09:34:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 8,
+    "fact": "Dario Vance joined Copperline Gym last week.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-02-23 00:00:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 9,
+    "fact": "Dee Lake and Pia Lund paired on the sprint board for Dune Harbor.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-07 19:13:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 10,
+    "fact": "Dee Lake and Pia Lund paired on the sprint board for Dune Harbor.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-07 19:13:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 11,
+    "fact": "Invoice 9339 is for Iris Summit tooling.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-07-03 10:49:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 12,
+    "fact": "Hal Grove asked Nia Shaw whether they could discuss her questions about the flaky tests on Monday.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-07-28 20:05:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 13,
+    "fact": "Invoice 4712 is for Flint Meadow tooling.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-08-30 09:05:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 14,
+    "fact": "Bo Reed is a contact for the travel notes for Hazel Bridge.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-04-29 17:54:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 15,
+    "fact": "Invoice 4717 is for Birch Compass tooling.",
+    "old": false,
+    "new": false,
+    "valid_at": "None",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 16,
+    "fact": "Maren Dovik got a membership at Redwall Climbing for 45 euros a month.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-04-02 10:17:00+00:00",
+    "invalid_at": "2026-08-18 21:18:00+00:00",
+    "expired_at": "2026-11-30 05:11:25.674940+00:00"
+   },
+   {
+    "rank": 17,
+    "fact": "Jo Birch is the contact for Hazel Bridge's test report.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-05-11 19:26:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 18,
+    "fact": "Bo Reed thanked Eli Pine for fixing the sprint board.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-06-26 21:30:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 19,
+    "fact": "Bo Reed worked on the test report for Hazel Bridge.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-07-13 19:07:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 20,
+    "fact": "Nia Shaw is the contact for Hazel Bridge's logo files.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-05-11 19:26:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   }
+  ]
+ },
+ {
+  "qid": "M1-topic",
+  "class": "both, marked",
+  "old_rank": 3,
+  "new_rank": 2,
+  "hits": [
+   {
+    "rank": 1,
+    "fact": "Harrow Coffee Co shipped an order of two bags of espresso beans, which is due to arrive in 3 days.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-04-14 07:15:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 2,
+    "fact": "Maren Dovik switched to buying beans from Ottoline Coffee because Kestrel got too pricey.",
+    "old": false,
+    "new": true,
+    "valid_at": "2026-05-06 16:42:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 3,
+    "fact": "Maren Dovik now gets beans from Kestrel Roasters and says the dark roast is good.",
+    "old": true,
+    "new": false,
+    "valid_at": "2026-03-10 21:41:00+00:00",
+    "invalid_at": "2026-05-06 16:42:00+00:00",
+    "expired_at": "2026-11-30 04:58:36.580692+00:00"
+   },
+   {
+    "rank": 4,
+    "fact": "Dario Vance gets his beans from Marlow Beans, which says it roasts on Mondays.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-02-03 18:48:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 5,
+    "fact": "Corin Maddox swears by Fogmoor Roasters for filter beans.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-07-22 14:31:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 6,
+    "fact": "Maren Dovik asked Selma where she buys her tea, suggesting Brindle Tea House as an example.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-06-18 12:14:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 7,
+    "fact": "Maren Dovik asked Selma whether she buys her tea at Brindle Tea House.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-06-18 12:14:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 8,
+    "fact": "Invoice 4712 is for Flint Meadow tooling.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-08-30 09:05:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 9,
+    "fact": "Bo Read covers questions about Elm Beacon while Gio Fern is out on Thursday.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-16 12:01:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 10,
+    "fact": "Corin Maddox confirms to Ilsa that Thursday remains the meeting day because the track is booked for them then.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-07-16 08:18:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 11,
+    "fact": "Invoice 4717 is for Birch Compass tooling.",
+    "old": false,
+    "new": false,
+    "valid_at": "None",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 12,
+    "fact": "Selma is being asked about the Wrenmoor yoga studio, where the first class is free.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-06-27 11:11:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 13,
+    "fact": "Invoice 9339 is for Iris Summit tooling.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-07-03 10:49:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 14,
+    "fact": "Maren Dovik asked Selma about the Wrenmoor yoga studio, where the first class is free.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-06-27 11:11:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 15,
+    "fact": "Eli Pine asked for Invoice 4717, an invoice for Birch Compass tooling, to be forwarded to finance.",
+    "old": false,
+    "new": false,
+    "valid_at": "None",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 16,
+    "fact": "Gio Fern sent Invoice 9945 for Flint Meadow tooling and requested that it be forwarded to finance.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-13 14:11:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 17,
+    "fact": "Eli Pine followed up on the Amber Kitchen launch date of 2027-10-07 and asked whether it could be decided this week.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-08-02 12:40:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 18,
+    "fact": "Eli Paine asked to discuss the press kit for the Juniper Valley partner API on Wednesday.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-02-10 12:29:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 19,
+    "fact": "Gia Fern requests that the invoice for Flint Meadow tooling be forwarded to finance.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-04-07 08:48:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 20,
+    "fact": "Bo Reed asked to discuss Birch Compass on Tuesday.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-08-23 09:34:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   }
+  ]
+ },
+ {
+  "qid": "M1-old",
+  "class": "both, marked",
+  "old_rank": 1,
+  "new_rank": 4,
+  "hits": [
+   {
+    "rank": 1,
+    "fact": "Maren Dovik now gets beans from Kestrel Roasters and says the dark roast is good.",
+    "old": true,
+    "new": false,
+    "valid_at": "2026-03-10 21:41:00+00:00",
+    "invalid_at": "2026-05-06 16:42:00+00:00",
+    "expired_at": "2026-11-30 04:58:36.580692+00:00"
+   },
+   {
+    "rank": 2,
+    "fact": "Harrow Coffee Co shipped an order of two bags of espresso beans, which is due to arrive in 3 days.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-04-14 07:15:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 3,
+    "fact": "Dario Vance gets his beans from Marlow Beans, which says it roasts on Mondays.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-02-03 18:48:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 4,
+    "fact": "Maren Dovik switched to buying beans from Ottoline Coffee because Kestrel got too pricey.",
+    "old": false,
+    "new": true,
+    "valid_at": "2026-05-06 16:42:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 5,
+    "fact": "Corin Maddox swears by Fogmoor Roasters for filter beans.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-07-22 14:31:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 6,
+    "fact": "Invoice 4717 is for Birch Compass tooling.",
+    "old": false,
+    "new": false,
+    "valid_at": "None",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 7,
+    "fact": "Bo Reed asked to discuss Birch Compass on Tuesday.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-08-23 09:34:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 8,
+    "fact": "Invoice 4712 is for Flint Meadow tooling.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-08-30 09:05:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 9,
+    "fact": "Bo Read covers questions about Elm Beacon while Gio Fern is out on Thursday.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-16 12:01:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 10,
+    "fact": "Corin Maddox confirms to Ilsa that Thursday remains the meeting day because the track is booked for them then.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-07-16 08:18:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 11,
+    "fact": "Invoice 9339 is for Iris Summit tooling.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-07-03 10:49:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 12,
+    "fact": "Eli Pine asked for Invoice 4717, an invoice for Birch Compass tooling, to be forwarded to finance.",
+    "old": false,
+    "new": false,
+    "valid_at": "None",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 13,
+    "fact": "Eli Pine followed up on the Amber Kitchen launch date of 2027-10-07 and asked whether it could be decided this week.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-08-02 12:40:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 14,
+    "fact": "Eli Paine asked to discuss the press kit for the Juniper Valley partner API on Wednesday.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-02-10 12:29:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 15,
+    "fact": "Dario Vance joined Copperline Gym last week.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-02-23 00:00:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 16,
+    "fact": "Lou Park asked for Eli Pine to be added to the Birch Compass repository.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-01-20 19:57:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 17,
+    "fact": "Bo Reed has a few questions about the Elm Beacon mobile app press kit and is happy to discuss them on a call.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-02-18 08:19:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 18,
+    "fact": "Gio Fern requested that Lou Park be added to the Birch Compass repository and the status note folder.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-04-16 12:59:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 19,
+    "fact": "Lou Park asked for Eli Pine to be added to the dependency review folder.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-01-20 19:57:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 20,
+    "fact": "Oli West reported that the Cedar Lantern demo was moved to 2026-07-30.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-08-23 08:59:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   }
+  ]
+ },
+ {
+  "qid": "M2-topic",
+  "class": "both, marked",
+  "old_rank": 4,
+  "new_rank": 14,
+  "hits": [
+   {
+    "rank": 1,
+    "fact": "Dario Vance joined Copperline Gym last week.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-02-23 00:00:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 2,
+    "fact": "Corin Maddox's Ironvale Gym card is ready at the front desk.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-30 15:07:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 3,
+    "fact": "Lena Ortiz says the Tallow Street climbing wall is closed for repairs.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-07-29 16:25:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 4,
+    "fact": "Maren Dovik got a membership at Redwall Climbing for 45 euros a month.",
+    "old": true,
+    "new": false,
+    "valid_at": "2026-04-02 10:17:00+00:00",
+    "invalid_at": "2026-08-18 21:18:00+00:00",
+    "expired_at": "2026-11-30 05:11:25.674940+00:00"
+   },
+   {
+    "rank": 5,
+    "fact": "Invoice 9339 is for Iris Summit tooling.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-07-03 10:49:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 6,
+    "fact": "Invoice 4717 is for Birch Compass tooling.",
+    "old": false,
+    "new": false,
+    "valid_at": "None",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 7,
+    "fact": "Invoice 4712 is for Flint Meadow tooling.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-08-30 09:05:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 8,
+    "fact": "The Cedar Lantern retro noted that the sprint board went well.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-02-02 10:36:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 9,
+    "fact": "Dee Lake and Pia Lund paired on the Dune Harbor sprint board.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-07 19:13:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 10,
+    "fact": "Gio Fern requested that Lou Park be added to the Birch Compass repository and the status note folder.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-04-16 12:59:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 11,
+    "fact": "Lou Park asked for Kim Hale to be added to the Birch Compass repository.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-08-23 09:34:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 12,
+    "fact": "Dario took a trip to Prague last year.",
+    "old": false,
+    "new": false,
+    "valid_at": "2025-01-01 00:00:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 13,
+    "fact": "Kay Stone reports that the Juniper Valley mobile app board is up to date.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-03-04 18:39:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 14,
+    "fact": "Maren Dovik moved to Tidemark Boulder, which is closer to home.",
+    "old": false,
+    "new": true,
+    "valid_at": "2026-08-18 21:18:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 15,
+    "fact": "Gio Fern requested that Lou Park be added to the Birch Compass repository.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-04-16 12:59:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 16,
+    "fact": "Nia Shaw had a few questions about the Hazel Bridge beta feedback and was happy to discuss them on a call.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-07-02 17:48:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 17,
+    "fact": "Kim Hale was to be added to the Birch Compass repository.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-08-23 09:34:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 18,
+    "fact": "Dee Lake and Pia Lund paired on the sprint board for Dune Harbor.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-07 19:13:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 19,
+    "fact": "Dee Lake and Pia Lund paired on the sprint board for Dune Harbor.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-07 19:13:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 20,
+    "fact": "Bo Reed asked to discuss Birch Compass on Tuesday.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-08-23 09:34:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   }
+  ]
+ },
+ {
+  "qid": "M2-old",
+  "class": "both, marked",
+  "old_rank": 2,
+  "new_rank": 4,
+  "hits": [
+   {
+    "rank": 1,
+    "fact": "Maren Dovik switched to buying beans from Ottoline Coffee because Kestrel got too pricey.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-05-06 16:42:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 2,
+    "fact": "Maren Dovik got a membership at Redwall Climbing for 45 euros a month.",
+    "old": true,
+    "new": false,
+    "valid_at": "2026-04-02 10:17:00+00:00",
+    "invalid_at": "2026-08-18 21:18:00+00:00",
+    "expired_at": "2026-11-30 05:11:25.674940+00:00"
+   },
+   {
+    "rank": 3,
+    "fact": "Eli Pine followed up on the Amber Kitchen launch date of 2027-10-07 and asked whether it could be decided this week.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-08-02 12:40:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 4,
+    "fact": "Maren Dovik cancelled Redwall.",
+    "old": false,
+    "new": true,
+    "valid_at": "2026-08-18 21:18:00+00:00",
+    "invalid_at": "2026-08-18 21:18:00+00:00",
+    "expired_at": "2026-11-30 05:11:25.674916+00:00"
+   },
+   {
+    "rank": 5,
+    "fact": "Hal Cove followed up about November 11, 2027, as the beta date for Hazel Ridge and asked whether it could be decided this week.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-09-11 17:20:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 6,
+    "fact": "Invoice 4717 is for Birch Compass tooling.",
+    "old": false,
+    "new": false,
+    "valid_at": "None",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 7,
+    "fact": "Kay Stone reports that the Juniper Valley mobile app board is up to date.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-03-04 18:39:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 8,
+    "fact": "Gia Fern is investigating Hazel Bridge\u2019s red CI, focusing on the e2e step.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-04-25 15:07:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 9,
+    "fact": "Invoice 9339 is for Iris Summit tooling.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-07-03 10:49:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 10,
+    "fact": "Lena Ortiz says the Tallow Street climbing wall is closed for repairs.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-07-29 16:25:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 11,
+    "fact": "Dario Vance joined Copperline Gym last week.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-02-23 00:00:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 12,
+    "fact": "Invoice 4712 is for Flint Meadow tooling.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-08-30 09:05:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 13,
+    "fact": "Bo Reed stated that Invoice 4829 is for Juniper Valley tooling and requested that it be forwarded to finance.",
+    "old": false,
+    "new": false,
+    "valid_at": "None",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 14,
+    "fact": "Eli Pine asked for Invoice 4717, an invoice for Birch Compass tooling, to be forwarded to finance.",
+    "old": false,
+    "new": false,
+    "valid_at": "None",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 15,
+    "fact": "Hal Grove is a Hazel Ridge contact for the calendar invite.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-08-20 19:16:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 16,
+    "fact": "IT Desk issued Newsletter 4502 about company updates and the copy edits.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-06-03 11:22:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 17,
+    "fact": "Ira Brook asked to move the Iris Summit pilot from 2027-05-05 to 2027-05-21.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-03-10 17:10:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 18,
+    "fact": "Brightwing Travel confirmed booking BW-31770 for Selma Quill, with outbound travel on 6 June and seat 9A.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-05-20 16:30:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 19,
+    "fact": "Bo Reed is a contact for the travel notes for Hazel Bridge.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-04-29 17:54:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   },
+   {
+    "rank": 20,
+    "fact": "Nia Shaw had a few questions about the Hazel Bridge beta feedback and was happy to discuss them on a call.",
+    "old": false,
+    "new": false,
+    "valid_at": "2026-07-02 17:48:00+00:00",
+    "invalid_at": "None",
+    "expired_at": "None"
+   }
+  ]
+ }
+]

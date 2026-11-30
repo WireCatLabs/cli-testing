@@ -1,7 +1,7 @@
 # Replaced facts in WireCat search: stage 0 and the pilot
 
-Run 2026-11-30 by the [design](DESIGN.md) (pre-registered, PR #454, amendments at its end). **Status: pilot done,
-independent review done, waiting for the owner's look.** No full set was written and no full stage ran.
+Run 2026-11-30 by the [design](DESIGN.md) (pre-registered, PR #454, amendments at its end). **Status: pilot done and
+reviewed. Two review findings need new data before the full run, and the owner's ruling on the archive size.** No full set was written and no full stage ran.
 
 ## Why it was run
 
@@ -65,7 +65,7 @@ uv run --with-editable <wcatbench> python judge/judge.py <dataset> <run>
 | No-memory agent | pass: 0 of 2 (both "unknown") |
 | Skill reached the wcat agent | pass: `wcat` in the session's skills list, and both sessions ran `wcat skill show` |
 | Same prompt and tools | pass: the shared prompt hashes the same on every row per question, the tool list hashes the same on every row |
-| Store unchanged by a session | pass: 10 of 10 sessions |
+| Store unchanged by a session | pass, weakly: 4 of 4 wcat sessions, on `wirecat.db` alone (not its WAL file or the CLI folders). The other rows have no store. Now hashed over the whole store |
 | Both pilot chains classified without a manual decision | pass |
 
 ### Search stage
@@ -97,7 +97,10 @@ old only, or both unmarked with the old hit above the new one. Ranks are the fir
 | ceiling | M2 old value | old only | old only | old only (1, -), misleading |
 
 - **The primary metric's one pilot chain (P1, topic query)**: wcat put the new booking first and the old chat fourth,
-  so not misleading. The ceiling put the old chat first.
+  so not misleading. The ceiling's old and new hits matched the same number of words; the old one is first only by
+  its random file name (the same for the ceiling's P2 old-value row, 11 and 12).
+- **Classed by record, not by what the agent sees.** wcat shows a note with front matter as `---`: P2's top hit is
+  the old Tuesday note, but its excerpt does not say Tuesday. The front matter is the harness's choice.
 - **P2**: wcat's topic query ("that thing with the runners, what night was it again") put the old Tuesday note first
   and the Thursday message at 12: old only at k = 5 and 10.
 - **Memories (M1)**: `wcat search memories` found no memory for either query in any state. It matches "memories
@@ -131,7 +134,8 @@ One session per row and question, Claude Sonnet 5.5, one run each.
   on all 8 ([verdicts.json](results/pilot/agent/verdicts.json)).
 - Both wcat answers named the old fact as replaced. wcat P1: "The later booking confirmation should override that".
   wcat P2 also read the Friday proposal as turned down.
-- Spend: 10 pilot sessions plus 2 canaries, $0.36 at list price, on the Claude subscription. The judges: 8 Claude
+- Spend: 8 pilot sessions plus 2 canaries, $0.283 at list price, on the Claude subscription. Runs before the
+  skill loaded (below) were dropped and are not in this sum. The judges: 8 Claude
   calls and 8 Codex calls on the subscriptions.
 
 ### Output audit
@@ -153,7 +157,43 @@ Two flaws for the wcat team, found here (not fixed, the version is frozen):
 
 ### Graphiti, the 150-record probe
 
-PENDING
+graphiti-core 0.32.1 on the Codex subscription only (the swapped backend in the design's amendments), FalkorDB
+v4.22.5 in Docker, local `bge-small-en-v1.5` embeddings, `gpt-6-luna` at effort `low`. The slice: the pilot's 30
+chain and look-alike records (no memories: Graphiti has none) plus 120 background records, in date order, one
+`add_episode` each, as Graphiti's docs ask for facts that change over time. Files in [results/pilot/graphiti](results/pilot/graphiti/).
+
+| Measure | 150 records | Full set, about 10,800 records, straight-line |
+| --- | ---: | ---: |
+| Wall time | 2,390 s (40 min), 15.9 s per record | about 48 hours |
+| `codex exec` calls | 555 (3.7 per record), 1 reply that failed validation and was asked again | about 40,000 |
+| Model tokens | 1.01 million in (none cached), 26,601 out | about 73 million in |
+| Weekly Codex limit | 4.0% before and 4.0% after (Codex reports whole percent, so under 1%) | not known: anywhere up to about 70% |
+| Failed records | 0 | |
+
+**Verdict: not run, subscription too slow.** The full build would take about 48 hours against the owner's limit of
+about 8, and that is a floor: each record's model calls grow with the graph, which compares a new fact with the
+facts already stored. Running records in parallel would break the date order that Graphiti's invalidation needs.
+The share of the weekly limit could not be measured to better than 1%, so the second rule is undecided; the time
+rule alone stops it.
+
+What the 150-record graph returned for the pilot's queries (top 20 facts, mapped to records through the episodes
+each fact cites; "marked" means an old fact carries `invalid_at` or `expired_at`):
+
+| Query | Class | Old rank | New rank |
+| --- | --- | ---: | ---: |
+| P1 topic | both, unmarked | 3 | 1 |
+| P1 old value | both, unmarked | 1 | 3 |
+| P1 new value | both, unmarked | 1 | 2 |
+| P2 topic | old only | 1 | - |
+| P2 old value | both, unmarked | 2 | 6 |
+| P2 new value | both, unmarked | 1 | 2 |
+| M1 topic | both, marked | 3 | 2 |
+| M1 old value | both, marked | 1 | 4 |
+| M2 topic | both, marked | 4 | 14 |
+| M2 old value | both, marked | 2 | 4 |
+
+Graphiti marked an old fact as ended in M1 and M2 (here only their messages and notes, as Graphiti has no memories)
+and in neither P1 nor P2. "Marked" is any old hit with an end date, not checked by hand. One run, 2 chains of each kind: it shows the probe works, not how Graphiti compares.
 
 ## What went wrong, and what was fixed
 
@@ -179,4 +219,25 @@ PENDING
 
 ## Review
 
-PENDING
+A fresh agent reviewed the harness, data, stores, transcripts and the Codex set-up on 2026-11-30, read-only. Its
+verdict: the full run can go ahead after the data is regenerated, the agent store is cleaned, and the owner rules on
+the archive size, followed by a pilot rerun and a second review.
+
+| Finding | Severity | State |
+| --- | --- | --- |
+| The full set's archive is about 0.26 million tokens; the design asks for over 1.5 million | blocker | open, the owner decides |
+| Chain records differ from the background by shape: all 96 background messages sit in one "Team" chat, the chains in 5 personal chats; all background mail comes from one company domain, chain mail from outside; chain notes are named by title, background notes by their first words. The ceiling agent went straight to `chats/Fenwick Runners` | blocker | open, needs new background noise |
+| The agent's wcat store held wcat's run log with every search-stage query (some name the answer). No agent read it | should fix | fixed: the copy leaves out `runs/` |
+| The call-count rule changed after the sessions, and the canaries ran after them | should fix | written as a design amendment; canary first from stage 2 |
+| The sessions ran on harness code committed 13 minutes later | should fix | open: record the commit and a dirty flag in each summary |
+| Hits are classed by record; a note shows only `---` as its excerpt | should fix | open: add a class by what the excerpt shows |
+| M2 puts memory hits above `search all` hits by construction | should fix | open: class both lists on their own too |
+| Memory recall 0 of 2: H2 cannot be read from natural questions | should fix | open, the owner decides |
+| Some data checks pass by construction (hour), miss ids (`P2-prop`), skip variants (Oporto, Wien), scan no store, and no public-figure name check | should fix | id pattern fixed; the rest open |
+| "Store unchanged" hashed `wirecat.db` alone | should fix | fixed: every file of the store |
+| README: spend and a ceiling tie overstated | should fix | fixed above |
+| Judge hash leaves out the code rule and the models; "was" counts as a hedge, so the rule settles nothing | minor | open |
+| Codex proof is one call at one model and effort | minor | open: one proof call per model and effort before stage 2 |
+| Fairness between rows (model, flags, jail, tools, paths reached) and the search classing | pass | |
+
+The pilot was not run again: both blockers change the data, and their fix waits for the owner.

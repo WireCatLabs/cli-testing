@@ -82,14 +82,19 @@ def store_copy(stores: Path, trial: Path) -> Path:
             shutil.copy2(item, wirecat / item.name)
     for name in ("tg-cli", "mail-cli", "files-cli", "wcat"):
         if (source / ".local/share" / name).exists():
-            shutil.copytree(source / ".local/share" / name, target / "share" / name, symlinks=True)
+            # The build's run log holds every search-stage query, some naming the answer.
+            shutil.copytree(source / ".local/share" / name, target / "share" / name, symlinks=True,
+                            ignore=shutil.ignore_patterns("runs"))
     (target / "state").mkdir()
     (target / "cache").mkdir()
     return target
 
 
 def database_digest(store: Path) -> str:
-    return hashlib.sha256((store / "share/WireCat/wirecat.db").read_bytes()).hexdigest()
+    digest = hashlib.sha256()
+    for path in sorted(p for p in (store / "share").rglob("*") if p.is_file() and not p.is_symlink()):
+        digest.update(str(path.relative_to(store)).encode() + b"\0" + path.read_bytes())
+    return digest.hexdigest()
 
 
 def install_skill(target: Path) -> None:
@@ -246,7 +251,7 @@ def run_session(dataset: Path, stores: Path, run: Path, row: str, qid: str, prom
         **count_calls(commands(events), row),
         "commands": commands(events),
         "skills_listed": init.get("skills"),
-        "skill_loaded": any(name == "Skill" and "wcat" in text or "skill show" in text for name, text in commands(events)),
+        "skill_loaded": any((name == "Skill" and "wcat" in text) or "skill show" in text for name, text in commands(events)),
         "tools_offered": init.get("tools"),
         "system_prompt_sha256": hashlib.sha256(text.encode()).hexdigest(),
         "tools_sha256": hashlib.sha256(json.dumps(sorted(init.get("tools") or [])).encode()).hexdigest(),

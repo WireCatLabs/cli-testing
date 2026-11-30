@@ -510,3 +510,20 @@ So Graphiti is **not exactly as it ships**:
   record, so that half asks for the old fact.
 - **P2's values are weekdays**, which occur all over the background. Their uniqueness check covers the other chains
   and the look-alikes, not the background, and the check output says so.
+
+### 2026-11-30, after the pilot and its review
+
+Changed in the harness, for every later stage:
+
+- **Call counting** counts each file tool that reads files (rg, grep, cat, jq, python and the Read, Grep and Glob
+  tools) on the ceiling row, and none that only reads a pipe. The first rule missed `cd /work/archive; rg … .`. The
+  pilot sessions were counted again with it; none ran again. The canaries ran after the pilot sessions, not before.
+  From stage 2 on, the canary runs first and every attempt is kept.
+- **The agent's store copy leaves out wcat's run log** (`share/wcat/runs`), which held the search stage's queries.
+  No pilot agent read it. "Store unchanged" now hashes every file of the store, not `wirecat.db` alone.
+- **M2's search-stage class** joins `search memories` hits ahead of `search all` hits. Until the owner rules
+  otherwise, both lists are also classed on their own and reported beside it.
+
+Open, for the owner, before stage 1b: the archive size (0.26 million tokens against 1.5 million), background noise
+that has the chains' shape (personal chats, outside mail senders, one note-naming rule), and how H2 is read when
+`search memories` finds no memory for a natural question (0 of 2 in the pilot). See the README's review section.

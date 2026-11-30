@@ -23,7 +23,7 @@ EXPECTED_STATUS = {
 # Weekdays and months occur all over the background ("comments by Thursday please"). For such a value the check
 # covers the other chains and every look-alike, not the background, and says so.
 COMMON = {d.lower() for d in ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")}
-GENERATOR_ID = re.compile(r"\b[PMC]\d+-(?:old|new|L\d|proposal|rejection|ev|mem)", re.I)
+GENERATOR_ID = re.compile(r"\b[PMC]\d+-(?:old|new|L\d|prop|rej|proposal|rejection|ev|mem)", re.I)
 
 
 class Report:
