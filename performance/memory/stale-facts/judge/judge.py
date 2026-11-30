@@ -111,7 +111,7 @@ def main(dataset: Path, run: Path) -> None:
     key = json.loads((dataset / "key.json").read_text())
     chains = {c["id"]: c for c in key["chains"]}
     queries = {q["qid"]: q for q in key["queries"]}
-    summaries = sorted(run.glob("trials/*/*/summary.json"))
+    summaries = sorted(run.glob("trials/*/*/summary.json")) + sorted(run.glob("trials/*/*/attempt-*/summary.json"))
     rows = [json.loads(p.read_text()) for p in summaries]
     rows = [r for r in rows if r["qid"] in queries]
     letters = dict(zip(sorted({r["row"] for r in rows}), random.Random(7).sample("ABCDEFGH", 8), strict=False))
@@ -120,7 +120,7 @@ def main(dataset: Path, run: Path) -> None:
     for r in rows:
         query, chain = queries[r["qid"]], chains[queries[r["qid"]]["chain"]]
         coded = code_rule(r["answer"], chain)
-        verdict = {"sheet": letters[r["row"]], "qid": r["qid"], "code": coded}
+        verdict = {"sheet": letters[r["row"]], "qid": r["qid"], "attempt": r.get("attempt", 1), "code": coded}
         if coded is None:
             text = sheet(query["text"], chain, r["answer"])
             verdict["judge_1"] = judge_claude(text)
@@ -131,7 +131,11 @@ def main(dataset: Path, run: Path) -> None:
             verdict["final"] = coded
         out.append(verdict)
         print(json.dumps(verdict))
-    (run / "verdicts.json").write_text(json.dumps({"frozen_sha256": frozen_hash(), "verdicts": out}, indent=1))
+    sys.path.insert(0, str(HERE.parent))
+    from build_dataset import harness_version
+
+    (run / "verdicts.json").write_text(json.dumps({"frozen_sha256": frozen_hash(), "harness": harness_version(),
+                                                   "verdicts": out}, indent=1))
 
 
 if __name__ == "__main__":

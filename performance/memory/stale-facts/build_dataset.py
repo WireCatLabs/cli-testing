@@ -1,6 +1,8 @@
 """Build the stale-facts dataset from the written chains, the queries and wcatbench's synthetic background corpus.
 
-Inputs: chains.json (agent 1: records, values, look-alikes), queries.json (agents 2 and 3), the background corpus.
+Inputs: chains.json (agent 1: records, values, look-alikes), queries.json (agents 2 and 3), the work background
+(wcatbench's corpus) and the personal background (agent 4: chats, mail and notes in the chains' own chats and from
+their own senders, so chain records do not stand out by place or sender).
 Outputs, in OUT:
   records.jsonl            every record except memories, in wcatbench's Record form, ids opaque and seeded
   memories-<state>.jsonl   the memory records of one store state: linked, not-linked, invalidated
@@ -9,7 +11,8 @@ Outputs, in OUT:
   ceiling/export/          the raw export as a user keeps it: Telegram Desktop JSON per chat, an mbox, Markdown notes
   manifest.json            counts, digests and token counts
 
-Usage: uv run --with tiktoken python build_dataset.py <chains.json> <queries.json> <out> [--noise 500]
+Usage: uv run --with tiktoken python build_dataset.py <chains.json> <queries.json> <out> [--noise 250]
+         [--personal personal-background.json]
 """
 
 from __future__ import annotations
@@ -31,6 +34,19 @@ STATES = ("linked", "not-linked", "invalidated")
 TEAM_CHAT = "Team"
 KIND = {"telegram": "message", "mail": "mail", "notes": "notes", "meetings": "meetings"}
 PREFIX = re.compile(r"^([A-Z][a-z]+ [A-Z][a-z]+): (.*)$", re.S)
+
+
+def harness_version() -> dict:
+    """The commit the harness runs on, and whether its folder has changes not yet committed."""
+    import subprocess  # nosec B404
+
+    here = Path(__file__).resolve().parent
+
+    def git(*args: str) -> str:
+        return subprocess.run(["/usr/bin/git", "-C", str(here), *args],  # noqa: S603  # nosec B603
+                              capture_output=True, text=True, check=False).stdout.strip()
+
+    return {"commit": git("rev-parse", "HEAD"), "dirty": bool(git("status", "--porcelain", "--", "."))}
 
 
 def opaque(rng: random.Random) -> str:
@@ -65,15 +81,31 @@ def background(rng: random.Random, owner: str, count: int) -> list[dict]:
     return out
 
 
-def hours_of(rows: list[dict]) -> list[int]:
-    return [int(r["timestamp"][11:13]) for r in rows]
+def hours_by_kind() -> dict[str, list[int]]:
+    """Hour of day of every record of the 10,000-record corpus, per kind: the one sampler for every record that has
+    only a date, so chain and personal records follow the background's daily rhythm."""
+    hours: dict[str, list[int]] = {}
+    for row in map(json.loads, BACKGROUND.open()):
+        hours.setdefault(KIND[row["kind"]], []).append(int(row["timestamp"][11:13]))
+    return hours
 
 
-def stamp(date: str, rng: random.Random, hours: list[int]) -> str:
-    return f"{date}T{rng.choice(hours):02d}:{rng.randrange(60):02d}:00+00:00"
+def stamp(date: str, rng: random.Random, hours: dict[str, list[int]], kind: str) -> str:
+    pool = hours.get(kind) or hours["notes"]
+    return f"{date}T{rng.choice(pool):02d}:{rng.randrange(60):02d}:00+00:00"
 
 
-def chain_rows(chains: dict, rng: random.Random, hours: list[int]) -> list[dict]:
+def personal(path: Path, rng: random.Random, hours: dict[str, list[int]]) -> list[dict]:
+    out = []
+    for row in json.loads(path.read_text())["records"]:
+        meta = {k: str(row[k]) for k in ("chat_kind", "subject", "from_address") if row.get(k)}
+        out.append({"source": "background", "origin": "personal", "kind": row["kind"],
+                    "timestamp": stamp(row["date"], rng, hours, row["kind"]), "text": row["text"],
+                    "author": row.get("author"), "thread": row.get("thread"), "metadata": meta})
+    return out
+
+
+def chain_rows(chains: dict, rng: random.Random, hours: dict[str, list[int]]) -> list[dict]:
     rows = []
     for chain in chains["chains"]:
         for record in chain["records"]:
@@ -82,10 +114,10 @@ def chain_rows(chains: dict, rng: random.Random, hours: list[int]) -> list[dict]
             rows.append({**record, "chain": chain["id"], "source": "lookalike", "role": "lookalike", "states": "other"})
     out = []
     for row in rows:
-        meta = {k: str(row[k]) for k in ("chat_kind", "subject", "from_address", "title", "memory_kind") if row.get(k)}
+        meta = {k: str(row[k]) for k in ("chat_kind", "subject", "from_address", "memory_kind") if row.get(k)}
         if row.get("members"):
             meta["members"] = "|".join(row["members"])
-        out.append({**row, "timestamp": stamp(row["date"], rng, hours), "metadata": meta})
+        out.append({**row, "timestamp": stamp(row["date"], rng, hours, row["kind"]), "metadata": meta})
     return out
 
 
@@ -159,7 +191,8 @@ def export(records: list[dict], owner: dict, out: Path, rng: random.Random) -> N
         if thread in firsts:
             headers += [f"In-Reply-To: {firsts[thread]}", f"References: {firsts[thread]}"]
         firsts.setdefault(thread, message_id)
-        blocks.append("\n".join(headers) + "\n\n" + r["text"] + "\n")
+        body = re.sub(r"^(>*From )", r">\1", r["text"], flags=re.M)
+        blocks.append("\n".join(headers) + "\n\n" + body + "\n")
     (out / "mail").mkdir(parents=True, exist_ok=True)
     (out / "mail" / "mail.mbox").write_text("\n".join(blocks))
     taken: set[str] = set()
@@ -167,7 +200,7 @@ def export(records: list[dict], owner: dict, out: Path, rng: random.Random) -> N
         if r["kind"] in ("notes", "meetings"):
             folder = out / r["kind"]
             folder.mkdir(parents=True, exist_ok=True)
-            title = r["metadata"].get("title") or note_title(r["text"], taken)
+            title = note_title(r["text"], taken)
             taken.add(title)
             front = ["---", f"date: {r['timestamp'][:10]}", *([f"author: {r['author']}"] if r.get("author") else [])]
             (folder / f"{title}.md").write_text("\n".join([*front, "---", r["text"], ""]))
@@ -202,14 +235,18 @@ def main() -> None:
     parser.add_argument("chains", type=Path)
     parser.add_argument("queries", type=Path)
     parser.add_argument("out", type=Path)
-    parser.add_argument("--noise", type=int, default=500)
+    parser.add_argument("--noise", type=int, default=250)
+    parser.add_argument("--personal", type=Path)
     args = parser.parse_args()
     rng = random.Random(SEED)
     chains = json.loads(args.chains.read_text())
     queries = json.loads(args.queries.read_text())
     owner = chains["owner"]
+    hours = hours_by_kind()
     noise = background(rng, owner["name"], args.noise)
-    rows = chain_rows(chains, rng, hours_of(noise))
+    if args.personal:
+        noise += personal(args.personal, rng, hours)
+    rows = chain_rows(chains, rng, hours)
     for row in [*noise, *rows]:
         row["id"] = opaque(rng)
     rid_to_id = {row["rid"]: row["id"] for row in rows}
@@ -243,8 +280,11 @@ def main() -> None:
     export_text = [p.read_text() for p in (args.out / "ceiling" / "export").rglob("*") if p.is_file()]
     manifest = {
         "built_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "harness": harness_version(),
         "seed": SEED,
-        "background": {"path": str(BACKGROUND), "sampled": len(noise)},
+        "background": {"path": str(BACKGROUND), "work": sum(r.get("origin") != "personal" for r in noise),
+                       "personal": sum(r.get("origin") == "personal" for r in noise),
+                       "personal_path": str(args.personal) if args.personal else None},
         "records": len(records),
         "memories": len(memories),
         "kinds": Counter(r["kind"] for r in records),

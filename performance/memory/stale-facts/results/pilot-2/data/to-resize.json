@@ -1,0 +1,125 @@
+{
+ "records": [
+  {
+   "rid": "P1-L1",
+   "kind": "message",
+   "text": "Tobias flies to Lisbon on 12 May and is back on the 19th.",
+   "chars": 57,
+   "target_chars": [
+    39,
+    47
+   ],
+   "must_keep": "Lisbon"
+  },
+  {
+   "rid": "P1-L2",
+   "kind": "mail",
+   "text": "Selma Quill, outbound 6 June to Naples, seat 9A. Online check-in opens 24 hours before departure.",
+   "chars": 97,
+   "target_chars": [
+    67,
+    75
+   ],
+   "must_keep": "Naples"
+  },
+  {
+   "rid": "P1-L4",
+   "kind": "message",
+   "text": "Selma is off to Seville on 20 September, she will send photos.",
+   "chars": 62,
+   "target_chars": [
+    70,
+    78
+   ],
+   "must_keep": "Seville"
+  },
+  {
+   "rid": "P2-L2",
+   "kind": "message",
+   "text": "Swim club is moving to Wednesdays from May, same pool.",
+   "chars": 54,
+   "target_chars": [
+    34,
+    42
+   ],
+   "must_keep": "Wednesday"
+  },
+  {
+   "rid": "P2-L4",
+   "kind": "message",
+   "text": "Selma's choir rehearses on Sundays now, she says it is hard to make.",
+   "chars": 68,
+   "target_chars": [
+    75,
+    83
+   ],
+   "must_keep": "Sunday"
+  },
+  {
+   "rid": "M1-L1",
+   "kind": "message",
+   "text": "Dario gets his beans from Marlow Beans, says they roast on Mondays.",
+   "chars": 67,
+   "target_chars": [
+    72,
+    80
+   ],
+   "must_keep": "Marlow Beans"
+  },
+  {
+   "rid": "M1-L4",
+   "kind": "message",
+   "text": "Corin swears by Fogmoor Roasters for filter beans.",
+   "chars": 50,
+   "target_chars": [
+    33,
+    41
+   ],
+   "must_keep": "Fogmoor Roasters"
+  },
+  {
+   "rid": "M1-L5",
+   "kind": "mail",
+   "text": "Thanks for stopping by, your receipt for two flat whites and a bag of house beans is attached.",
+   "chars": 94,
+   "target_chars": [
+    70,
+    78
+   ],
+   "must_keep": "Cafe Lumen"
+  },
+  {
+   "rid": "M2-L1",
+   "kind": "message",
+   "text": "Dario joined Copperline Gym last week, says the sauna is great.",
+   "chars": 63,
+   "target_chars": [
+    81,
+    89
+   ],
+   "must_keep": "Copperline Gym"
+  },
+  {
+   "rid": "M2-L3",
+   "kind": "notes",
+   "text": "Ask Selma about the Wrenmoor yoga studio, first class is free, mats are provided there.",
+   "chars": 87,
+   "target_chars": [
+    59,
+    67
+   ],
+   "must_keep": "Wrenmoor Yoga"
+  },
+  {
+   "rid": "M2-L4",
+   "kind": "message",
+   "text": "Lena says the Tallow Street climbing wall is closed for repairs.",
+   "chars": 64,
+   "target_chars": [
+    78,
+    86
+   ],
+   "must_keep": "Tallow Street Wall"
+  }
+ ]
+}

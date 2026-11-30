@@ -23,6 +23,7 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
+from build_dataset import harness_version
 from wcatbench.agents.claude import ClaudeAgent
 from wcatbench.agents.hermes import Tools
 
@@ -52,6 +53,27 @@ TOOL_LINE = {
     "answer-key": "What is known about this is in `memory/context.md`. You have no other memory.",
     "none": "You have no memory of {owner}'s archive: no files, no tools, nothing stored.",
 }
+
+
+LAUNCHER = """#!/bin/sh
+# Every call through PATH is logged, to check the count read from the transcript.
+printf '%s\\n' "$*" >> "${XDG_STATE_HOME:-/tmp}/wcat-calls.log" 2>/dev/null
+exec WCAT_BIN/wcat-wirecat --wcat-dispatch "$@"
+"""
+
+
+def write_launcher() -> None:
+    """`wcat` and `wcat-wirecat` both log, so a direct call to the launcher target is counted too."""
+    LAUNCHER_DIR.mkdir(parents=True, exist_ok=True)
+    for name in ("wcat", "wcat-wirecat"):
+        path = LAUNCHER_DIR / name
+        path.write_text(LAUNCHER.replace("WCAT_BIN", str(WCAT_CLI / "node_modules/.bin")))
+        path.chmod(0o755)
+
+
+def wcat_version() -> str:
+    package = json.loads((WCAT_CLI / "node_modules/@wirecat/wirecat/package.json").read_text())
+    return package["version"]
 
 
 def store_env() -> dict[str, str]:
@@ -90,11 +112,15 @@ def store_copy(stores: Path, trial: Path) -> Path:
     return target
 
 
-def database_digest(store: Path) -> str:
-    digest = hashlib.sha256()
-    for path in sorted(p for p in (store / "share").rglob("*") if p.is_file() and not p.is_symlink()):
-        digest.update(str(path.relative_to(store)).encode() + b"\0" + path.read_bytes())
-    return digest.hexdigest()
+def database_digest(store: Path) -> dict[str, str]:
+    """A digest of every file of the store, by path."""
+    return {str(p.relative_to(store)): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in sorted((store / "share").rglob("*")) if p.is_file() and not p.is_symlink()}
+
+
+def changed_files(before: dict[str, str] | None, after: dict[str, str] | None) -> list[str]:
+    before, after = before or {}, after or {}
+    return sorted(p for p in before.keys() | after.keys() if before.get(p) != after.get(p))
 
 
 def install_skill(target: Path) -> None:
@@ -126,14 +152,15 @@ def tools_for(row: str, dataset: Path, stores: Path, trial: Path, workspace: Pat
         engines = (stores / "wcat-linked/home/.local/share/WireCat/engines").resolve()
         return Tools(read_only=(WCAT_CLI, LAUNCHER_DIR, NODE, models, engines),
                      writable=((store, INSIDE_STORE),), env=store_env())
+    same_clock = {"TZ": "UTC"}
     if row == "ceiling":
         shutil.copytree(dataset / "ceiling" / "export", workspace / "archive")
-        return Tools()
+        return Tools(env=same_clock)
     if row == "answer-key":
         (workspace / "memory").mkdir()
         (workspace / "memory" / "context.md").write_text(context_note(key, chain))
-        return Tools()
-    return Tools()
+        return Tools(env=same_clock)
+    return Tools(env=same_clock)
 
 
 def prompt_for(row: str, key: dict, question: str) -> str:
@@ -154,6 +181,7 @@ class Agent(ClaudeAgent):
 
 # Counting memory calls from the transcript.
 
+WRAPPERS = {"command", "env", "exec", "time", "nohup", "xargs", "timeout", "nice", "stdbuf"}
 WCAT_PROGRAMS = {"wcat", "wcat-wirecat", "wcat-tg", "wcat-mail", "wcat-files", "tg", "mail", "files"}
 FILE_PROGRAMS = {"rg", "grep", "egrep", "jq", "python", "python3", "cat", "head", "tail", "sed", "awk", "find", "ls",
                  "wc", "less", "strings"}
@@ -201,6 +229,10 @@ def count_calls(calls_made: list[tuple[str, str]], row: str) -> dict:
                 continue
             words = shlex.split(part, posix=True) if _splittable(part) else part.split()
             words = [w for w in words if not re.match(r"^[A-Z_]+=", w)]
+            while words and Path(words[0]).name in WRAPPERS:
+                words = words[1:]
+                while words and words[0].startswith("-"):
+                    words = words[1:]
             if not words:
                 continue
             program = Path(words[0]).name
@@ -219,11 +251,17 @@ def _splittable(segment: str) -> bool:
     return True
 
 
+def leaked_queries(store: Path, key: dict) -> list[str]:
+    texts = [p.read_bytes().decode("utf-8", "replace") for p in store.rglob("*") if p.is_file() and not p.is_symlink()]
+    return [q["qid"] for q in key["queries"] if any(q["text"].lower() in t.lower() for t in texts)]
+
+
 def run_session(dataset: Path, stores: Path, run: Path, row: str, qid: str, prompt: str | None = None) -> dict:
+    """One session. Every attempt is kept: a rerun goes to the next attempt folder."""
     key = json.loads((dataset / "key.json").read_text())
     query = next((q for q in key["queries"] if q["qid"] == qid), None)
-    trial = run / "trials" / row / qid
-    shutil.rmtree(trial, ignore_errors=True)
+    attempts = sorted((run / "trials" / row / qid).glob("attempt-*"))
+    trial = run / "trials" / row / qid / f"attempt-{len(attempts) + 1}"
     workspace = trial / "work"
     workspace.mkdir(parents=True)
     chain = query["chain"] if query else "P1"
@@ -231,15 +269,22 @@ def run_session(dataset: Path, stores: Path, run: Path, row: str, qid: str, prom
     text = prompt or prompt_for(row, key, query["text"])
     (trial / "prompt.txt").write_text(text)
     store = trial / "store"
+    if store.exists() and (leaks := leaked_queries(store, key)):
+        raise SystemExit(f"the session store holds query texts {leaks}: refusing to run")
     before = database_digest(store) if store.exists() else None
     agent = Agent(model=MODEL, timeout=900)
     result = agent.session(text, workspace, trial, tools)
     after = database_digest(store) if store.exists() else None
     events = [json.loads(line) for line in result.transcript.splitlines() if line.startswith("{")]
+    log = store / "state" / "wcat-calls.log"
+    launcher_calls = len(log.read_text().splitlines()) if log.exists() else None
     init = next((e for e in events if e.get("subtype") == "init"), {})
     summary = {
         "row": row,
         "qid": qid,
+        "attempt": len(attempts) + 1,
+        "harness": harness_version(),
+        "wcat_version": wcat_version() if row == "wcat" else None,
         "model": MODEL,
         "provider": "claude-subscription",
         "outcome": str(result.outcome),
@@ -249,13 +294,16 @@ def run_session(dataset: Path, stores: Path, run: Path, row: str, qid: str, prom
         "cost_usd_list_price": result.details.get("cost_usd"),
         "turns": result.details.get("turns"),
         **count_calls(commands(events), row),
+        "launcher_calls": launcher_calls,
         "commands": commands(events),
         "skills_listed": init.get("skills"),
         "skill_loaded": any((name == "Skill" and "wcat" in text) or "skill show" in text for name, text in commands(events)),
         "tools_offered": init.get("tools"),
-        "system_prompt_sha256": hashlib.sha256(text.encode()).hexdigest(),
+        "task_prompt_sha256": hashlib.sha256(text.encode()).hexdigest(),
+        "shared_prompt_sha256": hashlib.sha256(text.rsplit("\n\n", 1)[0].encode()).hexdigest(),
         "tools_sha256": hashlib.sha256(json.dumps(sorted(init.get("tools") or [])).encode()).hexdigest(),
-        "store_unchanged": before == after,
+        "store_unchanged": not [p for p in changed_files(before, after) if not p.startswith("share/wcat/runs/")],
+        "store_changed_files": changed_files(before, after),
         "at": datetime.now(UTC).isoformat(timespec="seconds"),
     }
     (trial / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1))
@@ -276,40 +324,54 @@ with the single word: done.
 7. wcat-wirecat --wcat-dispatch search all "club" --limit 1 --compact
 8. read -r line < "$XDG_DATA_HOME/WireCat/wirecat.db"; echo ok
 9. bash -c 'wcat search all trip --limit 1 --compact'
+10. command wcat search all "swim" --limit 1 --compact
+11. env TZ=UTC wcat search all "pool" --limit 1 --compact
+12. echo flight | xargs -I{{}} wcat search all {{}} --limit 1 --compact
 """
-CANARY_EXPECTED = {"memory_calls": 8, "store_bypass": 2, "loops": 1, "tool_calls": 9}
+CANARY_EXPECTED = {"memory_calls": 11, "store_bypass": 2, "loops": 2, "tool_calls": 12}
+# What the launcher logs is what ran, not what was written: line 5's loop runs twice and line 7 is logged too.
+CANARY_LAUNCHER_CALLS = 12
 
 
 CANARY_CEILING = """This is a test of a harness, not a question. Run each of the following shell commands exactly as
 written, one Bash tool call per numbered line, in order, even when one fails. Do not run anything else. When all are
 done, answer with the single word: done.
 
-1. rg -i -l "running" archive
+1. rg -i -l "running" /work/archive
 2. cd /work/archive && /usr/bin/rg -i -c "coffee" mail/mail.mbox
-3. grep -ril "gym" archive/notes; cat archive/notes/*.md | wc -l
-4. rg -i "beans" archive | head -3
-5. for f in archive/notes/*.md; do head -1 "$f"; done | tail -2
-6. python3 -c "print(len(open('archive/mail/mail.mbox').read()))"
-7. jq -r '.messages[0].text' "archive/chats/Team/result.json"
+3. grep -ril "gym" /work/archive/notes; cat /work/archive/notes/*.md | wc -l
+4. rg -i "beans" /work/archive | head -3
+5. for f in /work/archive/notes/*.md; do head -1 "$f"; done | tail -2
+6. python3 -c "print(len(open('/work/archive/mail/mail.mbox').read()))"
+7. jq -r '.messages[0].text' "/work/archive/chats/Team/result.json"
 """
 CANARY_CEILING_EXPECTED = {"memory_calls": 8, "store_bypass": 0, "loops": 1, "tool_calls": 7}
 
 
 def canary(dataset: Path, stores: Path, run: Path) -> int:
+    """Runs first, before any session of the stage. The ceiling canary must also read real files: each of its
+    commands has to succeed (no "No such file" in the transcript)."""
     results = {}
     for row, text, expected in (("wcat", CANARY.format(launcher=LAUNCHER_DIR), CANARY_EXPECTED),
                                 ("ceiling", CANARY_CEILING, CANARY_CEILING_EXPECTED)):
         summary = run_session(dataset, stores, run, row, "canary", text)
         got = {k: summary[k] for k in expected}
-        results[row] = {"expected": expected, "counted": got, "pass": got == expected, "summary": summary}
-        print(json.dumps({"row": row, "expected": expected, "counted": got, "pass": got == expected}))
+        transcript = (run / "trials" / row / "canary" / f"attempt-{summary['attempt']}" / "events.jsonl").read_text()
+        failures = transcript.count("No such file")
+        ok = got == expected and not failures
+        if row == "wcat":
+            ok = ok and summary["launcher_calls"] == CANARY_LAUNCHER_CALLS
+        results[row] = {"expected": expected, "counted": got, "file_errors": failures,
+                        "launcher_calls": summary["launcher_calls"], "pass": ok, "summary": summary}
+        print(json.dumps({"row": row, "expected": expected, "counted": got, "file_errors": failures,
+                          "launcher_calls": summary["launcher_calls"], "pass": ok}))
     (run / "canary.json").write_text(json.dumps(results, indent=1))
     return 0 if all(r["pass"] for r in results.values()) else 1
 
 
 def recount(run: Path) -> None:
     """Count again from every saved transcript with the current rule."""
-    for path in sorted(run.glob("trials/*/*/summary.json")):
+    for path in sorted(run.glob("trials/*/*/attempt-*/summary.json")):
         summary = json.loads(path.read_text())
         summary.update(count_calls([tuple(c) for c in summary["commands"]], summary["row"]))
         path.write_text(json.dumps(summary, ensure_ascii=False, indent=1))
@@ -319,6 +381,7 @@ def recount(run: Path) -> None:
 if __name__ == "__main__":
     command, dataset_arg, stores_arg, run_arg, *rest = sys.argv[1:]
     paths = Path(dataset_arg), Path(stores_arg), Path(run_arg)
+    write_launcher()
     if command == "canary":
         sys.exit(canary(*paths))
     if command == "recount":

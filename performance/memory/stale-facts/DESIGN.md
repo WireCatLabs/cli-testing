@@ -527,3 +527,48 @@ Changed in the harness, for every later stage:
 Open, for the owner, before stage 1b: the archive size (0.26 million tokens against 1.5 million), background noise
 that has the chains' shape (personal chats, outside mail senders, one note-naming rule), and how H2 is read when
 `search memories` finds no memory for a natural question (0 of 2 in the pilot). See the README's review section.
+
+### 2026-11-30, the lead's rulings on the review, and the pilot rerun
+
+The owner was away and let the lead decide. Rulings:
+
+- **Archive size stays over 1.5 million tokens.** New synthetic noise is added until it is. Not written yet: the
+  pilot measured what it takes (below), and the full set waits for stage 1b.
+- **Personal background.** Agent 4 (Claude Sonnet 5.5) writes personal chats, mail and notes in the chains' own chats
+  and from the chains' own senders, plus chats, senders and domains of its own. The pilot uses 250 work records from
+  the corpus and 250 personal ones. Every note, chain or not, is named by its first words. Every record with only a
+  date gets its hour from the corpus's hours of its kind.
+- **Shape checks.** No chat, chat kind, author, sender or sender domain may hold a majority of chain and look-alike
+  records. Chain lengths (as a share of their kind's median) and hours must pass a two-sample Kolmogorov-Smirnov test
+  at 5% against the background. Every spelling variant of a value is checked for uniqueness. No person name may be
+  a page on English Wikipedia. The stores are scanned for record ids and generator ids.
+- **Lengths.** The first rebuild failed the length test: chain records were shorter, then too uniform. A writer agent
+  lengthened 12 short chain records (no new names or values), and 12 look-alikes were set to shorter and longer
+  lengths by the harness author. Agent 1's text is kept beside the edited one.
+- **Owner address** is `maren.dovik@example.test`, not a `gmail.com` one. One personal name that is a Wikipedia page
+  was renamed.
+- **Memories**: `search memories` needing every word is a wcat bug being fixed. Natural questions stay; no keyword
+  queries are added. The pilot result is reported as found.
+- **Graphiti**: not run, subscription too slow (about 48 hours).
+- **wcat**: stage 1 pins the first release on npm with the fixes to memory search, the note excerpt and the hints.
+  The pilot rerun stays on 3.3.0, so it tests the harness and the data against the first pilot.
+- **Classes**: each hit is classed by record and also by whether its visible text (title, excerpt) names its side's
+  value. M2's memory hits and `search all` hits are classed apart, never merged.
+- **Sessions** record the harness commit and a dirty flag, the wcat version, and the wcat launcher's own count of
+  calls. Every attempt is kept (`attempt-N`); verdicts are reported for attempt 1. "Store unchanged" means no file of
+  the store changed except wcat's run log (`share/wcat/runs/`), which wcat writes on every search.
+- **Canary first**: the canaries ran before the rerun's sessions, with absolute paths and the `command`, `env` and
+  `xargs` forms added.
+
+### 2026-11-30, after the second review
+
+- **Style checks**: per kind, the share of records that start lowercase, end with a period, hold a colon, or (for
+  messages) name their own sender may differ between chain records and background by at most 40 points.
+- **Nearby values**: no value or spelling variant, weekdays included, may appear in background records of a chain's
+  own chats or from its own senders.
+- **The export** escapes body lines starting "From " (`>From`), and parity parses the mbox, chats and notes per kind.
+- **The data build, search stage and judge** record the harness commit and a dirty flag, like the sessions.
+- **Every row** runs with TZ=UTC. The launcher logs `wcat-wirecat` too.
+- **Before stage 1b**: the chain writer and agent 4 get one register brief (mixed case and punctuation, notes as lists
+  and as sentences, no self-naming), the look-alikes keep their topic word, background states no owner fact on a
+  chain topic, and wcat is mounted under neutral paths.

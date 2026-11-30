@@ -1,0 +1,52 @@
+{
+ "records": [
+  {
+   "rid": "P1-L3",
+   "text": "Ask Dario about his Prague trip last year, hotel near the old square, and what he would skip."
+  },
+  {
+   "rid": "P1-L5",
+   "text": "Reminder for Elias Brandt: flight to Gdansk on 14 December, gate closes at 18:40, check in online first."
+  },
+  {
+   "rid": "P2-old",
+   "text": "Fenwick running club meets on Tuesdays at 19:00, bring a headlamp and a warm layer for the cold."
+  },
+  {
+   "rid": "P2-L1",
+   "text": "Stonebridge book club meets on Mondays at the library cafe, everyone brings one book to swap."
+  },
+  {
+   "rid": "P2-L3",
+   "text": "Our summer sessions run on Saturdays from 10:00 to 12:30 at the old mill, bring water and sunscreen."
+  },
+  {
+   "rid": "P2-L5",
+   "text": "Chess club at the Ravel cafe is on Mondays, not worth the trip, the tables are always crowded."
+  },
+  {
+   "rid": "M1-L2",
+   "text": "Your order of two bags of espresso beans has shipped and arrives in 3 days, tracking link to follow."
+  },
+  {
+   "rid": "M1-L3",
+   "text": "Ask Selma where she buys her tea, something like Brindle Tea House, maybe they sell loose leaf."
+  },
+  {
+   "rid": "M2-new",
+   "text": "Cancelled Redwall, moved to Tidemark Boulder, closer to home and the day pass is cheaper too."
+  },
+  {
+   "rid": "M2-L2",
+   "text": "Your Larkfield Pool pass expires on 30 June, renew at the front desk, bring your card with you."
+  },
+  {
+   "rid": "M2-L3",
+   "text": "Ask Selma about the Wrenmoor yoga studio, first class is free, mats are provided there."
+  },
+  {
+   "rid": "M2-L5",
+   "text": "Welcome Corin Maddox, your Ironvale Gym card is ready at the front desk, open every day until late."
+  }
+ ]
+}

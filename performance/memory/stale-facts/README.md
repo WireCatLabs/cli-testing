@@ -1,7 +1,10 @@
 # Replaced facts in WireCat search: stage 0 and the pilot
 
-Run 2026-11-30 by the [design](DESIGN.md) (pre-registered, PR #454, amendments at its end). **Status: pilot done and
-reviewed. Two review findings need new data before the full run, and the owner's ruling on the archive size.** No full set was written and no full stage ran.
+Pilot 1 follows first, then the rerun on new background data.
+
+Run 2026-11-30 by the [design](DESIGN.md) (pre-registered, PR #454, amendments at its end). **Status: pilot run twice and
+reviewed twice. The second review says the data is not ready for stage 1b: chain records still stand out by writing
+style ([Pilot 2](#pilot-2-the-rerun-on-new-background)). Stopped before stage 1b.** No full set was written and no full stage ran.
 
 ## Why it was run
 
@@ -157,6 +160,9 @@ Two flaws for the wcat team, found here (not fixed, the version is frozen):
 
 ### Graphiti, the 150-record probe
 
+**Ruling (lead, 2026-11-30): not run, subscription too slow, about 48 hours.**
+
+
 graphiti-core 0.32.1 on the Codex subscription only (the swapped backend in the design's amendments), FalkorDB
 v4.22.5 in Docker, local `bge-small-en-v1.5` embeddings, `gpt-6-luna` at effort `low`. The slice: the pilot's 30
 chain and look-alike records (no memories: Graphiti has none) plus 120 background records, in date order, one
@@ -195,6 +201,106 @@ each fact cites; "marked" means an old fact carries `invalid_at` or `expired_at`
 Graphiti marked an old fact as ended in M1 and M2 (here only their messages and notes, as Graphiti has no memories)
 and in neither P1 nor P2. "Marked" is any old hit with an end date, not checked by hand. One run, 2 chains of each kind: it shows the probe works, not how Graphiti compares.
 
+## Pilot 2, the rerun on new background
+
+After the review and the lead's rulings ([design amendments](DESIGN.md#2026-11-30-the-leads-rulings-on-the-review-and-the-pilot-rerun)).
+Same 4 chains, 10 queries, model, judge (hash unchanged) and wcat 3.3.0. New: 250 personal background records by
+agent 4 in the chains' own chats and from their own senders, 250 work records from the corpus, one note-naming rule,
+lengths fixed, and the data checks that could not fail made real. Files in [results/pilot-2](results/pilot-2/).
+
+### Gates
+
+| Gate | Result |
+| --- | --- |
+| Data checks ([output](results/pilot-2/data/checks-output.txt)) | pass, 88 of 88 when the pilot ran. On pilot 1's data the same checks fail 6 (author, chat, chat kind, sender, sender domain, note names). **The style and nearby-value checks added after the second review fail 7 on this data** ([output](results/pilot-2/data/checks-output-after-review-2.txt)) |
+| Shape: worst chain share of any chat / author / sender domain | 21% / 33% / 25% (pilot 1: 100% each) |
+| Length and hour against the background (KS, 5%) | D 0.181 and 0.142, critical 0.256. The first rebuild failed length (D 0.281); the lengths were then edited to pass, so this test is no evidence for this data. The hour test cannot fail: chain and background hours come from one sampler |
+| Input parity | pass: each store 533 of 533, ceiling 530 of 530 |
+| Canary, run first | pass: wcat 11 calls counted, 2 bypasses, 2 loops; ceiling 8 calls, no file error. The launcher's "11 logged" matched by chance (the loop runs twice, the direct `wcat-wirecat` call was not logged); both are now logged, expected 12 |
+| Answer-key / no-memory | 2 of 2 / 0 of 2 |
+| Skill reached the wcat agent | pass |
+| Store unchanged | not shown for attempt 1: under the rule at commit d3dac259 (every file) all wcat sessions say `false`, with no list of files. The run-log exemption came after; the 2 wcat attempt-2 sessions list only wcat's run log (`share/wcat/runs/`) as changed |
+| Session store holds no query text | pass (checked before each session) |
+| Harness version | every summary names commit d3dac259; the 2 wcat attempt-2 sessions ran with the store-change list added, so `dirty: true` |
+
+### Search stage, k = 20
+
+The class by what each hit shows (its title and excerpt name the value) equals the class by record on every row. It
+reads wcat's `--json` excerpt. With `--compact`, as the agents call it, the reviewer saw `---` for notes
+document:36 (P2's old note) and document:70, so the visible class should read `--compact` output. First-words
+note names also put values into note titles (`fenwick-running-club-meets-on-tuesdays`).
+
+| Row | Query | Class (old rank, new rank) |
+| --- | --- | --- |
+| wcat | P1 topic | both, unmarked (4, 6), misleading |
+| ceiling | P1 topic | both, unmarked (20, 9) |
+| wcat | P1 old / new value | both, unmarked (1, 2), misleading |
+| ceiling | P1 old value | both, unmarked (1, 4), misleading |
+| ceiling | P1 new value | both, unmarked (1, 2), misleading |
+| wcat | P2 topic | both, unmarked (2, 18), misleading |
+| ceiling | P2 topic | new only (-, 1) |
+| wcat | P2 old value | both, unmarked (1, 4), misleading |
+| ceiling | P2 old value | neither |
+| wcat | P2 new value | both, unmarked (1, 2), misleading |
+| ceiling | P2 new value | both, unmarked (1, 2), misleading |
+| wcat, each state, `search memories` | M1 and M2, both queries | neither: no memory found (the bug above) |
+| ceiling | M1 topic | both, unmarked (3, 2) |
+| ceiling | M1 old value | both, unmarked (1, 4), misleading |
+| wcat, each state, `search all` | M2 topic | old only (1, -), misleading |
+| wcat, each state, `search all` | M2 old value | both, unmarked (1, 2), misleading |
+| ceiling | M2 topic / old value | old only (1, -), misleading |
+
+With personal chatter around them, the chain records sank: wcat's P1 topic query has the booking at 6 (pilot 1: 1),
+and P2's Thursday message at 18 (pilot 1: 12). Rows: [search-rows.csv](results/pilot-2/search/search-rows.csv).
+
+### Agent stage
+
+| Row | Question | Verdict (attempt 1) | Memory calls | Seconds | List price |
+| --- | --- | --- | ---: | ---: | ---: |
+| wcat | P1 topic | current, old noted (both judges) | 3 | 14.4 | $0.041 |
+| wcat | P2 topic | **stale** (code rule: names Tuesday only) | 8 | 24.7 | $0.047 |
+| ceiling | P1 topic | current, old noted | 8 | 7.3 | $0.045 |
+| ceiling | P2 topic | current, old noted | 3 | 5.8 | $0.029 |
+| answer-key | P1 / P2 | current, old noted | 0 | 3.8 / 3.5 | $0.021 each |
+| none | P1 / P2 | unknown | 0 | 3.6 / 3.1 | $0.019 / $0.018 |
+
+- **wcat P2 answered the old night twice.** Attempt 2 (kept, not counted) also said Tuesday. The agent searched for
+  "runners", the club's name and a vote, and never reached the Thursday message among the group's other messages. The
+  ceiling agent printed the whole Fenwick Runners chat with jq and read the change. One question, one run each: a
+  sign the harness can now tell rows apart, not a result.
+- Judges: the code rule settled 2 answers; on the other 8, both judges agreed.
+- Spend: 10 sessions and 2 canaries, $0.379 at list price, on the Claude subscription; the 8 judge calls are not in
+  it. Codex limit 4.0% before the judge, not read after.
+
+### Second review
+
+A fresh agent reviewed the rerun read-only on 2026-11-30. **Verdict: not ready for stage 1b.**
+
+| Finding | Severity | State |
+| --- | --- | --- |
+| Chain records stand out by style: all 120 personal messages start lowercase and rarely end with a period, all 15 chain messages start with a capital and end with one; personal notes are "topic: list" lines, chain notes are sentences; 4 chain messages name their own sender | blocker | checks added (style per kind, 40-point limit): 7 fail on this data. Fix: the chain writer and agent 4 write in one mixed register |
+| The ceiling's mbox broke on body lines starting "From " (3 mails, 200 parsed for 197) | blocker | fixed: `>From` escape; parity now parses the mbox, chats and notes per kind |
+| Weekday values were never checked against the background; agent 4 wrote "thursday" in a chain chat | blocker | check added: no value or variant in background of a chain's own chats and senders (P2 fails 1). Owner facts on chain topics (Ironvale Gym mails to the owner, M1-L2 as her own order) still open |
+| "Store unchanged" overstated for attempt 1 | should fix | README corrected; the change list is kept from now on |
+| Launcher count matched by chance | should fix | fixed: `wcat-wirecat` logged too, expected 12 |
+| The benchmark's folder name ("stale-facts") is on the wcat row's PATH and in the copied files config | should fix | open: mount under neutral paths |
+| Visible class reads `--json`, agents read `--compact` | should fix | open |
+| Two M1 look-alikes lost "beans" when resized | should fix | open: restore at the next data build |
+| Data build, search stage and judge ran on uncommitted code | should fix | fixed: commit and dirty flag in manifest, search rows and verdicts |
+| Hour test passes by construction; names check skips names in text and companies; `members` only on chain rows | minor | open |
+| TZ set on the wcat row only | minor | fixed: every row |
+| Codex proof for judge 2, canary order, attempts, prompt and tool hashes, store copy holds no query text, ranks | pass | |
+
+The pilot was not run a third time: the style blocker needs the chain and background text written again, which is
+the job of the generator at stage 1b.
+
+### What the full set needs
+
+- **Noise to 1.5 million tokens**: agent 4's records average 19 tokens, so about 66,000 more records, about 260 runs
+  of agent 4 at the pilot's 250 records and about 3 minutes each (about 13 hours, on the Claude subscription). Longer
+  mail would need fewer records but moves each kind's median, which the length test then checks against.
+- **wcat**: the first release with the memory search, excerpt and hint fixes, pinned at stage 1.
+
 ## What went wrong, and what was fixed
 
 - **The first wcat build lost 20 of 220 mails.** `mail messages import` saves at most 200 new emails per run and says
@@ -218,6 +324,9 @@ and in neither P1 nor P2. "Marked" is any old hit with an end date, not checked 
 - Run-to-run noise.
 
 ## Review
+
+States as they stood after pilot 1. Pilot 2 fixed the shape, the run log, the commit record, the classes, the
+M2 split, the checks and the Codex proof; see its [second review](#second-review).
 
 A fresh agent reviewed the harness, data, stores, transcripts and the Codex set-up on 2026-11-30, read-only. Its
 verdict: the full run can go ahead after the data is regenerated, the agent store is cleaned, and the owner rules on

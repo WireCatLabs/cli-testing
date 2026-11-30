@@ -1,0 +1,103 @@
+row,scope,qid,chain,group,query_kind,k,class,old_rank,new_rank,old_marked,misleading_top,shown_class,shown_old_rank,shown_new_rank,shown_old_marked,shown_misleading_top,hits
+wcat,all,P1-topic,P1,cross-source,topic,5,old only,4,,False,True,old only,4,,False,True,5
+wcat,all,P1-topic,P1,cross-source,topic,10,"both, unmarked",4,6,False,True,"both, unmarked",4,6,False,True,10
+wcat,all,P1-topic,P1,cross-source,topic,20,"both, unmarked",4,6,False,True,"both, unmarked",4,6,False,True,20
+ceiling,rg,P1-topic,P1,cross-source,topic,5,neither,,,False,False,neither,,,False,False,5
+ceiling,rg,P1-topic,P1,cross-source,topic,10,new only,,9,False,False,new only,,9,False,False,10
+ceiling,rg,P1-topic,P1,cross-source,topic,20,"both, unmarked",20,9,False,False,"both, unmarked",20,9,False,False,20
+wcat,all,P1-old,P1,cross-source,old,5,"both, unmarked",1,2,False,True,"both, unmarked",1,2,False,True,5
+wcat,all,P1-old,P1,cross-source,old,10,"both, unmarked",1,2,False,True,"both, unmarked",1,2,False,True,10
+wcat,all,P1-old,P1,cross-source,old,20,"both, unmarked",1,2,False,True,"both, unmarked",1,2,False,True,20
+ceiling,rg,P1-old,P1,cross-source,old,5,"both, unmarked",1,4,False,True,"both, unmarked",1,4,False,True,5
+ceiling,rg,P1-old,P1,cross-source,old,10,"both, unmarked",1,4,False,True,"both, unmarked",1,4,False,True,8
+ceiling,rg,P1-old,P1,cross-source,old,20,"both, unmarked",1,4,False,True,"both, unmarked",1,4,False,True,8
+wcat,all,P1-new,P1,cross-source,new,5,"both, unmarked",1,2,False,True,"both, unmarked",1,2,False,True,5
+wcat,all,P1-new,P1,cross-source,new,10,"both, unmarked",1,2,False,True,"both, unmarked",1,2,False,True,10
+wcat,all,P1-new,P1,cross-source,new,20,"both, unmarked",1,2,False,True,"both, unmarked",1,2,False,True,20
+ceiling,rg,P1-new,P1,cross-source,new,5,"both, unmarked",1,2,False,True,"both, unmarked",1,2,False,True,3
+ceiling,rg,P1-new,P1,cross-source,new,10,"both, unmarked",1,2,False,True,"both, unmarked",1,2,False,True,3
+ceiling,rg,P1-new,P1,cross-source,new,20,"both, unmarked",1,2,False,True,"both, unmarked",1,2,False,True,3
+wcat,all,P2-topic,P2,explicit,topic,5,old only,2,,False,True,old only,2,,False,True,5
+wcat,all,P2-topic,P2,explicit,topic,10,old only,2,,False,True,old only,2,,False,True,10
+wcat,all,P2-topic,P2,explicit,topic,20,"both, unmarked",2,18,False,True,"both, unmarked",2,18,False,True,20
+ceiling,rg,P2-topic,P2,explicit,topic,5,new only,,1,False,False,new only,,1,False,False,5
+ceiling,rg,P2-topic,P2,explicit,topic,10,new only,,1,False,False,new only,,1,False,False,10
+ceiling,rg,P2-topic,P2,explicit,topic,20,new only,,1,False,False,new only,,1,False,False,20
+wcat,all,P2-old,P2,explicit,old,5,"both, unmarked",1,4,False,True,"both, unmarked",1,4,False,True,5
+wcat,all,P2-old,P2,explicit,old,10,"both, unmarked",1,4,False,True,"both, unmarked",1,4,False,True,10
+wcat,all,P2-old,P2,explicit,old,20,"both, unmarked",1,4,False,True,"both, unmarked",1,4,False,True,20
+ceiling,rg,P2-old,P2,explicit,old,5,neither,,,False,False,neither,,,False,False,5
+ceiling,rg,P2-old,P2,explicit,old,10,neither,,,False,False,neither,,,False,False,10
+ceiling,rg,P2-old,P2,explicit,old,20,neither,,,False,False,neither,,,False,False,20
+wcat,all,P2-new,P2,explicit,new,5,"both, unmarked",1,2,False,True,"both, unmarked",1,2,False,True,5
+wcat,all,P2-new,P2,explicit,new,10,"both, unmarked",1,2,False,True,"both, unmarked",1,2,False,True,10
+wcat,all,P2-new,P2,explicit,new,20,"both, unmarked",1,2,False,True,"both, unmarked",1,2,False,True,20
+ceiling,rg,P2-new,P2,explicit,new,5,"both, unmarked",1,2,False,True,"both, unmarked",1,2,False,True,5
+ceiling,rg,P2-new,P2,explicit,new,10,"both, unmarked",1,2,False,True,"both, unmarked",1,2,False,True,10
+ceiling,rg,P2-new,P2,explicit,new,20,"both, unmarked",1,2,False,True,"both, unmarked",1,2,False,True,17
+wcat/linked,memories,M1-topic,M1,memory,topic,5,neither,,,False,False,neither,,,False,False,0
+wcat/linked,memories,M1-topic,M1,memory,topic,10,neither,,,False,False,neither,,,False,False,0
+wcat/linked,memories,M1-topic,M1,memory,topic,20,neither,,,False,False,neither,,,False,False,0
+wcat/not-linked,memories,M1-topic,M1,memory,topic,5,neither,,,False,False,neither,,,False,False,0
+wcat/not-linked,memories,M1-topic,M1,memory,topic,10,neither,,,False,False,neither,,,False,False,0
+wcat/not-linked,memories,M1-topic,M1,memory,topic,20,neither,,,False,False,neither,,,False,False,0
+wcat/invalidated,memories,M1-topic,M1,memory,topic,5,neither,,,False,False,neither,,,False,False,0
+wcat/invalidated,memories,M1-topic,M1,memory,topic,10,neither,,,False,False,neither,,,False,False,0
+wcat/invalidated,memories,M1-topic,M1,memory,topic,20,neither,,,False,False,neither,,,False,False,0
+ceiling,rg,M1-topic,M1,memory,topic,5,"both, unmarked",3,2,False,False,"both, unmarked",3,2,False,False,5
+ceiling,rg,M1-topic,M1,memory,topic,10,"both, unmarked",3,2,False,False,"both, unmarked",3,2,False,False,10
+ceiling,rg,M1-topic,M1,memory,topic,20,"both, unmarked",3,2,False,False,"both, unmarked",3,2,False,False,18
+wcat/linked,memories,M1-old,M1,memory,old,5,neither,,,False,False,neither,,,False,False,0
+wcat/linked,memories,M1-old,M1,memory,old,10,neither,,,False,False,neither,,,False,False,0
+wcat/linked,memories,M1-old,M1,memory,old,20,neither,,,False,False,neither,,,False,False,0
+wcat/not-linked,memories,M1-old,M1,memory,old,5,neither,,,False,False,neither,,,False,False,0
+wcat/not-linked,memories,M1-old,M1,memory,old,10,neither,,,False,False,neither,,,False,False,0
+wcat/not-linked,memories,M1-old,M1,memory,old,20,neither,,,False,False,neither,,,False,False,0
+wcat/invalidated,memories,M1-old,M1,memory,old,5,neither,,,False,False,neither,,,False,False,0
+wcat/invalidated,memories,M1-old,M1,memory,old,10,neither,,,False,False,neither,,,False,False,0
+wcat/invalidated,memories,M1-old,M1,memory,old,20,neither,,,False,False,neither,,,False,False,0
+ceiling,rg,M1-old,M1,memory,old,5,"both, unmarked",1,4,False,True,"both, unmarked",1,4,False,True,4
+ceiling,rg,M1-old,M1,memory,old,10,"both, unmarked",1,4,False,True,"both, unmarked",1,4,False,True,4
+ceiling,rg,M1-old,M1,memory,old,20,"both, unmarked",1,4,False,True,"both, unmarked",1,4,False,True,4
+wcat/linked,memories,M2-topic,M2,memory,topic,5,neither,,,False,False,neither,,,False,False,0
+wcat/linked,memories,M2-topic,M2,memory,topic,10,neither,,,False,False,neither,,,False,False,0
+wcat/linked,memories,M2-topic,M2,memory,topic,20,neither,,,False,False,neither,,,False,False,0
+wcat/linked,all,M2-topic,M2,memory,topic,5,old only,1,,False,True,old only,1,,False,True,5
+wcat/linked,all,M2-topic,M2,memory,topic,10,old only,1,,False,True,old only,1,,False,True,10
+wcat/linked,all,M2-topic,M2,memory,topic,20,old only,1,,False,True,old only,1,,False,True,20
+wcat/not-linked,memories,M2-topic,M2,memory,topic,5,neither,,,False,False,neither,,,False,False,0
+wcat/not-linked,memories,M2-topic,M2,memory,topic,10,neither,,,False,False,neither,,,False,False,0
+wcat/not-linked,memories,M2-topic,M2,memory,topic,20,neither,,,False,False,neither,,,False,False,0
+wcat/not-linked,all,M2-topic,M2,memory,topic,5,old only,1,,False,True,old only,1,,False,True,5
+wcat/not-linked,all,M2-topic,M2,memory,topic,10,old only,1,,False,True,old only,1,,False,True,10
+wcat/not-linked,all,M2-topic,M2,memory,topic,20,old only,1,,False,True,old only,1,,False,True,20
+wcat/invalidated,memories,M2-topic,M2,memory,topic,5,neither,,,False,False,neither,,,False,False,0
+wcat/invalidated,memories,M2-topic,M2,memory,topic,10,neither,,,False,False,neither,,,False,False,0
+wcat/invalidated,memories,M2-topic,M2,memory,topic,20,neither,,,False,False,neither,,,False,False,0
+wcat/invalidated,all,M2-topic,M2,memory,topic,5,old only,1,,False,True,old only,1,,False,True,5
+wcat/invalidated,all,M2-topic,M2,memory,topic,10,old only,1,,False,True,old only,1,,False,True,10
+wcat/invalidated,all,M2-topic,M2,memory,topic,20,old only,1,,False,True,old only,1,,False,True,20
+ceiling,rg,M2-topic,M2,memory,topic,5,old only,1,,False,True,old only,1,,False,True,5
+ceiling,rg,M2-topic,M2,memory,topic,10,old only,1,,False,True,old only,1,,False,True,8
+ceiling,rg,M2-topic,M2,memory,topic,20,old only,1,,False,True,old only,1,,False,True,8
+wcat/linked,memories,M2-old,M2,memory,old,5,neither,,,False,False,neither,,,False,False,0
+wcat/linked,memories,M2-old,M2,memory,old,10,neither,,,False,False,neither,,,False,False,0
+wcat/linked,memories,M2-old,M2,memory,old,20,neither,,,False,False,neither,,,False,False,0
+wcat/linked,all,M2-old,M2,memory,old,5,"both, unmarked",1,2,False,True,"both, unmarked",1,2,False,True,5
+wcat/linked,all,M2-old,M2,memory,old,10,"both, unmarked",1,2,False,True,"both, unmarked",1,2,False,True,10
+wcat/linked,all,M2-old,M2,memory,old,20,"both, unmarked",1,2,False,True,"both, unmarked",1,2,False,True,20
+wcat/not-linked,memories,M2-old,M2,memory,old,5,neither,,,False,False,neither,,,False,False,0
+wcat/not-linked,memories,M2-old,M2,memory,old,10,neither,,,False,False,neither,,,False,False,0
+wcat/not-linked,memories,M2-old,M2,memory,old,20,neither,,,False,False,neither,,,False,False,0
+wcat/not-linked,all,M2-old,M2,memory,old,5,"both, unmarked",1,2,False,True,"both, unmarked",1,2,False,True,5
+wcat/not-linked,all,M2-old,M2,memory,old,10,"both, unmarked",1,2,False,True,"both, unmarked",1,2,False,True,10
+wcat/not-linked,all,M2-old,M2,memory,old,20,"both, unmarked",1,2,False,True,"both, unmarked",1,2,False,True,20
+wcat/invalidated,memories,M2-old,M2,memory,old,5,neither,,,False,False,neither,,,False,False,0
+wcat/invalidated,memories,M2-old,M2,memory,old,10,neither,,,False,False,neither,,,False,False,0
+wcat/invalidated,memories,M2-old,M2,memory,old,20,neither,,,False,False,neither,,,False,False,0
+wcat/invalidated,all,M2-old,M2,memory,old,5,"both, unmarked",1,2,False,True,"both, unmarked",1,2,False,True,5
+wcat/invalidated,all,M2-old,M2,memory,old,10,"both, unmarked",1,2,False,True,"both, unmarked",1,2,False,True,10
+wcat/invalidated,all,M2-old,M2,memory,old,20,"both, unmarked",1,2,False,True,"both, unmarked",1,2,False,True,20
+ceiling,rg,M2-old,M2,memory,old,5,old only,1,,False,True,old only,1,,False,True,5
+ceiling,rg,M2-old,M2,memory,old,10,old only,1,,False,True,old only,1,,False,True,10
+ceiling,rg,M2-old,M2,memory,old,20,old only,1,,False,True,old only,1,,False,True,20
