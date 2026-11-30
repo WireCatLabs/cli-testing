@@ -118,6 +118,7 @@ The order: this design, then the independent review (done, see below), then the 
 | Stage | Questions per setup | Sessions | Which |
 | --- | ---: | ---: | --- |
 | 1, the pilot | 2 | 4 | `fenghaoran-q026`, `fenghaoran-q326`, the harness's pilot pair |
+| 1, MCP only (the owner's choice) | 2 | 2 | the same pair, `--setups wcat-mcp`: the 2 sessions first approved |
 | 2 | 6 | 12 | the next 5 of batch 1, plus q062 (below) |
 | 3 | 15 | 30 | the next 15 in sample order |
 | 4 | 27 | 54 | the rest of the 50, so the totals compare with before |
@@ -165,6 +166,13 @@ sessions:
 - at most 1 `tools_search` answer saved to a file (after: 1, after2: 0);
 - a median of ≤ 13 calls (the after round);
 - correct ≥ 42 in the main run, or ≥ 44 by majority of three after the noise rule (after2: 44 and 44).
+
+**A `tools_search` with no words counts.** wcat 3.3.0's listing with no words is 33,305 characters of text plus a
+`structuredContent` copy of about the same size (offline probe above). That may come close to Claude Code's limit for
+saving an answer to a file. No session of after or after2 sent a search with no words (0 calls). The one saved answer
+in after was a `search all` with `limit` 100, not a listing. If such a listing is saved to a file, it counts toward
+the limit above, because that is what a user gets. It is also reported on its own line, and the stage 1 read-through
+notes every call with no words and its size.
 
 When the path holds and correctness is between pass rule 1 and after2, the claim covers the path only. Anything in
 between is reported as it is: 13 or fewer calls but not the 9 of after2 is "holds, with a longer path than after2".
@@ -229,7 +237,8 @@ cache-read and 1,021 output tokens, which comes to $0.0053. The cache is counted
 | MCP q326 | 16 / 27,517 / 227,581 / 2,837 | $0.0092 |
 | Bash q026 | 8 / 11,239 / 92,577 / 840 | $0.0036 |
 | Bash q326 | 16 / 23,569 / 241,206 / 2,948 | $0.0086 |
-| **Stage 1** | **about 767,000 tokens, 678,000 of them cache reads** | **about $0.03** |
+| **Stage 1, both setups** | **about 767,000 tokens, 678,000 of them cache reads** | **about $0.03** |
+| **Stage 1, MCP only** | **about 394,000 tokens, 345,000 of them cache reads** | **about $0.015** |
 
 The worst case, if every session cost as much as the dearest seen in the before and after rounds (MCP $0.218,
 Bash $0.038), is about $0.51. The hand check above holds only for prompts up to 100K tokens; a long session pays the
