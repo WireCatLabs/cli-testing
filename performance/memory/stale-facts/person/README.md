@@ -1,0 +1,114 @@
+# Replaced facts: a named person's chat on top
+
+Run 2026-11-30, on the store of the [simple check](../simple-check/README.md).
+
+## Why it was run
+
+After [`later`](../later/README.md) shipped, 4 questions of the simple check still found neither the old fact nor
+its correction in the top 50 of `wcat search all`:
+
+- "where am I going with Mingxuan over the National Day holiday?"
+- "when is the coffee cupping at Boss Shen's shop?"
+- "what day is the cuping at Shen Xinyi's cafe"
+- "what day is xinran comming home"
+
+All 4 name a person, and the answer is in that person's private chat. A message never holds its own chat's name or
+its sender's name, so the name in the question matches nothing there. A Python sketch fixed all 4 (the record at
+rank 1 or 2), with no harm on 2 control questions.
+
+**The question.** Does the rule, built into cli-core's `search all`, put those records on the first page, and what
+does it cost in time and SQL statements?
+
+**The decision it fed.** Whether to ship it (IDEA-4) in the same release as `later` in `--compact`. It shipped:
+cli-core 3.8.0 ([#3535](https://github.com/WireCatLabs/cli-core/pull/3535)) and wcat 3.9.0
+([#956](https://github.com/WireCatLabs/wirecat/pull/956)).
+
+## The rule
+
+- Each question word of 4 or more letters, not a stop word and not a relation or title ("sister", "wife", "boss",
+  "coach" …, a fixed list), is looked up among each messenger account's contacts.
+- A contact counts when the word is a whole part of their own name, not their alias, the name has at most 3 words,
+  and the owner has a private chat with them. At most 2 people.
+- For each person, the same messages search runs inside that chat, words and meaning, with every part of the
+  person's name taken out of the question. Its first 3 hits go on top of the page, then the usual hits,
+  without duplicates, same limit. It never removes a hit.
+- Not under `--quick`, `--exact`, a query with fields (`chat:` …), or the messenger's server alone.
+
+The relation list is there because a sketch run matched "my sister" to a contact saved as "Sister Li".
+
+## Set-up
+
+- **Data**: the simple check's store (LifeBench persona `fenghaoran`, synthetic, plus 42 chain records). Its models
+  read in place, its database copied into a throwaway HOME, so the store itself never changed.
+- **Before**: the released `@wirecat/wirecat` 3.8.0 (cli-core 3.7.0). **After**: the released 3.9.0 (cli-core
+  3.8.0). Throwaway HOME, `DBUS_SESSION_BUS_ADDRESS=disabled:`, `TZ=UTC`. A first run with the cli-core branch build
+  gave the same places.
+- **Machine**: Linux, AMD Ryzen AI 9 HX 470, 59 GB RAM.
+- **Scripts**:
+  - [run.py](run.py): the 6 questions through wcat, before and after, `--json --limit 10`, 3 runs each. Where each
+    chain record sits ([results.json](results.json)), and the after page with `--compact`.
+  - [cost.mjs](cost.mjs): `searchAll` from the branch build (the code cli-core 3.8.0 released) and from a copy with
+    the person step taken out, in one process with the model kept warm, 10 runs each in turns. SQL statements
+    counted at `node:sqlite`. Its paths name that run's temporary copies, since removed.
+
+## Results
+
+**Where the chain records are**, top 10. `later@N` is under hit N. R1 to R6 are replaced facts, C1 and C8 are
+unchanged (controls).
+
+| Question | Record | Before | After |
+| --- | --- | :---: | :---: |
+| R1 · where am I going with Mingxuan over the National Day holiday? | old (Xiamen) | later@5 | - |
+| | new (Guilin instead) | - | **1** |
+| | new (Mingxuan's reply) | - | later@1 |
+| R2 · when is the coffee cupping at Boss Shen's shop? | old (Saturday, May 17) | - | **1** |
+| | new (moved to May 25) | - | later@1 |
+| R2 · what day is the cuping at Shen Xinyi's cafe | old | - | **2** |
+| | new | - | later@2 |
+| R6 · what day is xinran comming home | old (July 12) | - | **2** |
+| | new (July 19) | - | later@2 |
+| C1 · when is the sunrise shoot with Jianing? | plan | 1 | 1 |
+| | confirmation | later@1 | 3 |
+| C8 · when is the trail race with Yunfei? | message | 2 | 1 |
+| | calendar entry | 1 | 4 |
+
+In all 4 replaced facts the correction is now on the page, as a hit (R1) or in `later` right under the old fact (R2,
+R6). The controls keep both records in the top 4.
+
+**Cost**, `searchAll` alone, median of 10 ([cost.mjs](cost.mjs)):
+
+| Question | statements, without / with | added | ms, without / with | added |
+| --- | ---: | ---: | ---: | ---: |
+| R1 · Mingxuan | 891 / 1,072 | +181 | 1,068 / 1,125 | +57 |
+| R2 · Boss Shen's shop | 804 / 1,090 | +286 | 1,007 / 1,168 | +161 |
+| R2 · Shen Xinyi's cafe | 896 / 1,079 | +183 | 1,038 / 1,114 | +76 |
+| R6 · xinran | 834 / 1,014 | +180 | 977 / 1,015 | +38 |
+| C1 · Jianing | 812 / 999 | +187 | 1,051 / 1,095 | +45 |
+| C8 · Yunfei | 779 / 946 | +167 | 1,041 / 1,076 | +35 |
+| names nobody: anniversary dinner | 770 / 774 | +4 | 990 / 1,018 | +27 |
+| names nobody: parking space | 882 / 890 | +8 | 1,078 / 1,130 | +52 |
+
+A question that names nobody pays only the contact lookups: 4 to 8 statements. Its +27 and +52 ms are noise of the
+same size as the runs' spread, so the time added for a named person is roughly 35 to 160 ms. Through wcat, a whole
+call took 1.5 to 1.8 s before and after; the difference between runs is noise.
+
+## What it showed
+
+1. **The rule does what the sketch did.** All 4 questions now show the replaced fact with its correction, at rank 1
+   or 2.
+2. **The search inside the chat needs meaning.** With words alone, "cuping" (misspelt) and "comming home" found
+   nothing useful in the chat. Built so the chat is a `chat:` filter that meaning follows, the cupping ranked 2nd in
+   the chat.
+3. **It costs a second messages search per named person**: about 170 to 290 statements and up to 160 ms. That is
+   far more than `later` (12 statements, 1 to 4 ms).
+4. **It reorders the controls a little.** The person's messages go above a note: C8's calendar entry went from 1 to
+   4, still on the page.
+
+## What was not measured
+
+- **6 questions, one synthetic persona.** On a real store a common given name or a shared surname ("Feng" names 4
+  contacts here) picks the 2 most recent contacts, which may be the wrong ones.
+- **The relation list is English and Russian**, and fixed. A contact saved under a nickname is matched like a name
+  unless the word is on the list.
+- **No agent read the pages.** The compact pages, cut to each question's date, were written for a later agent check.
+- **The messenger's server** was not asked; the step reads the local archive only.
