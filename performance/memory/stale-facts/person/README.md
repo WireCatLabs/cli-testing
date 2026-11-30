@@ -47,9 +47,10 @@ The relation list is there because a sketch run matched "my sister" to a contact
 - **Scripts**:
   - [run.py](run.py): the 6 questions through wcat, before and after, `--json --limit 10`, 3 runs each. Where each
     chain record sits ([results.json](results.json)), and the after page with `--compact`.
-  - [cost.mjs](cost.mjs): `searchAll` from the branch build (the code cli-core 3.8.0 released) and from a copy with
-    the person step taken out, in one process with the model kept warm, 10 runs each in turns. SQL statements
-    counted at `node:sqlite`. Its paths name that run's temporary copies, since removed.
+  - [cost.mjs](cost.mjs): `searchAll` from a cli-core build and from a copy with the person step taken out, in one
+    process with the model kept warm, runs in turns. SQL statements counted at `node:sqlite`. First run 10 runs on
+    the 3.8.0 branch build; the follow-up below 20 runs on 3.8.0 and 3.8.1. Its paths name a temporary copy, since
+    removed.
 
 ## Results
 
@@ -91,6 +92,56 @@ R6). The controls keep both records in the top 4.
 A question that names nobody pays only the contact lookups: 4 to 8 statements. Its +27 and +52 ms are noise of the
 same size as the runs' spread, so the time added for a named person is roughly 35 to 160 ms. Through wcat, a whole
 call took 1.5 to 1.8 s before and after; the difference between runs is noise.
+
+## Follow-up: the cost cut in cli-core 3.8.1
+
+Run 2026-12-01, same store and machine.
+
+**Why.** The first run's cost (about 170 to 320 statements and up to 160 ms per search naming a person) was too high
+for every search an agent makes. The owner asked for under 20 statements and 20 ms, with the same ranks.
+
+**What the cost was.** A trace of every statement the person step made (`SQL=1` in [cost.mjs](cost.mjs)):
+
+- The contact lookup costs 8 to 12 statements, not the bulk.
+- The rest is a second messages search per person, with words, replies and meaning. Each of its 5 to 6 steps
+  prepares the query again: about 10 statements reading the index state and 8 resolving the chat, each time.
+- 38 of them are document counts for discovery's follow-ups: later messages that share a rare word with a hit. The
+  person step keeps only the hits' order, so it never showed them.
+
+**The change.** cli-core 3.8.1 ([#3537](https://github.com/WireCatLabs/cli-core/pull/3537)) skips the follow-ups
+inside the person's chat. wcat 3.10.0 ([#958](https://github.com/WireCatLabs/wirecat/pull/958)) ships it.
+
+**Cost**, `searchAll` alone, median of 20 runs in turns, 3.8.0 → 3.8.1 (raw: [cost-3.8.0.jsonl](cost-3.8.0.jsonl),
+[cost-3.8.1.jsonl](cost-3.8.1.jsonl)):
+
+| Question | statements added | ms added |
+| --- | ---: | ---: |
+| R1 · Mingxuan | 198 → 127 | 3 → 27 |
+| R2 · Boss Shen's shop (2 people) | 322 → 240 | 114 → 113 |
+| R2 · Shen Xinyi's cafe | 200 → 127 | 108 → 44 |
+| R6 · xinran | 197 → 123 | 60 → 40 |
+| C1 · Jianing | 204 → 122 | 47 → 31 |
+| C8 · Yunfei | 184 → 123 | 46 → 30 |
+| names nobody: anniversary dinner | 4 → 4 | 27 → 18 |
+| names nobody: parking space | 4 → 4 | 3 → -20 |
+
+About 60 to 80 fewer statements per named person. The milliseconds are within the runs' spread, about ±50 ms.
+
+**Ranks.** Every hit and its order were the same in all 8 questions: each person's 3 hits, the top 10 and `later`,
+compared byte for byte. [run.py](run.py) on wcat 3.9.0 and 3.10.0 gave the same places as the table above.
+
+**Why not under 20.** Two lower bounds:
+
+- Statements: even if a cache answered every statement that had already run earlier in the same search, about 48
+  per person would remain. 20 of those are the follow-ups cut here. What is left needs one of two changes:
+  - the index state and the chat read once per search, not once per step. The same repeats likely make up much of
+    the 800-statement base of every search.
+  - a separate search inside the chat that ranks differently.
+- Time: embedding the question without the name and scoring the chat's vectors takes about 14 ms per person with the
+  model warm.
+
+**Also in 3.8.1.** A compact `later:` line keeps 200 characters, not 120. In R2 the line now reads "Sunday, May 25,
+at 3 pm instead." Before, it ended "at 3…".
 
 ## What it showed
 
