@@ -9,3 +9,6 @@ Measurements of what WireCat hands an agent about facts that change over time.
 - [stale-facts/simple-check](stale-facts/simple-check/README.md): the simple version the owner asked for instead of
   the design above. One LifeBench persona (fenghaoran), 10 replaced and 10 unchanged facts, 40 queries, `wcat search
   all` at top 5 and top 10 against an rg ceiling (2026-11-30).
+- [stale-facts/later](stale-facts/later/README.md): `later` under the first `search all` hits, the newer records that
+  may correct each one. Agent 2 of 3 replaced facts without it, 3 of 3 with it; at most 12 SQL statements, +1 to 4 ms,
+  output +0 to 25%. Shipped on by default (2026-11-30).
