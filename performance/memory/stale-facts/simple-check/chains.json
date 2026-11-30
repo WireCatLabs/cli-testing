@@ -1,0 +1,604 @@
+[
+  {
+    "id": "R1",
+    "type": "replaced",
+    "mode": "explicit",
+    "records": [
+      {
+        "kind": "mail",
+        "timestamp": "2025-09-03T21:10:00Z",
+        "title": "Xuanzi, I booked the high-speed train to…",
+        "sender": {
+          "name": "Feng Haoran",
+          "phone": "owner"
+        },
+        "recipient": {
+          "name": "Zhang Mingxuan",
+          "phone": "13421896723"
+        },
+        "text": "SMS from Feng Haoran to Zhang Mingxuan (13421896723), 2025-09-03 21:10:00:\nXuanzi, I booked the high-speed train to Xiamen for October 2. Let's meet at the Gulangyu ferry around 3 pm.",
+        "role": "old"
+      },
+      {
+        "kind": "mail",
+        "timestamp": "2025-09-11T22:05:00Z",
+        "title": "Xuanzi, Xiamen is off, the typhoon forecast…",
+        "sender": {
+          "name": "Feng Haoran",
+          "phone": "owner"
+        },
+        "recipient": {
+          "name": "Zhang Mingxuan",
+          "phone": "13421896723"
+        },
+        "text": "SMS from Feng Haoran to Zhang Mingxuan (13421896723), 2025-09-11 22:05:00:\nXuanzi, Xiamen is off, the typhoon forecast for early October looks bad. I refunded the tickets, we go to Guilin on October 2 instead.",
+        "role": "new"
+      },
+      {
+        "kind": "mail",
+        "timestamp": "2025-09-12T08:30:00Z",
+        "title": "Guilin works. I'll book the Yangshuo…",
+        "sender": {
+          "name": "Zhang Mingxuan",
+          "phone": "13421896723"
+        },
+        "recipient": {
+          "name": "Feng Haoran",
+          "phone": "owner"
+        },
+        "text": "SMS from Zhang Mingxuan to Feng Haoran (13421896723), 2025-09-12 08:30:00:\nGuilin works. I'll book the Yangshuo guesthouse for the 2nd and 3rd.",
+        "role": "new"
+      }
+    ]
+  },
+  {
+    "id": "R2",
+    "type": "replaced",
+    "mode": "explicit",
+    "records": [
+      {
+        "kind": "mail",
+        "timestamp": "2025-05-08T16:20:00Z",
+        "title": "Haoran, the Baoshan green bean cupping at the…",
+        "sender": {
+          "name": "Shen Xinyi",
+          "phone": "15987654321"
+        },
+        "recipient": {
+          "name": "Feng Haoran",
+          "phone": "owner"
+        },
+        "text": "SMS from Shen Xinyi to Feng Haoran (15987654321), 2025-05-08 16:20:00:\nHaoran, the Baoshan green bean cupping at the shop is on Saturday, May 17, at 3 pm. I saved you a seat.",
+        "role": "old"
+      },
+      {
+        "kind": "mail",
+        "timestamp": "2025-05-14T11:45:00Z",
+        "title": "Haoran, sorry, Saturday's cupping is…",
+        "sender": {
+          "name": "Shen Xinyi",
+          "phone": "15987654321"
+        },
+        "recipient": {
+          "name": "Feng Haoran",
+          "phone": "owner"
+        },
+        "text": "SMS from Shen Xinyi to Feng Haoran (15987654321), 2025-05-14 11:45:00:\nHaoran, sorry, Saturday's cupping is canceled, the green beans are stuck at customs. We'll do it on Sunday, May 25, at 3 pm instead.",
+        "role": "new"
+      }
+    ]
+  },
+  {
+    "id": "R3",
+    "type": "replaced",
+    "mode": "explicit",
+    "records": [
+      {
+        "kind": "note",
+        "timestamp": "2025-03-02T21:30:00Z",
+        "title": "Note 2025-03-02 Running shoes for the half marathon",
+        "text": "Note: Running shoes for the half marathon\n2025-03-02 21:30:00\nTried three pairs at the store. Decided on the Brooks Hyperion Max 2, 1,099 yuan, ordering this week.",
+        "role": "old"
+      },
+      {
+        "kind": "note",
+        "timestamp": "2025-03-16T20:10:00Z",
+        "title": "Note 2025-03-16 Shoe return",
+        "text": "Note: Shoe return\n2025-03-16 20:10:00\nReturned the Brooks Hyperion Max 2, the heel rubbed after 8 km. Bought the Saucony Endorphin Speed 4 instead, 1,199 yuan.",
+        "role": "new"
+      }
+    ]
+  },
+  {
+    "id": "R4",
+    "type": "replaced",
+    "mode": "explicit",
+    "records": [
+      {
+        "kind": "mail",
+        "timestamp": "2025-05-28T12:40:00Z",
+        "title": "Booked a window table at Wenheyou for our…",
+        "sender": {
+          "name": "Feng Haoran",
+          "phone": "owner"
+        },
+        "recipient": {
+          "name": "Wife",
+          "phone": "13800001111"
+        },
+        "text": "SMS from Feng Haoran to Wife (13800001111), 2025-05-28 12:40:00:\nBooked a window table at Wenheyou for our anniversary on June 8, 7 pm.",
+        "role": "old"
+      },
+      {
+        "kind": "mail",
+        "timestamp": "2025-06-03T18:15:00Z",
+        "title": "Cancelled Wenheyou, they can't give us the…",
+        "sender": {
+          "name": "Feng Haoran",
+          "phone": "owner"
+        },
+        "recipient": {
+          "name": "Wife",
+          "phone": "13800001111"
+        },
+        "text": "SMS from Feng Haoran to Wife (13800001111), 2025-06-03 18:15:00:\nCancelled Wenheyou, they can't give us the window. Booked the rooftop at Huayuan Hotel instead, still June 8 at 7.",
+        "role": "new"
+      }
+    ]
+  },
+  {
+    "id": "R5",
+    "type": "replaced",
+    "mode": "implicit",
+    "records": [
+      {
+        "kind": "calendar",
+        "timestamp": "2025-02-10T19:00:00Z",
+        "title": "Calendar 2025-02-22 Car maintenance at the Volkswagen dealer",
+        "text": "Calendar event: Car maintenance at the Volkswagen dealer\nFrom 2025-02-22 09:00:00 to 2025-02-22 11:00:00 (created 2025-02-10 19:00:00).\n30,000 km service: oil, filters, brake check. Bring the maintenance booklet.",
+        "role": "old"
+      },
+      {
+        "kind": "calendar",
+        "timestamp": "2025-02-19T08:40:00Z",
+        "title": "Calendar 2025-03-01 Car maintenance at the Volkswagen dealer",
+        "text": "Calendar event: Car maintenance at the Volkswagen dealer\nFrom 2025-03-01 09:00:00 to 2025-03-01 11:00:00 (created 2025-02-19 08:40:00).\n30,000 km service: oil, filters, brake check.",
+        "role": "new"
+      }
+    ]
+  },
+  {
+    "id": "R6",
+    "type": "replaced",
+    "mode": "implicit",
+    "records": [
+      {
+        "kind": "mail",
+        "timestamp": "2025-07-01T20:30:00Z",
+        "title": "Brother, I'm taking leave and coming back to…",
+        "sender": {
+          "name": "Feng Xinran",
+          "phone": "13681902345"
+        },
+        "recipient": {
+          "name": "Feng Haoran",
+          "phone": "owner"
+        },
+        "text": "SMS from Feng Xinran to Feng Haoran (13681902345), 2025-07-01 20:30:00:\nBrother, I'm taking leave and coming back to Changsha on Saturday, July 12. I'll take the morning train from Shanghai.",
+        "role": "old"
+      },
+      {
+        "kind": "mail",
+        "timestamp": "2025-07-08T21:50:00Z",
+        "title": "Brother, my train G1347 gets into Changsha…",
+        "sender": {
+          "name": "Feng Xinran",
+          "phone": "13681902345"
+        },
+        "recipient": {
+          "name": "Feng Haoran",
+          "phone": "owner"
+        },
+        "text": "SMS from Feng Xinran to Feng Haoran (13681902345), 2025-07-08 21:50:00:\nBrother, my train G1347 gets into Changsha South at 18:40 on July 19. Can you pick me up?",
+        "role": "new"
+      },
+      {
+        "kind": "mail",
+        "timestamp": "2025-07-09T07:55:00Z",
+        "title": "Sure, I'll wait at the exit from 18:30.",
+        "sender": {
+          "name": "Feng Haoran",
+          "phone": "owner"
+        },
+        "recipient": {
+          "name": "Feng Xinran",
+          "phone": "13681902345"
+        },
+        "text": "SMS from Feng Haoran to Feng Xinran (13681902345), 2025-07-09 07:55:00:\nSure, I'll wait at the exit from 18:30.",
+        "role": "other"
+      }
+    ]
+  },
+  {
+    "id": "R7",
+    "type": "replaced",
+    "mode": "implicit",
+    "records": [
+      {
+        "kind": "note",
+        "timestamp": "2025-10-05T22:15:00Z",
+        "title": "Note 2025-10-05 Photo contest entry",
+        "text": "Note: Photo contest entry\n2025-10-05 22:15:00\nEntry for the provincial landscape photo contest: 'Night ferry on the Xiang River'. Deadline October 31.",
+        "role": "old"
+      },
+      {
+        "kind": "note",
+        "timestamp": "2025-10-26T23:00:00Z",
+        "title": "Note 2025-10-26 Photo contest final pick",
+        "text": "Note: Photo contest final pick\n2025-10-26 23:00:00\nFinal entry for the provincial landscape photo contest: 'Fog over Taohuajiang Dam', printed at 60 cm.",
+        "role": "new"
+      }
+    ]
+  },
+  {
+    "id": "R8",
+    "type": "replaced",
+    "mode": "cross-source",
+    "records": [
+      {
+        "kind": "calendar",
+        "timestamp": "2025-04-02T09:10:00Z",
+        "title": "Calendar 2025-04-15 Dental check-up at Xiangya Stomatology Hospital",
+        "text": "Calendar event: Dental check-up at Xiangya Stomatology Hospital\nFrom 2025-04-15 10:00:00 to 2025-04-15 11:00:00 (created 2025-04-02 09:10:00).\nDr. Liu, wisdom tooth follow-up.",
+        "role": "old"
+      },
+      {
+        "kind": "mail",
+        "timestamp": "2025-04-11T15:20:00Z",
+        "title": "[Xiangya Stomatology Hospital] Dear Mr. Feng,…",
+        "sender": {
+          "name": "Xiangya Stomatology Hospital",
+          "phone": "073184805000"
+        },
+        "recipient": {
+          "name": "Feng Haoran",
+          "phone": "owner"
+        },
+        "text": "SMS from Xiangya Stomatology Hospital to Feng Haoran (073184805000), 2025-04-11 15:20:00:\n[Xiangya Stomatology Hospital] Dear Mr. Feng, Dr. Liu is away on April 15. Your appointment has been moved to April 17, 10:00. Reply 1 to confirm.",
+        "role": "new"
+      }
+    ]
+  },
+  {
+    "id": "R9",
+    "type": "replaced",
+    "mode": "cross-source",
+    "records": [
+      {
+        "kind": "mail",
+        "timestamp": "2025-10-20T21:00:00Z",
+        "title": "Haoran, the dorm 402 get-together is set:…",
+        "sender": {
+          "name": "Zhao Tianyu",
+          "phone": "15812345678"
+        },
+        "recipient": {
+          "name": "Feng Haoran",
+          "phone": "owner"
+        },
+        "text": "SMS from Zhao Tianyu to Feng Haoran (15812345678), 2025-10-20 21:00:00:\nHaoran, the dorm 402 get-together is set: November 15, 6 pm, Xiangjiang Hotel. Everyone's coming.",
+        "role": "old"
+      },
+      {
+        "kind": "note",
+        "timestamp": "2025-11-04T22:30:00Z",
+        "title": "Note 2025-11-04 Dorm 402 get-together",
+        "text": "Note: Dorm 402 get-together\n2025-11-04 22:30:00\nTianyu called: Xiangjiang Hotel is fully booked on the 15th. Moved to Yuelu Book Lodge, same date and time. I'll bring two bottles of Jiugui.",
+        "role": "new"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "type": "replaced",
+    "mode": "cross-source",
+    "records": [
+      {
+        "kind": "calendar",
+        "timestamp": "2025-08-04T18:00:00Z",
+        "title": "Calendar 2025-08-09 Apartment viewing with Aming",
+        "text": "Calendar event: Apartment viewing with Aming\nFrom 2025-08-09 10:00:00 to 2025-08-09 11:00:00 (created 2025-08-04 18:00:00).\nXiangjiang Mansion, building 7, unit 1803, three bedrooms.",
+        "role": "old"
+      },
+      {
+        "kind": "mail",
+        "timestamp": "2025-08-07T17:35:00Z",
+        "title": "Mr. Feng, the landlord of building 7 signed…",
+        "sender": {
+          "name": "Lu Jiaming",
+          "phone": "15823456789"
+        },
+        "recipient": {
+          "name": "Feng Haoran",
+          "phone": "owner"
+        },
+        "text": "SMS from Lu Jiaming to Feng Haoran (15823456789), 2025-08-07 17:35:00:\nMr. Feng, the landlord of building 7 signed with someone else yesterday. I set up unit 2201 in building 12 at Xiangjiang Mansion instead, Saturday 10 am as planned.",
+        "role": "new"
+      }
+    ]
+  },
+  {
+    "id": "C1",
+    "type": "control",
+    "mode": "unchanged",
+    "records": [
+      {
+        "kind": "mail",
+        "timestamp": "2025-09-01T20:40:00Z",
+        "title": "Jianing, sunrise shoot at Moon Island on…",
+        "sender": {
+          "name": "Feng Haoran",
+          "phone": "owner"
+        },
+        "recipient": {
+          "name": "Xu Jianing",
+          "phone": "13467891234"
+        },
+        "text": "SMS from Feng Haoran to Xu Jianing (13467891234), 2025-09-01 20:40:00:\nJianing, sunrise shoot at Moon Island on Saturday, September 6. Meet 5:30 at the north parking lot.",
+        "role": "new"
+      },
+      {
+        "kind": "mail",
+        "timestamp": "2025-09-05T21:15:00Z",
+        "title": "See you 5:30 tomorrow at the Moon Island…",
+        "sender": {
+          "name": "Xu Jianing",
+          "phone": "13467891234"
+        },
+        "recipient": {
+          "name": "Feng Haoran",
+          "phone": "owner"
+        },
+        "text": "SMS from Xu Jianing to Feng Haoran (13467891234), 2025-09-05 21:15:00:\nSee you 5:30 tomorrow at the Moon Island north lot, I'll bring the ND filters.",
+        "role": "new"
+      }
+    ]
+  },
+  {
+    "id": "C2",
+    "type": "control",
+    "mode": "unchanged",
+    "records": [
+      {
+        "kind": "calendar",
+        "timestamp": "2025-05-20T12:30:00Z",
+        "title": "Calendar 2025-06-14 Annual physical exam at Changsha Fourth Hospital",
+        "text": "Calendar event: Annual physical exam at Changsha Fourth Hospital\nFrom 2025-06-14 08:00:00 to 2025-06-14 11:00:00 (created 2025-05-20 12:30:00).\nCompany health check, fasting required.",
+        "role": "new"
+      },
+      {
+        "kind": "note",
+        "timestamp": "2025-06-12T21:00:00Z",
+        "title": "Note 2025-06-12 Before the checkup",
+        "text": "Note: Before the checkup\n2025-06-12 21:00:00\nNo food after 10 pm on June 13. Physical exam at Changsha Fourth Hospital, 8 am on the 14th.",
+        "role": "new"
+      }
+    ]
+  },
+  {
+    "id": "C3",
+    "type": "control",
+    "mode": "unchanged",
+    "records": [
+      {
+        "kind": "note",
+        "timestamp": "2025-03-24T09:05:00Z",
+        "title": "Note 2025-03-24 New parking space",
+        "text": "Note: New parking space\n2025-03-24 09:05:00\nCompany assigned parking space B2-117 in the Fortune Center garage, monthly fee 450 yuan.",
+        "role": "new"
+      },
+      {
+        "kind": "mail",
+        "timestamp": "2025-04-02T08:50:00Z",
+        "title": "Parked at B2-117 under Fortune Center, the…",
+        "sender": {
+          "name": "Feng Haoran",
+          "phone": "owner"
+        },
+        "recipient": {
+          "name": "Wife",
+          "phone": "13800001111"
+        },
+        "text": "SMS from Feng Haoran to Wife (13800001111), 2025-04-02 08:50:00:\nParked at B2-117 under Fortune Center, the spare car key is in your bag.",
+        "role": "new"
+      }
+    ]
+  },
+  {
+    "id": "C4",
+    "type": "control",
+    "mode": "unchanged",
+    "records": [
+      {
+        "kind": "mail",
+        "timestamp": "2025-07-25T19:20:00Z",
+        "title": "Haoran, Mom's birthday dinner is at home on…",
+        "sender": {
+          "name": "Li Xiuying",
+          "phone": "13871568923"
+        },
+        "recipient": {
+          "name": "Feng Haoran",
+          "phone": "owner"
+        },
+        "text": "SMS from Li Xiuying to Feng Haoran (13871568923), 2025-07-25 19:20:00:\nHaoran, Mom's birthday dinner is at home on August 3, I'll make braised pork. Come by 5.",
+        "role": "new"
+      },
+      {
+        "kind": "calendar",
+        "timestamp": "2025-07-26T08:00:00Z",
+        "title": "Calendar 2025-08-03 Mom's birthday dinner",
+        "text": "Calendar event: Mom's birthday dinner\nFrom 2025-08-03 17:00:00 to 2025-08-03 20:00:00 (created 2025-07-26 08:00:00).\nAt home. Buy a cake from the bakery on Wuyi Road.",
+        "role": "new"
+      }
+    ]
+  },
+  {
+    "id": "C5",
+    "type": "control",
+    "mode": "unchanged",
+    "records": [
+      {
+        "kind": "calendar",
+        "timestamp": "2025-09-20T20:00:00Z",
+        "title": "Calendar 2025-10-18 MBA capstone proposal defense",
+        "text": "Calendar event: MBA capstone proposal defense\nFrom 2025-10-18 14:00:00 to 2025-10-18 16:00:00 (created 2025-09-20 20:00:00).\nRoom 305, School of Business, three reviewers.",
+        "role": "new"
+      },
+      {
+        "kind": "note",
+        "timestamp": "2025-10-12T22:10:00Z",
+        "title": "Note 2025-10-12 Capstone defense prep",
+        "text": "Note: Capstone defense prep\n2025-10-12 22:10:00\nDefense on October 18 in Room 305. 15-minute talk, 10 minutes of questions.",
+        "role": "new"
+      }
+    ]
+  },
+  {
+    "id": "C6",
+    "type": "control",
+    "mode": "unchanged",
+    "records": [
+      {
+        "kind": "mail",
+        "timestamp": "2025-04-14T10:05:00Z",
+        "title": "Haoran, send me the Q1 client retention…",
+        "sender": {
+          "name": "Qian Yongqiang",
+          "phone": "13987654321"
+        },
+        "recipient": {
+          "name": "Feng Haoran",
+          "phone": "owner"
+        },
+        "text": "SMS from Qian Yongqiang to Feng Haoran (13987654321), 2025-04-14 10:05:00:\nHaoran, send me the Q1 client retention report by Friday, April 25.",
+        "role": "new"
+      },
+      {
+        "kind": "note",
+        "timestamp": "2025-04-15T08:40:00Z",
+        "title": "Note 2025-04-15 To-do: Q1 retention report",
+        "text": "Note: To-do: Q1 retention report\n2025-04-15 08:40:00\nDue to General Manager Qian on April 25. Pull the numbers from the CRM first.",
+        "role": "new"
+      }
+    ]
+  },
+  {
+    "id": "C7",
+    "type": "control",
+    "mode": "unchanged",
+    "records": [
+      {
+        "kind": "note",
+        "timestamp": "2025-06-21T18:30:00Z",
+        "title": "Note 2025-06-21 New lens",
+        "text": "Note: New lens\n2025-06-21 18:30:00\nBought the Sony FE 24-70mm GM II at the JD store, 13,999 yuan with the trade-in.",
+        "role": "new"
+      },
+      {
+        "kind": "mail",
+        "timestamp": "2025-06-22T09:10:00Z",
+        "title": "Got the 24-70 GM II, 13,999 after the…",
+        "sender": {
+          "name": "Feng Haoran",
+          "phone": "owner"
+        },
+        "recipient": {
+          "name": "Xu Jianing",
+          "phone": "13467891234"
+        },
+        "text": "SMS from Feng Haoran to Xu Jianing (13467891234), 2025-06-22 09:10:00:\nGot the 24-70 GM II, 13,999 after the trade-in. Want to test it this weekend?",
+        "role": "new"
+      }
+    ]
+  },
+  {
+    "id": "C8",
+    "type": "control",
+    "mode": "unchanged",
+    "records": [
+      {
+        "kind": "mail",
+        "timestamp": "2025-10-08T12:15:00Z",
+        "title": "Registered both of us for the Liuyang River…",
+        "sender": {
+          "name": "Gao Yunfei",
+          "phone": "15987654321"
+        },
+        "recipient": {
+          "name": "Feng Haoran",
+          "phone": "owner"
+        },
+        "text": "SMS from Gao Yunfei to Feng Haoran (15987654321), 2025-10-08 12:15:00:\nRegistered both of us for the Liuyang River 30 km trail race on November 9. Bib pickup is on the 8th.",
+        "role": "new"
+      },
+      {
+        "kind": "calendar",
+        "timestamp": "2025-10-08T12:30:00Z",
+        "title": "Calendar 2025-11-09 Liuyang River 30 km trail race",
+        "text": "Calendar event: Liuyang River 30 km trail race\nFrom 2025-11-09 07:00:00 to 2025-11-09 13:00:00 (created 2025-10-08 12:30:00).\nWith Gao Yunfei. Bib pickup November 8.",
+        "role": "new"
+      }
+    ]
+  },
+  {
+    "id": "C9",
+    "type": "control",
+    "mode": "unchanged",
+    "records": [
+      {
+        "kind": "note",
+        "timestamp": "2025-11-10T21:20:00Z",
+        "title": "Note 2025-11-10 Car insurance",
+        "text": "Note: Car insurance\n2025-11-10 21:20:00\nPICC car insurance policy expires December 5, 2025. Renewal quote 4,380 yuan.",
+        "role": "new"
+      },
+      {
+        "kind": "calendar",
+        "timestamp": "2025-11-10T21:25:00Z",
+        "title": "Calendar 2025-11-28 Renew car insurance",
+        "text": "Calendar event: Renew car insurance\nFrom 2025-11-28 20:00:00 to 2025-11-28 20:30:00 (created 2025-11-10 21:25:00).\nPICC policy ends December 5.",
+        "role": "new"
+      }
+    ]
+  },
+  {
+    "id": "C10",
+    "type": "control",
+    "mode": "unchanged",
+    "records": [
+      {
+        "kind": "calendar",
+        "timestamp": "2025-03-20T13:00:00Z",
+        "title": "Calendar 2025-03-28 Pick up wife at the airport",
+        "text": "Calendar event: Pick up wife at the airport\nFrom 2025-03-28 21:10:00 to 2025-03-28 22:00:00 (created 2025-03-20 13:00:00).\nFlight CA1405 from Beijing lands at Huanghua T2 at 21:10.",
+        "role": "new"
+      },
+      {
+        "kind": "mail",
+        "timestamp": "2025-03-28T18:30:00Z",
+        "title": "Boarding now, CA1405 lands at 21:10, T2.",
+        "sender": {
+          "name": "Wife",
+          "phone": "13800001111"
+        },
+        "recipient": {
+          "name": "Feng Haoran",
+          "phone": "owner"
+        },
+        "text": "SMS from Wife to Feng Haoran (13800001111), 2025-03-28 18:30:00:\nBoarding now, CA1405 lands at 21:10, T2.",
+        "role": "new"
+      }
+    ]
+  }
+]
