@@ -41,6 +41,8 @@ const { positionals, values: args } = parseArgs({
     queries: { type: "string", default: "50" },
     "bench-commit": { type: "string", default: "2abc4e036" },
     "as-is": { type: "boolean", default: false },
+    "upkeep-only": { type: "boolean", default: false },
+    "no-limit": { type: "boolean", default: false },
   },
 })
 const TEMPLATE_NAME = "store-v1-seed42.db"
@@ -100,6 +102,8 @@ const bisect = () => {
         `${args["bench-commit"]}:bench/search-all-quick/bench.ts`,
       ])
         .toString()
+        // cli-core's chat kinds are dialog, group, channel, saved and unknown; `private` matched no tie.
+        .replace('kind: i % 4 === 0 ? "private" : "group"', 'kind: i % 4 === 0 ? "dialog" : "group"')
         .replace(
           "const store = counts(TEMPLATE)",
           'writeFileSync(join(WORK, "queries.json"), JSON.stringify(QUERIES))\nprocess.exit(0)\nconst store = counts(TEMPLATE)',
@@ -113,6 +117,8 @@ const bisect = () => {
     const extra = [
       ...(args.quick ? ["--quick"] : []),
       ...(args["as-is"] ? ["--as-is"] : []),
+      ...(args["upkeep-only"] ? ["--upkeep-only"] : []),
+      ...(args["no-limit"] ? ["--no-limit"] : []),
       "--queries",
       args.queries as string,
     ]
@@ -147,11 +153,23 @@ const measure = async () => {
   const dir = resolve(args.dir as string)
   const template = join(dir, TEMPLATE_NAME)
   // --as-is searches the bench's own template as it was written: rows waiting for upkeep, people kinds not worked out.
-  const drained = args["as-is"] ? template : join(dir, args.kinds ? "drained-kinds.db" : "drained.db")
+  // --upkeep-only drains with the store's upkeep alone, as a sync leaves it: no writable people list stored the kinds.
+  const drained = args["as-is"]
+    ? template
+    : join(dir, args.kinds ? "drained-kinds.db" : args["upkeep-only"] ? "drained-upkeep.db" : "drained.db")
   for (const path of [template, drained]) if (relative(dir, path).startsWith("..")) throw new Error("store outside dir")
   const isolated = isolatedEnv(dir, drained)
   for (const key of Object.keys(process.env)) delete process.env[key]
   Object.assign(process.env, isolated)
+  // --no-limit lifts the 2 s search time limit for this run, so a slow disk moment cannot cut a lane short and hide
+  // the bytes it would read. The file is put back before the results are written.
+  const limits = join(core, "dist/search/lucene/types.js")
+  const limitsSource = readFileSync(limits, "utf8")
+  if (args["no-limit"]) {
+    if (!limitsSource.includes("milliseconds: 2000")) throw new Error("no 2 s time limit to lift in dist")
+    writeFileSync(limits, limitsSource.replace("milliseconds: 2000", "milliseconds: 60000"))
+  }
+  process.on("exit", () => writeFileSync(limits, limitsSource))
   const dist = (path: string) => import(join(core, "dist", path))
   const { openStore } = await dist("store/store.js")
   const { searchAll } = await dist("services/search-all.js")
@@ -181,7 +199,7 @@ const measure = async () => {
     if (typeof index.upkeep === "function")
       for (let i = 0; i < 50; i++) if ((await index.upkeep())?.done !== false) break
     // Before P3 a writable search drained the document and event queues; from P3 on it reads only.
-    for (const text of queries) await search(store, text, {})
+    if (!args["upkeep-only"]) for (const text of queries) await search(store, text, {})
     if (args.kinds) await store.people.list({ kind: "all", limit: 1 })
     await store.close()
     const db = new DatabaseSync(drained)
@@ -292,10 +310,13 @@ const measure = async () => {
     persons_kind_null: kindsNull,
     kinds_stored: Boolean(args.kinds),
     as_is: Boolean(args["as-is"]),
+    upkeep_only: Boolean(args["upkeep-only"]),
+    no_limit: Boolean(args["no-limit"]),
     cold: { method: "dd iflag=nocache count=0", cached_bytes_after: evictedTo },
     lanes,
   }
-  const out = join(dir, `result-${commit}${args["as-is"] ? "-as-is" : args.kinds ? "-kinds" : ""}.json`)
+  const variant = args["as-is"] ? "-as-is" : args.kinds ? "-kinds" : args["upkeep-only"] ? "-upkeep" : ""
+  const out = join(dir, `result-${commit}${variant}${args["no-limit"] ? "-no-limit" : ""}.json`)
   writeFileSync(out, `${JSON.stringify({ environment, rows }, null, 1)}\n`)
 
   const line = (label: string, list: Row[]) => {

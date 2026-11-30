@@ -17,6 +17,9 @@ Ctrl+K moves to `--quick`. This is a diagnosis: no cli-core change was made.
 
 ## The answer
 
+The fixes are in cli-core [#3513](https://github.com/WireCatLabs/cli-core/pull/3513): see
+[After the fixes](#after-the-fixes).
+
 - **P2 made cold searches slow** ([#3492](https://github.com/WireCatLabs/cli-core/pull/3492), `89dff493e`). A
   3-letter query now matches the start of a word. For `ana` the messages lane has 3,154 candidates instead of 0, and
   the mail lane 2,464 (12% of all mail). The search reads the row of every candidate before it keeps 20. Bytes read
@@ -78,6 +81,17 @@ node cold.ts report --work /abs/work-folder --commits 3e19f111,2e120376,89dff493
 node cold.ts latency --dir /abs/work-folder/bench-977a0e1d       # the disk's cold random-read time right now
 node plans.ts --core /abs/cli-core-clone --dir /abs/work-folder/bench-977a0e1d
 node kinds.ts --core /abs/cli-core-clone --dir /abs/work-folder/bench-977a0e1d   # quick hits by kind, warm
+```
+
+After the fixes, with a built clone at one commit and its work folder:
+
+```sh
+node cold.ts measure --core /abs/cli-core-clone --dir /abs/work-folder/bench-<sha> --quick --no-limit
+node cold.ts measure --core /abs/cli-core-clone --dir /abs/work-folder/bench-<sha> --quick --no-limit --upkeep-only
+node statements.ts --core /abs/cli-core-clone --dir /abs/work-folder/bench-<sha> > statements.md
+node hits.ts record --core /abs/cli-core-clone --dir /abs/work-folder/bench-<sha> --out /abs/hits-<sha>.json
+node hits.ts diff /abs/hits-<before>.json /abs/hits-<after>.json
+node index-build.ts /abs/copy-of-a-v81-store.db /abs/cli-core-clone/drizzle/<version-82 folder>/migration.sql
 ```
 
 Each commit takes about 5 minutes: install, build, a 60 s store build and the measurement. The work folder needs about
@@ -281,11 +295,99 @@ all older than the newest 2,000 would no longer be found by quick. Whether that 
 Without a migration, fix 2 has a second form: `search all` needs only a person's name and contact, so the people lane
 could skip the ties and kinds work. Not measured.
 
+## After the fixes
+
+cli-core [#3513](https://github.com/WireCatLabs/cli-core/pull/3513) applies fixes 2, 3, 4 and 5 above, and goes
+further than fix 4 asked: every statement that read a row per candidate now reads an index. Fix 1 was not applied.
+The owner's question was: "is there no index? there must be one, and the speed must be normal". The answer is yes,
+for messages, mail and people. Notes keep their reads because their order cannot come from an index (below).
+
+What changed, as store version 82 (additive, `minCompatible` 79):
+
+- `messages (sender_identity_id, outgoing, chat_id)` and `messages (chat_id, outgoing, sender_identity_id)` for the
+  people ties (fix 2), replacing `messages_by_sender_identity_id`.
+- `messages (sent_at)` and `emails (coalesce(sent_at, received_at))`. A word start's candidates are ranked from the
+  word index, cut to the page plus every tie at its edge by a walk of the time index, and only then are rows read
+  (fix 4).
+- `messages_by_id_scope` and `emails_by_id_scope` start with the row key and hold the account, chat, sender and
+  deleted columns. The candidates' scope and the total count are checked from them instead of the rows. SQLite never
+  picks an index that starts with the rowid on its own, so the statements name it (`INDEXED BY`), and only when they
+  read no other column.
+- People kinds are stored by the upkeep, after a sync, in `serve` and in `store migrate` (fix 3), before mail types.
+- The mail lane skips its messages pass when no mail is kept as messages (fix 5).
+
+### Bytes and time per lane, cold and warm
+
+Same store generator and method as above: the generator with one-to-one chats written as `dialog`, as cli-core
+writes them (it wrote `private`, which made the people ties take another path), drained, with the time limit lifted.
+p50, `ana mar inf val pay` per lane, the 50 word starts for `all`. Before is main `b2f4e723` (3.6.0), after is
+`a779bc17`. The two ran back to back, on a busy machine (load 13 to 17; cold random 4 KiB reads took 152 and 163 µs).
+Bytes are the stable figure.
+
+| rows | cold MB, before → after | cold ms | warm ms |
+| --- | --- | --- | --- |
+| all, default, start3 (50) | 44.8 → 20.2 | 1,499 → 652 | 224 → 179 |
+| all, `--exact`, start3 (50) | 11.5 → 2.9 | 376 → 128 | 51 → 39 |
+| all, quick, start3 (50) | 43.4 → 19.1 | 1,230 → 614 | 131 → 145 |
+| messages | 12.5 → 5.0 | 389 → 202 | 42 → 79 |
+| mail | 28.3 → 9.1 | 866 → 337 | 91 → 57 |
+| people | 38.0 → 1.4 | 1,547 → 53 | 617 → 18 |
+| notes | 6.2 → 6.4 | 141 → 125 | 35 → 32 |
+| events | 3.0 → 2.7 | 69 → 73 | 22 → 20 |
+| meetings | 3.5 → 3.3 | 130 → 108 | 53 → 49 |
+| tracker | 1.7 → 1.7 | 47 → 56 | 16 → 14 |
+| crm | 1.0 → 0.8 | 30 → 38 | 16 → 21 |
+| business, tags, projects, organizations, memories, posts | 0.7 → 0.7 | 18–26 → 22–31 | 8–10 → 8–11 |
+
+Raw: [before](results/after-fixes-ab-before-b2f4e723.md), [after](results/after-fixes-ab-a779bc17.md). Each lane's
+statements, with the bytes, time and plan of the heaviest: [before](results/after-fixes-statements-before-b2f4e723.md),
+[after](results/after-fixes-statements-a779bc17.md) ([statements.ts](statements.ts)). With people kinds cleared as
+after a sync, and only the upkeep run (no writable search), no person was left without a kind, and the people lane
+read 1.4 MB, down from 45.2 MB ([upkeep only](results/after-fixes-8feb8ed3-upkeep-only.md)).
+
+The messages lane is slower warm (42 → 79 ms in this run, 43 → 49 and 43 → 54 in two calmer runs). Ranking the
+candidates in scope runs the query's word tests a second time, over 3,154 index entries. This cost is small next to
+the cold gain, and it is the next thing to cut.
+
+### Plans, the statement that read most, cold `ana`
+
+| lane | before | after |
+| --- | --- | --- |
+| messages | `SEARCH m USING INTEGER PRIMARY KEY (rowid=?)` for each of 3,154 candidates: 14.7 MB | order: `SEARCH m USING COVERING INDEX messages_by_id_scope (id=? AND account_id=?)`, 3.4 MB; page: rowid for the cut only |
+| mail | the same for `emails`, plus a messages pass over mail accounts: two statements of about 15 MB | `SEARCH emails USING COVERING INDEX emails_by_id_scope (id=?)`, no messages pass |
+| total count (both) | rowid for each candidate: 11 MB for messages | `COVERING INDEX messages_by_id_scope` / `emails_by_id_scope` |
+| people | `SEARCH s USING INDEX messages_by_sender_identity_id`, `SEARCH o USING INDEX messages_by_time` | `USING COVERING INDEX messages_by_sender_identity_id_outgoing_chat_id`, `messages_by_chat_id_outgoing_sender_identity_id` |
+| notes | `SEARCH n USING INTEGER PRIMARY KEY`, ordered by a computed `at` (the newest file's time, front matter): 3.8 MB | unchanged |
+| events, meetings, tracker, crm | rowid for each candidate, 0.3 to 1.8 MB a statement | unchanged |
+
+Notes and the small lanes were left as they are. A note's time is worked out per row from its files and front
+matter, so no index holds the order. Every other lane reads under 3.5 MB, and 0.7 MB of that is opening the store,
+as the trivial lanes show.
+
+### The same hits
+
+[hits.ts](hits.ts) records every answer of the messages and mail lanes, through `searchAll` and through
+`searchStore`: the 50 word starts and 7 other queries (whole words, two words, an OR, a phrase, a NOT, a date and a
+field), in default, `--exact` and quick mode. It keeps the hits in order with their refs, scores, exact flags, the
+total and `hasMore`. Before (`dd05da02`, without the cut) against after (`a779bc17`): 684 answers, 8,456 hits each,
+0 differ ([diff](results/after-fixes-hits-diff.txt)). The 9 errors on both sides are the invalid date and the mail
+field the queries carry on purpose.
+
+### The cost of the upgrade
+
+Opening a version 81 store builds the six indexes once. A read-only open migrates a store one version behind, so it
+can be the user's first search after the upgrade, unless `store migrate` or `serve` ran first. On the drained bench
+store (175 MB) it took 2.3 s cold, read the messages table four times and the mail table twice, and added 5.8 MB
+(3.3%) ([index-build.ts](index-build.ts), [result](results/after-fixes-v82-index-build.md)). On the owner's 5.3 GB
+store the reads grow with the messages and mail tables, so the build likely takes tens of seconds (a hypothesis, not
+measured).
+
 ## What was not measured
 
 - **The owner's store** (5.3 GB, 118k mail threads). Candidate counts and the people tie's reads grow with rows, so
   the cost is likely larger (a hypothesis).
-- **The default mode with a fix for word starts** (fix 4), fix 3 itself, and fix 2 without a migration.
+- Fix 2 without a migration, and fix 1 (the quick window), which was not applied.
+- The fixes on the owner's store and on a store with rows waiting in the queues.
 - **The disk's slow state**: why random reads went from 127 µs to 2 ms. Times in this page are from one machine in
   one afternoon; bytes read are the stable figure.
 - **wcat and `commands --serve`** cold: only cli-core's `searchAll` was measured. Node, wcat and cli-core code stayed
