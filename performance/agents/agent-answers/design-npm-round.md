@@ -1,6 +1,6 @@
 # Design: the agent-answers round on the shipped npm packages
 
-Written 2026-11-30, before any session of this round. Status: **MCP stages 1 and 2 and the Bash pilot done,
+Written 2026-11-30, before any session of this round. Status: **stages 1 and 2 done over MCP and Bash,
 waiting for the owner**. Results go into [README.md](README.md) as a new section; this file stays as the
 pre-registration, and a change after data is an amendment at its end.
 
@@ -325,3 +325,4 @@ rule, which package migrated the store, the `store.json` field names and the dis
   together with `--pilot`, and it drops a repeated id. It was reviewed by a fresh agent, and both of its fixes were
   made. The owner then approved MCP stage 2 and the Bash pilot on the subscription, and stage 2 ran on its 6
   questions. Result: [review-npm-stage2.md](review-npm-stage2.md).
+- 2026-11-30: the owner approved Bash stage 2 on the same 6 questions. Result: the same review file.
