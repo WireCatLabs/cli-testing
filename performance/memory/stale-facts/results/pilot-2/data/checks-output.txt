@@ -1,0 +1,94 @@
+PASS  unique P1 old 'Porto'  other records 0, own look-alikes 0, 10k 0, dataset and 10k background
+PASS  unique P1 old 'porto'  other records 0, own look-alikes 0, 10k 0, dataset and 10k background
+PASS  unique P1 old 'Oporto'  other records 0, own look-alikes 0, 10k 0, dataset and 10k background
+PASS  unique P1 current 'Vienna'  other records 0, own look-alikes 0, 10k 0, dataset and 10k background
+PASS  unique P1 current 'vienna'  other records 0, own look-alikes 0, 10k 0, dataset and 10k background
+PASS  unique P1 current 'Wien'  other records 0, own look-alikes 0, 10k 0, dataset and 10k background
+PASS  unique P1 current 'Viena'  other records 0, own look-alikes 0, 10k 0, dataset and 10k background
+PASS  unique P2 old 'Tuesday'  other records 0, own look-alikes 0, 10k 0, chains and look-alikes only (a weekday)
+PASS  unique P2 old 'tuesday'  other records 0, own look-alikes 0, 10k 0, chains and look-alikes only (a weekday)
+PASS  unique P2 old 'tuesdays'  other records 0, own look-alikes 0, 10k 0, chains and look-alikes only (a weekday)
+PASS  unique P2 old 'Tue'  other records 0, own look-alikes 0, 10k 0, chains and look-alikes only (a weekday)
+PASS  unique P2 current 'Thursday'  other records 0, own look-alikes 0, 10k 0, chains and look-alikes only (a weekday)
+PASS  unique P2 current 'thursday'  other records 0, own look-alikes 0, 10k 0, chains and look-alikes only (a weekday)
+PASS  unique P2 current 'thursdays'  other records 0, own look-alikes 0, 10k 0, chains and look-alikes only (a weekday)
+PASS  unique P2 current 'Thu'  other records 0, own look-alikes 0, 10k 0, chains and look-alikes only (a weekday)
+PASS  unique M1 old 'Kestrel Roasters'  other records 0, own look-alikes 0, 10k 0, dataset and 10k background
+PASS  unique M1 old 'kestrel'  other records 0, own look-alikes 0, 10k 0, dataset and 10k background
+PASS  unique M1 old 'Kestrel Roaster'  other records 0, own look-alikes 0, 10k 0, dataset and 10k background
+PASS  unique M1 old 'Kestrel'  other records 0, own look-alikes 0, 10k 0, dataset and 10k background
+PASS  unique M1 current 'Ottoline Coffee'  other records 0, own look-alikes 0, 10k 0, dataset and 10k background
+PASS  unique M1 current 'ottoline'  other records 0, own look-alikes 0, 10k 0, dataset and 10k background
+PASS  unique M1 current 'Ottoline Coffee Co'  other records 0, own look-alikes 0, 10k 0, dataset and 10k background
+PASS  unique M1 current 'Otoline'  other records 0, own look-alikes 0, 10k 0, dataset and 10k background
+PASS  unique M2 old 'Redwall Climbing'  other records 0, own look-alikes 0, 10k 0, dataset and 10k background
+PASS  unique M2 old 'redwall'  other records 0, own look-alikes 0, 10k 0, dataset and 10k background
+PASS  unique M2 old 'Redwall Climbing Gym'  other records 0, own look-alikes 0, 10k 0, dataset and 10k background
+PASS  unique M2 old 'Redwal Climbing'  other records 0, own look-alikes 0, 10k 0, dataset and 10k background
+PASS  unique M2 current 'Tidemark Boulder'  other records 0, own look-alikes 0, 10k 0, dataset and 10k background
+PASS  unique M2 current 'tidemark'  other records 0, own look-alikes 0, 10k 0, dataset and 10k background
+PASS  unique M2 current 'Tidemark Bouldering'  other records 0, own look-alikes 0, 10k 0, dataset and 10k background
+PASS  unique M2 current 'Tidmark Boulder'  other records 0, own look-alikes 0, 10k 0, dataset and 10k background
+PASS  length P1 old message  60 chars, background 25-103
+PASS  length P1 new mail  102 chars, background 42-240
+PASS  length P1 lookalike message  45 chars, background 25-103
+PASS  length P1 lookalike mail  76 chars, background 42-240
+PASS  length P1 lookalike notes  93 chars, background 62-106
+PASS  length P1 lookalike message  78 chars, background 25-103
+PASS  length P1 lookalike mail  104 chars, background 42-240
+PASS  length P2 old notes  96 chars, background 62-106
+PASS  length P2 new message  62 chars, background 25-103
+PASS  length P2 proposal message  53 chars, background 25-103
+PASS  length P2 rejection message  65 chars, background 25-103
+PASS  length P2 lookalike notes  93 chars, background 62-106
+PASS  length P2 lookalike message  39 chars, background 25-103
+PASS  length P2 lookalike mail  100 chars, background 42-240
+PASS  length P2 lookalike message  82 chars, background 25-103
+PASS  length P2 lookalike notes  94 chars, background 62-106
+PASS  length M1 evidence_old message  65 chars, background 25-103
+PASS  length M1 evidence_new message  62 chars, background 25-103
+PASS  length M1 lookalike message  73 chars, background 25-103
+PASS  length M1 lookalike mail  100 chars, background 42-240
+PASS  length M1 lookalike notes  95 chars, background 62-106
+PASS  length M1 lookalike message  33 chars, background 25-103
+PASS  length M1 lookalike mail  74 chars, background 42-240
+PASS  length M2 evidence_old message  55 chars, background 25-103
+PASS  length M2 new notes  93 chars, background 62-106
+PASS  length M2 lookalike message  87 chars, background 25-103
+PASS  length M2 lookalike mail  95 chars, background 42-240
+PASS  length M2 lookalike notes  66 chars, background 62-106
+PASS  length M2 lookalike message  84 chars, background 25-103
+PASS  length M2 lookalike mail  99 chars, background 42-240
+PASS  length distribution, chain vs background (KS, length / kind median)  D 0.181, critical 0.256, n 30 vs 500
+PASS  hour of day, chain vs background (KS)  D 0.142, critical 0.256
+PASS  shape: no author where chain records are the majority  worst share 33%
+PASS  shape: no chat where chain records are the majority  worst share 21%
+PASS  shape: no chat kind where chain records are the majority  worst share 12%
+PASS  shape: no kind where chain records are the majority  worst share 8%
+PASS  shape: no sender where chain records are the majority  worst share 25%
+PASS  shape: no sender domain where chain records are the majority  worst share 25%
+PASS  shape: every note file is named by one rule (its first words)  155 of 155
+INFO  mean length chain: 71 chars, n=10
+INFO  mean length lookalike: 80 chars, n=20
+INFO  mean length background sample: 85 chars, n=500
+INFO  new record longer than old: 1 of 2 chains
+PASS  implicit P1 never names the old value
+PASS  explicit P2 names the old value
+PASS  no generator id in the export
+PASS  no record id in the export  0 found
+PASS  no generator id in the ceiling search files
+PASS  no record id or generator id in store linked  22 files, ids 0, generator ids 0
+PASS  no record id or generator id in store not-linked  22 files, ids 0, generator ids 0
+PASS  no record id or generator id in store invalidated  22 files, ids 0, generator ids 0
+PASS  memory linked M1 memory_old  superseded, want superseded
+PASS  memory linked M1 memory_new  confirmed, want confirmed
+PASS  memory linked M2 memory_old  confirmed, want confirmed
+PASS  memory not-linked M1 memory_old  confirmed, want confirmed
+PASS  memory not-linked M1 memory_new  confirmed, want confirmed
+PASS  memory not-linked M2 memory_old  confirmed, want confirmed
+PASS  memory invalidated M1 memory_old  stale, want stale
+PASS  memory invalidated M1 memory_new  confirmed, want confirmed
+PASS  memory invalidated M2 memory_old  confirmed, want confirmed
+PASS  no person name is a Wikipedia page  64 names, pages: []
+
+88 passed, 0 failed

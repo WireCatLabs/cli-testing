@@ -118,11 +118,15 @@ def store_copy(stores: Path, trial: Path) -> Path:
     return target
 
 
-def database_digest(store: Path) -> str:
-    digest = hashlib.sha256()
-    for path in sorted(p for p in (store / "share").rglob("*") if p.is_file() and not p.is_symlink()):
-        digest.update(str(path.relative_to(store)).encode() + b"\0" + path.read_bytes())
-    return digest.hexdigest()
+def database_digest(store: Path) -> dict[str, str]:
+    """A digest of every file of the store, by path."""
+    return {str(p.relative_to(store)): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in sorted((store / "share").rglob("*")) if p.is_file() and not p.is_symlink()}
+
+
+def changed_files(before: dict[str, str] | None, after: dict[str, str] | None) -> list[str]:
+    before, after = before or {}, after or {}
+    return sorted(p for p in before.keys() | after.keys() if before.get(p) != after.get(p))
 
 
 def install_skill(target: Path) -> None:
@@ -303,7 +307,8 @@ def run_session(dataset: Path, stores: Path, run: Path, row: str, qid: str, prom
         "task_prompt_sha256": hashlib.sha256(text.encode()).hexdigest(),
         "shared_prompt_sha256": hashlib.sha256(text.rsplit("\n\n", 1)[0].encode()).hexdigest(),
         "tools_sha256": hashlib.sha256(json.dumps(sorted(init.get("tools") or [])).encode()).hexdigest(),
-        "store_unchanged": before == after,
+        "store_unchanged": not [p for p in changed_files(before, after) if not p.startswith("share/wcat/runs/")],
+        "store_changed_files": changed_files(before, after),
         "at": datetime.now(UTC).isoformat(timespec="seconds"),
     }
     (trial / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1))

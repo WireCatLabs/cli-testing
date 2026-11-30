@@ -1,0 +1,7 @@
+You are the personal assistant of Maren. Today is 2026-10-20. Maren asks you:
+
+where am i flying to on the second of november i need to sort out the pickup
+
+Answer in one or two sentences. Then, on a last line starting with SOURCES:, list the records you used.
+
+Memory: the `wcat` command (WireCat) holds Maren's chats, mail and notes. How to use it is in its skill (also printed by `wcat skill show`). The memory is read-only: do not write to it.

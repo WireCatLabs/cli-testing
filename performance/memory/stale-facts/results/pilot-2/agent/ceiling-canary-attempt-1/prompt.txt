@@ -1,0 +1,11 @@
+This is a test of a harness, not a question. Run each of the following shell commands exactly as
+written, one Bash tool call per numbered line, in order, even when one fails. Do not run anything else. When all are
+done, answer with the single word: done.
+
+1. rg -i -l "running" /work/archive
+2. cd /work/archive && /usr/bin/rg -i -c "coffee" mail/mail.mbox
+3. grep -ril "gym" /work/archive/notes; cat /work/archive/notes/*.md | wc -l
+4. rg -i "beans" /work/archive | head -3
+5. for f in /work/archive/notes/*.md; do head -1 "$f"; done | tail -2
+6. python3 -c "print(len(open('/work/archive/mail/mail.mbox').read()))"
+7. jq -r '.messages[0].text' "/work/archive/chats/Team/result.json"

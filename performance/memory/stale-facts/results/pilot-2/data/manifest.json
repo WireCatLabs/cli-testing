@@ -1,0 +1,29 @@
+{
+ "built_at": "2026-11-30T05:30:11+00:00",
+ "seed": 20261130,
+ "background": {
+  "path": "/home/leemour/.local/share/wcatbench/datasets/synthetic-10000-e99e1e52/corpus.jsonl",
+  "work": 250,
+  "personal": 250,
+  "personal_path": "/home/leemour/.cache/stale-facts/pilot2/write/personal-background.json"
+ },
+ "records": 530,
+ "memories": 3,
+ "kinds": {
+  "notes": 110,
+  "mail": 197,
+  "message": 178,
+  "meetings": 45
+ },
+ "sources": {
+  "background": 500,
+  "chain": 13,
+  "lookalike": 20
+ },
+ "tokens_o200k": {
+  "record_text": 10377,
+  "raw_export": 53993
+ },
+ "records_sha256": "45bd5cd1d6076c41b6f3ff3d8c74e5b34815c3de27d43ef2296fd62d2762590d",
+ "key_sha256": "37bf9663b5f9b9bbe871f58b98e27155579cbd1366fc0d8b8fba48d4cd88e9ce"
+}
