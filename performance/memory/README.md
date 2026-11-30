@@ -1,0 +1,7 @@
+# Memory
+
+Measurements of what WireCat hands an agent about facts that change over time.
+
+- [stale-facts](stale-facts/DESIGN.md): when a fact was replaced later in the data, how often `wcat search all` and
+  `wcat search memories` give the old fact, or both, with nothing marking the old one. Design only, not run
+  (2026-11-30).
