@@ -1,7 +1,7 @@
 # Design: the agent-answers round on the shipped npm packages
 
-Written 2026-11-30, before any session of this round. Status: **stage 1 done (MCP only), waiting for the owner before
-stage 2**. Results go into [README.md](README.md) as a new section; this file stays as the
+Written 2026-11-30, before any session of this round. Status: **MCP stages 1 and 2 and the Bash pilot done,
+waiting for the owner**. Results go into [README.md](README.md) as a new section; this file stays as the
 pre-registration, and a change after data is an amendment at its end.
 
 ## Why
@@ -321,3 +321,7 @@ rule, which package migrated the store, the `store.json` field names and the dis
   API key) and the DeepSeek judge. Stage 1 ran with `--setups wcat-mcp --workers 1`. Its answers were judged straight
   with `judge.py` into a separate file, `judge/agent-answers-npm-pilot.json`, because `run.py judge` covers both setups
   and expects all 50 answers. Result: [review-npm-stage1.md](review-npm-stage1.md).
+- 2026-11-30, before stage 2: `run.py answer --ids` asks one stage's questions. It refuses an id outside the 50 or
+  together with `--pilot`, and it drops a repeated id. It was reviewed by a fresh agent, and both of its fixes were
+  made. The owner then approved MCP stage 2 and the Bash pilot on the subscription, and stage 2 ran on its 6
+  questions. Result: [review-npm-stage2.md](review-npm-stage2.md).

@@ -138,9 +138,16 @@ def ids(pilot):
 
 
 def answer(args):
+    if getattr(args, "ids", None) and args.pilot:
+        raise SystemExit("--ids and --pilot ask different questions: give one")
+    # A repeated id would be asked twice: claude_lifebench builds its list before any row is written.
+    asked = list(dict.fromkeys(args.ids.split(","))) if getattr(args, "ids", None) else ids(args.pilot)
+    unknown = [qid for qid in asked if qid not in ids(False)]
+    if unknown:
+        raise SystemExit(f"not in the 50 questions of {SAMPLE.name}: {', '.join(unknown)}")
     for setup in args.setups.split(","):
         run([sys.executable, "-I", LIFEBENCH / "claude_lifebench.py", "answer", "--setup", setup, "--model", MODEL,
-             "--host", "claude-code", "--ids", ",".join(ids(args.pilot)), "--stage", f"agent-answers-{args.name}",
+             "--host", "claude-code", "--ids", ",".join(asked), "--stage", f"agent-answers-{args.name}",
              "--run-name", f"{setup}-{args.name}", "--wcat-pkg", pkg_dir(args.name), "--wcat-store",
              store_dir(args.name), "--workers", args.workers])
 
@@ -347,6 +354,8 @@ def main():
             part.add_argument("--setups", default=",".join(SETUPS))
             part.add_argument("--workers", default="2")
             part.add_argument("--pilot", action="store_true", help="the first 2 questions only")
+        if command == "answer":
+            part.add_argument("--ids", help="comma-separated question ids of one stage, out of the 50; over --pilot")
     sub.add_parser("report").add_argument("--names", required=True, help="before,after...: each against the first")
     gate = sub.add_parser("gate", help="the pilot gate alone, after answer --pilot")
     gate.add_argument("--name", required=True)

@@ -293,7 +293,18 @@ stages ([design-npm-round.md](design-npm-round.md)). Stage 1 is 2 sessions, MCP 
 | **wcat-mcp npm** | 2 / 2 | 5, 9 | 0 | 0 |
 
 The pilot passed its go list ([review-npm-stage1.md](review-npm-stage1.md)). Two questions every round answered
-check the mechanics only. Stages 2 to 4 and the Bash row have not run.
+check the mechanics only.
+
+### Stage 2 over MCP and the Bash pilot (2026-11-30)
+
+| Run | Questions | Correct | Median calls: before / after2 or after / npm | Saved to a file | Store bypass |
+| --- | ---: | ---: | --- | ---: | ---: |
+| wcat-mcp, stage 2 | 6 | 5 | 26.5 / 9.5 / 9 | 0 | 0 |
+| wcat-bash, pilot | 2 | 2 | 4.5 / 5.5 / 5.5 | 0 | 0 |
+
+The one miss is q263, a question with no answer in the data, whose verdict also flipped between earlier rounds. In
+about 4 of 10 Bash sessions in every round, the agent's first search is `wcat search "<words>"`, which fails with
+"unknown command" ([review-npm-stage2.md](review-npm-stage2.md)). Stages 3 and 4 and Bash stage 2 have not run.
 
 ## Reuse
 
