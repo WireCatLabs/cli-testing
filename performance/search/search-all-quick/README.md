@@ -5,6 +5,9 @@ Measured 2026-11-29 on cli-core `origin/main` at `3e19f1118` (3.4.1), for the se
 [`bench/search-all-quick/bench.ts`](https://github.com/WireCatLabs/cli-core/blob/2abc4e036c36eced4ccdc1ce3912e0cc564a2cd1/bench/search-all-quick/bench.ts)
 in cli-core ([#3494](https://github.com/WireCatLabs/cli-core/pull/3494), merged as `2abc4e036`).
 
+Re-run on 2026-11-30 after package P3 (a quick mode, a search that never writes, and a warm `commands --serve` row):
+see [After P3](#after-p3-quick-mode-read-only-search-and-a-warm-process).
+
 ## Why we ran it
 
 Desktop's Ctrl+K quick search wants results while the user types: type 3 letters, see results at once. Desktop runs
@@ -67,7 +70,8 @@ pnpm bench:search-all-quick
 
 It builds `dist/`, builds the store on the first run (cached after that), installs wcat 3.2.0 into its folder on the
 first run, measures, and prints the tables. It also writes `results.md` and `results.json` (every sample) to
-`$SEARCH_BENCH_DIR/results/<time>-<commit>/`. A full run takes 22–27 minutes and needs about 600 MB of disk.
+`$SEARCH_BENCH_DIR/results/<time>-<commit>/`. A full run with two modes took 22–27 minutes. With three modes and the
+`commands --serve` row (the P3 run) it took about 50 minutes. It needs about 600 MB of disk.
 
 Options go after `--`:
 
@@ -118,7 +122,7 @@ Store open against search, all queries together, ms p50 / p95:
 | writable, drained, warm | 4.8 / 7.6 | 40 / 148 |
 | writable, drained, cold | 14 / 37 | 152 / 898 |
 
-### wcat 3.2.0 as Desktop runs it, ms p50 / p95 per process
+### wcat 3.2.0, a cold spawn per query as Desktop runs it today, ms p50 / p95 per process
 
 | queries | mode | read-only | writable, pending, warm | writable, pending, cold | writable, drained, warm | writable, drained, cold |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -154,8 +158,8 @@ wcat with a store file it may not write fails at once with `store.not-writable`:
 
 ## What it showed
 
-- **In Desktop's path today, process start is most of the time.** wcat takes 0.6–0.9 s per query warm, whatever the
-  query. cli-core's part of that is 21–160 ms. So about 0.55 s per keystroke is starting Node and loading wcat, which
+- **In Desktop's path today, process start is most of the time.** A cold spawn of wcat per query takes 0.6–0.9 s
+  with a warm file cache, whatever the query. cli-core's part of that is 21–160 ms. So about 0.55 s per keystroke is starting Node and loading wcat, which
   no search change removes. Reaching "results at once" needs a process that stays up (or an MCP or server path), on
   top of the search changes. This is an interpretation: Node start and import were not timed apart here; the
   [first-run measurement](../search-all-first-run/README.md) found about 0.55 s for them.
@@ -181,9 +185,102 @@ wcat with a store file it may not write fails at once with `store.not-writable`:
   about 0.7 s to open the model and 25 ms to embed the query
   ([search-all-meaning](../search-all-meaning/README.md)). Desktop's typing path should not use meaning anyway.
 - **wcat on cli-core main,** because wcat 3.2.0 refuses cli-core 3.4.1 (see Setup). wcat read-only and cold read-only.
-- **The quick mode,** which does not exist yet. P3 adds it with `--mode`.
+- **The quick mode,** which did not exist yet. The [After P3](#after-p3-quick-mode-read-only-search-and-a-warm-process)
+  run measures it.
 - **The owner's store.** This is synthetic and smaller: 175 MB against 5.3 GB, 20k mail threads against 118k. Scans
   grow with rows, so the real numbers are likely higher (a hypothesis).
 - **Cold code.** Only the store file was evicted, not Node, wcat or cli-core.
 - Node start apart from the search, people and contacts lanes (wcat has them, cli-core's `search all` does not), a
   query with no hits, and the hit order inside a page.
+
+## After P3: quick mode, read-only search and a warm process
+
+Measured 2026-11-30 on the cli-core branch `feat/search-quick-read-only` at `152dacb19`, rebased on `main` at
+`8e5449ebe` (3.5.1 with P4b parts 1 and 2), from cli-core
+[#3506](https://github.com/WireCatLabs/cli-core/pull/3506). Raw tables: [results/p3-152dacb19.md](results/p3-152dacb19.md).
+
+### Why we ran it
+
+P3 adds `search all --quick` for Desktop's Ctrl+K, makes every search read-only, and moves index upkeep out of search.
+The questions:
+
+- Does quick mode reach the target? The target is a p95 well under 100 ms for 3 letters.
+- What does a warm `wcat commands --serve` process cost per query, against a cold spawn per query?
+- Does quick still find every kind?
+
+The answer decides whether Desktop can switch to `--quick` through `commands --serve`.
+
+### What changed in the setup
+
+- **Modes:** default, `--exact` and `quick` (`--mode 'quick:{"quick":true}:--quick'`).
+- **cli-core:** `152dacb19`. Its main differs from the baseline by P1 (title pieces), P2 (word starts), P4a and P4b
+  (typos and one query syntax), and P3 itself.
+- **wcat:** wcat 3.3.0 with the P3 changes, run against this cli-core checkout. It opens the store read-only, so the
+  read-only column now has numbers.
+- **The store is rebuilt.** A search no longer drains the index queues, so the bench now indexes its base store with
+  the store's upkeep. It keeps the same 1,000 later rows queued: 400 messages, 300 mail threads, 200 documents and 100
+  events. 300 of them sit in queues (200 documents, 100 events), as in the baseline. "Writable, drained" is now drained
+  by upkeep, not by a search.
+- **A new layer, `wcat commands --serve`:** one wcat process started once. Each query is one request line,
+  `{"id":n,"argv":["search","all","--limit","20","--no-record","--json",…flags,"--",query]}`. The first round is
+  dropped. The process ran after `wcat store migrate`, so it searched the indexed, writable store with a warm file
+  cache. This is the path Desktop's quick search uses.
+- The machine was shared with other agents' jobs, as before.
+
+### cli-core, 3 letters, ms p50 / p95
+
+| queries | mode | read-only, warm | writable, drained, warm | read-only, cold | baseline read-only, warm |
+| --- | --- | --- | --- | --- | --- |
+| start3 (50) | default | 102 / 154 | 95 / 141 | 1,106 / 4,103 ¹ | 53 / 112 |
+| start3 (50) | `--exact` | 19 / 39 | 21 / 42 | 96 / 1,214 | 21 / 26 |
+| start3 (50) | quick | 69 / 111 | 62 / 85 | 969 / 1,602 | — |
+| infix3 (20) | quick | 35 / 93 | 29 / 64 | 288 / 1,307 | — |
+| word (20) | quick | 59 / 94 | 59 / 86 | 830 / 1,549 | — |
+| len1 (5) | quick | 120 / 195 | 93 / 161 | 1,418 / 1,475 | — |
+| len2 (10) | quick | 72 / 147 | 60 / 113 | 1,113 / 1,454 | — |
+
+¹ 32 of 50 searches stopped at the 2 s time limit.
+
+### wcat, ms p50 / p95 per query, warm file cache
+
+| queries | mode | a cold spawn per query, read-only | a cold spawn per query, drained | `commands --serve`, drained |
+| --- | --- | --- | --- | --- |
+| start3 (10) | default | 517 / 612 | 531 / 652 | 109 / 137 |
+| start3 (10) | `--exact` | 416 / 466 | 411 / 548 | 33 / 41 |
+| start3 (10) | quick | 481 / 562 | 432 / 506 | 78 / 105 |
+| infix3 (5) | quick | 445 / 464 | 387 / 447 | 43 / 91 |
+| word (5) | quick | 468 / 578 | 435 / 590 | 76 / 121 |
+| len1 (2) | quick | 508 / 631 | 456 / 502 | 112 / 157 |
+| len2 (3) | quick | 497 / 511 | 430 / 465 | 71 / 130 |
+
+### What it showed
+
+- **The target is missed, narrowly.** Quick mode for 3 letters took 62–78 ms p50 and 85–111 ms p95 warm: 85 ms on a
+  drained store in cli-core, 105 ms through `commands --serve`, and 111 ms read-only.
+- **A warm process removes most of the cost.** With `commands --serve`, quick 3 letters took 78 ms p50, against 432–481
+  ms for a cold spawn per query. That is about 0.4 s saved per keystroke.
+- **Quick finds every kind, `--exact` does not.** For the 50 word starts, quick found mail 153, notes 153, events 150,
+  deals 148, meetings 145, messages 141, issues 103 and people 7. With `--exact` it was deals 547 and people 7 only.
+  Since P1, an exact title matches whole words only, so notes dropped out of `--exact` for word starts.
+- **Quick costs about 3.5 times `--exact`, and two thirds of the default:** 69 ms p50 read-only, against 19 ms and
+  102 ms. `--exact` is cheap because it finds so little.
+- **A read-only wcat works now.** Before, a store file wcat could not write failed with `store.not-writable`.
+- **A cold file cache is much slower than in the baseline.** Default 3 letters went from 198 to 1,106 ms p50 cold, and
+  32 of 50 searches hit the time limit. Quick took 969 ms p50 cold. One query per lane, quick, cold, showed where the
+  time goes:
+  - notes about 0.5 s, events 0.3 s, meetings 0.25 s, tracker 0.2 s;
+  - messages and mail alone often hit the 2 s limit;
+  - people took up to 11 s for two of five queries (`ana`, `mar`), and 2–50 ms warm.
+
+  This is an interpretation: the per-lane run is a probe of 5 queries, not part of the bench. The new lanes that
+  match pieces inside titles and names (P1, and the mail subject lane of P3), and typo lookups (P4) read more of the
+  store. Which change costs what cold was not measured apart.
+- **Upkeep at close is quick.** One writable close indexed 4,300 queued notes, documents and events in 0.9 s, inside
+  its 1 s budget.
+
+### What was not measured
+
+- **Main without P3,** so the cold slowdown is not split between P1, P2, P4 and P3.
+- `commands --serve` with a cold file cache, or read-only. A process that stays up keeps its own pages warm.
+- Meaning, the owner's store, cold code and a query with no hits, as in the baseline.
+
