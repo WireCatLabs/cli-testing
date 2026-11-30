@@ -24,7 +24,8 @@
       "!performance/search/evidence-pipeline/results",
       "!performance/documents/ocr-ru-en/results",
       "!performance/documents/ocr-ru-en/real/results",
-      "!performance/documents/ocr-ru-en/real/selection.json"
+      "!performance/documents/ocr-ru-en/real/selection.json",
+      "!performance/memory/stale-facts/results"
     ],
     "maxSize": 16777216
   },

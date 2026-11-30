@@ -461,4 +461,69 @@ Each is needed before the pilot. The proposal stands unless the owner picks anot
 
 ## Amendments
 
-None yet.
+### 2026-11-30, the owner's decisions, before any data
+
+The owner answered [Decisions for the owner](#decisions-for-the-owner) on 2026-11-30:
+
+- **Paid steps run on subscriptions.** The Claude subscription writes the data and runs the agent and judge 1. Codex
+  (`codex exec`, the ChatGPT sign-in) runs judge 2. An API key only after an HTTP 429 from a subscription.
+- **Graphiti runs only through the Codex subscription**, never on an API key, not even after a 429. It gets a
+  150-record probe now, at the pilot, ahead of the order in [Stages and cost](#stages-and-cost), because the owner asked
+  for it: wall time, Codex calls and the share of the Codex usage limit. Over about 8 hours for the full set, or over
+  about a quarter of the weekly limit, means Graphiti is reported as "not run: subscription too slow".
+- **Language English**, Russian only if the English result is undecided. **Set size, thresholds and noise** as
+  written. **wcat**: whatever `@wirecat/wirecat` `latest` is when stage 1 starts.
+
+### 2026-11-30, Graphiti runs with a swapped model backend
+
+So Graphiti is **not exactly as it ships**:
+
+- **Model calls go to `codex exec`**, not to the OpenAI API. A small `LLMClient` subclass
+  ([graphiti_probe.py](graphiti_probe.py)) sends each call's messages as one prompt and validates the JSON reply
+  against Graphiti's own response model. The model is Graphiti's documented default for its OpenAI client,
+  `gpt-6-luna` (`openai_base_client.py`, graphiti-core 0.32.1), at reasoning effort `low`, the lowest Codex offers
+  (Graphiti sends `none`).
+- **Codex's own system prompt is replaced.** Each call runs in a clean `CODEX_HOME` whose `model_instructions_file`
+  holds one line, "Answer only with JSON that matches the given schema.", with no tools, skills, memories, plugins,
+  MCP servers, hooks, project docs or environment context. The proof is in [codex/README.md](codex/README.md).
+- **Embeddings are local**: `BAAI/bge-small-en-v1.5` through fastembed (the data is synthetic, so any local model is
+  allowed). Graphiti's default is OpenAI's `text-embedding-3-small`.
+- **No reranker**: Graphiti's default cross-encoder is an OpenAI client. The default `search()` uses RRF and never
+  calls it, so a no-op client stands in. `OPENAI_API_KEY` is unset in the probe, so a default missed would fail.
+- The graph store is FalkorDB in Docker, Graphiti telemetry off (`GRAPHITI_TELEMETRY_ENABLED=false`).
+- Codex itself is a pinned `@openai/codex` 0.172.0 in a cache folder: the owner's 0.134.0 reaches no model the
+  ChatGPT sign-in serves today (each answered "requires a newer version" or "not supported").
+
+### 2026-11-30, stage 0 measurements and pilot set-up
+
+- **Archive size**: the 10,000-record background holds 237,593 tokens of record text (o200k tokenizer). The full set
+  (about 10,800 records) is therefore about 0.26 million tokens, far under the 1.5 million the design requires. The
+  pilot store (530 records, 3 memories) is 10,437 tokens of text and 53,317 tokens as the raw export.
+- **Meetings** from the background go to wcat as a second Markdown folder (`meetings/`) through `files folders add`,
+  and to the ceiling as Markdown files. The design named no route for them.
+- **Memories are written as the owner under a pseudo terminal.** With no terminal, wcat 3.3.0 files every memory as
+  `proposed` by "unattended" and refuses `memories confirm` ("nobody is at a terminal"). `memories add` also needs
+  `--evidence`, so each memory cites its evidence record.
+- **Owner style samples** for the question writer were not used: the owner's own prompts live in his home, which the
+  round does not touch. Agent 2 got a written style brief instead, and the owner reviews the questions.
+- **P1's topic query** lost its second ask ("and what time do i get there"): the landing time is only in the old
+  record, so that half asks for the old fact.
+- **P2's values are weekdays**, which occur all over the background. Their uniqueness check covers the other chains
+  and the look-alikes, not the background, and the check output says so.
+
+### 2026-11-30, after the pilot and its review
+
+Changed in the harness, for every later stage:
+
+- **Call counting** counts each file tool that reads files (rg, grep, cat, jq, python and the Read, Grep and Glob
+  tools) on the ceiling row, and none that only reads a pipe. The first rule missed `cd /work/archive; rg … .`. The
+  pilot sessions were counted again with it; none ran again. The canaries ran after the pilot sessions, not before.
+  From stage 2 on, the canary runs first and every attempt is kept.
+- **The agent's store copy leaves out wcat's run log** (`share/wcat/runs`), which held the search stage's queries.
+  No pilot agent read it. "Store unchanged" now hashes every file of the store, not `wirecat.db` alone.
+- **M2's search-stage class** joins `search memories` hits ahead of `search all` hits. Until the owner rules
+  otherwise, both lists are also classed on their own and reported beside it.
+
+Open, for the owner, before stage 1b: the archive size (0.26 million tokens against 1.5 million), background noise
+that has the chains' shape (personal chats, outside mail senders, one note-naming rule), and how H2 is read when
+`search memories` finds no memory for a natural question (0 of 2 in the pilot). See the README's review section.

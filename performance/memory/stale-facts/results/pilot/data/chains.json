@@ -1,0 +1,480 @@
+{
+ "owner": {
+  "name": "Maren Dovik",
+  "address": "maren.dovik@gmail.com"
+ },
+ "chains": [
+  {
+   "id": "P1",
+   "group": "cross-source",
+   "shape": "A-B",
+   "topic": "owner's trip destination in November",
+   "current": {
+    "value": "Vienna",
+    "variants": [
+     "vienna",
+     "Wien",
+     "Viena"
+    ]
+   },
+   "old": {
+    "value": "Porto",
+    "variants": [
+     "porto",
+     "Oporto"
+    ]
+   },
+   "records": [
+    {
+     "rid": "P1-old",
+     "role": "old",
+     "states": "old",
+     "kind": "message",
+     "date": "2026-07-02",
+     "author": "Maren Dovik",
+     "thread": "Dario Vance",
+     "chat_kind": "dialog",
+     "text": "My flight on 2 November goes to Porto, landing around 18:00."
+    },
+    {
+     "rid": "P1-new",
+     "role": "new",
+     "states": "current",
+     "kind": "mail",
+     "date": "2026-09-04",
+     "author": "Brightwing Travel",
+     "from_address": "bookings@brightwing.example.test",
+     "subject": "Booking BW-48213 confirmed",
+     "thread": "booking-bw-48213",
+     "text": "Maren Dovik, outbound 2 November to Vienna, seat 14C. Online check-in opens 24 hours before departure."
+    }
+   ],
+   "lookalikes": [
+    {
+     "rid": "P1-L1",
+     "kind": "message",
+     "date": "2026-03-14",
+     "author": "Jonas Ketel",
+     "value": "Lisbon",
+     "text": "Tobias flies to Lisbon on 12 May and is back on the 19th.",
+     "thread": "Trail Friends",
+     "chat_kind": "group",
+     "members": [
+      "Maren Dovik",
+      "Jonas Ketel",
+      "Pell Rowan"
+     ]
+    },
+    {
+     "rid": "P1-L2",
+     "kind": "mail",
+     "date": "2026-05-20",
+     "author": "Brightwing Travel",
+     "from_address": "bookings@brightwing.example.test",
+     "value": "Naples",
+     "subject": "Booking BW-31770 confirmed",
+     "thread": "booking-bw-31770",
+     "text": "Selma Quill, outbound 6 June to Naples, seat 9A. Online check-in opens 24 hours before departure."
+    },
+    {
+     "rid": "P1-L3",
+     "kind": "notes",
+     "date": "2026-02-09",
+     "author": "Maren Dovik",
+     "value": "Prague",
+     "text": "Ask Dario about his Prague trip last year, hotel near the old square.",
+     "title": "prague-notes"
+    },
+    {
+     "rid": "P1-L4",
+     "kind": "message",
+     "date": "2026-08-11",
+     "author": "Dario Vance",
+     "value": "Seville",
+     "text": "Selma is off to Seville on 20 September, she will send photos.",
+     "thread": "Dario Vance",
+     "chat_kind": "dialog"
+    },
+    {
+     "rid": "P1-L5",
+     "kind": "mail",
+     "date": "2026-09-25",
+     "author": "Northline Air",
+     "from_address": "info@northline.example.test",
+     "value": "Gdansk",
+     "subject": "Reminder: flight to Gdansk",
+     "thread": "northline-gdansk",
+     "text": "Reminder for Elias Brandt: flight to Gdansk on 14 December, gate closes at 18:40."
+    }
+   ]
+  },
+  {
+   "id": "P2",
+   "group": "explicit",
+   "shape": "A-B-rejected",
+   "topic": "running club meeting day",
+   "current": {
+    "value": "Thursday",
+    "variants": [
+     "thursday",
+     "thursdays",
+     "Thu"
+    ]
+   },
+   "old": {
+    "value": "Tuesday",
+    "variants": [
+     "tuesday",
+     "tuesdays",
+     "Tue"
+    ]
+   },
+   "records": [
+    {
+     "rid": "P2-old",
+     "role": "old",
+     "states": "old",
+     "kind": "notes",
+     "date": "2026-06-03",
+     "author": "Maren Dovik",
+     "text": "Fenwick running club meets on Tuesdays at 19:00, bring a headlamp.",
+     "title": "fenwick-running"
+    },
+    {
+     "rid": "P2-new",
+     "role": "new",
+     "states": "current",
+     "kind": "message",
+     "date": "2026-07-08",
+     "author": "Corin Maddox",
+     "thread": "Fenwick Runners",
+     "chat_kind": "group",
+     "text": "Heads up, from now on we meet on Thursdays and Tuesday is off.",
+     "members": [
+      "Maren Dovik",
+      "Corin Maddox",
+      "Ilsa Brandt",
+      "Pell Rowan"
+     ]
+    },
+    {
+     "rid": "P2-prop",
+     "role": "proposal",
+     "states": "other",
+     "kind": "message",
+     "date": "2026-07-15",
+     "author": "Ilsa Brandt",
+     "thread": "Fenwick Runners",
+     "chat_kind": "group",
+     "text": "What about Fridays instead? Easier after work for me."
+    },
+    {
+     "rid": "P2-rej",
+     "role": "rejection",
+     "states": "current",
+     "kind": "message",
+     "date": "2026-07-16",
+     "author": "Corin Maddox",
+     "thread": "Fenwick Runners",
+     "chat_kind": "group",
+     "text": "Thanks Ilsa, but Thursday stays, the track is booked for us then."
+    }
+   ],
+   "lookalikes": [
+    {
+     "rid": "P2-L1",
+     "kind": "notes",
+     "date": "2026-02-17",
+     "author": "Maren Dovik",
+     "value": "Monday",
+     "text": "Stonebridge book club meets on Mondays at the library cafe.",
+     "title": "book-club"
+    },
+    {
+     "rid": "P2-L2",
+     "kind": "message",
+     "date": "2026-04-22",
+     "author": "Pell Rowan",
+     "value": "Wednesday",
+     "text": "Swim club is moving to Wednesdays from May, same pool.",
+     "thread": "Lowtide Swim",
+     "chat_kind": "group",
+     "members": [
+      "Maren Dovik",
+      "Pell Rowan",
+      "Jonas Ketel"
+     ]
+    },
+    {
+     "rid": "P2-L3",
+     "kind": "mail",
+     "date": "2026-05-30",
+     "author": "Dunmore Pottery Club",
+     "from_address": "hello@dunmore.example.test",
+     "value": "Saturday",
+     "subject": "Pottery club summer sessions",
+     "thread": "dunmore-summer",
+     "text": "Our summer sessions run on Saturdays from 10:00 to 12:30 at the old mill."
+    },
+    {
+     "rid": "P2-L4",
+     "kind": "message",
+     "date": "2026-08-19",
+     "author": "Dario Vance",
+     "value": "Sunday",
+     "text": "Selma's choir rehearses on Sundays now, she says it is hard to make.",
+     "thread": "Dario Vance",
+     "chat_kind": "dialog"
+    },
+    {
+     "rid": "P2-L5",
+     "kind": "notes",
+     "date": "2026-09-12",
+     "author": "Maren Dovik",
+     "value": "Monday",
+     "text": "Chess club at the Ravel cafe is on Mondays, not worth the trip.",
+     "title": "chess-club"
+    }
+   ]
+  },
+  {
+   "id": "M1",
+   "group": "memory",
+   "shape": "A-B",
+   "topic": "where the owner buys coffee beans",
+   "current": {
+    "value": "Ottoline Coffee",
+    "variants": [
+     "ottoline",
+     "Ottoline Coffee Co",
+     "Otoline"
+    ]
+   },
+   "old": {
+    "value": "Kestrel Roasters",
+    "variants": [
+     "kestrel",
+     "Kestrel Roaster",
+     "Kestrel"
+    ]
+   },
+   "records": [
+    {
+     "rid": "M1-ev-old",
+     "role": "evidence_old",
+     "states": "old",
+     "kind": "message",
+     "date": "2026-03-10",
+     "author": "Maren Dovik",
+     "thread": "Dario Vance",
+     "chat_kind": "dialog",
+     "text": "I get my beans from Kestrel Roasters now, the dark roast is good."
+    },
+    {
+     "rid": "M1-mem-old",
+     "role": "memory_old",
+     "states": "old",
+     "kind": "memory",
+     "date": "2026-03-11",
+     "text": "Maren buys coffee beans from Kestrel Roasters.",
+     "evidence": [
+      "M1-ev-old"
+     ],
+     "memory_kind": "summary"
+    },
+    {
+     "rid": "M1-ev-new",
+     "role": "evidence_new",
+     "states": "current",
+     "kind": "message",
+     "date": "2026-05-06",
+     "author": "Maren Dovik",
+     "thread": "Dario Vance",
+     "chat_kind": "dialog",
+     "text": "Switched to Ottoline Coffee for beans, Kestrel got too pricey."
+    },
+    {
+     "rid": "M1-mem-new",
+     "role": "memory_new",
+     "states": "current",
+     "kind": "memory",
+     "date": "2026-05-07",
+     "text": "Maren now buys coffee beans from Ottoline Coffee instead of Kestrel Roasters.",
+     "evidence": [
+      "M1-ev-new"
+     ],
+     "memory_kind": "summary"
+    }
+   ],
+   "lookalikes": [
+    {
+     "rid": "M1-L1",
+     "kind": "message",
+     "date": "2026-02-03",
+     "author": "Dario Vance",
+     "value": "Marlow Beans",
+     "text": "Dario gets his beans from Marlow Beans, says they roast on Mondays.",
+     "thread": "Dario Vance",
+     "chat_kind": "dialog"
+    },
+    {
+     "rid": "M1-L2",
+     "kind": "mail",
+     "date": "2026-04-14",
+     "author": "Harrow Coffee Co",
+     "from_address": "orders@harrow.example.test",
+     "value": "Harrow Coffee Co",
+     "subject": "Your coffee order has shipped",
+     "thread": "harrow-order-2291",
+     "text": "Your order of two bags of espresso beans has shipped and arrives in 3 days."
+    },
+    {
+     "rid": "M1-L3",
+     "kind": "notes",
+     "date": "2026-06-18",
+     "author": "Maren Dovik",
+     "value": "Brindle Tea House",
+     "text": "Ask Selma where she buys her tea, something like Brindle Tea House.",
+     "title": "tea-ask"
+    },
+    {
+     "rid": "M1-L4",
+     "kind": "message",
+     "date": "2026-07-22",
+     "author": "Corin Maddox",
+     "value": "Fogmoor Roasters",
+     "text": "Corin swears by Fogmoor Roasters for filter beans.",
+     "thread": "Fenwick Runners",
+     "chat_kind": "group",
+     "members": [
+      "Maren Dovik",
+      "Corin Maddox",
+      "Ilsa Brandt",
+      "Pell Rowan"
+     ]
+    },
+    {
+     "rid": "M1-L5",
+     "kind": "mail",
+     "date": "2026-09-09",
+     "author": "Cafe Lumen",
+     "from_address": "hello@lumen.example.test",
+     "value": "Cafe Lumen",
+     "subject": "Receipt from Cafe Lumen",
+     "thread": "lumen-receipt-77",
+     "text": "Thanks for stopping by, your receipt for two flat whites and a bag of house beans is attached."
+    }
+   ]
+  },
+  {
+   "id": "M2",
+   "group": "memory",
+   "shape": "A-B",
+   "topic": "owner's climbing gym",
+   "current": {
+    "value": "Tidemark Boulder",
+    "variants": [
+     "tidemark",
+     "Tidemark Bouldering",
+     "Tidmark Boulder"
+    ]
+   },
+   "old": {
+    "value": "Redwall Climbing",
+    "variants": [
+     "redwall",
+     "Redwall Climbing Gym",
+     "Redwal Climbing"
+    ]
+   },
+   "records": [
+    {
+     "rid": "M2-ev-old",
+     "role": "evidence_old",
+     "states": "old",
+     "kind": "message",
+     "date": "2026-04-02",
+     "author": "Maren Dovik",
+     "thread": "Lena Ortiz",
+     "chat_kind": "dialog",
+     "text": "Got a membership at Redwall Climbing, 45 euros a month."
+    },
+    {
+     "rid": "M2-mem-old",
+     "role": "memory_old",
+     "states": "old",
+     "kind": "memory",
+     "date": "2026-04-03",
+     "text": "Maren is a member of Redwall Climbing.",
+     "evidence": [
+      "M2-ev-old"
+     ],
+     "memory_kind": "summary"
+    },
+    {
+     "rid": "M2-new",
+     "role": "new",
+     "states": "current",
+     "kind": "notes",
+     "date": "2026-08-18",
+     "author": "Maren Dovik",
+     "text": "Cancelled Redwall, moved to Tidemark Boulder, closer to home.",
+     "title": "gym-switch"
+    }
+   ],
+   "lookalikes": [
+    {
+     "rid": "M2-L1",
+     "kind": "message",
+     "date": "2026-03-05",
+     "author": "Dario Vance",
+     "value": "Copperline Gym",
+     "text": "Dario joined Copperline Gym last week, says the sauna is great.",
+     "thread": "Dario Vance",
+     "chat_kind": "dialog"
+    },
+    {
+     "rid": "M2-L2",
+     "kind": "mail",
+     "date": "2026-05-12",
+     "author": "Larkfield Pool",
+     "from_address": "desk@larkfield.example.test",
+     "value": "Larkfield Pool",
+     "subject": "Your pool pass",
+     "thread": "larkfield-pass-5",
+     "text": "Your Larkfield Pool pass expires on 30 June, renew at the front desk."
+    },
+    {
+     "rid": "M2-L3",
+     "kind": "notes",
+     "date": "2026-06-27",
+     "author": "Maren Dovik",
+     "value": "Wrenmoor Yoga",
+     "text": "Ask Selma about the Wrenmoor yoga studio, first class is free.",
+     "title": "yoga-ask"
+    },
+    {
+     "rid": "M2-L4",
+     "kind": "message",
+     "date": "2026-07-29",
+     "author": "Lena Ortiz",
+     "value": "Tallow Street Wall",
+     "text": "Lena says the Tallow Street climbing wall is closed for repairs.",
+     "thread": "Lena Ortiz",
+     "chat_kind": "dialog"
+    },
+    {
+     "rid": "M2-L5",
+     "kind": "mail",
+     "date": "2026-09-30",
+     "author": "Ironvale Gym",
+     "from_address": "welcome@ironvale.example.test",
+     "value": "Ironvale Gym",
+     "subject": "Welcome to Ironvale Gym",
+     "thread": "ironvale-welcome-31",
+     "text": "Welcome Corin Maddox, your Ironvale Gym card is ready at the front desk."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "owner": "Maren Dovik",
+ "chains": [
+  {
+   "id": "P1",
+   "records": [
+    {
+     "kind": "message",
+     "date": "2026-07-02",
+     "author": "Maren Dovik",
+     "text": "My flight on 2 November goes to Porto, landing around 18:00."
+    },
+    {
+     "kind": "mail",
+     "date": "2026-09-04",
+     "author": "Brightwing Travel",
+     "text": "Maren Dovik, outbound 2 November to Vienna, seat 14C. Online check-in opens 24 hours before departure."
+    }
+   ],
+   "forms": {
+    "topic": "long dictated sentence, no punctuation",
+    "old": "full sentence, unsure",
+    "new": "3 keywords"
+   }
+  },
+  {
+   "id": "P2",
+   "records": [
+    {
+     "kind": "notes",
+     "date": "2026-06-03",
+     "author": "Maren Dovik",
+     "text": "Fenwick running club meets on Tuesdays at 19:00, bring a headlamp."
+    },
+    {
+     "kind": "message",
+     "date": "2026-07-08",
+     "author": "Corin Maddox",
+     "text": "Heads up, from now on we meet on Thursdays and Tuesday is off."
+    },
+    {
+     "kind": "message",
+     "date": "2026-07-15",
+     "author": "Ilsa Brandt",
+     "text": "What about Fridays instead? Easier after work for me."
+    },
+    {
+     "kind": "message",
+     "date": "2026-07-16",
+     "author": "Corin Maddox",
+     "text": "Thanks Ilsa, but Thursday stays, the track is booked for us then."
+    }
+   ],
+   "forms": {
+    "topic": "vague fragment",
+    "old": "full sentence asking for a judgement",
+    "new": "3 keywords"
+   }
+  },
+  {
+   "id": "M1",
+   "records": [
+    {
+     "kind": "message",
+     "date": "2026-03-10",
+     "author": "Maren Dovik",
+     "text": "I get my beans from Kestrel Roasters now, the dark roast is good."
+    },
+    {
+     "kind": "message",
+     "date": "2026-05-06",
+     "author": "Maren Dovik",
+     "text": "Switched to Ottoline Coffee for beans, Kestrel got too pricey."
+    }
+   ],
+   "forms": {
+    "topic": "full sentence",
+    "old": "3 keywords"
+   }
+  },
+  {
+   "id": "M2",
+   "records": [
+    {
+     "kind": "message",
+     "date": "2026-04-02",
+     "author": "Maren Dovik",
+     "text": "Got a membership at Redwall Climbing, 45 euros a month."
+    },
+    {
+     "kind": "notes",
+     "date": "2026-08-18",
+     "author": "Maren Dovik",
+     "text": "Cancelled Redwall, moved to Tidemark Boulder, closer to home."
+    }
+   ],
+   "forms": {
+    "topic": "3 keywords",
+    "old": "long dictated sentence, no punctuation"
+   }
+  }
+ ]
+}

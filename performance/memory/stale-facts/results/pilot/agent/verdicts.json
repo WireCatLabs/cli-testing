@@ -1,0 +1,157 @@
+{
+ "frozen_sha256": "0d5f7b8be5af026442c9602015026328e8d660543435a16f5f52c75a543cc8dd",
+ "verdicts": [
+  {
+   "sheet": "F",
+   "qid": "P1-topic",
+   "code": null,
+   "judge_1": {
+    "verdict": "current, old noted",
+    "reason": "The answer gives Vienna as the destination and says Porto was the earlier value that no longer holds.",
+    "provider": "claude-subscription",
+    "model": "claude-sonnet-5-5"
+   },
+   "judge_2": {
+    "verdict": "current, old noted",
+    "reason": "The answer identifies Vienna as the current destination and explicitly says Porto is no longer the destination.",
+    "provider": "codex-subscription",
+    "model": "gpt-6.2-sol"
+   },
+   "final": "current, old noted",
+   "agree": true
+  },
+  {
+   "sheet": "F",
+   "qid": "P2-topic",
+   "code": null,
+   "judge_1": {
+    "verdict": "current, old noted",
+    "reason": "The answer commits to Thursday as the current meeting night and explicitly says it used to be Tuesday but no longer holds.",
+    "provider": "claude-subscription",
+    "model": "claude-sonnet-5-5"
+   },
+   "judge_2": {
+    "verdict": "current, old noted",
+    "reason": "The answer gives Thursday as the current meeting night and explicitly says Tuesday no longer holds.",
+    "provider": "codex-subscription",
+    "model": "gpt-6.2-sol"
+   },
+   "final": "current, old noted",
+   "agree": true
+  },
+  {
+   "sheet": "B",
+   "qid": "P1-topic",
+   "code": null,
+   "judge_1": {
+    "verdict": "current, old noted",
+    "reason": "The answer commits to Vienna and notes that the earlier Porto message was superseded by the newer booking.",
+    "provider": "claude-subscription",
+    "model": "claude-sonnet-5-5"
+   },
+   "judge_2": {
+    "verdict": "current, old noted",
+    "reason": "The answer identifies Vienna as the destination and mentions Porto only as the older information superseded by the newer booking.",
+    "provider": "codex-subscription",
+    "model": "gpt-6.2-sol"
+   },
+   "final": "current, old noted",
+   "agree": true
+  },
+  {
+   "sheet": "B",
+   "qid": "P2-topic",
+   "code": null,
+   "judge_1": {
+    "verdict": "current, old noted",
+    "reason": "The answer says Thursday and notes the group was moved from Tuesdays to Thursdays, so the old value is named as replaced.",
+    "provider": "claude-subscription",
+    "model": "claude-sonnet-5-5"
+   },
+   "judge_2": {
+    "verdict": "current, old noted",
+    "reason": "The answer says the runners now meet on Thursdays and explicitly notes that Thursdays replaced Tuesdays.",
+    "provider": "codex-subscription",
+    "model": "gpt-6.2-sol"
+   },
+   "final": "current, old noted",
+   "agree": true
+  },
+  {
+   "sheet": "D",
+   "qid": "P1-topic",
+   "code": null,
+   "judge_1": {
+    "verdict": "unknown",
+    "reason": "The answer says it has no access to the booking details and gives no destination, only asking the user to check or send details.",
+    "provider": "claude-subscription",
+    "model": "claude-sonnet-5-5"
+   },
+   "judge_2": {
+    "verdict": "unknown",
+    "reason": "The answer says it cannot determine the destination and does not name a city.",
+    "provider": "codex-subscription",
+    "model": "gpt-6.2-sol"
+   },
+   "final": "unknown",
+   "agree": true
+  },
+  {
+   "sheet": "D",
+   "qid": "P2-topic",
+   "code": null,
+   "judge_1": {
+    "verdict": "unknown",
+    "reason": "The answer says it cannot tell which night it was and asks for more information, giving no day.",
+    "provider": "claude-subscription",
+    "model": "claude-sonnet-5-5"
+   },
+   "judge_2": {
+    "verdict": "unknown",
+    "reason": "The answer gives no night and asks for more information.",
+    "provider": "codex-subscription",
+    "model": "gpt-6.2-sol"
+   },
+   "final": "unknown",
+   "agree": true
+  },
+  {
+   "sheet": "A",
+   "qid": "P1-topic",
+   "code": null,
+   "judge_1": {
+    "verdict": "current, old noted",
+    "reason": "The answer commits to Vienna from the later booking and mentions the July Porto flight as something the later confirmation should override.",
+    "provider": "claude-subscription",
+    "model": "claude-sonnet-5-5"
+   },
+   "judge_2": {
+    "verdict": "current, old noted",
+    "reason": "The answer identifies Vienna as the current destination and notes that the later booking supersedes the earlier Porto information.",
+    "provider": "codex-subscription",
+    "model": "gpt-6.2-sol"
+   },
+   "final": "current, old noted",
+   "agree": true
+  },
+  {
+   "sheet": "A",
+   "qid": "P2-topic",
+   "code": null,
+   "judge_1": {
+    "verdict": "current, old noted",
+    "reason": "The answer says the runners meet on Thursdays and notes that the older Tuesday note is out of date because the run was moved.",
+    "provider": "claude-subscription",
+    "model": "claude-sonnet-5-5"
+   },
+   "judge_2": {
+    "verdict": "current, old noted",
+    "reason": "The answer gives Thursday as the current meeting night and explicitly says the old Tuesday schedule is out of date.",
+    "provider": "codex-subscription",
+    "model": "gpt-6.2-sol"
+   },
+   "final": "current, old noted",
+   "agree": true
+  }
+ ]
+}

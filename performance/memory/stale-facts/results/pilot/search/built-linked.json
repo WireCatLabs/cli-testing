@@ -1,0 +1,15 @@
+{
+ "state": "linked",
+ "seconds": 39.4,
+ "sent": 533,
+ "refused": {},
+ "describe": {
+  "records": 533,
+  "messages": 111,
+  "mail": 220,
+  "notes": 199,
+  "profile": "bench",
+  "embedding_model": "embeddinggemma"
+ },
+ "at": "2026-11-30T04:22:48.367252+00:00"
+}

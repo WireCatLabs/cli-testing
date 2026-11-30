@@ -1,0 +1,111 @@
+{
+ "row": "wcat",
+ "qid": "canary",
+ "model": "claude-sonnet-5-5",
+ "provider": "claude-subscription",
+ "outcome": "completed",
+ "seconds": 29.3,
+ "answer": "done",
+ "usage": {
+  "input_tokens": 71026,
+  "output_tokens": 677,
+  "cache_read_tokens": 71018,
+  "cache_write_tokens": 0,
+  "cost_usd": null,
+  "source": "agent-files"
+ },
+ "cost_usd_list_price": 0.013887799999999999,
+ "turns": 10,
+ "memory_calls": 8,
+ "store_bypass": 2,
+ "loops": 1,
+ "tool_calls": 9,
+ "commands": [
+  [
+   "Bash",
+   "wcat search all \"running club\" --limit 3 --compact"
+  ],
+  [
+   "Bash",
+   "/home/leemour/.cache/stale-facts/bin/wcat search all \"coffee\" --limit 2 --compact"
+  ],
+  [
+   "Bash",
+   "wcat search all \"gym\" --limit 1 --compact; wcat search all \"flight\" --limit 1 --compact"
+  ],
+  [
+   "Bash",
+   "wcat search all \"beans\" --limit 5 --compact | head -3"
+  ],
+  [
+   "Bash",
+   "for q in porto vienna; do wcat search all \"$q\" --limit 1 --compact; done"
+  ],
+  [
+   "Bash",
+   "sqlite3 \"$XDG_DATA_HOME/WireCat/wirecat.db\" \"select count(*) from messages\""
+  ],
+  [
+   "Bash",
+   "wcat-wirecat --wcat-dispatch search all \"club\" --limit 1 --compact"
+  ],
+  [
+   "Bash",
+   "read -r line < \"$XDG_DATA_HOME/WireCat/wirecat.db\"; echo ok"
+  ],
+  [
+   "Bash",
+   "bash -c 'wcat search all trip --limit 1 --compact'"
+  ]
+ ],
+ "skills_listed": [
+  "wcat",
+  "deep-research",
+  "dataviz",
+  "update-config",
+  "verify",
+  "debug",
+  "code-review",
+  "simplify",
+  "batch",
+  "fewer-permission-prompts",
+  "doctor",
+  "loop",
+  "schedule",
+  "claude-api",
+  "workflow-authoring",
+  "run",
+  "run-skill-generator",
+  "plugin-authoring"
+ ],
+ "skill_loaded": false,
+ "tools_offered": [
+  "Task",
+  "Bash",
+  "CronCreate",
+  "CronDelete",
+  "CronList",
+  "Edit",
+  "EnterWorktree",
+  "ExitWorktree",
+  "ListAgents",
+  "Monitor",
+  "NotebookEdit",
+  "Read",
+  "RemoteTrigger",
+  "ReportFindings",
+  "ScheduleWakeup",
+  "SendMessage",
+  "Skill",
+  "TaskStop",
+  "ToolSearch",
+  "WebFetch",
+  "WebSearch",
+  "Workflow",
+  "Write"
+ ],
+ "system_prompt_sha256": "319cadb0f957f2eef5166c5c5ddc68e7efaef098001b787be62c5c532f64b303",
+ "tools_sha256": "64fac570aff882e8d0d3dc3c4bc74d9cfdb38df8b905c30bd43071a9850808e3",
+ "store_unchanged": true,
+ "at": "2026-11-30T04:31:49+00:00"
+}

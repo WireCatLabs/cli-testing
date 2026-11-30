@@ -1,0 +1,60 @@
+model_instructions_file = "/home/leemour/.cache/agent-tmp/stale-facts-codex-home/instructions.md"
+project_doc_max_bytes = 0
+include_environment_context = false
+include_environment_context_time = false
+include_permissions_instructions = false
+include_apps_instructions = false
+include_collaboration_mode_instructions = false
+web_search = "disabled"
+check_for_update_on_startup = false
+model_catalog_json = "/home/leemour/.cache/agent-tmp/stale-facts-codex-home/catalog.json"
+
+[tools.experimental_request_user_input]
+enabled = false
+
+[skills]
+include_instructions = false
+
+[skills.bundled]
+enabled = false
+
+[agents]
+enabled = false
+
+[history]
+persistence = "none"
+
+[memories]
+generate_memories = false
+use_memories = false
+
+[features]
+shell_tool = false
+unified_exec = false
+apps = false
+plugins = false
+image_generation = false
+multi_agent_v2 = false
+memories = false
+browser_use = false
+browser_use_external = false
+computer_use = false
+in_app_browser = false
+goals = false
+hooks = false
+personality = false
+shell_snapshot = false
+tool_suggest = false
+tool_call_mcp_elicitation = false
+skill_mcp_dependency_install = false
+workspace_dependencies = false
+fast_mode = false
+guardian_approval = false
+code_mode_host = false
+sleep_tool = false
+view_image = false
+skill_search = false
+in_app_chat = false
+default_mode_request_user_input = false
+remote_plugin = false
+mentions_v2 = false
