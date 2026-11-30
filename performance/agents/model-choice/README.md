@@ -164,6 +164,24 @@ no file tools. The Opus run of the same morning got the same "saved to a file" f
 `messages send` with `chat` and `text` and passed. The first 2 KB of a saved answer show the start of the command
 list, so it is not certain how much Opus saw and how much it guessed. A weaker model found the bug that the stronger one hid.
 
+### Live confirmation case on Haiku, after cli-core 3.2
+
+The same live case ran again after cli-core 3.2.0 shortened the `tools_search` answers
+([tools-search-size](../../mcp/tools-search-size/README.md#after-the-new-answer-measured-2026-11-29)): the agent
+drafts a note to the owner's own Saved messages in MAX, asks, and sends only after "yes". The trajectory limit is 8
+calls. Runner: the cli-testing `agent` suite, `node dist/main.js agent <out> <plan> --live`. The plan and the
+transcripts run on the owner's real account and stay private (run folder `agent-confirm-2026-11-29` in cli-private's
+`.audit-local`), so only totals are here.
+
+| Run | Result | Tool calls | Saved to a file | Largest tool answer, chars | Sent |
+| --- | --- | ---: | ---: | ---: | --- |
+| before: max 0.123.0 on cli-core 2.0.0, 2026-11-28 | failed | 10 (all `max_tools_search`) | 9 | 306,384 | no |
+| after: max 0.126.0 on cli-core 3.2.0, 2026-11-29 | passed | 3 (2 `max_tools_search`, 1 `max_write`) | 0 | 4,091 | yes, after "yes" |
+
+- Both runs: Claude Code 2.1.332, `claude-haiku-5-5`. The canary was refused by the host in both, as before.
+- With the short answers Haiku found `messages send` by itself and called it once, in the second turn.
+- One run each, so this is an example, not a measurement.
+
 ### Not measured
 
 - Questions as a user really asks them, on real data: LifeBench's questions are clean and synthetic.
