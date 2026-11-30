@@ -77,3 +77,46 @@ From the mean measured session (MCP after2 $0.0186, Bash after $0.0075) and the 
 | Bash stage 2 (the same 6 questions) | 6 | about 1.4 to 1.6 million | about $0.05 | about $0.01 |
 | MCP stage 3 (15 questions) | 15 | about 5.2 million | about $0.28 | about $0.04 |
 | Bash stage 3 (15 questions) | 15 | about 3.6 million | about $0.11 | about $0.04 |
+
+## Bash stage 2: the same 6 questions (2026-11-30, later the same day)
+
+The owner approved it after the review above. `run.py answer --name npm --setups wcat-bash --workers 1 --ids <the 6>`,
+then `run.py gate --name npm --setups wcat-bash` (passed) and `judge.py`
+([judge-npm-bash-stage2.json](judge-npm-bash-stage2.json)).
+
+| Question | Correct (votes) | Calls: before / after / npm | Saved to a file | Bare `wcat search` | Flags |
+| --- | --- | --- | ---: | ---: | --- |
+| q338 | yes (2 of 2) | 5 / 4 / 4 | 0 | 0 | none |
+| q081 | yes (2 of 2) | 9 / 8 / 5 | 0 | 0 | none |
+| q263 | yes (2 of 2) | 13 / 14 / 11 | 0 | 2 | none |
+| q335 | yes (2 of 2) | 8 / 5 / 4 | 0 | 0 | none |
+| q172 | yes (2 of 2) | 5 / 6 / 5 | 0 | 1 | none |
+| q062 | yes (2 of 2) | 4 / 3 / 6 | 0 | 0 | none |
+
+- 6 of 6 correct, median 5 calls (before 6.5, after 5.5). No store bypass, no scan flag, no error. The only wcat errors
+  in the output are the 3 bare searches (`validation_error`).
+- Price: $0.043 at list price and 1,119,361 tokens on the subscription. The judge cost $0.012, and it re-judged the 2
+  pilot answers with the same verdicts.
+- Sessions took 12 to 89 s, against 11 to 31 s for MCP stage 2: other sessions were loading the machine. Wall time is
+  not compared here.
+
+### Bash against MCP on the same 6
+
+| | Correct | Median calls | Saved to a file | Store bypass | List price |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| MCP (stage 2) | 5 / 6 | 9 | 0 | 0 | $0.043 |
+| Bash (stage 2) | 6 / 6 | 5 | 0 | 0 | $0.043 |
+
+The difference is q263, the question with no answer, which flipped between runs before. One run of 6 questions
+cannot tell the two paths apart on correctness. Bash takes fewer calls, as in every earlier round.
+
+### The bare `wcat search` comes before the skill is read
+
+[first_search.py](first_search.py) over every Bash transcript of this page (`runs/wcat-bash-*`, 108 sessions):
+
+- 46 sessions start their first search with a bare `wcat search "<words>"`: 18 before, 24 after, 4 npm.
+- **In all 46, that call went out in the same turn as `wcat skill show`, before its result came back.** The agent
+  guessed the command and did not read it in the skill. The skill's first line says "Start every question ... with
+  `wcat search all`".
+- So rewriting the skill would not stop the guess. Something in the CLI would: `wcat search <words>` could run
+  `search all`, or the error could name `wcat search all`.

@@ -301,10 +301,12 @@ check the mechanics only.
 | --- | ---: | ---: | --- | ---: | ---: |
 | wcat-mcp, stage 2 | 6 | 5 | 26.5 / 9.5 / 9 | 0 | 0 |
 | wcat-bash, pilot | 2 | 2 | 4.5 / 5.5 / 5.5 | 0 | 0 |
+| wcat-bash, stage 2 | 6 | 6 | 6.5 / 5.5 / 5 | 0 | 0 |
 
 The one miss is q263, a question with no answer in the data, whose verdict also flipped between earlier rounds. In
 about 4 of 10 Bash sessions in every round, the agent's first search is `wcat search "<words>"`, which fails with
-"unknown command" ([review-npm-stage2.md](review-npm-stage2.md)). Stages 3 and 4 and Bash stage 2 have not run.
+"unknown command". In all 46 such sessions the agent sent it in the same turn as `wcat skill show`, before reading the
+skill ([review-npm-stage2.md](review-npm-stage2.md)). Stages 3 and 4 have not run.
 
 ## Reuse
 
