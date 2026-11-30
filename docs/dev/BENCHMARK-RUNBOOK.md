@@ -52,7 +52,9 @@ below names the mistake it prevents.
   - Its documented retrieval: reranker, browse and read commands, filters (OpenViking first got only top-k search).
   - Its native ingestion: memo reads chats, mail, meetings and documents as their own kinds, linked to projects.
     Feeding everything as notes in one folder tests one feature, not the product.
-  - Records fed in date order (Mem0 settles conflicts when a record is added).
+  - Records fed in date order, as the user's data arrives. Do not expect a memory to settle conflicts when a record
+    is added: Mem0's add is "ADD-only; memories accumulate", hosted and open source
+    ([Mem0 docs, Add memory](https://docs.mem0.ai/core-concepts/memory-operations/add), read 2026-11-30).
 - **Audit each contestant's output, skill and help before the round, and fix the tool first.** Measure the size of
   one search result, repeated lines, junk fields and hints that push the agent to more calls. wcat printed
   `# more: raise --limit` after every search, so agents asked for `--limit` 50 and 100 and read pages they did not
