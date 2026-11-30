@@ -49,7 +49,7 @@ disk took 2 ms per random read instead of 0.13 ms. P1's trigram tables and P3's 
 [After the fixes](search-all-cold/README.md#after-the-fixes) (cli-core #3513, store version 82): indexes replace the
 row reads. Default 3-letter searches read 44.8 → 20.2 MB cold, people 38.0 → 1.4 MB, the same 684 answers hit for hit. [Follow-ups](search-all-cold/README.md#follow-ups-cli-core-3519) (cli-core #3519): a read-only open reads a version
 81 store as it is, with the same hits and no write; a lane out of time is skipped; the warm messages regression is
-halved (52 → 27 ms over 5 queries), cold bytes unchanged.
+halved (52 → 27 ms over 5 queries), cold bytes unchanged. [Index build during serve](search-all-cold/README.md#index-build-during-serve) (cli-core #3522): the v82 build takes about 1.5 s on a 1.9 GB store, and the first quick search sent to `commands --serve` waited for it (2.8 s). Now the idle work leaves the migration to `store migrate` or a sync, and that search answers in 0.6–0.8 s.
 
 [Experiment B, rounds 12–14](experiment-b-rounds-12-14/README.md) (19–24 November) tuned `tg search conversations`
 on a copy of one person's Telegram store, totals only. Ranking words by rarity inside each chat gave more than every

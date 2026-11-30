@@ -440,6 +440,96 @@ writable open builds the indexes.
   holds the write lock for its whole length, not for a 50 ms slice.
 - Warm times on a calm machine: both runs shared the machine with other jobs.
 
+## Index build during serve
+
+### Why we ran it
+
+Desktop keeps a warm `wcat commands --serve` for Ctrl+K quick search. When no request comes for 1 s, the server
+runs idle work: it opens the store writable and indexes what a sync wrote. After #3519 that writable open was the one
+that built version 82's six indexes. A migration runs in one synchronous `node:sqlite` call on the thread that answers
+requests, so we expected the first Ctrl+K after the upgrade to wait for the whole build, likely tens of seconds on the
+owner's 5.3 GB store. That was a guess, not a measurement. The questions: how long the build takes, whether a
+`search all --quick` sent to the server waits for it, and whether that wait goes away when the idle work leaves the
+migration to `store migrate` or a sync. The answer decided the fix in cli-core
+[#3522](https://github.com/WireCatLabs/cli-core/pull/3522), before the next release.
+
+### The answer
+
+- **The build is short on a fast disk.** About 0.7 s on a 647 MB store and 1.5 s on a 1.9 GB one, cold. That is a
+  writable open of the version 81 file minus the same open of the version 82 file. Growing at that rate, the owner's
+  5.3 GB store would take about 4 s (extrapolated, not measured). On the disk's slow moments
+  ([The disk](#the-disk)) it would take several times longer.
+- **A request sent to serve during the build waited for all of it.** On the 1.9 GB store, the first quick search
+  answered after 2.8–2.9 s. On the built store it answered after 1.2–1.4 s. With a build started in another process at
+  the same time, it took 2.8–3.7 s. When another process already holds the write lock, the idle work waits up to
+  SQLite's 5 s busy timeout on the same thread, and the request waits with it (4.7 s in the cli-core test).
+- **After the fix, the first answer came in 0.6–0.8 s**, and no later answer took over 0.8 s. That held while another
+  process built the indexes: WAL lets the server's read-only connections read during that write.
+- **The idle work blocks requests even on a store that is already at version 82.** One upkeep slice is meant to take
+  50 ms, but the longest one took 0.9 s on the 647 MB store and 2.0 s on the 1.9 GB one. The writable open before it
+  took 0.45–0.87 s cold. This is why the first answer on a built store (1.2–2.1 s) was slower than on a version 81
+  store after the fix. #3522 does not change that.
+
+### Setup
+
+- Machine as in [Setup](#setup), the same day. cli-core `main` at `37a673765` (#3519) before, the same commit with
+  #3522's change after.
+- Stores: the bench generator `bench/search-all-quick/bench.ts`, cut off after the store is written as `cold.ts` does,
+  at `--scale 4` (400,400 messages, 80,300 mail) and `--scale 12` (1,200,400 messages, 240,300 mail). It took 6 and
+  18 minutes. `prepare` made a version 81 file from each: the six indexes dropped, the old sender index back, the
+  version 82 row deleted, then `VACUUM INTO`. The version 82 file was vacuumed too, so both lie on the disk alike.
+  Version 81: 647 and 1,909 MB.
+- `build`: one writable `openStore` of a cold copy in a process of its own, then upkeep in 50 ms slices for 10 s, as
+  the idle work runs it. Two runs each.
+- `serve`: the command server test CLI of cli-core (`src/testing/command-server-cli.ts`, with the store as tg starts
+  one), bundled from the clone's source, on a cold copy. The first `search all --quick` goes out 1.5 s after the server
+  is ready (about 1.9 s by the server's clock). Then one every 250 ms, each after the answer before, for 12 s. The test
+  CLI's provider is `chat`, so the bench's messenger account was renamed to it; the messages lane reads its 1.2 million
+  messages. `--elsewhere` starts a writable open in another process 1.2 s after ready, as a sync would. Two runs each.
+- Throwaway `HOME`, `XDG_*` and `CHAT_*` folders, `DBUS_SESSION_BUS_ADDRESS=disabled:`. Synthetic data only.
+
+```sh
+node serve-build.ts prepare --core /abs/cli-core-clone --store /abs/bench-store.db --dir /abs/work-dir
+node serve-build.ts build --core /abs/cli-core-clone --dir /abs/work-dir [--v82]
+node serve-build.ts serve --core /abs/cli-core-clone --dir /abs/work-dir [--v82] [--elsewhere] --seconds 12
+```
+
+### Results
+
+Script: [serve-build.ts](serve-build.ts). Raw output: [results/serve-build.md](results/serve-build.md).
+
+**Writable open, cold** (ms, two runs):
+
+| store | version 82 file | version 81 file (with the build) | the build | longest upkeep slice |
+| --- | --- | --- | --- | --- |
+| 647 MB | 451, 472 | 1,151, 1,118 | about 670 | 858–908 |
+| 1.9 GB | 865, 822 | 2,424, 2,306 | about 1,520 | 1,961–2,024 |
+
+**Serve, 1.9 GB store, first quick search** (ms from send to answer, two runs; p50 of all answers in brackets):
+
+| file the server starts on | before (main) | after (#3522) |
+| --- | --- | --- |
+| version 82, built | 1,386, 1,238 (372, 399) | 2,073, 1,254 (485, 429) |
+| version 81, idle work builds it | 2,823, 2,893 (339, 358) | not built: 623, 673 (431, 412) |
+| version 81, another process builds it | 3,709, 2,783 (408, 436) | 736, 803 (408, 435) |
+
+Before, every version 81 run ended at version 82, built by the server itself. After, the server left the file at
+version 81, and only the other process built it. The version 82 row has the same code path before and after; its
+spread (1.2–2.1 s) is the idle work's open and upkeep slices, not the build.
+
+**Test.** cli-core #3522 adds a test to `command-server.test.ts`. Another connection holds the write lock of a
+version 81 store, and the test CLI's `commands --serve` gets `search all --quick` after its idle work started. On main
+the answer took 4.7 s and the test fails; with the fix it answers at once and the file stays at version 81.
+
+### What was not measured
+
+- The owner's store. Its rows by kind are unknown, so the 4 s figure is an extrapolation from two synthetic stores.
+- The disk's slow state. All runs here hit the fast state.
+- wcat itself: the test CLI is tg-shaped, so its `search all` has no mail, people or tasks lanes.
+- Writable requests sent to serve, such as Desktop's memory add. Such a request opens the store writable, so on a
+  version 81 store it still runs the build on the server's thread. The fix covers only the idle work.
+- The long upkeep slices: why one slice takes up to 2 s against its 50 ms budget.
+
 ## What was not measured
 
 - **The owner's store** (5.3 GB, 118k mail threads). Candidate counts and the people tie's reads grow with rows, so
