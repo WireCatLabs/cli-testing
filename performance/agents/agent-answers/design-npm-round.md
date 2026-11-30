@@ -1,7 +1,7 @@
 # Design: the agent-answers round on the shipped npm packages
 
-Written 2026-11-30, before any session of this round. Status: **designed, reviewed, waiting for the owner**. Nothing in
-this round has called a model yet. Results go into [README.md](README.md) as a new section; this file stays as the
+Written 2026-11-30, before any session of this round. Status: **stage 1 done (MCP only), waiting for the owner before
+stage 2**. Results go into [README.md](README.md) as a new section; this file stays as the
 pre-registration, and a change after data is an amendment at its end.
 
 ## Why
@@ -53,7 +53,8 @@ files-cli release pins 3.4.1 (`npm view @wirecat/files-cli@<v> dependencies`, 0.
 
 - **One override does not work.** `--override @wirecat/cli-core=3.4.1` dedupes cli-core, which then loads files'
   cli-base 2.1.0 for wcat as well. Every wcat command then crashed with `internal_error` / `command.crashed` (checked
-  2026-11-30, offline). wcat 3.3.0 installed alone ran.
+  2026-11-30, offline). wcat 3.3.0 installed alone ran. Filed as
+  [files-cli#22](https://github.com/WireCatLabs/files-cli/issues/22).
 - **So the round installs both without an override**, the way `npm i -g` gives each package its own tree. npm then
   nests wcat's cli-core 3.4.1 and cli-base 3.0.0 under `@wirecat/wirecat/node_modules`, and files uses cli-core 3.4.0.
   `run.py prepare --as-shipped` accepts this pairing and writes both versions into `store.json`.
@@ -316,4 +317,7 @@ rule, which package migrated the store, the `store.json` field names and the dis
 
 ## Amendments
 
-None yet.
+- 2026-11-30, before stage 1: the owner chose the MCP-only pilot (2 sessions), his Claude Code subscription (never an
+  API key) and the DeepSeek judge. Stage 1 ran with `--setups wcat-mcp --workers 1`. Its answers were judged straight
+  with `judge.py` into a separate file, `judge/agent-answers-npm-pilot.json`, because `run.py judge` covers both setups
+  and expects all 50 answers. Result: [review-npm-stage1.md](review-npm-stage1.md).
