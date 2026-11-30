@@ -92,6 +92,7 @@ node statements.ts --core /abs/cli-core-clone --dir /abs/work-folder/bench-<sha>
 node hits.ts record --core /abs/cli-core-clone --dir /abs/work-folder/bench-<sha> --out /abs/hits-<sha>.json
 node hits.ts diff /abs/hits-<before>.json /abs/hits-<after>.json
 node index-build.ts /abs/copy-of-a-v81-store.db /abs/cli-core-clone/drizzle/<version-82 folder>/migration.sql
+node warm.ts --core /abs/cli-core-clone --dir /abs/work-folder/bench-<sha> --lane messages --reps 15
 ```
 
 Each commit takes about 5 minutes: install, build, a 60 s store build and the measurement. The work folder needs about
@@ -347,7 +348,8 @@ read 1.4 MB, down from 45.2 MB ([upkeep only](results/after-fixes-8feb8ed3-upkee
 
 The messages lane is slower warm (42 → 79 ms in this run, 43 → 49 and 43 → 54 in two calmer runs). Ranking the
 candidates in scope runs the query's word tests a second time, over 3,154 index entries. This cost is small next to
-the cold gain, and it is the next thing to cut.
+the cold gain, and it is the next thing to cut. Correction, from [the follow-ups](#follow-ups-cli-core-3519): the word
+tests were about 1.4 ms of it. Most of it was the `DENSE_RANK` window over every candidate.
 
 ### Plans, the statement that read most, cold `ana`
 
@@ -375,12 +377,68 @@ field the queries carry on purpose.
 
 ### The cost of the upgrade
 
-Opening a version 81 store builds the six indexes once. A read-only open migrates a store one version behind, so it
-can be the user's first search after the upgrade, unless `store migrate` or `serve` ran first. On the drained bench
+Opening a version 81 store builds the six indexes once. With #3513 alone, a read-only open migrated a store one
+version behind, so the build could be the user's first search after the upgrade, unless `store migrate` or `serve`
+ran first. Since [#3519](#follow-ups-cli-core-3519) a read-only open reads a version 81 store as it is, and only a
+writable open builds them. On the drained bench
 store (175 MB) it took 2.3 s cold, read the messages table four times and the mail table twice, and added 5.8 MB
 (3.3%) ([index-build.ts](index-build.ts), [result](results/after-fixes-v82-index-build.md)). On the owner's 5.3 GB
 store the reads grow with the messages and mail tables, so the build likely takes tens of seconds (a hypothesis, not
 measured).
+
+## Follow-ups (cli-core #3519)
+
+### Why we ran it
+
+Three things in #3513 needed a fix before Desktop's Ctrl+K relies on it. A read-only open migrated an older store, so
+the first search after the upgrade built the indexes and wrote to the store, and a search must never write (#3506).
+A lane that hit its 2 s time limit failed the whole `search all`. And the messages lane was slower warm. The
+questions: does a read-only search of a version 81 store find the same hits without writing, do the cold bytes stay,
+and how much of the warm regression goes away. The answers decided whether #3519 merges.
+
+### What changed
+
+- Version 82 is marked as one a read-only open may skip: it only creates and drops indexes. A version 81 store is
+  read as it is; a version 79 or 80 store is migrated to 81 only, since every search reads 81's title tables. The
+  statements that name a v82 index with `INDEXED BY` fall back when it is missing.
+- `search all` skips a lane that runs out of time and names it in `skipped` (`code: "timeout"`).
+- The cut places the candidates by their order keys sorted in SQL, without the `DENSE_RANK` window.
+
+### Setup
+
+Same bench store and method as [After the fixes](#after-the-fixes), measured 2026-11-30 07:10–07:35 on the same
+machine. Builds: before #3513 `b2f4e723`, main `6a4375b4`, the #3519 branch `994758df` (the cold runs used its
+working tree before the commit, so their header names `6a4375b43`). The version 81 store is the drained store of
+`b2f4e723`, copied. Commands: `cold.ts measure --quick --no-limit`, `hits.ts record` and `diff`, and
+[warm.ts](warm.ts) (new: one lane warm, 15 runs per query, builds run in turns).
+
+### Results
+
+| | main `6a4375b4` | #3519 |
+| --- | --- | --- |
+| cold MB p50: all default / `--exact` / quick | 20.2 / 2.9 / 19.1 | 20.2 / 2.9 / 19.1 |
+| cold MB p50: messages / mail / people | 5.0 / 9.1 / 1.4 | 5.0 / 9.1 / 1.4 |
+| warm, messages lane, sum of 5 medians, load 4–9 | 159 ms | 134 ms (before #3513: 107) |
+| warm, messages lane, sum of 5 medians, load 22 | 246 ms | 181 ms (before #3513: 169) |
+
+Raw: [cold, main](results/followups-cold-main-6a4375b4.md), [cold, #3519](results/followups-cold-994758df.md),
+[warm A/B](results/followups-warm-ab.md). In the calm run, #3519 removes about half of what #3513 added: 52 → 27 ms
+over the 5 queries. The rest, about 5 ms a query, is the cut's own page statement and its walk of the time index, not
+the word tests. The mail lane is faster warm than before #3513 in both runs.
+
+**The same hits.** `hits.ts`, main against #3519 on the v82 store: 684 answers, 8,456 hits, 0 differ
+([diff](results/followups-hits-diff.txt)). Main on v82 against #3519 on the version 81 copy read as it is: 0 differ
+([diff](results/followups-hits-diff-v81-read-as-is.txt)). The copy kept its sha256 and stayed at version 81.
+
+**A version 81 store read as it is**, cold: all 50.2 MB p50, messages 15.6, mail 19.7, people 38.0 MB
+([result](results/followups-cold-v81-read-as-is-994758df.md)). That is the cost before #3513, and it lasts until a
+writable open builds the indexes.
+
+### What was not measured
+
+- The time a large store waits for its index build in `serve`'s idle slice. The build runs in one writable open and
+  holds the write lock for its whole length, not for a 50 ms slice.
+- Warm times on a calm machine: both runs shared the machine with other jobs.
 
 ## What was not measured
 

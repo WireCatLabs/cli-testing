@@ -47,7 +47,9 @@ mail: 11.7 → 37.5 MB read per cold search, 95 → 416 ms p50. P3's new people 
 for its "chat" tie (37 MB on this store, its worst case; 12 ms with a covering index). The 11 s seen for people was those bytes on a moment when the
 disk took 2 ms per random read instead of 0.13 ms. P1's trigram tables and P3's read-only open cost nothing measurable.
 [After the fixes](search-all-cold/README.md#after-the-fixes) (cli-core #3513, store version 82): indexes replace the
-row reads. Default 3-letter searches read 44.8 → 20.2 MB cold, people 38.0 → 1.4 MB, the same 684 answers hit for hit.
+row reads. Default 3-letter searches read 44.8 → 20.2 MB cold, people 38.0 → 1.4 MB, the same 684 answers hit for hit. [Follow-ups](search-all-cold/README.md#follow-ups-cli-core-3519) (cli-core #3519): a read-only open reads a version
+81 store as it is, with the same hits and no write; a lane out of time is skipped; the warm messages regression is
+halved (52 → 27 ms over 5 queries), cold bytes unchanged.
 
 [Experiment B, rounds 12–14](experiment-b-rounds-12-14/README.md) (19–24 November) tuned `tg search conversations`
 on a copy of one person's Telegram store, totals only. Ranking words by rarity inside each chat gave more than every
