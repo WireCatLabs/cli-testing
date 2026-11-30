@@ -325,6 +325,9 @@ the job of the generator at stage 1b.
 
 ## Review
 
+States as they stood after pilot 1. Pilot 2 fixed the shape, the run log, the commit record, the classes, the
+M2 split, the checks and the Codex proof; see its [second review](#second-review).
+
 A fresh agent reviewed the harness, data, stores, transcripts and the Codex set-up on 2026-11-30, read-only. Its
 verdict: the full run can go ahead after the data is regenerated, the agent store is cleaned, and the owner rules on
 the archive size, followed by a pilot rerun and a second review.
