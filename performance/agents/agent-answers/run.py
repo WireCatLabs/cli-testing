@@ -106,7 +106,7 @@ def prepare(args):
             shutil.copytree(MEMO_STORE / old, store / "wcat" / new, symlinks=True)
     listed = subprocess.run(["npm", "ls", "--all", "--parseable", "@wirecat/cli-core"], cwd=pkg, capture_output=True,
                             text=True, env={"PATH": f"{NODE}:/usr/bin:/bin", "HOME": str(pkg)}).stdout.split()
-    if len(listed) > 1:
+    if len(listed) > 1 and not args.as_shipped:
         # Two cli-cores (wcat on the new one, files on the old) would test a mix and share one store schema.
         raise SystemExit(f"more than one @wirecat/cli-core is installed: {listed}; build files on the same cli-core")
     env = store_env(store)
@@ -123,7 +123,11 @@ def prepare(args):
             raise SystemExit("the store does not open")
     versions = {n: json.loads((pkg / "node_modules/@wirecat" / n / "package.json").read_text())["version"]
                 for n in ("wirecat", "files-cli", "cli-core")}
-    (store / "store.json").write_text(json.dumps({"from": str(MEMO_STORE), **wanted, "versions": versions},
+    nested = pkg / "node_modules/@wirecat/wirecat/node_modules/@wirecat/cli-core/package.json"
+    if nested.exists():
+        versions["wirecat cli-core"] = json.loads(nested.read_text())["version"]
+    (store / "store.json").write_text(json.dumps({"from": str(MEMO_STORE), **wanted, "as_shipped": args.as_shipped,
+                                                 "versions": versions},
                                                  indent=2) + "\n")
     print(f"store {store} ready for {versions}")
 
@@ -153,8 +157,8 @@ def pilot_gate(name, setups=SETUPS):
             row = json.loads((run_dir(setup, name) / "rows" / f"{qid}.json").read_text())
             reached = any(k.startswith("mcp__wcat__") for k in row["tools"]) if setup == "wcat-mcp" else \
                 "wcat " in (run_dir(setup, name) / "raw" / f"{qid}.stream.jsonl").read_text()
-            flags = [k for k in ("is_error", "problem", "answer_key_mentions", "network_calls", "harness_problem")
-                     if row[k]] + ([] if reached else ["never reached wcat"])
+            flags = [k for k in ("is_error", "problem", "answer_key_mentions", "network_calls", "store_bypass",
+                                 "harness_problem") if row.get(k)] + ([] if reached else ["never reached wcat"])
             if flags:
                 problems.append(f"{setup} {qid}: {', '.join(flags)}")
     if problems:
@@ -239,7 +243,8 @@ def summary(verdicts, folder, qids):
             "max_seconds": max(rows[q]["seconds"] for q in qids),
             "list_price_usd": round(sum(rows[q]["list_price_usd_estimate"] or 0 for q in qids), 2),
             "errors": sum(bool(rows[q]["is_error"] or rows[q]["problem"]) for q in qids),
-            "scan_flags": sum(bool(rows[q]["answer_key_mentions"] or rows[q]["network_calls"]) for q in qids),
+            "scan_flags": sum(bool(rows[q]["answer_key_mentions"] or rows[q]["network_calls"] or rows[q].get("store_bypass"))
+                              for q in qids),
             "failed_votes": sum(verdicts[q]["votes"]["failed"] for q in qids),
             "model": rows[qids[0]]["init"]["model"]} | sizes(folder, qids)
 
@@ -327,11 +332,16 @@ def main():
             part.add_argument("--pkg", action="append", help="npm spec or absolute tarball path; repeat")
             part.add_argument("--override", action="append", metavar="NAME=SPEC",
                               help="an npm override, such as @wirecat/cli-core=file:/abs/cli-core.tgz; repeat")
+            part.add_argument("--as-shipped", action="store_true",
+                              help="accept a cli-core for each package, as two global installs give them")
         if command in ("answer", "all"):
             part.add_argument("--setups", default=",".join(SETUPS))
             part.add_argument("--workers", default="2")
             part.add_argument("--pilot", action="store_true", help="the first 2 questions only")
     sub.add_parser("report").add_argument("--names", required=True, help="before,after...: each against the first")
+    gate = sub.add_parser("gate", help="the pilot gate alone, after answer --pilot")
+    gate.add_argument("--name", required=True)
+    gate.add_argument("--setups", default=",".join(SETUPS))
     again = sub.add_parser("rerun")
     again.add_argument("--names", default="before,after")
     again.add_argument("--setup", required=True, choices=SETUPS)
@@ -348,7 +358,8 @@ def main():
         args.names = f"before,{args.name}" if args.name != "before" else "before"
         report(args)
     else:
-        {"prepare": prepare, "answer": answer, "judge": judge, "report": report, "rerun": rerun}[args.command](args)
+        {"prepare": prepare, "answer": answer, "judge": judge, "report": report, "rerun": rerun,
+         "gate": lambda a: pilot_gate(a.name, chosen(a))}[args.command](args)
 
 
 sys.path.insert(0, str(LIFEBENCH))

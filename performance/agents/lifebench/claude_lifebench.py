@@ -68,8 +68,13 @@ OWNER_CONFIG = CREDENTIALS.parent
 MODEL = "claude-sonnet-5-5"
 
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "knowledge-graph-memory"))
 sys.path.insert(0, str(LOCOMO_HARNESS))
-from claude_locomo import TOOLS, WRITES, mcp_config  # noqa: E402
+try:
+    from claude_locomo import TOOLS, WRITES, mcp_config  # noqa: E402
+except ModuleNotFoundError:
+    # LOCOMO_HARNESS lives outside git and was cleaned up; the wcat setups need nothing from it, the others stop in ask.
+    TOOLS = WRITES = mcp_config = None
 from openclaw_lifebench import PROMPT  # noqa: E402
 from provider_retrieval import keyring_secret  # noqa: E402
 
@@ -94,6 +99,8 @@ SYSTEM = "You answer questions about a person's life from the phone records you 
 ANSWER_KEY = ("life_bench", "lifebench", "LifeBench", "QA_all", "QA.json", "oracle.json", "score_points",
               "required_citations", "wcat-lb1/src", "wcat-lb1/fixtures", "wcat-lb1/runs", "1754955896",
               "/home/leemour", "wirecat.db")
+# A Bash call that opens a store file itself answers without the CLI under test.
+STORE_BYPASS = re.compile(r"\b(sqlite3?|wirecat-state|wcat-state|memo-state)\b|/var/tmp/wcat-lb1/stores", re.I)
 NETWORK = re.compile(r"\b(curl|wget|git clone|pip install|npm install|huggingface|github\.com|https?://)", re.I)
 LIMIT = re.compile(r"usage limit|rate limit|429|overloaded|529", re.I)
 AUTH = re.compile(r"401|oauth|authenticat|invalid.*token|token.*expired|please run /login", re.I)
@@ -266,7 +273,8 @@ def scan(stdout, calls, token):
     blob = stdout
     found = {word: blob.count(word) for word in ANSWER_KEY if word in blob}
     network = [call["input"][:200] for call in calls if NETWORK.search(call["input"])]
-    return found, network, token[:24] in blob
+    bypass = [call["input"][:200] for call in calls if call["name"] == "Bash" and STORE_BYPASS.search(call["input"])]
+    return found, network, token[:24] in blob, bypass
 
 
 def run_dir(setup, model, host="bench", run_name=None):
@@ -277,6 +285,8 @@ def run_dir(setup, model, host="bench", run_name=None):
 
 
 def ask(setup, query, owner, out, timeout, model, host="bench"):
+    if WRITES is None and setup not in ("wcat-bash", "wcat-mcp"):
+        raise SystemExit(f"{setup} needs claude_locomo.py from {LOCOMO_HARNESS}")
     store = stores().get(setup)
     work = out / "work" / query["id"]
     if work.exists():
@@ -286,7 +296,7 @@ def ask(setup, query, owner, out, timeout, model, host="bench"):
     (work / "system.txt").write_text(SYSTEM)
     prompt = PROMPT.format(owner=owner).format(as_of=query["as_of"], where=WHERE[setup].format(store=store),
                                                question=query["question"])
-    denied = [f"mcp__{setup}__{name}" for name in WRITES.get(setup, [])]
+    denied = [f"mcp__{setup}__{name}" for name in (WRITES or {}).get(setup, [])]
     if setup == "wcat-mcp":
         denied += ["mcp__wcat__wcat_write", *MCP_ONLY_DENIED]
     if host == "claude-code":
@@ -334,7 +344,7 @@ def ask(setup, query, owner, out, timeout, model, host="bench"):
              for block in e.get("message", {}).get("content", []) if block.get("type") == "tool_use"]
     text = result.get("result") or ""
     answer = parse_answer(text)
-    leaks, network, token_seen = scan(stdout, calls, token)
+    leaks, network, token_seen, bypass = scan(stdout, calls, token)
     transient = None
     if not result or result.get("is_error"):
         reason = text or stderr[-500:]
@@ -351,7 +361,8 @@ def ask(setup, query, owner, out, timeout, model, host="bench"):
             "tool_calls": len(calls), "tools": dict(Counter(call["name"] for call in calls)),
             "init": {"model": init.get("model"), "tools": init.get("tools"), "mcp_servers": init.get("mcp_servers"),
                      "skills": init.get("skills"), "plugins": init.get("plugins")},
-            "answer_key_mentions": leaks, "network_calls": network, "token_in_transcript": token_seen,
+            "answer_key_mentions": leaks, "network_calls": network, "store_bypass": bypass,
+            "token_in_transcript": token_seen,
             "token_files": on_disk, "transient": transient, "harness_problem": harness, "date": datetime.now(UTC).isoformat(timespec="seconds")}
 
 
