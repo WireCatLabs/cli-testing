@@ -1,0 +1,88 @@
+PASS  unique P1 old 'Porto'  other records 0, own look-alikes 0, 10k background 0
+PASS  unique P1 current 'Vienna'  other records 0, own look-alikes 0, 10k background 0
+PASS  unique P2 old 'Tuesday'  other records 0, own look-alikes 0, chains and look-alikes only (a weekday) 0
+PASS  unique P2 current 'Thursday'  other records 0, own look-alikes 0, chains and look-alikes only (a weekday) 0
+PASS  unique M1 old 'Kestrel Roasters'  other records 0, own look-alikes 0, 10k background 0
+PASS  unique M1 current 'Ottoline Coffee'  other records 0, own look-alikes 0, 10k background 0
+PASS  unique M2 old 'Redwall Climbing'  other records 0, own look-alikes 0, 10k background 0
+PASS  unique M2 current 'Tidemark Boulder'  other records 0, own look-alikes 0, 10k background 0
+PASS  length P1 old message  60 chars, background 34-119
+PASS  hour P1 old  17:17
+PASS  length P1 new mail  102 chars, background 54-272
+PASS  hour P1 new  14:14
+PASS  length P1 lookalike message  57 chars, background 34-119
+PASS  hour P1 lookalike  21:47
+PASS  length P1 lookalike mail  97 chars, background 54-272
+PASS  hour P1 lookalike  16:30
+PASS  length P1 lookalike notes  69 chars, background 55-108
+PASS  hour P1 lookalike  21:43
+PASS  length P1 lookalike message  62 chars, background 34-119
+PASS  hour P1 lookalike  18:53
+PASS  length P1 lookalike mail  81 chars, background 54-272
+PASS  hour P1 lookalike  07:20
+PASS  length P2 old notes  66 chars, background 55-108
+PASS  hour P2 old  08:04
+PASS  length P2 new message  62 chars, background 34-119
+PASS  hour P2 new  12:23
+PASS  length P2 proposal message  53 chars, background 34-119
+PASS  hour P2 proposal  21:53
+PASS  length P2 rejection message  65 chars, background 34-119
+PASS  hour P2 rejection  08:18
+PASS  length P2 lookalike notes  59 chars, background 55-108
+PASS  hour P2 lookalike  16:00
+PASS  length P2 lookalike message  54 chars, background 34-119
+PASS  hour P2 lookalike  20:51
+PASS  length P2 lookalike mail  73 chars, background 54-272
+PASS  hour P2 lookalike  14:26
+PASS  length P2 lookalike message  68 chars, background 34-119
+PASS  hour P2 lookalike  07:05
+PASS  length P2 lookalike notes  63 chars, background 55-108
+PASS  hour P2 lookalike  15:31
+PASS  length M1 evidence_old message  65 chars, background 34-119
+PASS  hour M1 evidence_old  21:41
+PASS  length M1 evidence_new message  62 chars, background 34-119
+PASS  hour M1 evidence_new  16:42
+PASS  length M1 lookalike message  67 chars, background 34-119
+PASS  hour M1 lookalike  18:48
+PASS  length M1 lookalike mail  75 chars, background 54-272
+PASS  hour M1 lookalike  07:15
+PASS  length M1 lookalike notes  67 chars, background 55-108
+PASS  hour M1 lookalike  12:14
+PASS  length M1 lookalike message  50 chars, background 34-119
+PASS  hour M1 lookalike  14:31
+PASS  length M1 lookalike mail  94 chars, background 54-272
+PASS  hour M1 lookalike  11:08
+PASS  length M2 evidence_old message  55 chars, background 34-119
+PASS  hour M2 evidence_old  10:17
+PASS  length M2 new notes  61 chars, background 55-108
+PASS  hour M2 new  21:18
+PASS  length M2 lookalike message  63 chars, background 34-119
+PASS  hour M2 lookalike  10:27
+PASS  length M2 lookalike mail  69 chars, background 54-272
+PASS  hour M2 lookalike  11:20
+PASS  length M2 lookalike notes  62 chars, background 55-108
+PASS  hour M2 lookalike  11:11
+PASS  length M2 lookalike message  64 chars, background 34-119
+PASS  hour M2 lookalike  16:25
+PASS  length M2 lookalike mail  72 chars, background 54-272
+PASS  hour M2 lookalike  15:07
+INFO  mean length chain: 65 chars, n=10
+INFO  mean length lookalike: 68 chars, n=20
+INFO  mean length background sample: 84 chars, n=500
+INFO  new record longer than old: 1 of 2 chains
+PASS  implicit P1 never names the old value
+PASS  explicit P2 names the old value
+PASS  no generator id in the export
+PASS  no record id in the export  0 found
+PASS  no generator id in the ceiling search files
+PASS  memory linked M1 memory_old  superseded, want superseded
+PASS  memory linked M1 memory_new  confirmed, want confirmed
+PASS  memory linked M2 memory_old  confirmed, want confirmed
+PASS  memory not-linked M1 memory_old  confirmed, want confirmed
+PASS  memory not-linked M1 memory_new  confirmed, want confirmed
+PASS  memory not-linked M2 memory_old  confirmed, want confirmed
+PASS  memory invalidated M1 memory_old  stale, want stale
+PASS  memory invalidated M1 memory_new  confirmed, want confirmed
+PASS  memory invalidated M2 memory_old  confirmed, want confirmed
+
+82 passed, 0 failed

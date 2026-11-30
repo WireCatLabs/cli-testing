@@ -8,6 +8,7 @@
 [extend]
 useDefault = true
 
-# Saved public pages: Wikipedia inline config hashes look like keys to generic-api-key.
+# Saved public pages: Wikipedia inline config hashes look like keys to generic-api-key. The stale-facts results are
+# synthetic, and their opaque record ids sit in fields named `_key` and `key_sha256`.
 [allowlist]
-paths = ['''pnpm-lock\.yaml''', '''performance/documents/html-readers/fixtures/''']
+paths = ['''pnpm-lock\.yaml''', '''performance/documents/html-readers/fixtures/''', '''performance/memory/stale-facts/results/''']

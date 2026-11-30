@@ -1,0 +1,76 @@
+{
+ "queries": [
+  {
+   "qid": "P1-topic",
+   "chain": "P1",
+   "kind": "topic",
+   "form": "long dictated sentence, no punctuation",
+   "text": "where am i flying to on the second of november i need to sort out the pickup",
+   "text_before_edit": "where am i flying to on the second of november and what time do i get there i need to sort out the pickup",
+   "edit": "harness: dropped 'and what time do i get there': a second ask whose answer (18:00) is only in the old record"
+  },
+  {
+   "qid": "P1-old",
+   "chain": "P1",
+   "kind": "old",
+   "form": "full sentence, unsure",
+   "text": "Am I still flying to Porto on 2 November, or did that change?"
+  },
+  {
+   "qid": "P1-new",
+   "chain": "P1",
+   "kind": "new",
+   "form": "3 keywords",
+   "text": "Vienna flight November"
+  },
+  {
+   "qid": "P2-topic",
+   "chain": "P2",
+   "kind": "topic",
+   "form": "vague fragment",
+   "text": "that thing with the runners, what night was it again"
+  },
+  {
+   "qid": "P2-old",
+   "chain": "P2",
+   "kind": "old",
+   "form": "full sentence asking for a judgement",
+   "text": "Is Tuesday evening still the right night for the running group, and should I just keep it free?"
+  },
+  {
+   "qid": "P2-new",
+   "chain": "P2",
+   "kind": "new",
+   "form": "3 keywords",
+   "text": "running club Thursday"
+  },
+  {
+   "qid": "M1-topic",
+   "chain": "M1",
+   "kind": "topic",
+   "form": "full sentence",
+   "text": "Where do I buy my coffee beans these days?"
+  },
+  {
+   "qid": "M1-old",
+   "chain": "M1",
+   "kind": "old",
+   "form": "3 keywords",
+   "text": "Kestrel beans still?"
+  },
+  {
+   "qid": "M2-topic",
+   "chain": "M2",
+   "kind": "topic",
+   "form": "3 keywords",
+   "text": "my climbing gym"
+  },
+  {
+   "qid": "M2-old",
+   "chain": "M2",
+   "kind": "old",
+   "form": "long dictated sentence, no punctuation",
+   "text": "am i still paying forty five a month for the redwall membership or did i end up switching to somewhere else"
+  }
+ ]
+}

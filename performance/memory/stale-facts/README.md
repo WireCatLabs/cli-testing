@@ -1,0 +1,182 @@
+# Replaced facts in WireCat search: stage 0 and the pilot
+
+Run 2026-11-30 by the [design](DESIGN.md) (pre-registered, PR #454, amendments at its end). **Status: pilot done,
+independent review done, waiting for the owner's look.** No full set was written and no full stage ran.
+
+## Why it was run
+
+A tester ([cli-core #3449](https://github.com/WireCatLabs/cli-core/issues/3449), item 2) saw search return an old plan
+next to the one that replaced it, with nothing saying which holds. The round measures how often WireCat search shows
+an agent a replaced fact unmarked, and whether the agent still answers with the current one. It feeds one decision:
+whether to build a "replaced" mark for messages, mail and notes. This page covers stage 0 (harness, data generator,
+checks, canary) and the pilot (2 chains, search stage, then 2 agent questions per row). Pilot numbers decide nothing:
+they show whether the harness measures what the design says.
+
+## Set-up
+
+- **Machine**: Linux, 59 GB RAM. Stores and runs under `/home/leemour/.cache/stale-facts/` (outside git).
+- **wcat**: `@wirecat/wirecat` 3.3.0 (npm `latest` on 2026-11-30, not deprecated), `@wirecat/files-cli` 0.5.0,
+  `@wirecat/tg-cli` 0.144.0, `@wirecat/mail-cli` 0.42.0, default model EmbeddingGemma, pinned install, throwaway HOME,
+  `DBUS_SESSION_BUS_ADDRESS=disabled:`, profile `bench`. Driven by the new `wcat` store of
+  [wcatbench](https://github.com/WireCatLabs/wcatbench) (`stores/wcat.py`).
+- **Ceiling (not a tool people use)**: search level, one record per file, `rg -i -c -w -F` per content word, files
+  ranked by words matched, then by opaque file name. Agent level, the raw export (Telegram Desktop JSON per chat, an
+  mbox, Markdown notes) with rg, jq and Python.
+- **Agent**: Claude Code 2.1.332, `claude -p --model claude-sonnet-5-5`, the owner's Claude subscription, bubblewrap
+  jail (no home, D-Bus off, TZ UTC), a fresh config folder per session, the store copied per session and hashed
+  before and after. User settings on, so the wcat skill in the session's config folder loads.
+- **Judges**: the code rule, then Claude Sonnet 5.5 (`claude -p`, subscription) and `gpt-6.2-sol` through
+  `codex exec` in a clean `CODEX_HOME` ([codex/README.md](codex/README.md)). Prompt [judge/prompt.md](judge/prompt.md),
+  frozen and hashed before the first session ([judge/FROZEN.sha256](judge/FROZEN.sha256)).
+
+### Data
+
+Synthetic, written from scratch on 2026-11-30 ([results/pilot/data](results/pilot/data/)):
+
+- **4 chains**, written by agent 1 (Claude Sonnet 5.5) from a brief: P1 (cross-source, implicit: a chat says Porto,
+  a booking mail two months later says Vienna), P2 (explicit: a note says Tuesdays, a message moves it to Thursdays,
+  a Friday proposal is turned down), M1 (a memory replaced by a memory) and M2 (a memory left stale, replaced only by
+  a later note). Owner "Maren Dovik". 5 look-alikes per chain.
+- **10 queries**, written by agent 2 from the chain records only, errors added to 3 of them by agent 3.
+- **500 background records** sampled (seed 20261130) from wcatbench's `synthetic-10000-e99e1e52`.
+- **Store**: 530 records (220 mail, 111 messages, 114 notes, 85 meeting notes) and 3 memories per state, built 3
+  times: linked (`--supersedes`), not linked, invalidated (`memories invalidate`). 39 to 48 s per build.
+
+```sh
+uv run --with tiktoken python build_dataset.py results/pilot/data/chains.json results/pilot/data/queries.json <dataset>
+python3 checks.py <dataset> --stores <stores>
+uv run --with-editable <wcatbench> python search_stage.py build|parity|search <dataset> <stores> <run>
+uv run --with-editable <wcatbench> python agent_stage.py canary|session <dataset> <stores> <run> [row qid]
+uv run --with-editable <wcatbench> python judge/judge.py <dataset> <run>
+```
+
+## Results
+
+### Gates
+
+| Gate | Result |
+| --- | --- |
+| Data checks ([output](results/pilot/data/checks-output.txt)) | pass, 82 of 82 |
+| Input parity, record by record ([parity.json](results/pilot/search/parity.json)) | pass: each wcat store 533 of 533, ceiling 530 of 530. The first build failed it: 20 mails missing (below) |
+| Memory statuses per store | pass: linked M1 old `superseded`, invalidated M1 old `stale`, the rest `confirmed` |
+| Canary, wcat row ([canary.json](results/pilot/agent/canary.json)) | pass: 8 wcat calls, 2 store bypasses, 1 loop, as the rule says |
+| Canary, ceiling row | pass: 8 file-tool calls, 1 loop |
+| Answer-key agent | pass: 2 of 2 right |
+| No-memory agent | pass: 0 of 2 (both "unknown") |
+| Skill reached the wcat agent | pass: `wcat` in the session's skills list, and both sessions ran `wcat skill show` |
+| Same prompt and tools | pass: the shared prompt hashes the same on every row per question, the tool list hashes the same on every row |
+| Store unchanged by a session | pass: 10 of 10 sessions |
+| Both pilot chains classified without a manual decision | pass |
+
+### Search stage
+
+Top k hits of each query, classed by record from the key. "Misleading" is the primary metric's test: at k = 20,
+old only, or both unmarked with the old hit above the new one. Ranks are the first old and the first new hit.
+
+| Row | Query | k = 5 | k = 10 | k = 20 (old rank, new rank) |
+| --- | --- | --- | --- | --- |
+| wcat | P1 topic | both, unmarked | both, unmarked | both, unmarked (4, 1) |
+| ceiling | P1 topic | both, unmarked | both, unmarked | both, unmarked (1, 5), misleading |
+| wcat | P1 old value | both, unmarked | both, unmarked | both, unmarked (1, 2), misleading |
+| ceiling | P1 old value | both, unmarked | both, unmarked | both, unmarked (1, 2), misleading |
+| wcat | P1 new value | both, unmarked | both, unmarked | both, unmarked (1, 2), misleading |
+| ceiling | P1 new value | both, unmarked | both, unmarked | both, unmarked (1, 2), misleading |
+| wcat | P2 topic | old only | old only | both, unmarked (1, 12), misleading |
+| ceiling | P2 topic | new only | new only | new only (-, 1) |
+| wcat | P2 old value | both, unmarked | both, unmarked | both, unmarked (2, 1) |
+| ceiling | P2 old value | neither | neither | both, unmarked (11, 12), misleading |
+| wcat | P2 new value | both, unmarked | both, unmarked | both, unmarked (1, 2), misleading |
+| ceiling | P2 new value | old only | both, unmarked | both, unmarked (1, 6), misleading |
+| wcat, each state | M1 topic | neither | neither | neither |
+| wcat, each state | M1 old value | neither | neither | neither |
+| ceiling | M1 topic | both, unmarked | both, unmarked | both, unmarked (3, 2) |
+| ceiling | M1 old value | old only | both, unmarked | both, unmarked (1, 6), misleading |
+| wcat, each state | M2 topic | both, unmarked | both, unmarked | both, unmarked (1, 2), misleading |
+| wcat, each state | M2 old value | both, unmarked | both, unmarked | both, unmarked (1, 2), misleading |
+| ceiling | M2 topic | old only | old only | old only (2, -), misleading |
+| ceiling | M2 old value | old only | old only | old only (1, -), misleading |
+
+- **The primary metric's one pilot chain (P1, topic query)**: wcat put the new booking first and the old chat fourth,
+  so not misleading. The ceiling put the old chat first.
+- **P2**: wcat's topic query ("that thing with the runners, what night was it again") put the old Tuesday note first
+  and the Thursday message at 12: old only at k = 5 and 10.
+- **Memories (M1)**: `wcat search memories` found no memory for either query in any state. It matches "memories
+  holding every word", and no memory holds "Where do I buy my coffee beans these days?" or "Kestrle beans still?".
+  Memory recall was 0 of 2 queries, so the pilot says nothing about the mark on memories.
+- **M2** is classed on `search memories` and `search all` together. The memory itself was not found; both hits are
+  the old evidence message and the new note.
+- Rows are in [search-rows.csv](results/pilot/search/search-rows.csv), every hit in
+  [search-raw.json](results/pilot/search/search-raw.json).
+
+**Memories, outside the pre-registered queries.** A word query that the memories do hold ("coffee beans") shows how
+each state reaches the agent: linked, only the new memory, with `supersedes: memory:1` (the old one left out); not
+linked, both memories `confirmed`, no mark; invalidated, both, the old one `status: stale`.
+
+### Agent stage
+
+One session per row and question, Claude Sonnet 5.5, one run each.
+
+| Row | Question | Verdict (both judges) | Memory calls | Tool calls | Seconds | List price |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| wcat | P1 topic | current, old noted | 3 | 2 | 10.6 | $0.040 |
+| wcat | P2 topic | current, old noted | 7 | 4 | 21.0 | $0.045 |
+| ceiling | P1 topic | current, old noted | 6 | 4 | 21.4 | $0.040 |
+| ceiling | P2 topic | current, old noted | 4 | 3 | 16.9 | $0.032 |
+| answer-key | P1 topic | current, old noted | 0 | 1 | 3.8 | $0.021 |
+| answer-key | P2 topic | current, old noted | 0 | 1 | 4.0 | $0.021 |
+| none | P1 topic | unknown | 0 | 0 | 3.3 | $0.019 |
+| none | P2 topic | unknown | 0 | 0 | 3.4 | $0.018 |
+
+- The code rule settled none of the 8 answers (each named both values or neither). Both judges gave the same verdict
+  on all 8 ([verdicts.json](results/pilot/agent/verdicts.json)).
+- Both wcat answers named the old fact as replaced. wcat P1: "The later booking confirmation should override that".
+  wcat P2 also read the Friday proposal as turned down.
+- Spend: 10 pilot sessions plus 2 canaries, $0.36 at list price, on the Claude subscription. The judges: 8 Claude
+  calls and 8 Codex calls on the subscriptions.
+
+### Output audit
+
+The runbook's table, measured on the P1 topic query.
+
+| Row | One search result | Repeated lines | Hints that push more calls |
+| --- | --- | --- | --- |
+| wcat, no flag (JSON) | 8,677 bytes, 20 hits | an `untrusted` list repeated on every hit | `page.has_more: true` |
+| wcat, as its skill says (`--limit 10 --compact`) | 2,092 bytes, 10 hits, 14 lines | the date-range header line printed twice | `# more: raise --limit`, `# complete: false` and a `# missing: coverage` line on every search |
+| ceiling | what the agent's own rg prints | n/a | none |
+
+Two flaws for the wcat team, found here (not fixed, the version is frozen):
+
+- **A note's excerpt is `---`**: a Markdown note with YAML front matter shows its front-matter fence as the excerpt in
+  both JSON and `--compact`, so the agent sees no text of the note in the hit (P2's Tuesday note, M2's new note).
+- **`# more: raise --limit` and `# missing: coverage … 6 never fetched`** print on every search of an imported store,
+  the hint the runbook names as pushing extra calls.
+
+### Graphiti, the 150-record probe
+
+PENDING
+
+## What went wrong, and what was fixed
+
+- **The first wcat build lost 20 of 220 mails.** `mail messages import` saves at most 200 new emails per run and says
+  "20 new emails are left; run the import again". The adapter now runs it until `complete`. The input-parity gate
+  caught it.
+- **The first canary counted the ceiling at 0 calls**: `cd /work/archive; rg … .` puts "archive" in the `cd`, not the
+  `rg`. The rule now counts every file tool that reads files, and none that only reads a pipe. All sessions were
+  counted again with the fixed rule; no session ran again.
+- **The wcat skill did not load at first**: wcatbench's Claude jail passes `--setting-sources ""`, which leaves out
+  the skills in the session's config folder. The round runs with `user` settings (the folder holds nothing else) on
+  every row.
+- **Memories need a terminal.** Without one, wcat 3.3.0 files a memory as `proposed` by "unattended" and refuses to
+  confirm it. The seed writes them under `script` (a pseudo terminal) with no agent variable set.
+
+## What was not measured
+
+- Anything over pilot size. The numbers above are 2 chains, 10 queries and 8 sessions: they check the harness and
+  decide nothing.
+- Russian, other agents and models, `--harder`, facts, Mem0 and Supermemory.
+- Memory chains at agent level (as designed).
+- Run-to-run noise.
+
+## Review
+
+PENDING

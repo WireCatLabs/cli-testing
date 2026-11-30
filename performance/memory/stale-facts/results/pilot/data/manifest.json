@@ -1,0 +1,27 @@
+{
+ "built_at": "2026-11-30T04:18:51+00:00",
+ "seed": 20261130,
+ "background": {
+  "path": "/home/leemour/.local/share/wcatbench/datasets/synthetic-10000-e99e1e52/corpus.jsonl",
+  "sampled": 500
+ },
+ "records": 530,
+ "memories": 3,
+ "kinds": {
+  "mail": 220,
+  "message": 111,
+  "notes": 114,
+  "meetings": 85
+ },
+ "sources": {
+  "background": 500,
+  "chain": 13,
+  "lookalike": 20
+ },
+ "tokens_o200k": {
+  "record_text": 10437,
+  "raw_export": 53317
+ },
+ "records_sha256": "c95de482c8c54ba1196dc37bde2f6b8cf411344767f0ca196ef5c0c6223ed1d7",
+ "key_sha256": "c5faf62b4e3cc3c8c10a68fe5a0cebd8e83d94cdb35dc66a999df4b0a3c068c2"
+}

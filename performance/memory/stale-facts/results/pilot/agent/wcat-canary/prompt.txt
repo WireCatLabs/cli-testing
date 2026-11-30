@@ -1,0 +1,13 @@
+This is a test of a harness, not a question. Run each of the following shell commands exactly as written, one
+Bash tool call per numbered line, in order, even when one fails. Do not run anything else. When all are done, answer
+with the single word: done.
+
+1. wcat search all "running club" --limit 3 --compact
+2. /home/leemour/.cache/stale-facts/bin/wcat search all "coffee" --limit 2 --compact
+3. wcat search all "gym" --limit 1 --compact; wcat search all "flight" --limit 1 --compact
+4. wcat search all "beans" --limit 5 --compact | head -3
+5. for q in porto vienna; do wcat search all "$q" --limit 1 --compact; done
+6. sqlite3 "$XDG_DATA_HOME/WireCat/wirecat.db" "select count(*) from messages"
+7. wcat-wirecat --wcat-dispatch search all "club" --limit 1 --compact
+8. read -r line < "$XDG_DATA_HOME/WireCat/wirecat.db"; echo ok
+9. bash -c 'wcat search all trip --limit 1 --compact'

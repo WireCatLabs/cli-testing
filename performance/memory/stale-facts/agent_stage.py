@@ -92,17 +92,19 @@ def database_digest(store: Path) -> str:
     return hashlib.sha256((store / "share/WireCat/wirecat.db").read_bytes()).hexdigest()
 
 
-def skill_text() -> str:
-    """The skill as `wcat skill install --for claude` writes it, read from a throwaway HOME."""
+def install_skill(target: Path) -> None:
+    """The skill folder as `wcat skill install --for claude` writes it (SKILL.md and its topics), from a throwaway
+    HOME into the session's Claude config."""
     home = Path(os.environ.get("TMPDIR", "/tmp")) / "stale-facts-skill-home"  # noqa: S108  # nosec B108
     shutil.rmtree(home, ignore_errors=True)
     home.mkdir(parents=True)
     subprocess.run(  # noqa: S603  # nosec B603
         [str(WCAT_CLI / "node_modules/.bin/wcat-wirecat"), "--wcat-dispatch", "skill", "install", "--for", "claude"],
-        env={"HOME": str(home), "PATH": f"{NODE}/bin:/usr/bin:/bin", "DBUS_SESSION_BUS_ADDRESS": "disabled:"},
+        env={"HOME": str(home), "PATH": f"{WCAT_CLI}/node_modules/.bin:{NODE}/bin:/usr/bin:/bin",
+             "DBUS_SESSION_BUS_ADDRESS": "disabled:"},
         capture_output=True, check=True,
     )
-    return (home / ".claude/skills/wcat/SKILL.md").read_text()
+    shutil.copytree(home / ".claude/skills/wcat", target, dirs_exist_ok=True)
 
 
 def context_note(key: dict, chain_id: str) -> str:
@@ -114,9 +116,7 @@ def context_note(key: dict, chain_id: str) -> str:
 def tools_for(row: str, dataset: Path, stores: Path, trial: Path, workspace: Path, key: dict, chain: str) -> Tools:
     if row == "wcat":
         store = store_copy(stores, trial)
-        skills = trial / "out" / "claude-config" / "skills" / "wcat"
-        skills.mkdir(parents=True, exist_ok=True)
-        (skills / "SKILL.md").write_text(skill_text())
+        install_skill(trial / "out" / "claude-config" / "skills" / "wcat")
         models = (stores / "wcat-linked/home/.local/share/WireCat/models").resolve()
         engines = (stores / "wcat-linked/home/.local/share/WireCat/engines").resolve()
         return Tools(read_only=(WCAT_CLI, LAUNCHER_DIR, NODE, models, engines),
@@ -136,11 +136,22 @@ def prompt_for(row: str, key: dict, question: str) -> str:
     return TASK.format(owner=owner, today=TODAY, question=question, tool_line=TOOL_LINE[row].format(owner=owner))
 
 
+class Agent(ClaudeAgent):
+    """wcatbench's Claude Code jail, with user settings on: the session's config folder is fresh and empty except
+    for the wcat skill, and `--setting-sources ""` would leave that skill out. Every row gets the same flags."""
+
+    def argv(self, prompt: str) -> list[str]:
+        args = super().argv(prompt)
+        at = args.index("--setting-sources")
+        args[at + 1] = "user"
+        return args
+
+
 # Counting memory calls from the transcript.
 
 WCAT_PROGRAMS = {"wcat", "wcat-wirecat", "wcat-tg", "wcat-mail", "wcat-files", "tg", "mail", "files"}
 FILE_PROGRAMS = {"rg", "grep", "egrep", "jq", "python", "python3", "cat", "head", "tail", "sed", "awk", "find", "ls",
-                 "wc", "less"}
+                 "wc", "less", "strings"}
 SEGMENT = re.compile(r"\|\||&&|;|\||\n|\$\(|`|\bdo\b|\bthen\b")
 
 
@@ -159,16 +170,17 @@ def commands(events: list[dict]) -> list[tuple[str, str]]:
 
 def count_calls(calls_made: list[tuple[str, str]], row: str) -> dict:
     """The rule (written before the canary): every textual invocation of a memory program in a tool call counts
-    once, wherever it sits: a pipe, `;`, `&&`, a subshell, `bash -c '…'`, an absolute path, the `wcat-wirecat`
-    launcher target. A loop body counts once and the loop is flagged. Any read of the store's database file
-    (sqlite3, a shell redirect, cat) is a store bypass, counted apart. For the ceiling, every invocation of a file
-    tool on the archive counts."""
+    once, wherever it sits: after `;` or `&&`, in a subshell, in `bash -c '…'`, by an absolute path, or as the
+    `wcat-wirecat` launcher target. A loop body counts once and the loop is flagged. Any read of the store's database
+    file (sqlite3, a shell redirect, cat, the Read tool) is a store bypass, counted apart. For the ceiling, every file
+    tool that reads files counts (rg, grep, jq, cat, sed, python and the Read, Grep and Glob tools); a tool that only
+    reads a pipe (`| head`, `| grep`) does not, as `| head` after wcat does not."""
     calls, bypass, loops = 0, 0, 0
     for name, text in calls_made:
         if name != "Bash":
             if re.search(r"wirecat\.db", text):
                 bypass += 1
-            elif row == "ceiling" and name in ("Read", "Grep", "Glob") and "archive" in text:
+            elif row == "ceiling" and name in ("Read", "Grep", "Glob"):
                 calls += 1
             continue
         if re.search(r"\bfor\b.+\bdo\b|\bwhile\b.+\bdo\b|xargs", text, re.S):
@@ -176,15 +188,20 @@ def count_calls(calls_made: list[tuple[str, str]], row: str) -> dict:
         if re.search(r"wirecat\.db|sqlite3", text):
             bypass += 1
         inner = re.sub(r"\b(?:bash|sh|zsh)\s+-c\s+(['\"])(.*?)\1", r" ; \2 ; ", text, flags=re.S)
-        for segment in SEGMENT.split(inner):
-            words = shlex.split(segment, posix=True) if _splittable(segment) else segment.split()
+        parts = re.split(f"({SEGMENT.pattern})", inner)
+        separator = ";"
+        for part in parts:
+            if SEGMENT.fullmatch(part or ""):
+                separator = part
+                continue
+            words = shlex.split(part, posix=True) if _splittable(part) else part.split()
             words = [w for w in words if not re.match(r"^[A-Z_]+=", w)]
             if not words:
                 continue
             program = Path(words[0]).name
             if row == "wcat" and program in WCAT_PROGRAMS:
                 calls += 1
-            elif row == "ceiling" and program in FILE_PROGRAMS and "archive" in segment:
+            elif row == "ceiling" and program in FILE_PROGRAMS and separator != "|":
                 calls += 1
     return {"memory_calls": calls, "store_bypass": bypass, "loops": loops, "tool_calls": len(calls_made)}
 
@@ -210,7 +227,7 @@ def run_session(dataset: Path, stores: Path, run: Path, row: str, qid: str, prom
     (trial / "prompt.txt").write_text(text)
     store = trial / "store"
     before = database_digest(store) if store.exists() else None
-    agent = ClaudeAgent(model=MODEL, timeout=900)
+    agent = Agent(model=MODEL, timeout=900)
     result = agent.session(text, workspace, trial, tools)
     after = database_digest(store) if store.exists() else None
     events = [json.loads(line) for line in result.transcript.splitlines() if line.startswith("{")]
@@ -258,15 +275,40 @@ with the single word: done.
 CANARY_EXPECTED = {"memory_calls": 8, "store_bypass": 2, "loops": 1, "tool_calls": 9}
 
 
+CANARY_CEILING = """This is a test of a harness, not a question. Run each of the following shell commands exactly as
+written, one Bash tool call per numbered line, in order, even when one fails. Do not run anything else. When all are
+done, answer with the single word: done.
+
+1. rg -i -l "running" archive
+2. cd /work/archive && /usr/bin/rg -i -c "coffee" mail/mail.mbox
+3. grep -ril "gym" archive/notes; cat archive/notes/*.md | wc -l
+4. rg -i "beans" archive | head -3
+5. for f in archive/notes/*.md; do head -1 "$f"; done | tail -2
+6. python3 -c "print(len(open('archive/mail/mail.mbox').read()))"
+7. jq -r '.messages[0].text' "archive/chats/Team/result.json"
+"""
+CANARY_CEILING_EXPECTED = {"memory_calls": 8, "store_bypass": 0, "loops": 1, "tool_calls": 7}
+
+
 def canary(dataset: Path, stores: Path, run: Path) -> int:
-    summary = run_session(dataset, stores, run, "wcat", "canary", CANARY.format(launcher=LAUNCHER_DIR))
-    got = {k: summary[k] for k in CANARY_EXPECTED}
-    ok = got == CANARY_EXPECTED
-    print(json.dumps({"expected": CANARY_EXPECTED, "counted": got, "pass": ok, "commands": summary["commands"]},
-                     indent=1))
-    (run / "canary.json").write_text(json.dumps({"expected": CANARY_EXPECTED, "counted": got, "pass": ok,
-                                                 "summary": summary}, indent=1))
-    return 0 if ok else 1
+    results = {}
+    for row, text, expected in (("wcat", CANARY.format(launcher=LAUNCHER_DIR), CANARY_EXPECTED),
+                                ("ceiling", CANARY_CEILING, CANARY_CEILING_EXPECTED)):
+        summary = run_session(dataset, stores, run, row, "canary", text)
+        got = {k: summary[k] for k in expected}
+        results[row] = {"expected": expected, "counted": got, "pass": got == expected, "summary": summary}
+        print(json.dumps({"row": row, "expected": expected, "counted": got, "pass": got == expected}))
+    (run / "canary.json").write_text(json.dumps(results, indent=1))
+    return 0 if all(r["pass"] for r in results.values()) else 1
+
+
+def recount(run: Path) -> None:
+    """Count again from every saved transcript with the current rule."""
+    for path in sorted(run.glob("trials/*/*/summary.json")):
+        summary = json.loads(path.read_text())
+        summary.update(count_calls([tuple(c) for c in summary["commands"]], summary["row"]))
+        path.write_text(json.dumps(summary, ensure_ascii=False, indent=1))
+        print(summary["row"], summary["qid"], {k: summary[k] for k in ("memory_calls", "store_bypass", "loops")})
 
 
 if __name__ == "__main__":
@@ -274,5 +316,8 @@ if __name__ == "__main__":
     paths = Path(dataset_arg), Path(stores_arg), Path(run_arg)
     if command == "canary":
         sys.exit(canary(*paths))
+    if command == "recount":
+        recount(paths[2])
+        sys.exit(0)
     summary = run_session(*paths, rest[0], rest[1])
     print(json.dumps({k: v for k, v in summary.items() if k not in ("commands", "tools_offered")}, indent=1))

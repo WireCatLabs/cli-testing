@@ -1,0 +1,20 @@
+telegram | Kim Hale: Quin Roy, can you look at the screenshots when you have a minute? It is for the Dune Harbor launch.
+telegram | Bo Reed: anyone know where the seat plan for Juniper Valley lives?
+telegram | Maybe Bo Read could also take on the pricing page copy for the Dune Harbor launch? Only an idea, not agreed.
+telegram | Bo Read: thanks Pia Lund, that fixed the error budget.
+telegram | Ari Vale: anyone know where the build cache for Amber Kite lives?
+mail | Amber Kitchen access. Ari Vail: please add Cy Ross to the Amber Kitchen repository and the vendor contract folder.
+mail | Font licence for the Grove Atlas pilot. Gio Fern: draft attached, comments by Thursday please.
+mail | Travel notes for the Amber Kitchen mobile app. Kim Hale: draft attached, comments by Monday please.
+mail | Juniper Valley offsite. Kay Stone: the Juniper Valley offsite is planned for 2026-03-25; travel details to follow.
+mail | Cedar Lantern pilot questions. Sol Mendez: a few questions about the status note; happy to discuss on a call.
+notes | Personal todo: book the dentist, renew the on-call rota.
+notes | Grove Atlas meeting notes: discussed the logo files and the on-call rota; follow-ups in the tracker.
+notes | Amber Kitchen contacts: Ari Vail for the screenshots, Eli Pine for the dependency review.
+notes | Birch Compass contacts: Gio Fern for the press kit, Sol Mendez for the translation memory.
+notes | Juniper Valley glossary: the translation memory means the internal one, not the customer one.
+meetings | Elm Beacon mobile app sync: Bo Read walked through the status note; questions parked for later.
+meetings | Hazel Ridge pilot review, decision: the delivery date moves from 2027-09-01 to 2027-09-13, confirmed by Hal Grove.
+meetings | Cedar Lantern standup: Pia Lund worked on the feature flags; Sol Mendez is blocked on the error budget.
+meetings | All-hands: welcome to new joiners; the seat plan was presented.
+meetings | Juniper Valley one-to-one, Bo Reed and Eli Paine: mostly about the crash logs.
