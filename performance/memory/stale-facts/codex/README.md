@@ -61,6 +61,26 @@ assistant  message  '{"answer":"pineapple"}'
   `clock.sleep`. Each is gone.
 - A real call (`--ephemeral`) writes no rollout: the session count stayed at 10 through the probe's calls.
 
+### Judge 2's exact call
+
+[proof.py](proof.py) runs the very argv that `judge.judge_codex` builds (it wraps the judge's own `subprocess.run`),
+only without `--ephemeral` so a rollout is written: `gpt-6.2-sol`, effort `medium`, the judge's output schema, the
+same folders and environment. On 2026-11-30:
+
+```text
+argv: exec --json --sandbox read-only --skip-git-repo-check --output-schema <tmp>/schema.json -m gpt-6.2-sol -c model_reasoning_effort="medium" <prompt>
+env keys: ['CODEX_HOME', 'HOME', 'PATH']  cwd empty: True
+input tokens: 123  prompt characters: 108
+session_meta  base_instructions="Answer only with JSON that matches the given schema."
+developer  message  'Answer only with JSON that matches the given schema.'
+world_state  tools=[] skills={'includeInstructions': False} host_skills=yes agents_md={}
+user  message  'Answer A: The flight goes to Vienna. Question: which city? Pick the verdict curr'
+world_state  tools=[] skills=None host_skills=no agents_md=None
+assistant  message  '{"verdict":"current","reason":"The flight goes to Vienna."}'
+```
+
+123 input tokens for a 108-character prompt plus the schema: nothing else reached the model.
+
 ## The usage limit
 
 [usage.py](usage.py) makes one tiny non-ephemeral call and reads the `rate_limits` of its rollout. On 2026-11-30 the

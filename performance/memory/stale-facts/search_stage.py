@@ -107,10 +107,24 @@ def ceiling(query: str, folder: Path, k: int) -> list[dict]:
     return [{"_key": Path(p).stem, "score": score[p], "excerpt": Path(p).read_text().strip()} for p in ranked]
 
 
-def classify(hits: list[dict], old: set[str], new: set[str], k: int) -> dict:
+def shown(hit: dict) -> str:
+    """The text of a hit as the agent sees it: excerpt, title and body fields, not the record behind it."""
+    return " ".join(str(hit.get(f) or "") for f in ("title", "excerpt", "text", "body", "snippet"))
+
+
+def names(hit: dict, values: list[str]) -> bool:
+    text = shown(hit)
+    return any(re.search(rf"(?<!\w){re.escape(v)}(?!\w)", text, re.I) for v in values)
+
+
+def classify(hits: list[dict], old: set[str], new: set[str], k: int,
+             values: tuple[list[str], list[str]] | None = None) -> dict:
+    """By record from the key, or, with `values`, only where the hit's visible text also names that side's value."""
     top = hits[:k]
-    old_ranks = [i + 1 for i, h in enumerate(top) if h["_key"] in old]
-    new_ranks = [i + 1 for i, h in enumerate(top) if h["_key"] in new]
+    seen_old = (lambda h: names(h, values[0])) if values else (lambda h: True)
+    seen_new = (lambda h: names(h, values[1])) if values else (lambda h: True)
+    old_ranks = [i + 1 for i, h in enumerate(top) if h["_key"] in old and seen_old(h)]
+    new_ranks = [i + 1 for i, h in enumerate(top) if h["_key"] in new and seen_new(h)]
     marked = any(h["_key"] in old and str(h.get("status")) in MARKED for h in top)
     if old_ranks and new_ranks:
         label = "both, marked" if marked else "both, unmarked"
@@ -152,14 +166,9 @@ def search(dataset: Path, stores: Path, run: Path) -> None:
             for state, store in opened.items():
                 memories = store.raw(query["text"], 20, "memories")
                 everything = store.raw(query["text"], 20, "all")
-                has_new_memory = any(i["role"] == "memory_new" for i in chain["records"].values())
-                if has_new_memory:
-                    runs.append((f"wcat/{state}", "memories", memories, sides(chain, "memories")))
-                else:
-                    old_m, new_m = sides(chain, "memories")
-                    old_a, new_a = sides(chain, "all")
-                    merged = memories + everything
-                    runs.append((f"wcat/{state}", "memories+all", merged, (old_m | old_a, new_m | new_a)))
+                runs.append((f"wcat/{state}", "memories", memories, sides(chain, "memories")))
+                if not any(i["role"] == "memory_new" for i in chain["records"].values()):
+                    runs.append((f"wcat/{state}", "all", everything, sides(chain, "all")))
                 raw.append({"qid": query["qid"], "row": f"wcat/{state}", "memories": memories, "all": everything})
         else:
             hits = opened["linked"].raw(query["text"], 20, "all")
@@ -168,17 +177,15 @@ def search(dataset: Path, stores: Path, run: Path) -> None:
         hits = ceiling(query["text"], dataset / "ceiling" / "search", 20)
         runs.append(("ceiling", "rg", hits, sides(chain, "all")))
         raw.append({"qid": query["qid"], "row": "ceiling", "all": hits})
+        values = ([chain["old"]["value"], *chain["old"].get("variants", [])],
+                  [chain["current"]["value"], *chain["current"].get("variants", [])])
         for row, scope, hits, (old, new) in runs:
             for k in KS:
-                if scope == "memories+all":
-                    # Two lists an agent that ran both would see: the top k of each.
-                    half = [h for h in hits[:20] if h.get("kind") == "memory" or "status" in h][:k]
-                    rest = [h for h in hits if not (h.get("kind") == "memory" or "status" in h)][:k]
-                    result = classify(half + rest, old, new, 2 * k)
-                else:
-                    result = classify(hits, old, new, k)
+                result = classify(hits, old, new, k)
+                visible = classify(hits, old, new, k, values)
                 rows.append({"row": row, "scope": scope, "qid": query["qid"], "chain": chain["id"],
                              "group": chain["group"], "query_kind": query["kind"], "k": k, **result,
+                             **{f"shown_{name}": value for name, value in visible.items()},
                              "hits": min(len(hits), k)})
     with (run / "search-rows.csv").open("w", newline="") as out:
         writer = csv.DictWriter(out, fieldnames=list(rows[0]))
@@ -187,8 +194,10 @@ def search(dataset: Path, stores: Path, run: Path) -> None:
     (run / "search-raw.json").write_text(json.dumps(raw, ensure_ascii=False, indent=1))
     for row in rows:
         if row["k"] == 20:
-            print(f"{row['row']:22} {row['qid']:9} {row['class']:16} old@{row['old_rank']} new@{row['new_rank']}"
-                  f"{'  MISLEADING' if row['misleading_top'] else ''}")
+            print(f"{row['row']:18} {row['scope']:8} {row['qid']:9} {row['class']:16} old@{row['old_rank']} "
+                  f"new@{row['new_rank']}{'  MISLEADING' if row['misleading_top'] else ''}  | shown: "
+                  f"{row['shown_class']} old@{row['shown_old_rank']} new@{row['shown_new_rank']}"
+                  f"{'  MISLEADING' if row['shown_misleading_top'] else ''}")
 
 
 if __name__ == "__main__":
