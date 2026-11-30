@@ -41,6 +41,12 @@ The re-run after P3 (30 November) measures `--quick`: 3 letters in 69 ms p50 and
 and 78 ms per query through a warm `wcat commands --serve`, so the 100 ms p95 target is narrowly missed. A cold file
 cache is about 1 s. Run it with `pnpm bench:search-all-quick` in cli-core.
 
+[Search all with a cold file cache](search-all-cold/README.md) (30 November) finds what made cold searches slow after
+the search parity work. P2's word starts from 3 letters made a 3-letter query read every candidate row in messages and
+mail: 11.7 → 37.5 MB read per cold search, 95 → 416 ms p50. P3's new people lane reads every message of each sender
+for its "chat" tie (37 MB on this store, its worst case; 12 ms with a covering index). The 11 s seen for people was those bytes on a moment when the
+disk took 2 ms per random read instead of 0.13 ms. P1's trigram tables and P3's read-only open cost nothing measurable.
+
 [Experiment B, rounds 12–14](experiment-b-rounds-12-14/README.md) (19–24 November) tuned `tg search conversations`
 on a copy of one person's Telegram store, totals only. Ranking words by rarity inside each chat gave more than every
 meaning tweak together: shown answers went from 19 to 24 of 30. A fresh set and a held-out set from a separate writer

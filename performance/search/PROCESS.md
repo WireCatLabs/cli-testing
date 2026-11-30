@@ -474,3 +474,15 @@ the last upkeep took 244–361 ms, against 4 ms for a read-only open; wcat fails
 words took about 0.8 s and sometimes hit the 2 s limit. The search parity packages re-run it before their pull requests
 ([search-all-quick](search-all-quick/README.md), 2026-11-29).
 
+## Search all with a cold file cache (after P1–P4 and P3)
+
+The re-run after P3 found cold searches about five times slower than the baseline. Measured commit by commit on the
+same synthetic store, bytes read from the disk per cold search stayed at 11.7 MB until P2 and rose to 37.5 MB with it:
+a 3-letter query now matches word starts, so `ana` has 3,154 message and 2,464 mail candidates instead of 0, and the
+search reads each candidate's row before it keeps 20. P3's people lane adds a statement that reads every message of
+each sender to find a private chat (37 MB alone on this store, its worst case; 1.8 MB and 12 ms with an index on
+sender, outgoing and chat), and 45 MB more when people kinds are not stored yet. P1's
+trigram tables and the read-only open added nothing. Time per byte depended on the moment: a cold random read took
+0.13 ms or 2 ms on the same machine, which turned 37 MB into 1 s or 11 s. Fixes ranked by gain: the newest-rows window
+for 3-letter quick queries, the covering index, then cutting candidates before reading rows in the default mode
+([search-all-cold](search-all-cold/README.md), 2026-11-30).

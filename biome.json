@@ -64,6 +64,7 @@
         "performance/search/everywhere/**",
         "performance/search/substring-notes/**",
         "performance/search/search-all-meaning/**",
+        "performance/search/search-all-cold/**",
         "performance/projects/evidence/**",
         "performance/projects/review/**",
         "performance/projects/fixture.ts",
