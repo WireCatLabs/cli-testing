@@ -19,7 +19,8 @@ commands wrongly or need more calls.
 
 The owner's rule (cli-private, `reports/2026-11-29-agent-answer-standard.md`, "Ревью 2"): the change ships only if
 the same agent tasks before and after, on Haiku, show **no fewer correct answers and no longer path**, through MCP
-and through Bash. This page is that test for LifeBench. The confirmation case in MAX is a separate test.
+and through Bash. This page is that test for LifeBench. The confirmation case in MAX is a separate test
+([after cli-core 3.2](../model-choice/README.md#live-confirmation-case-on-haiku-after-cli-core-32)).
 
 ## Design, fixed before the first run
 
