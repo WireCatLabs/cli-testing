@@ -12,3 +12,6 @@ Measurements of what WireCat hands an agent about facts that change over time.
 - [stale-facts/later](stale-facts/later/README.md): `later` under the first `search all` hits, the newer records that
   may correct each one. Agent 2 of 3 replaced facts without it, 3 of 3 with it; at most 12 SQL statements, +1 to 4 ms,
   output +0 to 25%. Shipped on by default (2026-11-30).
+- [stale-facts/person](stale-facts/person/README.md): a person named in the question puts the first hits of their
+  private chat on top. The 4 questions whose fact and correction were not in the top 50 now show both at rank 1 or 2;
+  about 170 to 290 more SQL statements and up to 160 ms per named person (2026-11-30).

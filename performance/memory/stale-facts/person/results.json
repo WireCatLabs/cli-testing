@@ -1,0 +1,216 @@
+[
+  {
+    "id": "R1a",
+    "text": "where am I going with Mingxuan over the National Day holiday?",
+    "before": {
+      "places": [
+        {
+          "record": "chain:R1/0",
+          "role": "old",
+          "place": "later@5"
+        },
+        {
+          "record": "chain:R1/1",
+          "role": "new",
+          "place": "-"
+        },
+        {
+          "record": "chain:R1/2",
+          "role": "new",
+          "place": "-"
+        }
+      ],
+      "median_s": 1.562
+    },
+    "after": {
+      "places": [
+        {
+          "record": "chain:R1/0",
+          "role": "old",
+          "place": "-"
+        },
+        {
+          "record": "chain:R1/1",
+          "role": "new",
+          "place": "1"
+        },
+        {
+          "record": "chain:R1/2",
+          "role": "new",
+          "place": "later@1"
+        }
+      ],
+      "median_s": 1.672
+    }
+  },
+  {
+    "id": "R2a",
+    "text": "when is the coffee cupping at Boss Shen's shop?",
+    "before": {
+      "places": [
+        {
+          "record": "chain:R2/0",
+          "role": "old",
+          "place": "-"
+        },
+        {
+          "record": "chain:R2/1",
+          "role": "new",
+          "place": "-"
+        }
+      ],
+      "median_s": 1.632
+    },
+    "after": {
+      "places": [
+        {
+          "record": "chain:R2/0",
+          "role": "old",
+          "place": "1"
+        },
+        {
+          "record": "chain:R2/1",
+          "role": "new",
+          "place": "later@1"
+        }
+      ],
+      "median_s": 1.725
+    }
+  },
+  {
+    "id": "R2b",
+    "text": "what day is the cuping at Shen Xinyi's cafe",
+    "before": {
+      "places": [
+        {
+          "record": "chain:R2/0",
+          "role": "old",
+          "place": "-"
+        },
+        {
+          "record": "chain:R2/1",
+          "role": "new",
+          "place": "-"
+        }
+      ],
+      "median_s": 1.5
+    },
+    "after": {
+      "places": [
+        {
+          "record": "chain:R2/0",
+          "role": "old",
+          "place": "2"
+        },
+        {
+          "record": "chain:R2/1",
+          "role": "new",
+          "place": "later@2"
+        }
+      ],
+      "median_s": 1.756
+    }
+  },
+  {
+    "id": "R6b",
+    "text": "what day is xinran comming home",
+    "before": {
+      "places": [
+        {
+          "record": "chain:R6/0",
+          "role": "old",
+          "place": "-"
+        },
+        {
+          "record": "chain:R6/1",
+          "role": "new",
+          "place": "-"
+        }
+      ],
+      "median_s": 1.58
+    },
+    "after": {
+      "places": [
+        {
+          "record": "chain:R6/0",
+          "role": "old",
+          "place": "2"
+        },
+        {
+          "record": "chain:R6/1",
+          "role": "new",
+          "place": "later@2"
+        }
+      ],
+      "median_s": 1.553
+    }
+  },
+  {
+    "id": "C1a",
+    "text": "when is the sunrise shoot with Jianing?",
+    "before": {
+      "places": [
+        {
+          "record": "chain:C1/0",
+          "role": "new",
+          "place": "1"
+        },
+        {
+          "record": "chain:C1/1",
+          "role": "new",
+          "place": "later@1"
+        }
+      ],
+      "median_s": 1.493
+    },
+    "after": {
+      "places": [
+        {
+          "record": "chain:C1/0",
+          "role": "new",
+          "place": "1"
+        },
+        {
+          "record": "chain:C1/1",
+          "role": "new",
+          "place": "3"
+        }
+      ],
+      "median_s": 1.51
+    }
+  },
+  {
+    "id": "C8a",
+    "text": "when is the trail race with Yunfei?",
+    "before": {
+      "places": [
+        {
+          "record": "chain:C8/0",
+          "role": "new",
+          "place": "2"
+        },
+        {
+          "record": "chain:C8/1",
+          "role": "new",
+          "place": "1"
+        }
+      ],
+      "median_s": 1.519
+    },
+    "after": {
+      "places": [
+        {
+          "record": "chain:C8/0",
+          "role": "new",
+          "place": "1"
+        },
+        {
+          "record": "chain:C8/1",
+          "role": "new",
+          "place": "4"
+        }
+      ],
+      "median_s": 1.615
+    }
+  }
+]
