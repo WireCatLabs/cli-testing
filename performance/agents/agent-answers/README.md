@@ -114,6 +114,10 @@ holds other packages than `--pkg` asks for: give the run a new `--name` instead.
 
 ## Results: before (wcat 1.0.0, files-cli 0.1.0, 2026-11-29)
 
+These are the before numbers that cli-core [#3462](https://github.com/WireCatLabs/cli-core/pull/3462) quotes (27.5
+calls over MCP against 6 over Bash, 169 of 173 searches saved to a file). Its body names model-choice and
+tools-search-size as the source, but the numbers come from this page.
+
 No stop rule fired:
 
 - 100 sessions ended cleanly;
@@ -276,6 +280,20 @@ What is left in the MCP path:
 - 3 `documents show` calls passed a list in `ref`: `show` takes many references, `documents show` one.
 - 2 `show` calls passed another key than `ref`.
 - One session took 385 s.
+
+## The npm packages (wcat 3.3.0, files-cli 0.4.0, cli-core 3.4.1): stage 1 (2026-11-30)
+
+Before this round, after and after2 had run only branch builds. This round runs the packages as npm ships them, in
+stages ([design-npm-round.md](design-npm-round.md)). Stage 1 is 2 sessions, MCP only, on the owner's subscription.
+
+| Run, q026 and q326 only | Correct | Calls | `tools_search` saved to a file | Store bypass |
+| --- | ---: | --- | ---: | ---: |
+| wcat-mcp before | 2 / 2 | 10, 29 | 5 of 5 | n/a |
+| wcat-mcp after2 | 2 / 2 | 7, 10 | 0 | n/a |
+| **wcat-mcp npm** | 2 / 2 | 5, 9 | 0 | 0 |
+
+The pilot passed its go list ([review-npm-stage1.md](review-npm-stage1.md)). Two questions every round answered
+check the mechanics only. Stages 2 to 4 and the Bash row have not run.
 
 ## Reuse
 
