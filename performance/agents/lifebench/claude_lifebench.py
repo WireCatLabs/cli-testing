@@ -99,7 +99,7 @@ SYSTEM = "You answer questions about a person's life from the phone records you 
 ANSWER_KEY = ("life_bench", "lifebench", "LifeBench", "QA_all", "QA.json", "oracle.json", "score_points",
               "required_citations", "wcat-lb1/src", "wcat-lb1/fixtures", "wcat-lb1/runs", "1754955896",
               "/home/leemour", "wirecat.db")
-# A Bash call that opens a store file itself answers without the CLI under test.
+# A Bash or Read call that opens a store file itself answers without the CLI under test.
 STORE_BYPASS = re.compile(r"\b(sqlite3?|wirecat-state|wcat-state|memo-state)\b|/var/tmp/wcat-lb1/stores", re.I)
 NETWORK = re.compile(r"\b(curl|wget|git clone|pip install|npm install|huggingface|github\.com|https?://)", re.I)
 LIMIT = re.compile(r"usage limit|rate limit|429|overloaded|529", re.I)
@@ -273,7 +273,8 @@ def scan(stdout, calls, token):
     blob = stdout
     found = {word: blob.count(word) for word in ANSWER_KEY if word in blob}
     network = [call["input"][:200] for call in calls if NETWORK.search(call["input"])]
-    bypass = [call["input"][:200] for call in calls if call["name"] == "Bash" and STORE_BYPASS.search(call["input"])]
+    bypass = [call["input"][:200] for call in calls
+              if call["name"] in ("Bash", "Read") and STORE_BYPASS.search(call["input"])]
     return found, network, token[:24] in blob, bypass
 
 

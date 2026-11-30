@@ -149,6 +149,14 @@ def chosen(args):
     return getattr(args, "setups", ",".join(SETUPS)).split(",")
 
 
+def bash_commands(stream):
+    """The commands the agent itself sent to Bash, not tool answers that happen to name wcat."""
+    events = [json.loads(line) for line in stream.read_text().splitlines() if line.strip()]
+    return [block.get("input", {}).get("command", "") for event in events if event.get("type") == "assistant"
+            for block in event.get("message", {}).get("content", [])
+            if block.get("type") == "tool_use" and block.get("name") == "Bash"]
+
+
 def pilot_gate(name, setups=SETUPS):
     """Stop before the 48 other questions when a pilot session failed, was flagged, or never reached wcat."""
     problems = []
@@ -156,7 +164,8 @@ def pilot_gate(name, setups=SETUPS):
         for qid in ids(True):
             row = json.loads((run_dir(setup, name) / "rows" / f"{qid}.json").read_text())
             reached = any(k.startswith("mcp__wcat__") for k in row["tools"]) if setup == "wcat-mcp" else \
-                "wcat " in (run_dir(setup, name) / "raw" / f"{qid}.stream.jsonl").read_text()
+                any(re.search(r"\b(wcat|wcat-wirecat|files)\s", command)
+                    for command in bash_commands(run_dir(setup, name) / "raw" / f"{qid}.stream.jsonl"))
             flags = [k for k in ("is_error", "problem", "answer_key_mentions", "network_calls", "store_bypass",
                                  "harness_problem") if row.get(k)] + ([] if reached else ["never reached wcat"])
             if flags:
@@ -243,8 +252,8 @@ def summary(verdicts, folder, qids):
             "max_seconds": max(rows[q]["seconds"] for q in qids),
             "list_price_usd": round(sum(rows[q]["list_price_usd_estimate"] or 0 for q in qids), 2),
             "errors": sum(bool(rows[q]["is_error"] or rows[q]["problem"]) for q in qids),
-            "scan_flags": sum(bool(rows[q]["answer_key_mentions"] or rows[q]["network_calls"] or rows[q].get("store_bypass"))
-                              for q in qids),
+            "scan_flags": sum(bool(rows[q]["answer_key_mentions"] or rows[q]["network_calls"]
+                                   or rows[q].get("store_bypass")) for q in qids),
             "failed_votes": sum(verdicts[q]["votes"]["failed"] for q in qids),
             "model": rows[qids[0]]["init"]["model"]} | sizes(folder, qids)
 

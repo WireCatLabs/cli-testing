@@ -78,8 +78,8 @@ files-cli release pins 3.4.1 (`npm view @wirecat/files-cli@<v> dependencies`, 0.
   context. The MCP agent has no shell. **The Bash agent could open the store itself**: the sandbox mounts the store
   at its real path, `/usr/bin/sqlite3` is there, and the launchers in `/opt/wcat-bin` show the path (found by the
   review). No session of the before, after or after2 rounds did so: the new scan below finds 0 in their 200
-  transcripts. From this round, a Bash call that names `sqlite3`, a state folder or the store path sets the row's
-  `store_bypass` flag, and a flagged session stops the stage.
+  transcripts. From this round, a Bash or Read call that names `sqlite3`, a state folder or the store path sets the
+  row's `store_bypass` flag, and a flagged session stops the stage.
 - **Data checks**: the LifeBench data has not changed since the before round, and that round ran its checks. None
   run again (a deviation from AGENT-TESTS "before every stage": the data is the same files).
 
@@ -129,8 +129,8 @@ round, so the pilot checks the mechanics, not correctness.
 
 **Stage 1 go, every line must hold:**
 
-- 4 sessions end cleanly: no `is_error`, no harness problem, no scan flag (answer key, network, token, store
-  bypass), and `init.model` is `claude-haiku-5-5`.
+- The pilot sessions of each setup that runs (4, or 2 for MCP only) end cleanly: no `is_error`, no harness
+  problem, no scan flag (answer key, network, token, store bypass), and `init.model` is `claude-haiku-5-5`.
 - The MCP init shows the `wcat` server connected with its tools. Every session calls wcat at least once.
 - Input parity: each session's init tool list equals the before session's on the same question and setup, apart
   from the wcat tools' own names and descriptions. The prompt, `system.txt`, `mcp.json` and the denied tools come
@@ -142,8 +142,11 @@ round, so the pilot checks the mechanics, not correctness.
   - Bash: q026 ≤ 5, q326 ≤ 8 (before: 4 and 5; after: 3 and 8).
 
   A session over its limit is a no-go until its transcript is read and the review file explains it.
-- All 4 transcripts read by hand before any stage 2 call. Each refused command and each empty result is listed in
+- Every pilot transcript read by hand before any stage 2 call. Each refused command and each empty result is listed in
   the stage review file.
+
+If the owner picks the MCP-only pilot, Bash joins a later stage only after its own 2-session pilot passes this same
+list.
 
 **Stages 2 to 4.** Each starts only when a review file for the stage before says go. Each stops on any of these: an
 error, a scan flag, an MCP session that never reached wcat, a second `tools_search` answer saved to a file in the
@@ -151,7 +154,8 @@ round, or 3 failed tool calls in a row in a session. The first saved answer does
 is read, the cause goes into the review file, and the round goes on, since the rule below allows one.
 
 Stage 2 also adds q062 to its 5 questions. q062 is a question whose verdict changed between runs in both earlier
-reruns, so it tests the path on a hard case. It counts in stage 2, and stage 4 then runs 27 questions, not 28.
+reruns, so it tests the path on a hard case. It counts in stage 2. It sits in stage 4's range of the sample, so
+stage 4 leaves it out and runs 27 questions, not 28.
 
 **The pass rule after stage 4 (50 questions)** is the one the before round fixed, per setup against `before`:
 
@@ -212,7 +216,9 @@ Four harness changes came with this design. All are free, and the review read th
 - `run.py prepare --as-shipped`, as above.
 - `claude_lifebench.py` `scan` adds `store_bypass` to each row, and `run.py` counts it as a scan flag and a pilot
   stop. A row from an earlier round has no such field and counts as not flagged.
-- `run.py gate --name <name>` runs the pilot gate alone, which before ran only inside `all`.
+- `run.py gate --name <name>` runs the pilot gate alone, which before ran only inside `all`. Its Bash check of
+  "reached wcat" now reads the agent's own Bash commands, not any text in the transcript (the before, after and
+  after2 pilots still pass it).
 
 Free checks already done on the prepared package and store (2026-11-30):
 
@@ -301,6 +307,9 @@ session prices, and checked that the cache is counted once. Its should-fix findi
 5. Input parity was missing: `system.txt` and `mcp.json` were checked against before, and the init tool list is a
    stage 1 go line.
 6. The harness guard ran after `mcp()` and would crash other setups with a TypeError: moved to the top of `ask`.
+
+A second pass on these fixes found nothing blocking. It asked for two more changes, both made. The go list now
+covers an MCP-only pilot, and Bash then needs its own 2-session pilot. The bypass scan now covers Read calls too.
 
 Minor ones, fixed: the worst-case price ($0.51, not $0.35), the named deviations section, correctness in the "holds"
 rule, which package migrated the store, the `store.json` field names and the disk.
