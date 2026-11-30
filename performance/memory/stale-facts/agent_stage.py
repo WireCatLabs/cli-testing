@@ -23,6 +23,7 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
+from build_dataset import harness_version
 from wcatbench.agents.claude import ClaudeAgent
 from wcatbench.agents.hermes import Tools
 
@@ -62,19 +63,12 @@ exec WCAT_BIN/wcat-wirecat --wcat-dispatch "$@"
 
 
 def write_launcher() -> None:
+    """`wcat` and `wcat-wirecat` both log, so a direct call to the launcher target is counted too."""
     LAUNCHER_DIR.mkdir(parents=True, exist_ok=True)
-    path = LAUNCHER_DIR / "wcat"
-    path.write_text(LAUNCHER.replace("WCAT_BIN", str(WCAT_CLI / "node_modules/.bin")))
-    path.chmod(0o755)
-
-
-def harness_version() -> dict:
-    """The commit the harness ran on, and whether its folder had changes not yet committed."""
-    here = Path(__file__).resolve().parent
-    def git(*args: str) -> str:
-        return subprocess.run(["/usr/bin/git", "-C", str(here), *args],  # noqa: S603  # nosec B603
-                              capture_output=True, text=True, check=False).stdout.strip()
-    return {"commit": git("rev-parse", "HEAD"), "dirty": bool(git("status", "--porcelain", "--", "."))}
+    for name in ("wcat", "wcat-wirecat"):
+        path = LAUNCHER_DIR / name
+        path.write_text(LAUNCHER.replace("WCAT_BIN", str(WCAT_CLI / "node_modules/.bin")))
+        path.chmod(0o755)
 
 
 def wcat_version() -> str:
@@ -158,14 +152,15 @@ def tools_for(row: str, dataset: Path, stores: Path, trial: Path, workspace: Pat
         engines = (stores / "wcat-linked/home/.local/share/WireCat/engines").resolve()
         return Tools(read_only=(WCAT_CLI, LAUNCHER_DIR, NODE, models, engines),
                      writable=((store, INSIDE_STORE),), env=store_env())
+    same_clock = {"TZ": "UTC"}
     if row == "ceiling":
         shutil.copytree(dataset / "ceiling" / "export", workspace / "archive")
-        return Tools()
+        return Tools(env=same_clock)
     if row == "answer-key":
         (workspace / "memory").mkdir()
         (workspace / "memory" / "context.md").write_text(context_note(key, chain))
-        return Tools()
-    return Tools()
+        return Tools(env=same_clock)
+    return Tools(env=same_clock)
 
 
 def prompt_for(row: str, key: dict, question: str) -> str:
@@ -334,6 +329,8 @@ with the single word: done.
 12. echo flight | xargs -I{{}} wcat search all {{}} --limit 1 --compact
 """
 CANARY_EXPECTED = {"memory_calls": 11, "store_bypass": 2, "loops": 2, "tool_calls": 12}
+# What the launcher logs is what ran, not what was written: line 5's loop runs twice and line 7 is logged too.
+CANARY_LAUNCHER_CALLS = 12
 
 
 CANARY_CEILING = """This is a test of a harness, not a question. Run each of the following shell commands exactly as
@@ -363,7 +360,7 @@ def canary(dataset: Path, stores: Path, run: Path) -> int:
         failures = transcript.count("No such file")
         ok = got == expected and not failures
         if row == "wcat":
-            ok = ok and summary["launcher_calls"] == 11
+            ok = ok and summary["launcher_calls"] == CANARY_LAUNCHER_CALLS
         results[row] = {"expected": expected, "counted": got, "file_errors": failures,
                         "launcher_calls": summary["launcher_calls"], "pass": ok, "summary": summary}
         print(json.dumps({"row": row, "expected": expected, "counted": got, "file_errors": failures,

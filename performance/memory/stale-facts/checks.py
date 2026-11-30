@@ -175,6 +175,38 @@ def main() -> int:
         report.check(f"shape: no {feature} where chain records are the majority", not exposed,
                      f"worst share {worst:.0%}" + (f", exposed {dict((v, dict(c)) for v, c in exposed.items())}"
                                                    if exposed else ""))
+    # 2c. Style: a record's first letter, last character, a note's "topic: list" form, and a message naming its own
+    # sender. Fails when chain records differ from background of the same kind by more than 40 points on any.
+    def style(r: dict) -> dict[str, bool]:
+        text = r["text"].strip()
+        first = (r.get("author") or "").split()[0] if r.get("author") else ""
+        return {"starts lowercase": text[:1].islower(), "ends with a period": text.endswith("."),
+                "has a colon": ":" in text, "names its sender": bool(first) and r["kind"] == "message"
+                and bool(re.search(rf"\b{re.escape(first)}\b", text))}
+    for kind in ("message", "mail", "notes"):
+        mine = [style(everything[i]) for i in owned if everything[i]["kind"] == kind]
+        theirs = [style(records[i]) for i in background_ids if records[i]["kind"] == kind]
+        if not mine or not theirs:
+            continue
+        for feature in mine[0]:
+            gap = abs(sum(m[feature] for m in mine) / len(mine) - sum(t[feature] for t in theirs) / len(theirs))
+            report.check(f"style {kind}: '{feature}' as common in chain records as in background", gap <= 0.40,
+                         f"{gap:.0%} apart, n {len(mine)} vs {len(theirs)}")
+
+    # 2d. Every value and variant, weekdays included, is absent from background records in a chain's own chats and
+    # from its own senders, where a stray "see you tuesday" would contradict the key.
+    for chain in key["chains"]:
+        places = {(everything[i]["kind"], everything[i].get("thread"), (everything[i].get("metadata") or {})
+                   .get("from_address")) for i, c in owned.items() if c == chain["id"] and everything[i]["kind"] != "memory"}
+        threads = {t for k, t, _ in places if k == "message" and t}
+        senders = {a for k, _, a in places if k == "mail" and a}
+        nearby = [i for i in background_ids if records[i].get("thread") in threads
+                  or (records[i].get("metadata") or {}).get("from_address") in senders]
+        values = [v for side in ("old", "current") for v in [chain[side]["value"], *chain[side].get("variants", [])]]
+        hits = sorted({i for i in nearby for v in values if word(v).search(records[i]["text"])})
+        report.check(f"no {chain['id']} value in background of its own chats and senders", not hits,
+                     f"{len(nearby)} records, {len(hits)} name a value")
+
     taken: set[str] = set()
     named = 0
     expected_names = set()

@@ -131,7 +131,11 @@ def main(dataset: Path, run: Path) -> None:
             verdict["final"] = coded
         out.append(verdict)
         print(json.dumps(verdict))
-    (run / "verdicts.json").write_text(json.dumps({"frozen_sha256": frozen_hash(), "verdicts": out}, indent=1))
+    sys.path.insert(0, str(HERE.parent))
+    from build_dataset import harness_version
+
+    (run / "verdicts.json").write_text(json.dumps({"frozen_sha256": frozen_hash(), "harness": harness_version(),
+                                                   "verdicts": out}, indent=1))
 
 
 if __name__ == "__main__":

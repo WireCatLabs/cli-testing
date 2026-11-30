@@ -17,6 +17,7 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
+from build_dataset import harness_version
 from wcatbench.core.types import Record
 from wcatbench.stores.wcat import WcatStore
 
@@ -82,9 +83,21 @@ def parity(dataset: Path, stores: Path, run: Path) -> None:
     held = sorted(p.read_text().split("\n", 1)[1].strip() for p in files)
     want = sorted(r["text"].strip() for r in records)
     report["ceiling/search"] = {"dataset": len(want), "store": len(held), "equal": want == held}
-    export = "\n".join(p.read_text() for p in (dataset / "ceiling" / "export").rglob("*") if p.is_file())
-    missing = [r["id"] for r in records if r["text"].strip() not in export.replace("\\n", "\n")]
-    report["ceiling/export"] = {"dataset": len(want), "missing": len(missing)}
+    import mailbox
+
+    root = dataset / "ceiling" / "export"
+    mails = sorted(re.sub(r"^>(>*From )", r"\1", m.get_payload(decode=True).decode(), flags=re.M).strip()
+                   for m in mailbox.mbox(str(root / "mail" / "mail.mbox")))
+    want_mail = sorted(r["text"].strip() for r in records if r["kind"] == "mail")
+    chats = sorted(m["text"].strip() for p in (root / "chats").glob("*/result.json")
+                   for m in json.loads(p.read_text())["messages"])
+    want_chat = sorted(r["text"].strip() for r in records if r["kind"] == "message")
+    notes = sorted(strip_front(p.read_text()) for k in ("notes", "meetings") for p in (root / k).glob("*.md"))
+    want_notes = sorted(r["text"].strip() for r in records if r["kind"] in ("notes", "meetings"))
+    report["ceiling/export"] = {"mail": {"dataset": len(want_mail), "parsed": len(mails), "equal": mails == want_mail},
+                                "chats": {"dataset": len(want_chat), "parsed": len(chats), "equal": chats == want_chat},
+                                "notes": {"dataset": len(want_notes), "parsed": len(notes),
+                                          "equal": notes == want_notes}}
     run.mkdir(parents=True, exist_ok=True)
     (run / "parity.json").write_text(json.dumps(report, indent=1))
     print(json.dumps(report, indent=1))
@@ -188,6 +201,8 @@ def search(dataset: Path, stores: Path, run: Path) -> None:
                              **{f"shown_{name}": value for name, value in visible.items()},
                              "hits": min(len(hits), k)})
     with (run / "search-rows.csv").open("w", newline="") as out:
+        version = harness_version()
+        rows = [{**row, "harness_commit": version["commit"], "harness_dirty": version["dirty"]} for row in rows]
         writer = csv.DictWriter(out, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)

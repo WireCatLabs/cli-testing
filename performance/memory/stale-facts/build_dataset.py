@@ -36,6 +36,19 @@ KIND = {"telegram": "message", "mail": "mail", "notes": "notes", "meetings": "me
 PREFIX = re.compile(r"^([A-Z][a-z]+ [A-Z][a-z]+): (.*)$", re.S)
 
 
+def harness_version() -> dict:
+    """The commit the harness runs on, and whether its folder has changes not yet committed."""
+    import subprocess  # nosec B404
+
+    here = Path(__file__).resolve().parent
+
+    def git(*args: str) -> str:
+        return subprocess.run(["/usr/bin/git", "-C", str(here), *args],  # noqa: S603  # nosec B603
+                              capture_output=True, text=True, check=False).stdout.strip()
+
+    return {"commit": git("rev-parse", "HEAD"), "dirty": bool(git("status", "--porcelain", "--", "."))}
+
+
 def opaque(rng: random.Random) -> str:
     return f"{rng.getrandbits(48):012x}"
 
@@ -178,7 +191,8 @@ def export(records: list[dict], owner: dict, out: Path, rng: random.Random) -> N
         if thread in firsts:
             headers += [f"In-Reply-To: {firsts[thread]}", f"References: {firsts[thread]}"]
         firsts.setdefault(thread, message_id)
-        blocks.append("\n".join(headers) + "\n\n" + r["text"] + "\n")
+        body = re.sub(r"^(>*From )", r">\1", r["text"], flags=re.M)
+        blocks.append("\n".join(headers) + "\n\n" + body + "\n")
     (out / "mail").mkdir(parents=True, exist_ok=True)
     (out / "mail" / "mail.mbox").write_text("\n".join(blocks))
     taken: set[str] = set()
@@ -266,6 +280,7 @@ def main() -> None:
     export_text = [p.read_text() for p in (args.out / "ceiling" / "export").rglob("*") if p.is_file()]
     manifest = {
         "built_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "harness": harness_version(),
         "seed": SEED,
         "background": {"path": str(BACKGROUND), "work": sum(r.get("origin") != "personal" for r in noise),
                        "personal": sum(r.get("origin") == "personal" for r in noise),

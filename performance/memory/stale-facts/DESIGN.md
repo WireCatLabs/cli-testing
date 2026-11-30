@@ -559,3 +559,16 @@ The owner was away and let the lead decide. Rulings:
   the store changed except wcat's run log (`share/wcat/runs/`), which wcat writes on every search.
 - **Canary first**: the canaries ran before the rerun's sessions, with absolute paths and the `command`, `env` and
   `xargs` forms added.
+
+### 2026-11-30, after the second review
+
+- **Style checks**: per kind, the share of records that start lowercase, end with a period, hold a colon, or (for
+  messages) name their own sender may differ between chain records and background by at most 40 points.
+- **Nearby values**: no value or spelling variant, weekdays included, may appear in background records of a chain's
+  own chats or from its own senders.
+- **The export** escapes body lines starting "From " (`>From`), and parity parses the mbox, chats and notes per kind.
+- **The data build, search stage and judge** record the harness commit and a dirty flag, like the sessions.
+- **Every row** runs with TZ=UTC. The launcher logs `wcat-wirecat` too.
+- **Before stage 1b**: the chain writer and agent 4 get one register brief (mixed case and punctuation, notes as lists
+  and as sentences, no self-naming), the look-alikes keep their topic word, background states no owner fact on a
+  chain topic, and wcat is mounted under neutral paths.
