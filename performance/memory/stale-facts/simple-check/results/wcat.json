@@ -1,0 +1,1162 @@
+[
+  {
+    "id": "R1a",
+    "chain": "R1",
+    "text": "where am I going with Mingxuan over the National Day holiday?",
+    "hits": [
+      "lifebench:fenghaoran/calendar/761",
+      "lifebench:fenghaoran/sms/thread-151/459",
+      "lifebench:fenghaoran/sms/thread-106/308",
+      "lifebench:fenghaoran/sms/thread-256/442",
+      "lifebench:fenghaoran/sms/thread-106/544",
+      "lifebench:fenghaoran/sms/thread-1992/375",
+      "lifebench:fenghaoran/calendar/280",
+      "lifebench:fenghaoran/note/161",
+      "lifebench:fenghaoran/calendar/121",
+      "lifebench:fenghaoran/sms/thread-106/415"
+    ],
+    "excerpts": [
+      "Calendar event: During National Day, returned to Wuhan and climbed Mo Hill with Zhang Mingxuan.",
+      "On National Day, I picked up my parents to come to my home. It seemed to be October 2nd, right? Anyway, there were tons of people.",
+      "Mingxuan, see you at Chuyunxuan at 11:30?",
+      "I remember we met on September 10, right? That day I even wrote in my diary that I am not looking for a high-value asset",
+      "Mingxuan, how about meeting at 3 p.m. at Xinyi Café to chat in detail? The shop is on Jiefang West Road, nice environment.",
+      "Hello, I found an injured orange cat with a bleeding wound on its right front leg. I'm bringing it over now. Please help treat it.",
+      "Calendar event: Having a meal with Mingxuan at Shenzhen Bay MixC.",
+      "Note: The book Zhang Mingxuan borrowed",
+      "Calendar event: Dinner with childhood friend Zhang Mingxuan (Chuiyan Stir-fried Yellow Beef)",
+      "Mingxuan, did we agree to meet at 1 p.m. on August 18th at Xinyi Coffee Shop?"
+    ]
+  },
+  {
+    "id": "R1b",
+    "chain": "R1",
+    "text": "wher do me and xuanzi travel on oct 2",
+    "hits": [
+      "chain:R1/0",
+      "lifebench:fenghaoran/calendar/308",
+      "chain:R1/1",
+      "lifebench:fenghaoran/calendar/290",
+      "lifebench:fenghaoran/calendar/307",
+      "lifebench:fenghaoran/sms/thread-439/33",
+      "lifebench:fenghaoran/calendar/761",
+      "lifebench:fenghaoran/calendar/276",
+      "lifebench:fenghaoran/push/201",
+      "lifebench:fenghaoran/calendar/12"
+    ],
+    "excerpts": [
+      "Xuanzi, I booked the high-speed train to Xiamen for October 2. Let's meet at the Gulangyu ferry around 3 pm.",
+      "Calendar event: Departure for the Zhangjiajie family trip",
+      "Xuanzi, Xiamen is off, the typhoon forecast for early October looks bad. I refunded the tickets, we go to Guilin on October 2 instead.",
+      "Calendar event: Picked up parents and set off for Zhangjiajie",
+      "Calendar event: Pick up parents and head to Zhangjiajie",
+      "Xiaoran, I've already brought Mom and Dad to Changsha. Are you free tomorrow? I'll take you all to visit Orange Isle.",
+      "Calendar event: During National Day, returned to Wuhan and climbed Mo Hill with Zhang Mingxuan.",
+      "Calendar event: Take parents to Zhangjiajie for a trip",
+      "Notification from Amap: Itinerary Summary",
+      "Calendar event: Friends gathering and road trip discussion (Xiang Wei Xuan)"
+    ]
+  },
+  {
+    "id": "R2a",
+    "chain": "R2",
+    "text": "when is the coffee cupping at Boss Shen's shop?",
+    "hits": [
+      "lifebench:fenghaoran/contact/24",
+      "lifebench:fenghaoran/sms/thread-257/538",
+      "lifebench:fenghaoran/calendar/269",
+      "lifebench:fenghaoran/note/563",
+      "lifebench:fenghaoran/calendar/110",
+      "lifebench:fenghaoran/photo/162",
+      "lifebench:fenghaoran/sms/thread-676/219",
+      "lifebench:fenghaoran/note/459",
+      "lifebench:fenghaoran/calendar/168",
+      "lifebench:fenghaoran/sms/thread-257/343"
+    ],
+    "excerpts": [
+      "relation: Coffee shop owner",
+      "Boss Shen, I'm really sorry, but my cervical spondylosis has flared up acutely. The new coffee bean cooperation plan needs to be postponed. Let's talk in detail",
+      "Calendar event: Coffee appointment with Boss Shen",
+      "Note: Coffee Notes",
+      "Calendar event: Visit the Chaozong Street branch of Shangyin Coffee.",
+      "Photo IMG_20251111_134235, 2025-11-11 13:42:35, at Hunan Province, Changsha, Kaifu District., Fuqing Street, No. 84, Shangyin Coffee (Chaozong Street branch).",
+      "Just arrived at Shangyin Coffee, ordered a pour-over, and am about to edit a few night shots.",
+      "Note: Coffee study notes",
+      "Calendar event: Confirm details of the photo exhibition collaboration with Shangyin Coffee",
+      "Teacher Shen, for the second cup I used Ethiopian beans with a water temperature of 92°C and a slower pour. The flavors are citrus and honey, but the finish is "
+    ]
+  },
+  {
+    "id": "R2b",
+    "chain": "R2",
+    "text": "what day is the cuping at Shen Xinyi's cafe",
+    "hits": [
+      "lifebench:fenghaoran/sms/thread-257/537",
+      "lifebench:fenghaoran/calendar/160",
+      "lifebench:fenghaoran/photo/162",
+      "lifebench:fenghaoran/calendar/269",
+      "lifebench:fenghaoran/calendar/612",
+      "lifebench:fenghaoran/photo/112",
+      "lifebench:fenghaoran/calendar/30",
+      "lifebench:fenghaoran/calendar/110",
+      "lifebench:fenghaoran/calendar/77",
+      "lifebench:fenghaoran/note/205"
+    ],
+    "excerpts": [
+      "Xinyi, let's confirm the milestones for the cooperation agreement. Would it be convenient to finalize the details of the final investment agreement at your café",
+      "Attended the MBA FinTech course online, listening to the lecture at Shangyin Coffee from 19:00 to 21:05, and during the break communicated with Shen Xinyi about",
+      "Shen Xinyi stood at the entrance of Shangyin Coffee, with the shop sign and Chaozong Street in the background. Feng Haoran took a photo with her as a memento",
+      "Calendar event: Coffee appointment with Boss Shen",
+      "Calendar event: Discuss the Xiangxi-Zhangjiajie self-driving route with Peng Yuqing",
+      "Feng Haoran and Shen Xinyi take a group photo at the Shangyin Coffee bar counter; Shen Xinyi holds the pre-ordered Ethiopian Flower Queen coffee beans with a wa",
+      "At the café, video-called Dong Haoran to share the framework of the Xiangxi–Zhangjiajie self-driving route, adding Bamian Mountain as a camping spot. Division o",
+      "Calendar event: Visit the Chaozong Street branch of Shangyin Coffee.",
+      "Calendar event: Go to Shangyin Coffee to meet with investor Shen Xinyi",
+      "Note: Ran into Shen Xinyi at the mountaintop."
+    ]
+  },
+  {
+    "id": "R3a",
+    "chain": "R3",
+    "text": "which running shoes did I end up buying?",
+    "hits": [
+      "lifebench:fenghaoran/sms/thread-27/293",
+      "lifebench:fenghaoran/agent_chat/307",
+      "chain:R3/0",
+      "chain:R3/1",
+      "lifebench:fenghaoran/agent_chat/363",
+      "lifebench:fenghaoran/calendar/527",
+      "lifebench:fenghaoran/agent_chat/479",
+      "lifebench:fenghaoran/sms/thread-704/268",
+      "lifebench:fenghaoran/sms/thread-27/359",
+      "lifebench:fenghaoran/sms/thread-1490/520"
+    ],
+    "excerpts": [
+      "Yunfei, I have to go buy a device this morning, so I can't go for the morning run. Cancel today's running plan.",
+      "Feng Haoran: I'm planning to take an introductory rock climbing class on Wednesday. What equipment do beginners need to buy themselves? I'm 189 cm tall. Are the",
+      "Note: Running shoes for the half marathon",
+      "Returned the Brooks Hyperion Max 2, the heel rubbed after 8 km. Bought the Saucony Endorphin Speed 4 instead, 1,199 yuan.",
+      "Feng Haoran: I plan to resume morning running tomorrow. I skipped a few times during the Dragon Boat Festival holiday. How can I safely get back into it? Also, ",
+      "Calendar event: Year-end rock climbing exchange competition",
+      "Feng Haoran: Today I received my new running shoes and sports watch, and I want to maximize their effectiveness in morning runs and marathon training. The runni",
+      "Canceled this morning's run and did 15 minutes of core activation training instead.",
+      "Today I tried jogging for 25 minutes at a 6:30 pace, but my body still felt heavy, so I didn't dare run on Yuelu Mountain anymore.",
+      "It rained today, so I didn't run. Did core exercises and stretching at home, and fixed my finger with kinesiology tape. Felt good."
+    ]
+  },
+  {
+    "id": "R3b",
+    "chain": "R3",
+    "text": "what runing shoes did i get for the half marathon",
+    "hits": [
+      "chain:R3/0",
+      "lifebench:fenghaoran/sms/thread-1254/536",
+      "lifebench:fenghaoran/agent_chat/363",
+      "lifebench:fenghaoran/agent_chat/10",
+      "lifebench:fenghaoran/agent_chat/479",
+      "lifebench:fenghaoran/agent_chat/571",
+      "chain:R3/1",
+      "lifebench:fenghaoran/agent_chat/468",
+      "lifebench:fenghaoran/sms/thread-27/444",
+      "lifebench:fenghaoran/sms/thread-27/144"
+    ],
+    "excerpts": [
+      "Note: Running shoes for the half marathon",
+      "Lao Xie, the CFA sprint at the end of August clashes with my half marathon training, so I'm sorry I can't go this time! But mid-to-late September has crisp autu",
+      "Chat with the phone assistant, 2025-06-02",
+      "Chat with the phone assistant, 2025-01-04",
+      "Chat with the phone assistant, 2025-07-21",
+      "Chat with the phone assistant, 2025-08-31",
+      "Returned the Brooks Hyperion Max 2, the heel rubbed after 8 km. Bought the Saucony Endorphin Speed 4 instead, 1,199 yuan.",
+      "Chat with the phone assistant, 2025-07-17",
+      "Yunfei, half-marathon training starts on August 1. Remember Wednesday intervals and Sunday long runs. Let's go!",
+      "Okay, after returning to Changsha, let's arrange a half marathon run; we'll decide the time later."
+    ]
+  },
+  {
+    "id": "R4a",
+    "chain": "R4",
+    "text": "where is our anniversary dinner?",
+    "hits": [
+      "chain:R4/0",
+      "lifebench:fenghaoran/push/641",
+      "lifebench:fenghaoran/calendar/16",
+      "lifebench:fenghaoran/calendar/220",
+      "lifebench:fenghaoran/note/716",
+      "lifebench:fenghaoran/calendar/574",
+      "lifebench:fenghaoran/calendar/165",
+      "lifebench:fenghaoran/note/715",
+      "lifebench:fenghaoran/calendar/296",
+      "lifebench:fenghaoran/calendar/573"
+    ],
+    "excerpts": [
+      "Booked a window table at Wenheyou for our anniversary on June 8, 7 pm.",
+      "Notification from Mint Health.: Dinner record",
+      "Calendar event: New Year's Eve dinner (family banquet)",
+      "Calendar event: Reflection on the dinner gathering (team members).",
+      "Note: Healthy dinner preparation",
+      "Calendar event: Family celebration dinner",
+      "Family dinner time: 17:00-17:50; Location: home dining room; Dishes: stir-fried pork with peppers, steamed fish head with chopped chili, cured meat stir-fried w",
+      "Note: Healthy dinner record",
+      "Calendar event: Dinner at Xiangyue Lou",
+      "Calendar event: Climbing friends dinner"
+    ]
+  },
+  {
+    "id": "R4b",
+    "chain": "R4",
+    "text": "which restaurant did i book for the anniversery",
+    "hits": [
+      "lifebench:fenghaoran/calendar/209",
+      "chain:R1/2",
+      "chain:R4/0",
+      "lifebench:fenghaoran/sms/thread-137/279",
+      "lifebench:fenghaoran/calendar/329",
+      "lifebench:fenghaoran/agent_chat/198",
+      "lifebench:fenghaoran/photo/130",
+      "chain:R4/1",
+      "lifebench:fenghaoran/sms/thread-1472/260",
+      "lifebench:fenghaoran/calendar/165"
+    ],
+    "excerpts": [
+      "Calendar event: Bought books at Dingwangtai Book Market and had a quick lunch",
+      "Guilin works. I'll book the Yangshuo guesthouse for the 2nd and 3rd.",
+      "Booked a window table at Wenheyou for our anniversary on June 8, 7 pm.",
+      "Feng Hao, I'll treat you to lunch at Manlao Shixiangli Country Restaurant to celebrate your birthday, how about it?",
+      "Went to Benluobo Liuyang Restaurant on Taiping Street for lunch with Zheng Wenbo and two other colleagues (Wang Min, Chen Yu), and ordered the signature vinegar",
+      "Chat with the phone assistant, 2025-03-26",
+      "Photo IMG_20250914_072530, 2025-09-14 07:25:30, at Beijing, Beijing, Shunyi District, Tianbei Road, No. 60, Crowne Plaza Beijing International Airport All-Day D",
+      "Cancelled Wenheyou, they can't give us the window. Booked the rooftop at Huayuan Hotel instead, still June 8 at 7.",
+      "Dad, Mom, this is a screenshot of the flu vaccination event I saved. Take a look at the time and remember to book an appointment.",
+      "Calendar event: Family warmth at the birthday banquet"
+    ]
+  },
+  {
+    "id": "R5a",
+    "chain": "R5",
+    "text": "when is my car's 30,000 km service?",
+    "hits": [
+      "chain:R5/1",
+      "lifebench:fenghaoran/sms/thread-27/357",
+      "chain:R5/0",
+      "lifebench:fenghaoran/agent_chat/585",
+      "lifebench:fenghaoran/calendar/382",
+      "lifebench:fenghaoran/agent_chat/654",
+      "lifebench:fenghaoran/agent_chat/700",
+      "lifebench:fenghaoran/agent_chat/438",
+      "chain:C9/1",
+      "lifebench:fenghaoran/agent_chat/795"
+    ],
+    "excerpts": [
+      "30,000 km service: oil, filters, brake check.",
+      "My neck is still a bit uncomfortable. Let's jog 4 km at a pace of 6 minutes 40 seconds per kilometer.",
+      "30,000 km service: oil, filters, brake check. Bring the maintenance booklet.",
+      "Feng Haoran: That's a good idea. Can you help me calculate the actual cost comparison between the two communities if we need to upgrade healthcare in 5 years? A",
+      "Calendar event: Pre-long-trip inspection.",
+      "Feng Haoran: I understand, the premium allocation is reasonable. Another question: What policy management needs to be done after taking out the insurance? What ",
+      "Assistant: According to the forecast, on October 26 it will be cloudy along the Zhangjiajie to Changsha route, with temperatures of 16-22°C, no rain or snow, su",
+      "Assistant: You need a multi-dimensional comparison model covering medical care, environment, cost, and service, and you need to turn it into communication talki",
+      "Calendar event: Renew car insurance",
+      "Chat with the phone assistant, 2025-12-10"
+    ]
+  },
+  {
+    "id": "R5b",
+    "chain": "R5",
+    "text": "when do i take the car to the dealer for maintainance",
+    "hits": [
+      "chain:R5/0",
+      "lifebench:fenghaoran/sms/thread-411/243",
+      "chain:R5/1",
+      "lifebench:fenghaoran/calendar/382",
+      "lifebench:fenghaoran/agent_chat/236",
+      "lifebench:fenghaoran/agent_chat/716",
+      "lifebench:fenghaoran/agent_chat/335",
+      "lifebench:fenghaoran/sms/thread-420/234",
+      "lifebench:fenghaoran/push/691",
+      "lifebench:fenghaoran/agent_chat/344"
+    ],
+    "excerpts": [
+      "Calendar event: Car maintenance at the Volkswagen dealer",
+      "In the morning, I had peanut butter bread. There are many tasks today: first rent a car, then pick up goods at Deppon.",
+      "Calendar event: Car maintenance at the Volkswagen dealer",
+      "At the Tuhu Car Care factory store, I had a comprehensive vehicle inspection to prepare for the Xiangxi road trip.",
+      "Chat with the phone assistant, 2025-04-10",
+      "Chat with the phone assistant, 2025-11-01",
+      "Chat with the phone assistant, 2025-05-22",
+      "The car is being inspected at Tuhu, and I'm going to the noodle shop across the street for lunch. I'll be back in a while.",
+      "Notification from Tuhu Car Care: Vehicle return confirmation",
+      "Chat with the phone assistant, 2025-05-26"
+    ]
+  },
+  {
+    "id": "R6a",
+    "chain": "R6",
+    "text": "when does my sister arrive in Changsha?",
+    "hits": [
+      "lifebench:fenghaoran/calendar/398",
+      "lifebench:fenghaoran/sms/thread-2294/463",
+      "lifebench:fenghaoran/sms/thread-151/495",
+      "lifebench:fenghaoran/sms/thread-257/300",
+      "lifebench:fenghaoran/sms/thread-1551/496",
+      "lifebench:fenghaoran/sms/thread-411/494",
+      "lifebench:fenghaoran/sms/thread-2239/489",
+      "chain:R6/1",
+      "lifebench:fenghaoran/agent_chat/54",
+      "chain:R6/0"
+    ],
+    "excerpts": [
+      "Calendar event: Go to Changsha South Railway Station to pick up my younger sister.",
+      "My sister was laid off on June 10th, really unlucky.",
+      "I've arrived in Changsha, see you tomorrow!",
+      "My phone was stolen, but I will arrive at the coffee shop on time.",
+      "I've arrived in Changsha, everything went smoothly.",
+      "Mom, I've arrived in Changsha. Everything went smoothly, don't worry.",
+      "Just said sorry to my sister, and I feel much better. Today is June 5th, worth remembering.",
+      "Brother, my train G1347 gets into Changsha South at 18:40 on July 19. Can you pick me up?",
+      "Feng Haoran: Okay, the handrails will arrive next week. Also check the lighting. By the way, is it more reliable to drive or take the high-speed rail from Chang",
+      "Brother, I'm taking leave and coming back to Changsha on Saturday, July 12. I'll take the morning train from Shanghai."
+    ]
+  },
+  {
+    "id": "R6b",
+    "chain": "R6",
+    "text": "what day is xinran comming home",
+    "hits": [
+      "lifebench:fenghaoran/sms/thread-439/419",
+      "lifebench:fenghaoran/note/166",
+      "lifebench:fenghaoran/sms/thread-151/459",
+      "lifebench:fenghaoran/sms/thread-439/250",
+      "lifebench:fenghaoran/sms/thread-27/424",
+      "lifebench:fenghaoran/sms/thread-439/435",
+      "lifebench:fenghaoran/sms/thread-137/80",
+      "lifebench:fenghaoran/sms/thread-439/206",
+      "lifebench:fenghaoran/push/241",
+      "lifebench:fenghaoran/photo/11"
+    ],
+    "excerpts": [
+      "Xinran, this year for Mother's Day I plan to video call my parents on May 18. Are you free that day?",
+      "Note: Traveling home under the starry night",
+      "On National Day, I picked up my parents to come to my home. It seemed to be October 2nd, right? Anyway, there were tons of people.",
+      "Xinran, I've arrived at the West Square. Are you there?",
+      "After the exam that day, I drove straight home without any delay. Along the way, I even listened to a few rock songs to refresh myself.",
+      "Xinran, sorry, I just confirmed with my parents. They can only come in early September. What I said earlier about the end of August was wrong. Please take note.",
+      "Wenbo, something has come up at home, and I've been accompanying a patient in the inpatient department these days. Are there any urgent matters at the company t",
+      "Xinran, I really enjoyed our conversation today. Remember our agreement: every Saturday night at 8:00 PM, we'll have a video call to support each other. Take go",
+      "Notification from WeChat: Feng Xinran",
+      "Photo IMG_20250130_092015, 2025-01-30 09:20:15, at Hubei Province, Wuhan, Jiangan District, Jiefang Avenue, No. 368, Living room at parents' home."
+    ]
+  },
+  {
+    "id": "R7a",
+    "chain": "R7",
+    "text": "which photo am I submitting to the landscape contest?",
+    "hits": [
+      "chain:R7/0",
+      "lifebench:fenghaoran/sms/thread-443/290",
+      "lifebench:fenghaoran/agent_chat/634",
+      "chain:R7/1",
+      "lifebench:fenghaoran/agent_chat/382",
+      "lifebench:fenghaoran/push/110",
+      "lifebench:fenghaoran/agent_chat/155",
+      "lifebench:fenghaoran/photo/119",
+      "lifebench:fenghaoran/agent_chat/191",
+      "lifebench:fenghaoran/calendar/705"
+    ],
+    "excerpts": [
+      "Note: Photo contest entry",
+      "Son, I measured my blood pressure last night, 120/80, very stable. Photo attached. [Photo attachment]",
+      "Chat with the phone assistant, 2025-09-28",
+      "Note: Photo contest final pick",
+      "Chat with the phone assistant, 2025-06-10",
+      "Notification from Tuchong: Tuchong: Today's photo spot recommendations",
+      "Chat with the phone assistant, 2025-03-08",
+      "Photo IMG_20250819_065000, 2025-08-19 06:50:00, at Hunan Province, Changsha, Yuelu District, Denggao Road, No. 58, East Gate, Yuelu Mountain National Scenic Are",
+      "Chat with the phone assistant, 2025-03-22",
+      "Calendar event: Final thesis revision and proofreading."
+    ]
+  },
+  {
+    "id": "R7b",
+    "chain": "R7",
+    "text": "what pic did i enter in the photo competiton",
+    "hits": [
+      null,
+      "lifebench:fenghaoran/sms/thread-443/290",
+      "chain:R7/1",
+      "lifebench:fenghaoran/calendar/586",
+      "lifebench:fenghaoran/calendar/89",
+      "lifebench:fenghaoran/agent_chat/634",
+      "lifebench:fenghaoran/agent_chat/407",
+      "lifebench:fenghaoran/sms/thread-439/166",
+      "lifebench:fenghaoran/note/602",
+      "lifebench:fenghaoran/calendar/212"
+    ],
+    "excerpts": [
+      "Photo Rock_Climbing_Competition_Action_Shot_23.jpg, 2025-06-22 15:30:00, at Hunan Province, Changsha, Yuelu District, Shuangtang Road, No. 99, XX Climbing Gym.",
+      "Son, I measured my blood pressure last night, 120/80, very stable. Photo attached. [Photo attachment]",
+      "Note: Photo contest final pick",
+      "Calendar event: Gecko Climbing Gym Year-End Exchange Competition",
+      "Calendar event: Awards summary for the monthly exchange competition at the climbing gym, and encouragement award for newcomers.",
+      "Chat with the phone assistant, 2025-09-28",
+      "Chat with the phone assistant, 2025-06-23",
+      "The photos looked good on the TV, and my parents were happy.",
+      "Note: Photo exhibition ‘Companionship’ selection record",
+      "Calendar event: Monthly internal exchange competition at the climbing gym."
+    ]
+  },
+  {
+    "id": "R8a",
+    "chain": "R8",
+    "text": "when is my dentist appointment?",
+    "hits": [
+      "lifebench:fenghaoran/calendar/136",
+      "lifebench:fenghaoran/sms/thread-1069/451",
+      "lifebench:fenghaoran/calendar/37",
+      "chain:R8/0",
+      "lifebench:fenghaoran/push/593",
+      "lifebench:fenghaoran/calendar/139",
+      "lifebench:fenghaoran/calendar/137",
+      "lifebench:fenghaoran/push/321",
+      "chain:R8/1",
+      "lifebench:fenghaoran/note/669"
+    ],
+    "excerpts": [
+      "Visited Xindaxin Clinic of Changsha Stomatological Hospital. The dentist did a preliminary examination and recommended teeth cleaning, sensitive toothpaste, and",
+      "Hello, my appointment is for March 20, not March 21. Please verify and correct it.",
+      "Calendar event: Remotely book a hospital appointment for my mother and dinner",
+      "Calendar event: Dental check-up at Xiangya Stomatology Hospital",
+      "Notification from Jiarui Pet Hospital: Pet hospital appointment confirmation",
+      "Calendar event: Dental cleaning and comprehensive check-up",
+      "Comprehensive oral examination and ultrasonic teeth cleaning, 2025-09-06 08:00, Yuelu Branch of Changsha Stomatological Hospital, appointment made and confirmed",
+      "Notification from Oral health: Oral care reminder has been set",
+      "[Xiangya Stomatology Hospital] Dear Mr. Feng, Dr. Liu is away on April 15. Your appointment has been moved to April 17, 10:00. Reply 1 to confirm.",
+      "Note: Hospital appointment"
+    ]
+  },
+  {
+    "id": "R8b",
+    "chain": "R8",
+    "text": "when do I see the dentst about the wisdom tooth",
+    "hits": [
+      "chain:R8/0",
+      "lifebench:fenghaoran/sms/thread-2131/83",
+      "lifebench:fenghaoran/calendar/139",
+      "lifebench:fenghaoran/photo/128",
+      "lifebench:fenghaoran/calendar/206",
+      "lifebench:fenghaoran/agent_chat/582",
+      "lifebench:fenghaoran/calendar/136",
+      "lifebench:fenghaoran/agent_chat/574",
+      "lifebench:fenghaoran/agent_chat/197",
+      "lifebench:fenghaoran/agent_chat/580"
+    ],
+    "excerpts": [
+      "Dr. Liu, wisdom tooth follow-up.",
+      "Old Zhou, I just left, about 13 minutes to Banana Climbing Gym, see you soon.",
+      "Dental cleaning and comprehensive checkup, 08:00-08:50, Changsha Stomatological Hospital (Xindaxin Outpatient Department). The doctor advised not to extract the",
+      "Text in the photo: Changsha Stomatological Hospital Panoramic X-Ray Examination Report Date: 2025-09-06 Conclusion: Shallow caries on the lower right wisdom too",
+      "In the garden downstairs of the inpatient building, I made a video call to Peng Yuqing, listened to her troubles about her company going bankrupt and her debts,",
+      "Chat with the phone assistant, 2025-09-05",
+      "Visited Xindaxin Clinic of Changsha Stomatological Hospital. The dentist did a preliminary examination and recommended teeth cleaning, sensitive toothpaste, and",
+      "Chat with the phone assistant, 2025-09-01",
+      "Chat with the phone assistant, 2025-03-24",
+      "Chat with the phone assistant, 2025-09-04"
+    ]
+  },
+  {
+    "id": "R9a",
+    "chain": "R9",
+    "text": "where is the dorm 402 get-together?",
+    "hits": [
+      "chain:R9/0",
+      "chain:R9/1",
+      "lifebench:fenghaoran/sms/thread-1486/182",
+      "lifebench:fenghaoran/sms/thread-27/360",
+      "lifebench:fenghaoran/sms/thread-2398/502",
+      "lifebench:fenghaoran/calendar/303",
+      "lifebench:fenghaoran/agent_chat/653",
+      "lifebench:fenghaoran/calendar/357",
+      "lifebench:fenghaoran/agent_chat/534",
+      null
+    ],
+    "excerpts": [
+      "Haoran, the dorm 402 get-together is set: November 15, 6 pm, Xiangjiang Hotel. Everyone's coming.",
+      "Note: Dorm 402 get-together",
+      "[Summit Organizing Committee] Dear Mr. Feng Haoran, a reminder: The summit opens at 2 p.m. at the third-floor banquet hall of the hotel. Please attend on time.",
+      "Meet at the intersection of Jinxing Middle Road at 7 for a morning run together.",
+      "Honey, today's promotion meeting was postponed. I feel a bit down, but I'll get through it. We'll talk tonight when I get home.",
+      "Had a get-together with college roommate Zhao Tianyu at Baheli Chaoshan Fresh Beef Hotpot, talking about career development.",
+      "Chat with the phone assistant, 2025-10-07",
+      "After lunch, I chatted with my mother about bird-watching photography, work, and Japanese study. The atmosphere was warm.",
+      "Chat with the phone assistant, 2025-08-15",
+      "Screenshot and save the running group notification: the year-end training sharing session theme is \"Winter endurance training and half-marathon tactics\"."
+    ]
+  },
+  {
+    "id": "R9b",
+    "chain": "R9",
+    "text": "where r we meeting for the roomates dinner in november",
+    "hits": [
+      "lifebench:fenghaoran/sms/thread-51/395",
+      "lifebench:fenghaoran/push/641",
+      "chain:R9/0",
+      "lifebench:fenghaoran/calendar/573",
+      "chain:R9/1",
+      "lifebench:fenghaoran/note/716",
+      "lifebench:fenghaoran/sms/thread-2294/478",
+      "lifebench:fenghaoran/calendar/303",
+      "lifebench:fenghaoran/calendar/574",
+      "lifebench:fenghaoran/note/715"
+    ],
+    "excerpts": [
+      "Evening Tencent Meeting access information: Meeting ID 123456789, password 8888",
+      "Notification from Mint Health.: Dinner record",
+      "Haoran, the dorm 402 get-together is set: November 15, 6 pm, Xiangjiang Hotel. Everyone's coming.",
+      "Calendar event: Climbing friends dinner",
+      "Note: Dorm 402 get-together",
+      "Note: Healthy dinner preparation",
+      "I have to accompany my parents to get vaccinated on November 16, so I can't attend your gathering.",
+      "Calendar event: Dinner with Zhao Tianyu",
+      "Calendar event: Family celebration dinner",
+      "Note: Healthy dinner record"
+    ]
+  },
+  {
+    "id": "R10a",
+    "chain": "R10",
+    "text": "which apartment are we viewing on Saturday?",
+    "hits": [
+      "chain:R10/0",
+      "lifebench:fenghaoran/sms/thread-1254/111",
+      "lifebench:fenghaoran/sms/thread-257/552",
+      "lifebench:fenghaoran/calendar/153",
+      "chain:R10/1",
+      "lifebench:fenghaoran/note/123",
+      "lifebench:fenghaoran/sms/thread-424/24",
+      "lifebench:fenghaoran/sms/thread-697/460",
+      "lifebench:fenghaoran/sms/thread-137/531",
+      "lifebench:fenghaoran/sms/thread-1246/211"
+    ],
+    "excerpts": [
+      "Calendar event: Apartment viewing with Aming",
+      "Set up the tripod on the sunrise viewing platform and captured the changing light and shadows—the effect was great!",
+      "Next Saturday (May 24) at 10 a.m., let's meet at the main gate of University Town and look at commercial spaces together.",
+      "Calendar event: Afternoon apartment viewing - Gaoxin Sunflower, 29th floor",
+      "Mr. Feng, the landlord of building 7 signed with someone else yesterday. I set up unit 2201 in building 12 at Xiangjiang Mansion instead, Saturday 10 am as plan",
+      "Note: Morning property inspection and house-viewing key points record",
+      "I've finished inspecting the retirement communities. Qixia and Fenglin each have their pros and cons; I'll tell you the details in the evening.",
+      "Last Saturday's (October 12th) climbing training was amazing—I successfully climbed a V3!",
+      "Yeah, let's go to Banana Climbing Gym together on Saturday afternoon to climb the walls.",
+      "Sis, from now on let's have a video call every Saturday evening, okay?"
+    ]
+  },
+  {
+    "id": "R10b",
+    "chain": "R10",
+    "text": "what unit is the apartmnet viewing with Aming",
+    "hits": [
+      "chain:R10/0",
+      "chain:R10/1",
+      "lifebench:fenghaoran/contact/23",
+      "lifebench:fenghaoran/calendar/153",
+      "lifebench:fenghaoran/photo/141",
+      "lifebench:fenghaoran/push/84",
+      "lifebench:fenghaoran/push/90",
+      "lifebench:fenghaoran/push/668",
+      "lifebench:fenghaoran/note/123",
+      "lifebench:fenghaoran/sms/thread-27/360"
+    ],
+    "excerpts": [
+      "Calendar event: Apartment viewing with Aming",
+      "Mr. Feng, the landlord of building 7 signed with someone else yesterday. I set up unit 2201 in building 12 at Xiangjiang Mansion instead, Saturday 10 am as plan",
+      "Contact: name: Lu Jiaming",
+      "Calendar event: Afternoon apartment viewing - Gaoxin Sunflower, 29th floor",
+      "Lianjia real estate agent Lu Jiaming showed the floor plan of Gaoxin Sunflower community, marking a south-facing two-bedroom unit with an area of 88 square mete",
+      "Notification from Amap: Amap: Destination arrival reminder",
+      "Notification from Amap: AMap: Coffee Shop Navigation",
+      "You have arrived at the parking lot near Shangyin Coffee. Navigation ends.",
+      "Note: Morning property inspection and house-viewing key points record",
+      "Meet at the intersection of Jinxing Middle Road at 7 for a morning run together."
+    ]
+  },
+  {
+    "id": "C1a",
+    "chain": "C1",
+    "text": "when is the sunrise shoot with Jianing?",
+    "hits": [
+      "chain:C1/0",
+      "lifebench:fenghaoran/contact/16",
+      "lifebench:fenghaoran/sms/thread-2622/422",
+      "lifebench:fenghaoran/sms/thread-409/167",
+      "lifebench:fenghaoran/agent_chat/191",
+      "lifebench:fenghaoran/photo/62",
+      "lifebench:fenghaoran/call/319",
+      "lifebench:fenghaoran/calendar/710",
+      "lifebench:fenghaoran/call/312",
+      "lifebench:fenghaoran/photo/424"
+    ],
+    "excerpts": [
+      "Jianing, sunrise shoot at Moon Island on Saturday, September 6. Meet 5:30 at the north parking lot.",
+      "Contact: name: Xu Jianing",
+      "The last time I went on a photo trip to Houhu Lake with Jianing was July 1, right? That sunset was especially beautiful.",
+      "For close-ups of the lanterns, use a low angle; try squatting down to shoot.",
+      "Chat with the phone assistant, 2025-03-22",
+      "In the early morning at the Qixingling campsite in Dawei Mountain, the rising sun emerges from the distant mountains, and the tents and ridges are bathed in gol",
+      "Phone call with Xu Jianing (+8613467891234), 2025-12-21 12:35:00 to 2025-12-21 12:38:00, Connected, direction code 0.",
+      "Calendar event: Accompanying Xu Jianing to an exhibition and having in-depth exchanges on photography",
+      "Phone call with Xu Jianing (+8615987654321), 2025-12-14 20:15:00 to 2025-12-14 20:18:00, Connected, direction code 1.",
+      "Photo IMG_20251004_084000, 2025-10-04 08:40:00, at Hunan Province, Changsha, Yuelu District, Shuangtang Road, No. 99, Home study in the Jinxing Residential Comm"
+    ]
+  },
+  {
+    "id": "C1b",
+    "chain": "C1",
+    "text": "where do we meet for the sunrize photos",
+    "hits": [
+      "lifebench:fenghaoran/sms/thread-420/464",
+      "lifebench:fenghaoran/photo/337",
+      "chain:C1/0",
+      "lifebench:fenghaoran/sms/thread-27/360",
+      null,
+      "chain:C1/1",
+      "lifebench:fenghaoran/sms/thread-4646/40",
+      "lifebench:fenghaoran/sms/thread-257/481",
+      "lifebench:fenghaoran/sms/thread-409/189",
+      "lifebench:fenghaoran/sms/thread-257/505"
+    ],
+    "excerpts": [
+      "Meet at Time Photo Studio tomorrow at 2 PM to talk about debts and self-media plans.",
+      "Photo IMG_20251231_065000, 2025-12-31 06:50:00, at Hunan Province, Changsha, Yuelu District, Observation deck at the top of Yuelu Mountain.",
+      "Jianing, sunrise shoot at Moon Island on Saturday, September 6. Meet 5:30 at the north parking lot.",
+      "Meet at the intersection of Jinxing Middle Road at 7 for a morning run together.",
+      "Venue directional map near the meeting room in Zone M on the third floor.",
+      "See you 5:30 tomorrow at the Moon Island north lot, I'll bring the ND filters.",
+      "Mom, the oil painting class is finished, and I've taken photos. What do you think?",
+      "Xinyi, what time on Sunday morning (the 25th) should we meet at University City?",
+      "Your mom said seeing the photos made her feel at ease. You take care and rest.",
+      "Meet at Shangyin Coffee at 3 pm, bring the new proposal."
+    ]
+  },
+  {
+    "id": "C2a",
+    "chain": "C2",
+    "text": "when is my annual physical?",
+    "hits": [
+      "lifebench:fenghaoran/calendar/295",
+      "lifebench:fenghaoran/sms/thread-339/313",
+      "lifebench:fenghaoran/calendar/177",
+      "lifebench:fenghaoran/sms/thread-339/310",
+      "chain:C2/0",
+      "lifebench:fenghaoran/calendar/640",
+      "lifebench:fenghaoran/calendar/446",
+      "lifebench:fenghaoran/calendar/299",
+      "lifebench:fenghaoran/push/189",
+      "lifebench:fenghaoran/calendar/158"
+    ],
+    "excerpts": [
+      "Calendar event: Annual physical examination",
+      "…ng Haoran. My mother has recently had wrist swelling. Although it has improved, I would like to schedule a comprehensive physical examination during the Spring",
+      "Calendar event: Annual physical examination (The Third Xiangya Hospital).",
+      "The physical exam results are fine. Contact me one week before the holiday to schedule a specific time.",
+      "Calendar event: Annual physical exam at Changsha Fourth Hospital",
+      "Calendar event: Physical examination",
+      "Calendar event: Annual physical examination - Xiangya Third Hospital",
+      "Calendar event: Physical examination appointment at Changsha Central Hospital",
+      "Notification from Health App: Physical exam report is out",
+      "Calendar event: Accompany parents for annual physical examination"
+    ]
+  },
+  {
+    "id": "C2b",
+    "chain": "C2",
+    "text": "what time is my health chek at the hospital",
+    "hits": [
+      "lifebench:fenghaoran/sms/thread-480/303",
+      "lifebench:fenghaoran/agent_chat/50",
+      "lifebench:fenghaoran/calendar/177",
+      "chain:C2/1",
+      "lifebench:fenghaoran/calendar/179",
+      "chain:C2/0",
+      "lifebench:fenghaoran/calendar/295",
+      "lifebench:fenghaoran/calendar/73",
+      "lifebench:fenghaoran/agent_chat/71",
+      "lifebench:fenghaoran/calendar/11"
+    ],
+    "excerpts": [
+      "Zhiqiang, I'll leave my mom's health checkup to you. Take her to Union Hospital after the holiday.",
+      "Chat with the phone assistant, 2025-01-21",
+      "Calendar event: Annual physical examination (The Third Xiangya Hospital).",
+      "Note: Before the checkup",
+      "Calendar event: Go to Xiangya Third Hospital for the annual physical examination.",
+      "Calendar event: Annual physical exam at Changsha Fourth Hospital",
+      "Annual physical examination at the First People's Hospital of the city. Go on an empty stomach, and bring your medical insurance card, ID card, and the physical",
+      "Sent birthday wishes via WeChat and a transfer of 1888 yuan to my sister Feng Xinran, and checked the camera bag, pet hospital documents, etc. to get ready to g",
+      "Chat with the phone assistant, 2025-01-31",
+      "Handle customer inquiry emails, update customer service logs; confirm Zheng Wenbo's farewell dinner on Friday; contact Dr. Chen at Wuhan Union Hospital to arran"
+    ]
+  },
+  {
+    "id": "C3a",
+    "chain": "C3",
+    "text": "what is my parking space number at work?",
+    "hits": [
+      "chain:C3/0",
+      "lifebench:fenghaoran/sms/thread-3476/523",
+      "chain:C3/1",
+      "lifebench:fenghaoran/sms/thread-420/121",
+      "lifebench:fenghaoran/photo/435",
+      "lifebench:fenghaoran/agent_chat/180",
+      "lifebench:fenghaoran/sms/thread-424/124",
+      "lifebench:fenghaoran/push/187",
+      "lifebench:fenghaoran/sms/thread-171/358",
+      "lifebench:fenghaoran/calendar/688"
+    ],
+    "excerpts": [
+      "Note: New parking space",
+      "Wishing my respected teacher a happy Teachers' Day. Thank you for the inspiration from the Financial Technology course; I will continue to work hard.",
+      "Parked at B2-117 under Fortune Center, the spare car key is in your bag.",
+      "We've arrived at the parking lot. Where are you and Xie Yutong?",
+      "Photo IMG_20250801_082000, 2025-08-01 08:20:00, at Hunan Province, Changsha, Kaifu District., Xiangjiang Middle Road, Zone C, Personal workstation at the Kaifu ",
+      "Feng Haoran: I plan to drive to Furong Town and Zuolong Gorge next weekend (March 22-23). Tonight I want to find out about homestays and ticket information so t",
+      "Mom, I've arrived at the South Station parking lot. Where are you?",
+      "You have arrived at Dawei Mountain National Forest Park. Recommended parking is at the P2 parking lot.",
+      "…ion, the doctor requires daily physical therapy, so I am requesting to arrive late and leave early by one hour each day for the next two weeks, and to work rem",
+      "Calendar event: Office workstation makeover and ergonomic adjustments"
+    ]
+  },
+  {
+    "id": "C3b",
+    "chain": "C3",
+    "text": "where's my parkign spot at the office",
+    "hits": [
+      "lifebench:fenghaoran/sms/thread-2611/329",
+      "lifebench:fenghaoran/agent_chat/187",
+      "chain:C3/1",
+      "lifebench:fenghaoran/sms/thread-420/121",
+      "chain:C3/0",
+      "lifebench:fenghaoran/calendar/398",
+      "lifebench:fenghaoran/photo/435",
+      "lifebench:fenghaoran/calendar/688",
+      "lifebench:fenghaoran/agent_chat/191",
+      "lifebench:fenghaoran/sms/thread-424/124"
+    ],
+    "excerpts": [
+      "Hi everyone, because I'm preparing for the CFA exam, I can't attend tonight's climbing training. Please cancel my spot.",
+      "Chat with the phone assistant, 2025-03-21",
+      "Parked at B2-117 under Fortune Center, the spare car key is in your bag.",
+      "We've arrived at the parking lot. Where are you and Xie Yutong?",
+      "Company assigned parking space B2-117 in the Fortune Center garage, monthly fee 450 yuan.",
+      "After confirming the PPT was sent at 16:00, I packed up my laptop bag and left early to avoid rush hour. After checking that the car had enough fuel, I drove ou",
+      "Photo IMG_20250801_082000, 2025-08-01 08:20:00, at Hunan Province, Changsha, Kaifu District., Xiangjiang Middle Road, Zone C, Personal workstation at the Kaifu ",
+      "Calendar event: Office workstation makeover and ergonomic adjustments",
+      "Chat with the phone assistant, 2025-03-22",
+      "Mom, I've arrived at the South Station parking lot. Where are you?"
+    ]
+  },
+  {
+    "id": "C4a",
+    "chain": "C4",
+    "text": "when is mom's birthday dinner?",
+    "hits": [
+      "chain:C4/1",
+      "chain:C4/0",
+      "lifebench:fenghaoran/agent_chat/710",
+      "lifebench:fenghaoran/calendar/165",
+      "lifebench:fenghaoran/calendar/131",
+      "lifebench:fenghaoran/calendar/358",
+      "lifebench:fenghaoran/calendar/16",
+      "lifebench:fenghaoran/calendar/574",
+      "lifebench:fenghaoran/sms/thread-439/420",
+      "lifebench:fenghaoran/sms/thread-51/210"
+    ],
+    "excerpts": [
+      "Calendar event: Mom's birthday dinner",
+      "Haoran, Mom's birthday dinner is at home on August 3, I'll make braised pork. Come by 5.",
+      "Feng Haoran: Today is my 27th birthday. My parents came all the way from Wuhan. My mom made home-style dishes like stir-fried pork with green peppers and choppe",
+      "Calendar event: Family warmth at the birthday banquet",
+      "Calendar event: Celebrating mother's birthday online",
+      "Calendar event: Have dinner with mother and hand over caregiving duties",
+      "Calendar event: New Year's Eve dinner (family banquet)",
+      "Calendar event: Family celebration dinner",
+      "Bro, Mother's Day is May 11, not the 18th. You must have remembered wrong, right?",
+      "Tonight I had dinner with Dad and my younger sister at Xiaopan Home Cooking next to the hospital, and packed crucian carp and tofu soup and steamed pumpkin for "
+    ]
+  },
+  {
+    "id": "C4b",
+    "chain": "C4",
+    "text": "what day is moms bday dinner",
+    "hits": [
+      "chain:C4/1",
+      "chain:C4/0",
+      "lifebench:fenghaoran/sms/thread-439/420",
+      "lifebench:fenghaoran/calendar/165",
+      "lifebench:fenghaoran/calendar/358",
+      "lifebench:fenghaoran/calendar/11",
+      "lifebench:fenghaoran/calendar/574",
+      "lifebench:fenghaoran/agent_chat/643",
+      "lifebench:fenghaoran/calendar/16",
+      "lifebench:fenghaoran/agent_chat/98"
+    ],
+    "excerpts": [
+      "Calendar event: Mom's birthday dinner",
+      "Haoran, Mom's birthday dinner is at home on August 3, I'll make braised pork. Come by 5.",
+      "Bro, Mother's Day is May 11, not the 18th. You must have remembered wrong, right?",
+      "Calendar event: Family warmth at the birthday banquet",
+      "Calendar event: Have dinner with mother and hand over caregiving duties",
+      "Handle customer inquiry emails, update customer service logs; confirm Zheng Wenbo's farewell dinner on Friday; contact Dr. Chen at Wuhan Union Hospital to arran",
+      "Calendar event: Family celebration dinner",
+      "Feng Haoran: Today my parents came from Wuhan to Changsha, their first time visiting my new home. My mother made braised duck necks and braised lotus root slice",
+      "Calendar event: New Year's Eve dinner (family banquet)",
+      "Feng Haoran: Today I followed the first-day meal plan from the nutrition class and prepared chicken breast salad and quinoa rice. I also ran 6 kilometers in the"
+    ]
+  },
+  {
+    "id": "C5a",
+    "chain": "C5",
+    "text": "when is my MBA capstone defense?",
+    "hits": [
+      "chain:C5/0",
+      "lifebench:fenghaoran/sms/thread-1954/18",
+      "chain:C5/1",
+      "lifebench:fenghaoran/note/733",
+      "lifebench:fenghaoran/calendar/648",
+      "lifebench:fenghaoran/calendar/549",
+      "lifebench:fenghaoran/note/613",
+      "lifebench:fenghaoran/note/128",
+      "lifebench:fenghaoran/agent_chat/189",
+      "lifebench:fenghaoran/photo/37"
+    ],
+    "excerpts": [
+      "Calendar event: MBA capstone proposal defense",
+      "Haoran, want to video chat at 10 pm? I've been a bit stressed with my MBA lately, and by the way, let's talk about our July plans.",
+      "Note: Capstone defense prep",
+      "Note: Key points from the MBA defense summary diary",
+      "Calendar event: Preview MBA strategic management cases",
+      "Calendar event: MBA online learning and quizzes",
+      "Note: MBA online mentoring session key points",
+      "Note: Record of building a data security line of defense for the new phone.",
+      "Feng Haoran: I just finished my MBA defense. My personal performance was good, but the team members' coordination was stiff, and the score was average. I feel f",
+      "Laptop screen showing the first page of an MBA defense PPT, titled \"Research on Optimization of Huatai Securities REITs Portfolio Strategy\", with a clean backgr"
+    ]
+  },
+  {
+    "id": "C5b",
+    "chain": "C5",
+    "text": "which room is the capstone defence in",
+    "hits": [
+      "chain:C5/1",
+      "lifebench:fenghaoran/sms/thread-146/138",
+      "chain:C5/0",
+      "lifebench:fenghaoran/calendar/322",
+      "lifebench:fenghaoran/photo/38",
+      "lifebench:fenghaoran/note/33",
+      "lifebench:fenghaoran/note/732",
+      "lifebench:fenghaoran/note/718",
+      "lifebench:fenghaoran/calendar/40",
+      "lifebench:fenghaoran/sms/thread-4651/118"
+    ],
+    "excerpts": [
+      "Note: Capstone defense prep",
+      "[Shenzhen Yueju Boutique Hotel] Dear Mr. Feng Haoran, your room (high-rise garden-view room) is ready. Welcome! If you need anything, please call the front desk",
+      "Calendar event: MBA capstone proposal defense",
+      "Calendar event: Xiaoxiang Hui private room",
+      "Photo IMG_20250322_091500, 2025-03-22 09:15:00, at Hunan Province, Changsha, Yuelu District, Lushan South Road, No. 11, Case Classroom, School of Business Admin",
+      "Note: Prepare key points for the defense materials in advance",
+      "Reviewed the defense mistakes and recorded key improvement points: 1. Establish a 24-hour cross-check process before the defense; 2. Adopt a role rotation syste",
+      "My parents came to Changsha from Wuhan. After returning home at noon, I arranged for my father to take a nap in the recliner in the master bedroom, while my mot",
+      "Case classroom, School of Business Administration, Hunan University, 13:00-15:30. Feng Haoran, the group leader, gave a case overview; group members cooperated ",
+      "Arrived at the activity center. The projector and microphone are fine, the PPT has been copied to the computer, and the anti-fraud app demo mode is turned on."
+    ]
+  },
+  {
+    "id": "C6a",
+    "chain": "C6",
+    "text": "when is the Q1 retention report due?",
+    "hits": [
+      "chain:C6/1",
+      "chain:C6/0",
+      "lifebench:fenghaoran/calendar/113",
+      "lifebench:fenghaoran/photo/9",
+      "lifebench:fenghaoran/calendar/34",
+      "lifebench:fenghaoran/calendar/141",
+      "lifebench:fenghaoran/calendar/91",
+      "lifebench:fenghaoran/agent_chat/845",
+      "lifebench:fenghaoran/calendar/152",
+      "lifebench:fenghaoran/note/68"
+    ],
+    "excerpts": [
+      "Note: To-do: Q1 retention report",
+      "Haoran, send me the Q1 client retention report by Friday, April 25.",
+      "Calendar event: Reporting Q3 sales data to Manager Qian",
+      "Quarterly report final cover, with the title '2025 Q1 Investment Analysis Report', and the submission date 2025-01-27 marked in the upper right corner.",
+      "Calendar event: Report to work and confirm the report framework with the director",
+      "Calendar event: Writing and submission of the Q3 investment strategy report.",
+      "Held a quarterly performance review with Investment Director Qian Yongqiang from 15:00 to 15:40 at the Director's Office of the Office Leasing Center in Kaifu D",
+      "Chat with the phone assistant, 2025-12-30",
+      "Calendar event: Pre-holiday client follow-ups and final draft of the weekly investment report",
+      "Note: Record key points for the monthly work summary PPT."
+    ]
+  },
+  {
+    "id": "C6b",
+    "chain": "C6",
+    "text": "deadline for the retention reprot for Qian",
+    "hits": [
+      "chain:C6/1",
+      "chain:C6/0",
+      "lifebench:fenghaoran/sms/thread-171/441",
+      "lifebench:fenghaoran/note/185",
+      "lifebench:fenghaoran/calendar/203",
+      "lifebench:fenghaoran/push/553",
+      "lifebench:fenghaoran/calendar/386",
+      "lifebench:fenghaoran/sms/thread-171/198",
+      "lifebench:fenghaoran/push/293",
+      "lifebench:fenghaoran/note/429"
+    ],
+    "excerpts": [
+      "Note: To-do: Q1 retention report",
+      "Haoran, send me the Q1 client retention report by Friday, April 25.",
+      "Mr. Qian, let me check the date of last week's proposal presentation. I remember it was May 23, right?",
+      "Note: Quarterly performance review feedback notes",
+      "Calendar event: Face-to-face meeting with Manager Qian",
+      "Notification from WeChat: Qian Yongqiang",
+      "Calendar event: Monthly meeting with Director Qian Yongqiang",
+      "Director Qian, a family emergency has come up. I need to take a week off. I'll explain in detail later.",
+      "Notification from WeChat: Qian Yongqiang",
+      "Note: After the meeting, talked with Mr. Qian."
+    ]
+  },
+  {
+    "id": "C7a",
+    "chain": "C7",
+    "text": "how much did I pay for the new lens?",
+    "hits": [
+      "chain:C7/0",
+      "lifebench:fenghaoran/sms/thread-448/77",
+      "lifebench:fenghaoran/sms/thread-4791/428",
+      "lifebench:fenghaoran/note/666",
+      "chain:C7/1",
+      "lifebench:fenghaoran/sms/thread-3606/161",
+      "lifebench:fenghaoran/calendar/328",
+      "lifebench:fenghaoran/photo/376",
+      "lifebench:fenghaoran/agent_chat/37",
+      "lifebench:fenghaoran/agent_chat/813"
+    ],
+    "excerpts": [
+      "Note: New lens",
+      "Haoran, Happy New Year! Mom made your favorite braised pork; I'm sending you a photo to see. In the new year, may you be healthy and have smooth work!",
+      "[Sony Authorized Store] Dear Mr. Feng Haoran, you have successfully purchased the A7R5 body and 24-70mm F2.8 GM II lens. Order number: SN20251218001. Total amou",
+      "Note: New camera configuration",
+      "Got the 24-70 GM II, 13,999 after the trade-in. Want to test it this weekend?",
+      "Got the new camera, I'll try it out after work and share the final photos with you later.",
+      "Went to the Sony flagship store to unbox, pick up, and inspect the camera; purchased the A7R5 and the 24-70 GM II lens.",
+      "At the Sony store, checked the body and lens mount of the new A7R5 camera, preparing for the unit inspection.",
+      "Chat with the phone assistant, 2025-01-16",
+      "Chat with the phone assistant, 2025-12-17"
+    ]
+  },
+  {
+    "id": "C7b",
+    "chain": "C7",
+    "text": "price of the sony lens i bougth",
+    "hits": [
+      "chain:C7/0",
+      "lifebench:fenghaoran/sms/thread-4791/428",
+      "lifebench:fenghaoran/note/666",
+      "chain:C7/1",
+      "lifebench:fenghaoran/calendar/192",
+      "lifebench:fenghaoran/calendar/328",
+      "lifebench:fenghaoran/photo/376",
+      "lifebench:fenghaoran/agent_chat/813",
+      "lifebench:fenghaoran/photo/205",
+      "lifebench:fenghaoran/photo/235"
+    ],
+    "excerpts": [
+      "Note: New lens",
+      "[Sony Authorized Store] Dear Mr. Feng Haoran, you have successfully purchased the A7R5 body and 24-70mm F2.8 GM II lens. Order number: SN20251218001. Total amou",
+      "Sony A7R5 body + 24-70mm f4 lens, total 23,000 yuan",
+      "Got the 24-70 GM II, 13,999 after the trade-in. Want to test it this weekend?",
+      "Calendar event: Inquired about reserving a Sony A7R5 camera",
+      "Went to the Sony flagship store to unbox, pick up, and inspect the camera; purchased the A7R5 and the 24-70 GM II lens.",
+      "Photo IMG_20251218_090000, 2025-12-18 09:00:00, at Hunan Province, Changsha, Kaifu District., Xiangjiang Middle Road, Zone C, Sony Authorized Experience Store.",
+      "Chat with the phone assistant, 2025-12-17",
+      "Photo IMG_20251218_104500, 2025-12-18 10:45:00, at Hunan Province, Changsha, Yuelu District, Shuangtang Road, No. 99, Home study in the Jiguan Jinxing Residenti",
+      "A7R5 camera unboxing, recording the moment of purchase."
+    ]
+  },
+  {
+    "id": "C8a",
+    "chain": "C8",
+    "text": "when is the trail race with Yunfei?",
+    "hits": [
+      "chain:C8/1",
+      "chain:C8/0",
+      "lifebench:fenghaoran/sms/thread-27/444",
+      "lifebench:fenghaoran/sms/thread-27/352",
+      "lifebench:fenghaoran/sms/thread-27/43",
+      "lifebench:fenghaoran/sms/thread-137/362",
+      "lifebench:fenghaoran/calendar/686",
+      "lifebench:fenghaoran/calendar/736",
+      "lifebench:fenghaoran/sms/thread-27/0",
+      "lifebench:fenghaoran/calendar/273"
+    ],
+    "excerpts": [
+      "Calendar event: Liuyang River 30 km trail race",
+      "Registered both of us for the Liuyang River 30 km trail race on November 9. Bib pickup is on the 8th.",
+      "Yunfei, half-marathon training starts on August 1. Remember Wednesday intervals and Sunday long runs. Let's go!",
+      "Yunfei, meet at the entrance of Meixi Academy at 7 am on Saturday for a 12 km run around the lake. Let's set a PB together!",
+      "Yunfei, I ran 10 kilometers on Yuelu Mountain this morning and I'm in good shape! Want to run together next time?",
+      "Wenbo: Next rock climbing Saturday afternoon? Yunfei said starting next week, we'll do a combined morning run + rock climbing training.",
+      "Agreed with Yunfei to start interval running today",
+      "Wake up at 5:30, meet at 6:15, do a 10km mountain road test run with Gao Yunfei",
+      "Yunfei, we're meeting at the East Gate of Yuelu Mountain at 6 a.m. tomorrow. Is the route confirmed?",
+      "Arranged with Gao Yunfei, Liu Yang, and Chen Tao to meet at the east gate of Yuelu Mountain at 7:00 on Saturday morning for a trail running practice."
+    ]
+  },
+  {
+    "id": "C8b",
+    "chain": "C8",
+    "text": "what date is the 30k trail run",
+    "hits": [
+      "chain:C8/0",
+      "lifebench:fenghaoran/photo/176",
+      "chain:C8/1",
+      "lifebench:fenghaoran/photo/24",
+      "lifebench:fenghaoran/push/63",
+      "lifebench:fenghaoran/note/387",
+      "lifebench:fenghaoran/push/308",
+      "lifebench:fenghaoran/agent_chat/454",
+      "lifebench:fenghaoran/sms/thread-2110/467",
+      "lifebench:fenghaoran/sms/thread-106/418"
+    ],
+    "excerpts": [
+      "Registered both of us for the Liuyang River 30 km trail race on November 9. Bib pickup is on the 8th.",
+      "The hiking trail on Yuelu Mountain in the early morning is wreathed in mist, with streetlights still on—perfect for a morning run.",
+      "Calendar event: Liuyang River 30 km trail race",
+      "Photo IMG_20250222_064530, 2025-02-22 06:45:30, at Hunan Province, Changsha, Yuelu District, Lushan South Road, No. 932, Yuelu Mountain East Gate Hiking Trail.",
+      "Notification from Joyrun: Joyrun: 2026 Changsha Half Marathon Registration Reminder",
+      "Note: Morning run record",
+      "Notification from Keep: Run completed",
+      "Chat with the phone assistant, 2025-07-12",
+      "Your calendar says the 29th?",
+      "Sorry, I just logged in and saw that the paper is already online! I misremembered the date earlier."
+    ]
+  },
+  {
+    "id": "C9a",
+    "chain": "C9",
+    "text": "when does my car insurance expire?",
+    "hits": [
+      "chain:C9/0",
+      "lifebench:fenghaoran/sms/thread-3783/402",
+      "chain:C9/1",
+      "lifebench:fenghaoran/photo/157",
+      "lifebench:fenghaoran/note/630",
+      "lifebench:fenghaoran/photo/145",
+      "lifebench:fenghaoran/note/821",
+      "lifebench:fenghaoran/agent_chat/654",
+      "lifebench:fenghaoran/note/628",
+      "lifebench:fenghaoran/note/632"
+    ],
+    "excerpts": [
+      "Note: Car insurance",
+      "[Ping An Insurance] You have successfully insured your parents with Ping An Orange Guard Accident Insurance and eShengbao Medical Insurance. Policyholder: Feng ",
+      "Calendar event: Renew car insurance",
+      "Photo IMG_20251101_064500, 2025-11-01 06:45:00, at Hunan Province, Changsha, Yuelu District, Lujing Road, No. 128, Tuhu Car Care Factory Store (Lujing Road, Cha",
+      "Note: Conclusion of the analysis of parents' accident insurance",
+      "Screenshot of the electronic policy saved by Feng Haoran, showing “Ping An Orange Guard Comprehensive Accident Insurance” with the insured, Feng Jianguo, and a ",
+      "Note: Check father's insurance policy details",
+      "Feng Haoran: I just bought Ping An Orange Guard comprehensive accident insurance for my father (58 years old), with an annual premium of 2,000 yuan and a covera",
+      "Note: Parents' insurance plan",
+      "Note: Insurance comparison table plan"
+    ]
+  },
+  {
+    "id": "C9b",
+    "chain": "C9",
+    "text": "car insurence end date",
+    "hits": [
+      "chain:C9/1",
+      "lifebench:fenghaoran/sms/thread-3783/402",
+      "chain:C9/0",
+      "lifebench:fenghaoran/note/630",
+      "lifebench:fenghaoran/photo/157",
+      "lifebench:fenghaoran/note/821",
+      "lifebench:fenghaoran/note/629",
+      "lifebench:fenghaoran/note/124",
+      "lifebench:fenghaoran/note/628",
+      "lifebench:fenghaoran/photo/145"
+    ],
+    "excerpts": [
+      "Calendar event: Renew car insurance",
+      "[Ping An Insurance] You have successfully insured your parents with Ping An Orange Guard Accident Insurance and eShengbao Medical Insurance. Policyholder: Feng ",
+      "Note: Car insurance",
+      "Note: Conclusion of the analysis of parents' accident insurance",
+      "Photo IMG_20251101_064500, 2025-11-01 06:45:00, at Hunan Province, Changsha, Yuelu District, Lujing Road, No. 128, Tuhu Car Care Factory Store (Lujing Road, Cha",
+      "Note: Check father's insurance policy details",
+      "Ping An Orange Guard recommendation: high cost-effectiveness, comprehensive protection",
+      "Note: Key points for taking out insurance for father and video explanation.",
+      "Note: Parents' insurance plan",
+      "Photo IMG_20251008_110005, 2025-10-08 11:00:05, at Hunan Province, Changsha, Kaifu District., Xiangjiang Middle Road Section 1, No. 168, Huatai Securities offic"
+    ]
+  },
+  {
+    "id": "C10a",
+    "chain": "C10",
+    "text": "what time does my wife's flight land?",
+    "hits": [
+      "chain:C10/0",
+      "lifebench:fenghaoran/sms/thread-339/311",
+      "chain:C10/1",
+      "lifebench:fenghaoran/sms/thread-106/437",
+      "lifebench:fenghaoran/calendar/336",
+      "lifebench:fenghaoran/photo/261",
+      "lifebench:fenghaoran/sms/thread-439/200",
+      "lifebench:fenghaoran/sms/thread-3324/69",
+      "lifebench:fenghaoran/calendar/331",
+      "lifebench:fenghaoran/calendar/260"
+    ],
+    "excerpts": [
+      "Flight CA1405 from Beijing lands at Huanghua T2 at 21:10.",
+      "OK, I can arrange it on my end; let's confirm the specific time one week before the holiday.",
+      "Boarding now, CA1405 lands at 21:10, T2.",
+      "My younger sister is currently preparing for the CFA exam; she's quite interested in finance. By the way, is that startup project you mentioned last time still ",
+      "Calendar event: Flight to Beijing",
+      "Photo IMG_20251007_080500, 2025-10-07 08:05:00, at Hunan Province, Changsha, Yuelu District, Fenglin 2nd Road, No. 188, Gaoxin Sunflower Community.",
+      "I'm on my way to pick you up at Wuhan Station, expected to arrive at 17:40. Wait for me at the exit.",
+      "Today the climbing coach praised my big progress, saying my performance on V3 difficulty routes is getting more stable each time.",
+      "Calendar event: Flight HU7326 Changsha",
+      "Calendar event: Arrived in Wuhan"
+    ]
+  },
+  {
+    "id": "C10b",
+    "chain": "C10",
+    "text": "when does my wife land at huanghua",
+    "hits": [
+      "chain:C10/0",
+      "lifebench:fenghaoran/sms/thread-3503/177",
+      "lifebench:fenghaoran/sms/thread-439/200",
+      "lifebench:fenghaoran/sms/thread-2325/285",
+      "lifebench:fenghaoran/sms/thread-3324/69",
+      "lifebench:fenghaoran/calendar/331",
+      "lifebench:fenghaoran/photo/261",
+      "lifebench:fenghaoran/photo/439",
+      "lifebench:fenghaoran/sms/thread-409/113",
+      "lifebench:fenghaoran/sms/thread-151/459"
+    ],
+    "excerpts": [
+      "Calendar event: Pick up wife at the airport",
+      "…oked an Express ride. The driver will pick you up at 06:10. Starting point: Jiguan Jinxing Residential Community, No. 99 Shuangtang Road, Yuelu District. Desti",
+      "I'm on my way to pick you up at Wuhan Station, expected to arrive at 17:40. Wait for me at the exit.",
+      "My neck is so uncomfortable, I can't fall asleep when lying down, and my mind keeps racing.",
+      "Today the climbing coach praised my big progress, saying my performance on V3 difficulty routes is getting more stable each time.",
+      "Boarded at 19:40 and ran into university alum Liu Zhe, now working in cross-border M&A at a top securities firm. We had a great chat and exchanged WeChat. The f",
+      "Text in the photo: Head of household name: XXX, Relationship to head of household: Wife, Name: XXX, Gender: Female, Ethnicity: Han, Date of birth: XXXX-XX-XX, A",
+      "Photo IMG_20250407_143000, 2025-04-07 14:30:00, at Hunan, Changsha, Changsha County, Huanghua Town, Changsha Huanghua International Airport.",
+      "Dad, I've already set off, I'll arrive in Wuhan at around 6.",
+      "On National Day, I picked up my parents to come to my home. It seemed to be October 2nd, right? Anyway, there were tons of people."
+    ]
+  }
+]

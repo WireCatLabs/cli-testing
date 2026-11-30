@@ -1,5 +1,9 @@
 # Design: replaced facts in WireCat search
 
+> **Superseded (2026-11-30)** by the [simple check](simple-check/README.md): a few `wcat search all` queries over
+> one LifeBench persona with 20 hand-written chains, as the owner asked. This design is kept as the record of the
+> larger plan.
+
 Written 2026-11-30, before any data or session of this round. Status: **design, reviewed once (the fixes are in
 [Review](#independent-review)), waiting for the owner's look**. Nothing is generated over pilot size and nothing
 runs before both. Results go into a `README.md` beside this file. This file stays as the pre-registration, and a

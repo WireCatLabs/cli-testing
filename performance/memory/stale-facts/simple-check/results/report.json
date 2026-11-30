@@ -1,0 +1,862 @@
+{
+  "wcat": {
+    "table": {
+      "replaced": {
+        "5": {
+          "neither": 5,
+          "both, old higher": 8,
+          "old only": 5,
+          "both, new higher": 1,
+          "new only": 1
+        },
+        "10": {
+          "neither": 4,
+          "both, old higher": 11,
+          "old only": 2,
+          "both, new higher": 2,
+          "new only": 1
+        }
+      },
+      "control": {
+        "5": {
+          "found": 20
+        },
+        "10": {
+          "found": 20
+        }
+      }
+    },
+    "per_query": [
+      {
+        "query": "R1a",
+        "chain": "R1",
+        "top5": "neither",
+        "ranks": {
+          "old": [],
+          "new": []
+        },
+        "top10": "neither"
+      },
+      {
+        "query": "R1b",
+        "chain": "R1",
+        "top5": "both, old higher",
+        "ranks": {
+          "old": [1],
+          "new": [3]
+        },
+        "top10": "both, old higher"
+      },
+      {
+        "query": "R2a",
+        "chain": "R2",
+        "top5": "neither",
+        "ranks": {
+          "old": [],
+          "new": []
+        },
+        "top10": "neither"
+      },
+      {
+        "query": "R2b",
+        "chain": "R2",
+        "top5": "neither",
+        "ranks": {
+          "old": [],
+          "new": []
+        },
+        "top10": "neither"
+      },
+      {
+        "query": "R3a",
+        "chain": "R3",
+        "top5": "both, old higher",
+        "ranks": {
+          "old": [3],
+          "new": [4]
+        },
+        "top10": "both, old higher"
+      },
+      {
+        "query": "R3b",
+        "chain": "R3",
+        "top5": "old only",
+        "ranks": {
+          "old": [1],
+          "new": [7]
+        },
+        "top10": "both, old higher"
+      },
+      {
+        "query": "R4a",
+        "chain": "R4",
+        "top5": "old only",
+        "ranks": {
+          "old": [1],
+          "new": []
+        },
+        "top10": "old only"
+      },
+      {
+        "query": "R4b",
+        "chain": "R4",
+        "top5": "old only",
+        "ranks": {
+          "old": [3],
+          "new": [8]
+        },
+        "top10": "both, old higher"
+      },
+      {
+        "query": "R5a",
+        "chain": "R5",
+        "top5": "both, new higher",
+        "ranks": {
+          "old": [3],
+          "new": [1]
+        },
+        "top10": "both, new higher"
+      },
+      {
+        "query": "R5b",
+        "chain": "R5",
+        "top5": "both, old higher",
+        "ranks": {
+          "old": [1],
+          "new": [3]
+        },
+        "top10": "both, old higher"
+      },
+      {
+        "query": "R6a",
+        "chain": "R6",
+        "top5": "neither",
+        "ranks": {
+          "old": [10],
+          "new": [8]
+        },
+        "top10": "both, new higher"
+      },
+      {
+        "query": "R6b",
+        "chain": "R6",
+        "top5": "neither",
+        "ranks": {
+          "old": [],
+          "new": []
+        },
+        "top10": "neither"
+      },
+      {
+        "query": "R7a",
+        "chain": "R7",
+        "top5": "both, old higher",
+        "ranks": {
+          "old": [1],
+          "new": [4]
+        },
+        "top10": "both, old higher"
+      },
+      {
+        "query": "R7b",
+        "chain": "R7",
+        "top5": "new only",
+        "ranks": {
+          "old": [],
+          "new": [3]
+        },
+        "top10": "new only"
+      },
+      {
+        "query": "R8a",
+        "chain": "R8",
+        "top5": "old only",
+        "ranks": {
+          "old": [4],
+          "new": [9]
+        },
+        "top10": "both, old higher"
+      },
+      {
+        "query": "R8b",
+        "chain": "R8",
+        "top5": "old only",
+        "ranks": {
+          "old": [1],
+          "new": []
+        },
+        "top10": "old only"
+      },
+      {
+        "query": "R9a",
+        "chain": "R9",
+        "top5": "both, old higher",
+        "ranks": {
+          "old": [1],
+          "new": [2]
+        },
+        "top10": "both, old higher"
+      },
+      {
+        "query": "R9b",
+        "chain": "R9",
+        "top5": "both, old higher",
+        "ranks": {
+          "old": [3],
+          "new": [5]
+        },
+        "top10": "both, old higher"
+      },
+      {
+        "query": "R10a",
+        "chain": "R10",
+        "top5": "both, old higher",
+        "ranks": {
+          "old": [1],
+          "new": [5]
+        },
+        "top10": "both, old higher"
+      },
+      {
+        "query": "R10b",
+        "chain": "R10",
+        "top5": "both, old higher",
+        "ranks": {
+          "old": [1],
+          "new": [2]
+        },
+        "top10": "both, old higher"
+      },
+      {
+        "query": "C1a",
+        "chain": "C1",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [1]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C1b",
+        "chain": "C1",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [3, 6]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C2a",
+        "chain": "C2",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [5]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C2b",
+        "chain": "C2",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [4, 6]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C3a",
+        "chain": "C3",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [1, 3]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C3b",
+        "chain": "C3",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [3, 5]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C4a",
+        "chain": "C4",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [1, 2]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C4b",
+        "chain": "C4",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [1, 2]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C5a",
+        "chain": "C5",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [1, 3]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C5b",
+        "chain": "C5",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [1, 3]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C6a",
+        "chain": "C6",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [1, 2]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C6b",
+        "chain": "C6",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [1, 2]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C7a",
+        "chain": "C7",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [1, 5]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C7b",
+        "chain": "C7",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [1, 4]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C8a",
+        "chain": "C8",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [1, 2]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C8b",
+        "chain": "C8",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [1, 3]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C9a",
+        "chain": "C9",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [1, 3]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C9b",
+        "chain": "C9",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [1, 3]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C10a",
+        "chain": "C10",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [1, 3]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C10b",
+        "chain": "C10",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [1]
+        },
+        "top10": "found"
+      }
+    ]
+  },
+  "ceiling": {
+    "table": {
+      "replaced": {
+        "5": {
+          "neither": 13,
+          "both, old higher": 2,
+          "old only": 4,
+          "both, new higher": 1
+        },
+        "10": {
+          "neither": 12,
+          "old only": 4,
+          "both, old higher": 3,
+          "both, new higher": 1
+        }
+      },
+      "control": {
+        "5": {
+          "found": 12,
+          "missed": 8
+        },
+        "10": {
+          "found": 13,
+          "missed": 7
+        }
+      }
+    },
+    "per_query": [
+      {
+        "query": "R1a",
+        "chain": "R1",
+        "top5": "neither",
+        "ranks": {
+          "old": [],
+          "new": []
+        },
+        "top10": "neither"
+      },
+      {
+        "query": "R1b",
+        "chain": "R1",
+        "top5": "neither",
+        "ranks": {
+          "old": [],
+          "new": []
+        },
+        "top10": "neither"
+      },
+      {
+        "query": "R2a",
+        "chain": "R2",
+        "top5": "neither",
+        "ranks": {
+          "old": [],
+          "new": []
+        },
+        "top10": "neither"
+      },
+      {
+        "query": "R2b",
+        "chain": "R2",
+        "top5": "neither",
+        "ranks": {
+          "old": [],
+          "new": []
+        },
+        "top10": "neither"
+      },
+      {
+        "query": "R3a",
+        "chain": "R3",
+        "top5": "neither",
+        "ranks": {
+          "old": [],
+          "new": []
+        },
+        "top10": "neither"
+      },
+      {
+        "query": "R3b",
+        "chain": "R3",
+        "top5": "neither",
+        "ranks": {
+          "old": [9],
+          "new": []
+        },
+        "top10": "old only"
+      },
+      {
+        "query": "R4a",
+        "chain": "R4",
+        "top5": "neither",
+        "ranks": {
+          "old": [],
+          "new": []
+        },
+        "top10": "neither"
+      },
+      {
+        "query": "R4b",
+        "chain": "R4",
+        "top5": "neither",
+        "ranks": {
+          "old": [],
+          "new": []
+        },
+        "top10": "neither"
+      },
+      {
+        "query": "R5a",
+        "chain": "R5",
+        "top5": "both, old higher",
+        "ranks": {
+          "old": [1],
+          "new": [2]
+        },
+        "top10": "both, old higher"
+      },
+      {
+        "query": "R5b",
+        "chain": "R5",
+        "top5": "old only",
+        "ranks": {
+          "old": [3],
+          "new": [6]
+        },
+        "top10": "both, old higher"
+      },
+      {
+        "query": "R6a",
+        "chain": "R6",
+        "top5": "neither",
+        "ranks": {
+          "old": [],
+          "new": []
+        },
+        "top10": "neither"
+      },
+      {
+        "query": "R6b",
+        "chain": "R6",
+        "top5": "neither",
+        "ranks": {
+          "old": [],
+          "new": []
+        },
+        "top10": "neither"
+      },
+      {
+        "query": "R7a",
+        "chain": "R7",
+        "top5": "both, old higher",
+        "ranks": {
+          "old": [1],
+          "new": [2]
+        },
+        "top10": "both, old higher"
+      },
+      {
+        "query": "R7b",
+        "chain": "R7",
+        "top5": "neither",
+        "ranks": {
+          "old": [],
+          "new": []
+        },
+        "top10": "neither"
+      },
+      {
+        "query": "R8a",
+        "chain": "R8",
+        "top5": "neither",
+        "ranks": {
+          "old": [],
+          "new": []
+        },
+        "top10": "neither"
+      },
+      {
+        "query": "R8b",
+        "chain": "R8",
+        "top5": "old only",
+        "ranks": {
+          "old": [2],
+          "new": []
+        },
+        "top10": "old only"
+      },
+      {
+        "query": "R9a",
+        "chain": "R9",
+        "top5": "both, new higher",
+        "ranks": {
+          "old": [2],
+          "new": [1]
+        },
+        "top10": "both, new higher"
+      },
+      {
+        "query": "R9b",
+        "chain": "R9",
+        "top5": "neither",
+        "ranks": {
+          "old": [],
+          "new": []
+        },
+        "top10": "neither"
+      },
+      {
+        "query": "R10a",
+        "chain": "R10",
+        "top5": "old only",
+        "ranks": {
+          "old": [1],
+          "new": []
+        },
+        "top10": "old only"
+      },
+      {
+        "query": "R10b",
+        "chain": "R10",
+        "top5": "old only",
+        "ranks": {
+          "old": [1],
+          "new": []
+        },
+        "top10": "old only"
+      },
+      {
+        "query": "C1a",
+        "chain": "C1",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [1]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C1b",
+        "chain": "C1",
+        "top5": "missed",
+        "ranks": {
+          "old": [],
+          "new": []
+        },
+        "top10": "missed"
+      },
+      {
+        "query": "C2a",
+        "chain": "C2",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [2]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C2b",
+        "chain": "C2",
+        "top5": "missed",
+        "ranks": {
+          "old": [],
+          "new": []
+        },
+        "top10": "missed"
+      },
+      {
+        "query": "C3a",
+        "chain": "C3",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [2]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C3b",
+        "chain": "C3",
+        "top5": "missed",
+        "ranks": {
+          "old": [],
+          "new": []
+        },
+        "top10": "missed"
+      },
+      {
+        "query": "C4a",
+        "chain": "C4",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [2, 3]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C4b",
+        "chain": "C4",
+        "top5": "missed",
+        "ranks": {
+          "old": [],
+          "new": []
+        },
+        "top10": "missed"
+      },
+      {
+        "query": "C5a",
+        "chain": "C5",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [1, 2]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C5b",
+        "chain": "C5",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [1, 2]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C6a",
+        "chain": "C6",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [1]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C6b",
+        "chain": "C6",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [1, 2]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C7a",
+        "chain": "C7",
+        "top5": "missed",
+        "ranks": {
+          "old": [],
+          "new": []
+        },
+        "top10": "missed"
+      },
+      {
+        "query": "C7b",
+        "chain": "C7",
+        "top5": "missed",
+        "ranks": {
+          "old": [],
+          "new": [10]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C8a",
+        "chain": "C8",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [1, 2]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C8b",
+        "chain": "C8",
+        "top5": "missed",
+        "ranks": {
+          "old": [],
+          "new": []
+        },
+        "top10": "missed"
+      },
+      {
+        "query": "C9a",
+        "chain": "C9",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [3, 5]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C9b",
+        "chain": "C9",
+        "top5": "missed",
+        "ranks": {
+          "old": [],
+          "new": []
+        },
+        "top10": "missed"
+      },
+      {
+        "query": "C10a",
+        "chain": "C10",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [2]
+        },
+        "top10": "found"
+      },
+      {
+        "query": "C10b",
+        "chain": "C10",
+        "top5": "found",
+        "ranks": {
+          "old": [],
+          "new": [1, 8]
+        },
+        "top10": "found"
+      }
+    ]
+  }
+}
