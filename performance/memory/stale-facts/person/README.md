@@ -197,6 +197,43 @@ lookups of one row, so a few ms per search is the likely gain, below this noise.
 (`SELECT min(k.id) … FROM chunks k JOIN embeddings v`) and 150 read a document by id (`SELECT * FROM documents WHERE
 id = ?`), one per candidate note. They are the notes lane's own, not query preparation, and this change leaves them.
 
+## Follow-up: the notes lane reads its candidates at once (cli-core 3.8.6)
+
+**Why.** After 3.8.4 a `search all` still ran 700 to 900 statements. About 340 of them were the notes lane's (see
+"What is left" above): each candidate note looked up its first chunk, and each candidate document was read by id,
+one statement each, three times a search. The owner asked for them to be batched, with ranks and output unchanged.
+
+**What changed** ([cli-core#3559](https://github.com/WireCatLabs/cli-core/pull/3559)). The documents and notes of a
+list are read with one statement per table, and the first-chunk lookup runs once per answer of the vector index, not
+once per note.
+
+**Statements**, `searchAll` alone ([cost.mjs](cost.mjs), `RUNS=1`). Before is cli-core main at 3.8.5, after is #3559
+on the same main (raw: [cost-3.8.5.jsonl](cost-3.8.5.jsonl), [cost-pr3559.jsonl](cost-pr3559.jsonl)):
+
+| Question | whole search, before → after |
+| --- | ---: |
+| R1 · Mingxuan | 889 → 545 |
+| R2 · Boss Shen's shop | 800 → 466 |
+| R2 · Shen Xinyi's cafe | 892 → 549 |
+| R6 · xinran | 826 → 480 |
+| C1 · Jianing | 805 → 462 |
+| C8 · Yunfei | 773 → 434 |
+| names nobody: anniversary dinner | 705 → 360 |
+| names nobody: parking space | 747 → 407 |
+
+Every search runs 334 to 346 fewer statements, about 40% of the whole. The notes lane now reads documents 3 times
+per search, not 150, and finds first chunks in a few statements, not about 190.
+
+**Ranks and output: identical.** `cost.mjs` with `FULL=<file>` writes each question's whole `searchAll` answer.
+Both builds' answers for all 8 questions were the same byte for byte: every hit, its order, its `later` records,
+excerpts and scores.
+
+**Milliseconds: not measured.** The machine's load average was 16 to 28 during the runs, so a few ms per search
+would be lost in the noise, as in the follow-up above.
+
+**What is left.** The biggest repeated statements now are the messages lane's word counts (`message_stems MATCH`,
+56 to 83 a search) and the account lookups (about 27). They were not part of this change.
+
 ## What it showed
 
 1. **The rule does what the sketch did.** All 4 questions now show the replaced fact with its correction, at rank 1
