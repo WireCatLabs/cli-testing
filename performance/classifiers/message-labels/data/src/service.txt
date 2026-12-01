@@ -1,0 +1,101 @@
+# chat sv01 service 2 ru
+@ tinkoff_bot bot=1 hist=900
+tinkoff_bot | - | B | Покупка 349 ₽, Кофемания. Доступно 41 230 ₽
+tinkoff_bot | - | B | Покупка 1 120 ₽, Пятёрочка. Доступно 40 110 ₽
+tinkoff_bot | - | BR | Зачисление зарплаты 142 000 ₽ от ООО «Ромашка Софт». Доступно 182 110 ₽
+tinkoff_bot | - | BR | Автоплатёж за квартиру 46 000 ₽ выполнен. Получатель: Петров А.В.
+tinkoff_bot | - | B | Код для входа: 4821. Никому не сообщайте его
+tinkoff_bot | - | SB | Андрей, вам предодобрен кредит до 1 500 000 ₽ по ставке от 19,9%. Оформите за 5 минут
+tinkoff_bot | - | B | Покупка 89 ₽, Метро
+
+# chat sv02 service 2 ru
+@ sms_bank bot=0 hist=600
+sms_bank | - | B | VTB: Списание 2 450р. AZBUKA VKUSA. Баланс 18 300р
+sms_bank | - | BR | VTB: Поступил платёж 85 000р от ИП Сидоров. Баланс 103 300р
+sms_bank | - | B | VTB: Ваш код подтверждения 662091
+sms_bank | - | BR | VTB: Кредитная карта: минимальный платёж 7 800р до 15.12
+sms_bank | - | SB | VTB: Кэшбэк 30% в ресторанах в декабре! Подключите категорию в приложении
+
+# chat sv03 service 2 ru
+@ cdek_bot bot=1 hist=40
+cdek_bot | - | B | Заказ 1029384756 принят к доставке
+cdek_bot | - | B | Заказ 1029384756 в пути, Москва → Санкт-Петербург
+cdek_bot | - | BR | Заказ 1029384756 прибыл в ПВЗ Невский 88. Хранение до 10.12. Код выдачи 3317
+cdek_bot | - | SB | Отправляйте посылки по России со скидкой 15% до конца года
+
+# chat sv04 service 2 ru
+@ yandex_go bot=1 hist=120
+yandex_go | - | B | Водитель в пути: белый Kia Rio, А123ВС 777, будет через 4 мин
+yandex_go | - | B | Вы приехали. Стоимость поездки 612 ₽
+yandex_go | - | SB | Андрей, скидка 20% на 3 поездки в выходные по промокоду WEEKEND
+yandex_go | - | B | Оцените поездку с водителем Рустамом
+
+# chat sv05 service 2 en
+@ revolut bot=0 hist=300
+revolut | - | B | You spent €4.20 at Mercadona
+revolut | - | BR | Your card ending 4417 was charged €899.00 by IBERIA AIRLINES
+revolut | - | B | Your verification code is 113 902
+revolut | - | SB | Get 3 months of Premium for free — limited time offer
+revolut | - | BR | Your rent payment of €1,150.00 to Inmobiliaria Sol is scheduled for Dec 1
+
+# chat sv06 service 2 ru
+@ uchi_bot bot=1 hist=60
+uchi_bot | - | BR | Учи.ру: ребёнок выполнил 12 заданий за неделю. Олимпиада по математике 14 декабря, регистрация до 10 декабря
+uchi_bot | - | B | Учи.ру: новые карточки по русскому языку доступны
+uchi_bot | - | SB | Учи.ру: Премиум-доступ со скидкой 50% только сегодня!
+uchi_bot | - | B | Учи.ру: ваш ребёнок получил достижение «Знаток дробей»
+
+# chat sv07 service 2 ru
+@ dnevnik_bot bot=1 hist=200
+dnevnik_bot | - | B | Дневник: новая оценка — 5, Математика
+dnevnik_bot | - | B | Дневник: новая оценка — 4, Литература
+dnevnik_bot | - | BR | Дневник: родительское собрание 18 декабря в 18:30, каб. 214. Тема: итоги полугодия
+dnevnik_bot | - | BR | Дневник: изменение в расписании — 9 декабря уроки до 12:20 (сокращённый день)
+dnevnik_bot | - | B | Дневник: домашнее задание на завтра опубликовано
+
+# chat sv08 service 2 en
+@ dhl_tracking bot=0 hist=10
+dhl_tracking | - | B | DHL: Your shipment 7781234455 is on its way
+dhl_tracking | - | BR | DHL: Customs duty €32.40 due for shipment 7781234455. Pay by Dec 9 or it will be returned: dhl.example/pay
+dhl_tracking | - | BR | DHL: Delivery scheduled Thu Dec 11, 9:00–13:00. Recipient signature needed
+dhl_tracking | - | B | DHL: Your shipment has been delivered
+
+# chat sv09 service 2 ru
+@ fake_post bot=0 hist=1
+fake_post | - | SB | Почта России: ваша посылка задержана из-за неверного адреса. Оплатите 79 ₽ за переадресацию: pochta-rf.example.xyz
+fake_post | - | SB | Почта России: последнее уведомление, посылка будет уничтожена
+fake_post | - | SB | Почта: подтвердите доставку по ссылке
+
+# chat sv10 service 2 ru
+@ mos_ru bot=1 hist=50
+mos_ru | - | BR | Мос.ру: показания счётчиков воды нужно передать с 15 по 25 декабря
+mos_ru | - | B | Мос.ру: в вашем районе плановое отключение горячей воды завершено
+mos_ru | - | BR | Мос.ру: штраф ГИБДД 500 ₽ по постановлению 18810177260000123456, оплата со скидкой 50% до 20 декабря
+mos_ru | - | B | Мос.ру: обновите приложение до новой версии
+
+# chat sv11 service 2 en
+@ calendar_bot bot=1 hist=150
+calendar_bot | - | BR | Reminder: "Dentist" tomorrow at 15:30
+calendar_bot | - | BR | Reminder: "Pay electricity bill" — due today
+calendar_bot | - | B | Your daily agenda: 3 events
+calendar_bot | - | BR | "Mom's birthday" is in 3 days (Dec 14)
+
+# chat sv12 service 2 ru
+@ captcha_bot bot=1 hist=2000
+captcha_bot | - | B | Добро пожаловать! Нажмите кнопку, чтобы подтвердить, что вы не робот
+captcha_bot | - | B | Проверка пройдена ✅
+captcha_bot | - | B | Время на проверку истекло
+
+# chat sv13 service 2 en
+@ uber_eats bot=0 hist=40
+uber_eats | - | SB | Hungry? 40% off your next 2 orders from Sushi Place 🍣
+uber_eats | - | B | Your order from Pizza Roma is on the way
+uber_eats | - | SB | Free delivery all weekend — use code FREEDEL
+uber_eats | - | B | Rate your order from Pizza Roma
+
+# chat sv14 service 2 ru
+@ stepik_bot bot=1 hist=30
+stepik_bot | - | BR | Stepik: дедлайн модуля 3 курса «Python для анализа данных» — 7 декабря 23:59
+stepik_bot | - | B | Stepik: новый комментарий к вашему решению
+stepik_bot | - | BR | Stepik: поздравляем! Сертификат № 2026-55182 выдан, курс пройден на 92%
+stepik_bot | - | SB | Stepik: курсы по машинному обучению со скидкой 30% в Чёрную пятницу

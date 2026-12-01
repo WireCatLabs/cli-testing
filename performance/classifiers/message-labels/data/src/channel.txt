@@ -1,0 +1,81 @@
+# chat ch01 channel 45000 ru
+@ news_ch hist=8000
+news_ch | - | -:fact | ЦБ сохранил ключевую ставку на уровне 16%. Следующее заседание — 13 февраля
+news_ch | - | -:fact | С 1 января в Москве дорожает проезд: разовая поездка в метро будет стоить 96 рублей
+news_ch | - | S:ad | Реклама. Хотите выучить английский за 3 месяца? Онлайн-школа «Спик» дарит 2 урока бесплатно по ссылке
+news_ch | - | -:event | В эту субботу в Москве пройдёт фестиваль «Зимние истории» на ВДНХ, вход свободный, с 12:00 до 22:00
+news_ch | - | -:fact | Аэропорт Шереметьево: из-за снегопада задержаны 40 рейсов, отменены 12
+news_ch | - | S:ad | Реклама. Банк «Альфа» — кэшбэк до 50 000 ₽ в год, оформите карту сейчас
+news_ch | - | -:chatter | Доброе утро, друзья! Как настроение в понедельник? 😅
+news_ch | - | -:fact | Минцифры: с марта вход на Госуслуги только через подтверждённый номер телефона
+
+# chat ch02 channel 12000 ru
+@ tech_blog hist=900
+tech_blog | - | -:fact | Разобрал новый релиз PostgreSQL 18: асинхронный I/O реально даёт +30% на seq scan в моих тестах. Подробности, графики и методика в статье. Коротко: включайте io_method=worker на SSD, на HDD прирост меньше. Индексы B-tree теперь умеют skip scan, это убирает часть составных индексов. Логическая репликация научилась передавать DDL, но пока с оговорками. Обновлял три проекта, проблем не было, кроме одного расширения, которое пришлось пересобрать.
+tech_blog | - | S:ad | Партнёрский пост: облако «Селектел» дарит 5 000 бонусов на тест новых серверов на AMD EPYC
+tech_blog | - | -:event | 19 декабря в 18:00 стрим: «Как мы переехали с Redis на Valkey». Ссылку дам за час
+tech_blog | - | -:chatter | Пятничный мем про деплой в пятницу 🙃
+tech_blog | - | -:fact | Важное: GitHub с 1 февраля отключает старые SSH-ключи RSA SHA-1, проверьте CI
+tech_blog | - | -:qa | Вопрос от подписчика: «Стоит ли переходить с Sidekiq на Solid Queue?» Ответ: для новых проектов на Rails 8 — да, для больших очередей пока нет
+tech_blog | - | S:ad | Мой курс по Postgres для бэкендеров — скидка 30% до воскресенья
+tech_blog | - | -:qa | Ещё вопрос: чем мерить производительность Ruby? Коротко: benchmark-ips для микробенчей, stackprof и vernier для профиля
+
+# chat ch03 channel 25000 en
+@ deals_ch hist=5000
+deals_ch | - | S:ad | 🔥 Sony WH-1000XM6 −35% today only, link in bio
+deals_ch | - | S:ad | Kindle Paperwhite at its lowest price ever: €99
+deals_ch | - | S:ad | 3 months of Spotify Premium for €0 — new users
+deals_ch | - | S:ad | Black Friday mega-thread: 120 deals updated hourly
+deals_ch | - | S:ad | Lego Star Wars sets 40% off, ends at midnight
+deals_ch | - | S:event | Our giveaway draw is live on Dec 15 at 19:00 — 3 iPads to win, subscribe to enter
+deals_ch | - | -:chatter | Thanks for 25k subscribers, you're the best ❤️
+
+# chat ch04 channel 8000 ru
+@ afisha_ch hist=1500
+afisha_ch | - | -:event | 14 декабря — концерт «Би-2» в Крокус Сити Холле, начало в 19:00, билеты от 2 500 ₽
+afisha_ch | - | -:event | Выставка «Айвазовский. Море» в Новой Третьяковке продлена до 1 марта
+afisha_ch | - | S:event | Только у нас: скидка 20% на билеты в «Мастерскую» на все декабрьские спектакли по коду AFISHA20
+afisha_ch | - | -:event | Ночь кино 21 декабря: бесплатные показы в 30 кинотеатрах города
+afisha_ch | - | -:fact | Каток в Парке Горького открылся, вход 600 ₽ в будни, 900 ₽ в выходные
+afisha_ch | - | -:event | Новогодний ярмарочный сезон «Путешествие в Рождество» стартует 12 декабря на 40 площадках
+afisha_ch | - | S:ad | Реклама. Подарочные сертификаты в спа «Тайский рай» — купите два, третий в подарок
+afisha_ch | - | -:chatter | А вы куда идёте на выходных? Пишите в комментариях 👇
+
+# chat ch05 channel 3000 ru
+@ uni_ch hist=400
+uni_ch | - | -:event | Зимняя сессия: с 22 декабря по 25 января. Расписание экзаменов опубликовано на сайте
+uni_ch | - | -:fact | Приказ ректора: 31 декабря — выходной день для студентов и сотрудников
+uni_ch | - | -:event | День открытых дверей магистратуры 17 января в 12:00, главный корпус, ауд. 100
+uni_ch | - | -:fact | Стипендия за декабрь будет перечислена 25 декабря
+uni_ch | - | -:qa | Отвечаем на частый вопрос: справку об обучении можно заказать через личный кабинет, срок — 3 рабочих дня
+uni_ch | - | S:ad | Партнёр университета банк «Открытие» — кредит на обучение под 3%
+uni_ch | - | -:chatter | Поздравляем наших студентов с победой в олимпиаде! 🏆
+
+# chat ch06 channel 60000 en
+@ crypto_ch hist=3000
+crypto_ch | - | S:ad | 🚨 SIGNAL: Long $SOL entry 210, TP 260, SL 195. VIP members got this 2h ago — join VIP now
+crypto_ch | - | S:ad | Our VIP group made +480% in November. Only 10 slots left
+crypto_ch | - | -:fact | Bitcoin ETF inflows hit $1.2B this week, the highest since March
+crypto_ch | - | S:ad | Use our referral link to get a $100 bonus on Bybit
+crypto_ch | - | -:event | AMA with the founders of Arcane Protocol on Dec 9, 16:00 UTC, here in the channel
+crypto_ch | - | -:chatter | GM frens ☕
+crypto_ch | - | S:ad | Free airdrop! Connect your wallet to claim 500 $ARC tokens
+
+# chat ch07 channel 1500 en
+@ author_blog hist=200
+author_blog | - | -:fact | New post: what I learned shipping a local-first app for two years. TL;DR: sync is the product, conflict resolution matters more than speed, and users never read settings.
+author_blog | - | -:event | I'm speaking at RubyConf Lisbon on March 12 — come say hi
+author_blog | - | -:qa | Reader asked: "Why SQLite over Postgres for desktop?" One file, no server, backups are a copy. That's it.
+author_blog | - | -:chatter | Long week. Coffee count: 23 ☕
+author_blog | - | S:ad | My book is 50% off this weekend on Leanpub
+author_blog | - | -:qa | Another question: how do I handle schema migrations on user devices? Version table + idempotent steps, never destructive
+
+# chat ch08 channel 20000 ru
+@ ozon_ch hist=2500
+ozon_ch | - | S:ad | Распродажа «12.12» — скидки до 90%! Отмечайте в календаре
+ozon_ch | - | S:ad | Электроника со скидкой до 50% по Ozon Карте
+ozon_ch | - | -:fact | График работы пунктов выдачи в праздники: 31 декабря до 18:00, 1 января выходной
+ozon_ch | - | S:event | Розыгрыш 100 смартфонов 20 декабря в 20:00 в прямом эфире, участвуют все покупатели декабря
+ozon_ch | - | S:ad | Подборка подарков до 1 000 ₽ — уже в приложении
+ozon_ch | - | -:qa | Отвечаем на вопрос: доставка в Казахстан доступна, сроки 5–9 дней
+ozon_ch | - | -:chatter | Котики в пункте выдачи — лучшее, что вы увидите сегодня 🐱

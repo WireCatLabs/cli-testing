@@ -1,0 +1,11 @@
+{
+  "model": "blink",
+  "threads": 4,
+  "load_s": 5.487,
+  "load_includes": "first encode of 32 messages (warm-up)",
+  "n": 601,
+  "embed_s": 0.001,
+  "msgs_per_s": 473270.8,
+  "size_bytes": 267647888,
+  "dims": 256
+}

@@ -19,6 +19,8 @@
 - [mcp](mcp/README.md): what the CLIs' MCP servers send to an agent — the size of `tools_search` answers.
 - [tracker](tracker/README.md): issue trackers — linear-cli against its rivals on the same questions.
 - [tasks](tasks/README.md): tasks found in messages — duplicate detection.
+- [classifiers](classifiers/README.md): message labels (spam, bot, worth remembering) with small local models
+  instead of an LLM.
 - [desktop](desktop/README.md): WireCat Desktop — how long each page waits for its data, and how fast clicks paint.
 - [command-server](command-server/README.md): `commands --serve` for WireCat Desktop — several requests at once
   through one process.

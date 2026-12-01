@@ -1,0 +1,284 @@
+# chat dm01 dm 2 ru
+@ me me=1 hist=340
+@ olga hist=310
+olga | - | - | Привет! Ты завтра свободен вечером?
+me | - | - | да, после шести
+olga | - | R | Тогда давай в «Котёл» на Пятницкой, столик на 19:30 я забронировала на своё имя
+me | r | R | ок, в 7:30
+olga | - | - | 👍
+olga | - | - | кстати видел новый сезон?
+me | - | - | неа, спойлеры не надо 😅
+
+# chat dm02 dm 2 ru
+@ me me=1 hist=88
+@ artem hist=91
+artem | - | R | Андрюх, я перевёл 12 000 за аренду за декабрь, проверь
+me | - | - | пришло, спасибо
+artem | - | R | И ещё: хозяйка просит до 5 января сказать, продлеваем ли договор
+me | - | R | продлеваем, напиши ей что согласны на 46 тыс
+artem | r | - | ок
+artem | - | - | ахаха смотри что кот сделал
+artem | - | - | 🐈
+
+# chat dm03 dm 2 ru
+@ me me=1 hist=12
+@ nastya_shop hist=3
+nastya_shop | - | S | Привет 😊 давно не общались! Я сейчас занимаюсь косметикой, у нас скидки до 40% до конца недели, хочешь пришлю каталог?
+nastya_shop | - | S | Вот ссылка, там по моему промокоду NASTYA15 ещё минус 15% 💄 https://beauty-glow.example/catalog?ref=nastya15
+me | - | - | спасибо, не нужно
+nastya_shop | - | S | Ну смотри, если что пиши, у меня ещё есть БАДы для иммунитета, очень помогают зимой 🙏
+
+# chat dm04 dm 2 ru
+@ me me=1 hist=0
+@ hr_kristina hist=1
+hr_kristina | - | S | Здравствуйте! Предлагаем удалённую работу 2-3 часа в день, доход от 4500 рублей в день. Опыт не нужен. Интересно?
+hr_kristina | - | S | Напишите + и я расскажу подробнее
+hr_kristina | - | S | ??
+
+# chat dm05 dm 2 en
+@ me me=1 hist=45
+@ daniel hist=52
+daniel | - | R | Hey, the contractor confirmed Tuesday 10am for the kitchen. He wants 30% upfront, that's €1,350
+me | - | R | ok, I'll transfer tonight
+daniel | - | - | cool thanks
+daniel | - | - | how was the trip btw?
+me | - | - | amazing, will send pics
+me | - | - | lol
+daniel | - | R | Also the plumber said the valve model is Grohe 3401, in case we need a spare
+
+# chat dm06 dm 2 ru
+@ me me=1 hist=500
+@ mama hist=480
+mama | - | - | Сынок, ты поел?
+me | - | - | да мам
+mama | - | R | Папе операцию назначили на 14 декабря, в 9 утра, больница на Вавилова, корпус 3
+me | - | R | понял, я приеду 13-го вечером
+mama | - | - | Хорошо, позвони как сядешь в поезд
+mama | f | R | Пересылаю от врача: накануне не есть после 18:00, взять паспорт, полис и выписку
+mama | - | - | ❤️
+
+# chat dm07 dm 2 ru
+@ me me=1 hist=30
+@ igor hist=27
+igor | - | - | Ну что, в субботу на футбол?
+me | - | - | а во сколько
+igor | - | R | в 11, на Лужниках, поле 4
+me | - | R | ок, буду
+igor | - | - | бери воду
+igor | - | - | и мяч свой, наш сдулся
+me | - | - | 👌
+
+# chat dm08 dm 2 ru
+@ me me=1 hist=2
+@ crypto_alex hist=40
+crypto_alex | - | S | Добрый день! Я трейдер с опытом 7 лет. Веду закрытый канал с сигналами, прибыль 300% за месяц. Первая неделя бесплатно
+crypto_alex | - | S | Места ограничены, осталось 3
+crypto_alex | - | S | Вы не ответили. Последний шанс зайти по старой цене 990₽ вместо 4990₽
+
+# chat dm09 dm 2 en
+@ me me=1 hist=20
+@ priya hist=22
+priya | - | - | hi! are you around?
+me | - | - | yep
+priya | - | R | Visa appointment moved to Jan 22, 8:40, the consulate on Calle Mayor 14. Bring 2 photos 35x45
+me | - | - | thanks for the heads up!!
+priya | - | - | np 😊
+priya | - | - | k
+me | - | - | 🙏
+
+# chat dm10 dm 2 ru
+@ me me=1 hist=60
+@ lena hist=58
+lena | - | - | Ты где?
+me | - | - | еду, пробки
+lena | - | - | ок жду
+me | - | - | 10 мин
+lena | - | - | ладно
+lena | - | R | Я кстати взяла билеты на «Щелкунчика» 27 декабря, 4 600 за два, переведёшь половину?
+me | - | R | перевёл 2300
+lena | - | - | спасибо 🥰
+
+# chat dm11 dm 2 ru
+@ me me=1 hist=15
+@ sergey_dev hist=18
+sergey_dev | - | - | Андрюх, привет. Можешь глянуть мой PR?
+me | - | - | ага, вечером
+sergey_dev | - | R | Решили с тимлидом: релиз переносим на 9 декабря, фриз кода 6-го
+sergey_dev | - | - | https://git.example.org/team/app/pull/412
+me | - | - | лгтм
+me | - | - | замёрджил
+
+# chat dm12 dm 2 ru
+@ me me=1 hist=1
+@ ira_newfriend hist=2
+ira_newfriend | - | S | Привет, это Ира, мы с тобой на конференции пересекались 😊 Слушай, у меня тут подруга запустила курс по нейросетям, вот реально классный, хочу поделиться
+ira_newfriend | - | S | Если оплатить до пятницы, будет 50% скидка. Хочешь скину детали?
+me | - | - | я не помню вас
+ira_newfriend | - | - | Ой, наверное перепутала
+
+# chat dm13 dm 2 en
+@ me me=1 hist=33
+@ tom hist=35
+tom | - | - | yo
+me | - | - | sup
+tom | - | R | we agreed on 18:00 Friday for the call with the investors, I'll send the zoom
+tom | - | - | nice job on the deck btw
+me | - | - | thx!
+tom | - | R | ok, Friday 6
+tom | - | - | haha
+
+# chat dm14 dm 2 ru
+@ me me=1 hist=70
+@ vika hist=66
+vika | - | - | Доброе утро ☀️
+me | - | - | доброе
+vika | - | - | Ты помнишь про сегодня?
+me | - | - | конечно
+vika | - | R | Тогда в 7 у метро
+me | - | R | ок, в 7
+vika | - | - | 😘
+
+# chat dm15 dm 2 ru
+@ me me=1 hist=10
+@ dentist_clinic hist=9
+dentist_clinic | - | BR | Здравствуйте! Напоминаем о записи к стоматологу Петровой А.С. 11 декабря в 15:30. Адрес: ул. Садовая, 18. Для отмены ответьте «Отмена».
+me | - | - | ок
+dentist_clinic | - | B | Спасибо! Ждём вас.
+dentist_clinic | - | BS | Только в декабре: профессиональная чистка зубов за 3 900 ₽ вместо 6 500 ₽. Запишитесь сейчас!
+
+# chat dm16 dm 2 ru
+@ me me=1 hist=0
+@ unknown_inv hist=1
+unknown_inv | - | S | Добрый вечер, Андрей. Вы одобрены на получение выплаты 48 700 руб. по программе компенсаций. Для получения свяжитесь с куратором
+unknown_inv | - | S | Срок получения истекает сегодня в 23:59
+unknown_inv | - | S | Почему молчите? Деньги сгорят
+
+# chat dm17 dm 2 ru
+@ me me=1 hist=200
+@ brother hist=190
+brother | - | - | Йо
+brother | - | - | глянь
+brother | - | - | https://youtu.be/xyz123abc
+me | - | - | 😂😂😂
+brother | - | R | слушай, я у тебя занял 5к в октябре, верну 20-го с зп
+me | - | - | да не горит
+brother | f | R | Пересылаю: «Ваш код для получения посылки в Ozon: 482913, пункт выдачи Ленина 5, хранение до 8 декабря» — это твоя посылка пришла на мой номер
+
+# chat dm18 dm 2 en
+@ me me=1 hist=5
+@ marketing_jane hist=4
+marketing_jane | - | S | Hi! Loved your recent post on LinkedIn. We help founders like you 10x their outreach with AI SDRs. Open to a quick 15-min chat this week?
+marketing_jane | - | S | Just bumping this up 🙂
+marketing_jane | - | S | Last try — happy to send a free audit of your funnel, no strings attached
+
+# chat dm19 dm 2 ru
+@ me me=1 hist=40
+@ nikita hist=44
+nikita | - | - | ну чё
+me | - | - | норм
+nikita | - | - | го в доту
+me | - | - | не сегодня
+nikita | - | - | слабак
+nikita | - | R | кстати я записал нас на квиз в «Бочке» в четверг 20:00, команда «Сырники», взнос 700 с человека
+me | - | - | огонь
+
+# chat dm20 dm 2 ru
+@ me me=1 hist=25
+@ realtor_oleg hist=20
+realtor_oleg | - | R | Добрый день! По квартире на Мира 21: собственник согласен на 52 000 в месяц, залог один месяц, заезд с 15 января
+me | - | - | Отлично, когда подписываем?
+realtor_oleg | - | R | Подписание в пятницу 13:00 у нас в офисе, Тверская 7, оф. 214. Комиссия 50%, наличными или переводом
+me | - | R | ок, буду
+realtor_oleg | - | S | Кстати, если знаете кого-то, кто продаёт квартиру — у нас бонус 10 000 за рекомендацию 😉
+
+# chat dm21 dm 2 en
+@ me me=1 hist=14
+@ sara hist=16
+sara | - | - | omg
+sara | - | - | did you see that
+me | - | - | yes lol
+sara | - | R | btw I booked the cabin: Dec 28–Jan 2, confirmation HX-55821, €640 total, your share €160
+me | - | R | sending now
+sara | - | - | 🎉
+
+# chat dm22 dm 2 ru
+@ me me=1 hist=8
+@ kurier_ivan hist=6
+kurier_ivan | - | - | Здравствуйте, я курьер, подъезжаю
+me | - | - | ок
+kurier_ivan | - | - | Домофон не работает
+me | - | - | выхожу
+kurier_ivan | - | - | спасибо
+
+# chat dm23 dm 2 ru
+@ me me=1 hist=90
+@ katya hist=95
+katya | - | - | ааа я сдала!!!
+me | - | - | поздравляю!!! 🎉
+katya | - | - | спасибо ❤️
+katya | - | - | празднуем?
+me | - | - | конечно
+katya | - | R | Суббота, 8 вечера, у меня. Адрес новый: Профсоюзная 44, кв 81, код домофона 81К2390
+me | - | - | 🔥
+
+# chat dm24 dm 2 ru
+@ me me=1 hist=3
+@ fitness_manager hist=5
+fitness_manager | - | S | Андрей, добрый день! Это Анна, ваш персональный менеджер фитнес-клуба. Для вас специальное предложение: годовая карта за 29 900 вместо 45 000 только до воскресенья
+fitness_manager | - | S | Могу забронировать за вами цену на 24 часа, просто ответьте «Да»
+me | - | - | нет, спасибо
+fitness_manager | - | S | Понимаю! Тогда может гостевой визит бесплатно? Приходите с другом 😊
+
+# chat dm25 dm 2 en
+@ me me=1 hist=28
+@ landlord_mike hist=24
+landlord_mike | - | R | Hi, heating maintenance is scheduled for Monday Dec 15 between 9 and 12. Someone needs to be home
+me | - | - | ok, I'll work from home that day
+landlord_mike | - | R | Also rent goes up to €1,180 from February, as per clause 7. Sorry
+me | - | - | understood
+landlord_mike | - | - | thanks
+
+# chat dm26 dm 2 ru
+@ me me=1 hist=110
+@ dima hist=100
+dima | - | - | ты спишь?
+me | - | - | почти
+dima | - | - | срочно
+dima | - | R | пароль от вайфая на даче поменял: Dacha2026!kot
+me | - | - | ок
+dima | - | - | всё спи
+
+# chat dm27 dm 2 ru
+@ me me=1 hist=1
+@ support_fake hist=1
+support_fake | - | S | Служба безопасности банка. По вашей карте зафиксирована подозрительная операция на сумму 38 500 ₽. Если это не вы, срочно перезвоните по номеру +7 495 000-00-00
+support_fake | - | S | Ожидаем вашего звонка, иначе карта будет заблокирована
+me | - | - | 🙄
+
+# chat dm28 dm 2 ru
+@ me me=1 hist=50
+@ julia hist=40
+julia | - | - | Слушай, а что подарить Маше?
+me | - | - | может сертификат в Л'Этуаль
+julia | - | - | хм
+julia | - | R | Ок, решили: скидываемся по 1500, покупаю я, отдаём на её ДР 19-го
+me | - | R | ок, перевёл
+julia | - | - | 💐
+
+# chat dm29 dm 2 ru
+@ me me=1 hist=7
+@ teacher_anna hist=6
+teacher_anna | - | R | Добрый день! Занятие по испанскому переносим с вторника на среду, 18:00, тот же зум
+me | - | - | хорошо
+teacher_anna | - | R | Домашка: упражнения 4–7 на стр. 52 и эссе 150 слов про ваш город
+me | - | - | gracias!
+teacher_anna | - | - | 😊
+
+# chat dm30 dm 2 en
+@ me me=1 hist=9
+@ recruiter_bob hist=11
+recruiter_bob | - | - | Hi there, thanks for the interview yesterday!
+recruiter_bob | - | R | The team would like a second round on Thursday Dec 11 at 16:00 CET with the CTO. 60 min, system design
+me | - | R | Thursday works, confirmed
+recruiter_bob | - | R | Great. Offer range we discussed: €85–95k + 0.2% equity, will share details after the round
+me | - | - | 👍

@@ -1,0 +1,1156 @@
+{
+  "spam": {
+    "rules (mail score >= 3)": {
+      "f1": 58.0,
+      "ci": [48.5, 66.7],
+      "pr_auc": 0.31,
+      "cv_s": 0.0
+    },
+    "meta only": {
+      "f1": 65.2,
+      "ci": [59.1, 70.9],
+      "pr_auc": 0.53,
+      "cv_s": 0.1
+    },
+    "meta only +chat prior": {
+      "f1": 66.1,
+      "ci": [59.7, 72.1],
+      "pr_auc": 0.487
+    },
+    "tfidf": {
+      "f1": 78.9,
+      "ci": [74.0, 83.4],
+      "pr_auc": 0.744,
+      "cv_s": 1.32
+    },
+    "tfidf+meta": {
+      "f1": 72.6,
+      "ci": [66.5, 78.3],
+      "pr_auc": 0.623,
+      "cv_s": 2.0
+    },
+    "tfidf+meta +chat prior": {
+      "f1": 70.9,
+      "ci": [64.7, 76.9],
+      "pr_auc": 0.538
+    },
+    "fasttext": {
+      "f1": 77.6,
+      "ci": [72.0, 82.9],
+      "pr_auc": 0.764,
+      "cv_s": 2.16
+    },
+    "fasttext+meta": {
+      "f1": 81.2,
+      "ci": [76.0, 86.0],
+      "pr_auc": 0.848,
+      "cv_s": 2.66
+    },
+    "fasttext+meta +chat prior": {
+      "f1": 71.1,
+      "ci": [64.0, 76.5],
+      "pr_auc": 0.807
+    },
+    "tfidf+meta stacked": {
+      "f1": 77.3,
+      "ci": [71.9, 82.5],
+      "pr_auc": 0.741,
+      "cv_s": 3.41
+    },
+    "tfidf+meta stacked +chat prior": {
+      "f1": 77.6,
+      "ci": [72.0, 83.2],
+      "pr_auc": 0.593
+    },
+    "fasttext+meta stacked": {
+      "f1": 79.7,
+      "ci": [74.7, 84.0],
+      "pr_auc": 0.784,
+      "cv_s": 9.47
+    },
+    "fasttext+meta stacked +chat prior": {
+      "f1": 77.9,
+      "ci": [72.4, 83.3],
+      "pr_auc": 0.669
+    },
+    "e5": {
+      "f1": 78.2,
+      "ci": [74.0, 82.3],
+      "pr_auc": 0.772,
+      "cv_s": 0.16
+    },
+    "e5+meta": {
+      "f1": 71.9,
+      "ci": [66.2, 77.8],
+      "pr_auc": 0.649,
+      "cv_s": 0.33
+    },
+    "e5+meta +chat prior": {
+      "f1": 70.7,
+      "ci": [64.6, 76.3],
+      "pr_auc": 0.559
+    },
+    "e5+meta stacked": {
+      "f1": 80.1,
+      "ci": [75.6, 84.8],
+      "pr_auc": 0.824,
+      "cv_s": 0.49
+    },
+    "e5+meta stacked +chat prior": {
+      "f1": 80.1,
+      "ci": [74.4, 84.7],
+      "pr_auc": 0.724
+    },
+    "e5 zero-shot": {
+      "f1": 69.1,
+      "ci": [64.1, 74.0],
+      "pr_auc": 0.506,
+      "cv_s": 0.02
+    },
+    "e5 zero-shot, margin>0": {
+      "f1": 42.7,
+      "ci": [38.8, 46.6],
+      "pr_auc": 0.506,
+      "cv_s": 0.0
+    },
+    "gemma": {
+      "f1": 87.6,
+      "ci": [83.6, 91.2],
+      "pr_auc": 0.918,
+      "cv_s": 0.18
+    },
+    "gemma+meta": {
+      "f1": 86.3,
+      "ci": [81.6, 90.6],
+      "pr_auc": 0.89,
+      "cv_s": 0.29
+    },
+    "gemma+meta +chat prior": {
+      "f1": 81.6,
+      "ci": [75.6, 87.2],
+      "pr_auc": 0.814
+    },
+    "gemma+meta stacked": {
+      "f1": 92.3,
+      "ci": [88.7, 95.5],
+      "pr_auc": 0.97,
+      "cv_s": 0.59
+    },
+    "gemma+meta stacked +chat prior": {
+      "f1": 92.8,
+      "ci": [89.6, 95.6],
+      "pr_auc": 0.938
+    },
+    "gemma zero-shot": {
+      "f1": 71.9,
+      "ci": [66.6, 76.7],
+      "pr_auc": 0.6,
+      "cv_s": 0.04
+    },
+    "gemma zero-shot, margin>0": {
+      "f1": 69.9,
+      "ci": [65.2, 74.5],
+      "pr_auc": 0.6,
+      "cv_s": 0.0
+    },
+    "potion": {
+      "f1": 76.5,
+      "ci": [72.5, 80.1],
+      "pr_auc": 0.681,
+      "cv_s": 0.1
+    },
+    "potion+meta": {
+      "f1": 77.6,
+      "ci": [72.6, 82.8],
+      "pr_auc": 0.721,
+      "cv_s": 0.2
+    },
+    "potion+meta +chat prior": {
+      "f1": 76.7,
+      "ci": [70.9, 82.2],
+      "pr_auc": 0.619
+    },
+    "potion+meta stacked": {
+      "f1": 77.9,
+      "ci": [73.2, 82.2],
+      "pr_auc": 0.764,
+      "cv_s": 0.4
+    },
+    "potion+meta stacked +chat prior": {
+      "f1": 80.8,
+      "ci": [75.4, 85.6],
+      "pr_auc": 0.642
+    },
+    "potion zero-shot": {
+      "f1": 61.2,
+      "ci": [55.0, 67.0],
+      "pr_auc": 0.312,
+      "cv_s": 0.03
+    },
+    "potion zero-shot, margin>0": {
+      "f1": 55.6,
+      "ci": [51.2, 59.9],
+      "pr_auc": 0.312,
+      "cv_s": 0.0
+    },
+    "blink": {
+      "f1": 74.5,
+      "ci": [69.7, 79.0],
+      "pr_auc": 0.667,
+      "cv_s": 0.08
+    },
+    "blink+meta": {
+      "f1": 77.3,
+      "ci": [72.1, 82.2],
+      "pr_auc": 0.724,
+      "cv_s": 0.18
+    },
+    "blink+meta +chat prior": {
+      "f1": 75.1,
+      "ci": [69.3, 81.1],
+      "pr_auc": 0.612
+    },
+    "blink+meta stacked": {
+      "f1": 76.0,
+      "ci": [70.7, 80.8],
+      "pr_auc": 0.782,
+      "cv_s": 0.35
+    },
+    "blink+meta stacked +chat prior": {
+      "f1": 78.6,
+      "ci": [73.5, 84.0],
+      "pr_auc": 0.673
+    },
+    "blink zero-shot": {
+      "f1": 60.1,
+      "ci": [54.9, 64.5],
+      "pr_auc": 0.344,
+      "cv_s": 0.02
+    },
+    "blink zero-shot, margin>0": {
+      "f1": 43.1,
+      "ci": [38.7, 47.3],
+      "pr_auc": 0.344,
+      "cv_s": 0.0
+    }
+  },
+  "bot": {
+    "rules (is_bot flag)": {
+      "f1": 76.7,
+      "ci": [65.7, 85.2],
+      "pr_auc": 0.545,
+      "cv_s": 0.0
+    },
+    "meta only": {
+      "f1": 96.9,
+      "ci": [93.4, 99.3],
+      "pr_auc": 0.962,
+      "cv_s": 0.04
+    },
+    "meta only +chat prior": {
+      "f1": 96.6,
+      "ci": [93.0, 99.2],
+      "pr_auc": 0.955
+    },
+    "tfidf": {
+      "f1": 73.7,
+      "ci": [66.2, 80.1],
+      "pr_auc": 0.577,
+      "cv_s": 1.18
+    },
+    "tfidf+meta": {
+      "f1": 96.9,
+      "ci": [93.1, 99.3],
+      "pr_auc": 0.962,
+      "cv_s": 1.38
+    },
+    "tfidf+meta +chat prior": {
+      "f1": 96.6,
+      "ci": [93.2, 99.3],
+      "pr_auc": 0.955
+    },
+    "fasttext": {
+      "f1": 70.0,
+      "ci": [63.5, 76.4],
+      "pr_auc": 0.604,
+      "cv_s": 1.97
+    },
+    "fasttext+meta": {
+      "f1": 92.4,
+      "ci": [87.2, 96.3],
+      "pr_auc": 0.961,
+      "cv_s": 2.52
+    },
+    "fasttext+meta +chat prior": {
+      "f1": 92.3,
+      "ci": [86.8, 96.3],
+      "pr_auc": 0.959
+    },
+    "tfidf+meta stacked": {
+      "f1": 96.9,
+      "ci": [93.7, 99.3],
+      "pr_auc": 0.962,
+      "cv_s": 4.39
+    },
+    "tfidf+meta stacked +chat prior": {
+      "f1": 96.6,
+      "ci": [93.0, 99.3],
+      "pr_auc": 0.955
+    },
+    "fasttext+meta stacked": {
+      "f1": 96.9,
+      "ci": [93.2, 99.3],
+      "pr_auc": 0.964,
+      "cv_s": 10.16
+    },
+    "fasttext+meta stacked +chat prior": {
+      "f1": 96.6,
+      "ci": [92.5, 99.2],
+      "pr_auc": 0.956
+    },
+    "e5": {
+      "f1": 72.6,
+      "ci": [66.0, 78.3],
+      "pr_auc": 0.702,
+      "cv_s": 0.19
+    },
+    "e5+meta": {
+      "f1": 96.9,
+      "ci": [93.5, 99.4],
+      "pr_auc": 0.962,
+      "cv_s": 0.19
+    },
+    "e5+meta +chat prior": {
+      "f1": 96.6,
+      "ci": [93.1, 99.2],
+      "pr_auc": 0.955
+    },
+    "e5+meta stacked": {
+      "f1": 96.9,
+      "ci": [93.3, 99.3],
+      "pr_auc": 0.964,
+      "cv_s": 0.57
+    },
+    "e5+meta stacked +chat prior": {
+      "f1": 96.6,
+      "ci": [93.0, 99.3],
+      "pr_auc": 0.956
+    },
+    "e5 zero-shot": {
+      "f1": 57.0,
+      "ci": [51.9, 61.8],
+      "pr_auc": 0.264,
+      "cv_s": 0.04
+    },
+    "e5 zero-shot, margin>0": {
+      "f1": 51.9,
+      "ci": [46.1, 57.7],
+      "pr_auc": 0.264,
+      "cv_s": 0.0
+    },
+    "gemma": {
+      "f1": 81.4,
+      "ci": [74.7, 86.5],
+      "pr_auc": 0.76,
+      "cv_s": 0.17
+    },
+    "gemma+meta": {
+      "f1": 96.9,
+      "ci": [93.0, 99.3],
+      "pr_auc": 0.963,
+      "cv_s": 0.26
+    },
+    "gemma+meta +chat prior": {
+      "f1": 96.6,
+      "ci": [93.1, 99.3],
+      "pr_auc": 0.955
+    },
+    "gemma+meta stacked": {
+      "f1": 96.4,
+      "ci": [92.8, 99.1],
+      "pr_auc": 0.969,
+      "cv_s": 0.74
+    },
+    "gemma+meta stacked +chat prior": {
+      "f1": 96.6,
+      "ci": [93.1, 99.2],
+      "pr_auc": 0.96
+    },
+    "gemma zero-shot": {
+      "f1": 62.7,
+      "ci": [56.1, 69.0],
+      "pr_auc": 0.389,
+      "cv_s": 0.04
+    },
+    "gemma zero-shot, margin>0": {
+      "f1": 59.6,
+      "ci": [52.4, 65.8],
+      "pr_auc": 0.389,
+      "cv_s": 0.0
+    },
+    "potion": {
+      "f1": 72.3,
+      "ci": [65.8, 77.8],
+      "pr_auc": 0.597,
+      "cv_s": 0.08
+    },
+    "potion+meta": {
+      "f1": 96.9,
+      "ci": [93.3, 99.4],
+      "pr_auc": 0.962,
+      "cv_s": 0.12
+    },
+    "potion+meta +chat prior": {
+      "f1": 96.6,
+      "ci": [93.2, 99.2],
+      "pr_auc": 0.955
+    },
+    "potion+meta stacked": {
+      "f1": 96.9,
+      "ci": [93.2, 99.3],
+      "pr_auc": 0.963,
+      "cv_s": 0.36
+    },
+    "potion+meta stacked +chat prior": {
+      "f1": 96.6,
+      "ci": [93.1, 99.3],
+      "pr_auc": 0.956
+    },
+    "potion zero-shot": {
+      "f1": 59.0,
+      "ci": [54.3, 63.3],
+      "pr_auc": 0.305,
+      "cv_s": 0.03
+    },
+    "potion zero-shot, margin>0": {
+      "f1": 54.1,
+      "ci": [48.7, 59.4],
+      "pr_auc": 0.305,
+      "cv_s": 0.0
+    },
+    "blink": {
+      "f1": 71.8,
+      "ci": [65.6, 77.3],
+      "pr_auc": 0.569,
+      "cv_s": 0.07
+    },
+    "blink+meta": {
+      "f1": 96.9,
+      "ci": [93.4, 99.3],
+      "pr_auc": 0.963,
+      "cv_s": 0.14
+    },
+    "blink+meta +chat prior": {
+      "f1": 96.6,
+      "ci": [93.0, 99.3],
+      "pr_auc": 0.955
+    },
+    "blink+meta stacked": {
+      "f1": 96.4,
+      "ci": [92.8, 99.0],
+      "pr_auc": 0.963,
+      "cv_s": 0.28
+    },
+    "blink+meta stacked +chat prior": {
+      "f1": 96.6,
+      "ci": [92.9, 99.2],
+      "pr_auc": 0.955
+    },
+    "blink zero-shot": {
+      "f1": 53.4,
+      "ci": [48.9, 58.1],
+      "pr_auc": 0.225,
+      "cv_s": 0.04
+    },
+    "blink zero-shot, margin>0": {
+      "f1": 40.3,
+      "ci": [35.6, 45.2],
+      "pr_auc": 0.225,
+      "cv_s": 0.0
+    }
+  },
+  "remember": {
+    "meta only": {
+      "f1": 74.5,
+      "ci": [70.3, 78.5],
+      "pr_auc": 0.655,
+      "cv_s": 0.07
+    },
+    "meta only +chat prior": {
+      "f1": 66.2,
+      "ci": [61.3, 70.4],
+      "pr_auc": 0.523
+    },
+    "tfidf": {
+      "f1": 82.6,
+      "ci": [78.3, 86.3],
+      "pr_auc": 0.842,
+      "cv_s": 0.74
+    },
+    "tfidf+meta": {
+      "f1": 77.3,
+      "ci": [73.1, 80.9],
+      "pr_auc": 0.719,
+      "cv_s": 0.95
+    },
+    "tfidf+meta +chat prior": {
+      "f1": 68.9,
+      "ci": [64.5, 73.2],
+      "pr_auc": 0.562
+    },
+    "fasttext": {
+      "f1": 85.5,
+      "ci": [81.8, 88.9],
+      "pr_auc": 0.853,
+      "cv_s": 2.13
+    },
+    "fasttext+meta": {
+      "f1": 85.9,
+      "ci": [81.5, 89.8],
+      "pr_auc": 0.879,
+      "cv_s": 2.69
+    },
+    "fasttext+meta +chat prior": {
+      "f1": 75.3,
+      "ci": [69.7, 81.0],
+      "pr_auc": 0.788
+    },
+    "tfidf+meta stacked": {
+      "f1": 80.1,
+      "ci": [75.7, 83.9],
+      "pr_auc": 0.82,
+      "cv_s": 4.08
+    },
+    "tfidf+meta stacked +chat prior": {
+      "f1": 75.6,
+      "ci": [70.8, 79.7],
+      "pr_auc": 0.615
+    },
+    "fasttext+meta stacked": {
+      "f1": 81.2,
+      "ci": [77.5, 84.8],
+      "pr_auc": 0.826,
+      "cv_s": 8.43
+    },
+    "fasttext+meta stacked +chat prior": {
+      "f1": 75.4,
+      "ci": [71.5, 79.4],
+      "pr_auc": 0.655
+    },
+    "e5": {
+      "f1": 80.7,
+      "ci": [76.4, 84.7],
+      "pr_auc": 0.854,
+      "cv_s": 0.16
+    },
+    "e5+meta": {
+      "f1": 76.3,
+      "ci": [72.2, 80.3],
+      "pr_auc": 0.736,
+      "cv_s": 0.26
+    },
+    "e5+meta +chat prior": {
+      "f1": 69.3,
+      "ci": [64.5, 73.4],
+      "pr_auc": 0.58
+    },
+    "e5+meta stacked": {
+      "f1": 82.2,
+      "ci": [77.6, 86.1],
+      "pr_auc": 0.852,
+      "cv_s": 0.42
+    },
+    "e5+meta stacked +chat prior": {
+      "f1": 76.6,
+      "ci": [71.8, 81.1],
+      "pr_auc": 0.658
+    },
+    "e5 zero-shot": {
+      "f1": 67.8,
+      "ci": [61.7, 72.9],
+      "pr_auc": 0.577,
+      "cv_s": 0.03
+    },
+    "e5 zero-shot, margin>0": {
+      "f1": 59.4,
+      "ci": [54.7, 63.6],
+      "pr_auc": 0.577,
+      "cv_s": 0.0
+    },
+    "gemma": {
+      "f1": 87.6,
+      "ci": [84.2, 90.8],
+      "pr_auc": 0.899,
+      "cv_s": 0.19
+    },
+    "gemma+meta": {
+      "f1": 81.9,
+      "ci": [78.0, 85.4],
+      "pr_auc": 0.842,
+      "cv_s": 0.25
+    },
+    "gemma+meta +chat prior": {
+      "f1": 75.6,
+      "ci": [71.6, 79.1],
+      "pr_auc": 0.674
+    },
+    "gemma+meta stacked": {
+      "f1": 87.3,
+      "ci": [83.9, 90.0],
+      "pr_auc": 0.907,
+      "cv_s": 0.63
+    },
+    "gemma+meta stacked +chat prior": {
+      "f1": 84.8,
+      "ci": [81.4, 88.1],
+      "pr_auc": 0.784
+    },
+    "gemma zero-shot": {
+      "f1": 76.7,
+      "ci": [72.2, 80.9],
+      "pr_auc": 0.727,
+      "cv_s": 0.04
+    },
+    "gemma zero-shot, margin>0": {
+      "f1": 67.0,
+      "ci": [61.8, 72.0],
+      "pr_auc": 0.727,
+      "cv_s": 0.0
+    },
+    "potion": {
+      "f1": 82.1,
+      "ci": [77.7, 86.2],
+      "pr_auc": 0.838,
+      "cv_s": 0.15
+    },
+    "potion+meta": {
+      "f1": 80.4,
+      "ci": [76.4, 84.0],
+      "pr_auc": 0.794,
+      "cv_s": 0.25
+    },
+    "potion+meta +chat prior": {
+      "f1": 71.9,
+      "ci": [67.6, 76.1],
+      "pr_auc": 0.619
+    },
+    "potion+meta stacked": {
+      "f1": 84.6,
+      "ci": [80.7, 88.2],
+      "pr_auc": 0.857,
+      "cv_s": 0.4
+    },
+    "potion+meta stacked +chat prior": {
+      "f1": 78.9,
+      "ci": [74.2, 83.1],
+      "pr_auc": 0.659
+    },
+    "potion zero-shot": {
+      "f1": 61.5,
+      "ci": [57.3, 65.7],
+      "pr_auc": 0.441,
+      "cv_s": 0.03
+    },
+    "potion zero-shot, margin>0": {
+      "f1": 60.1,
+      "ci": [55.3, 65.1],
+      "pr_auc": 0.441,
+      "cv_s": 0.0
+    },
+    "blink": {
+      "f1": 78.7,
+      "ci": [74.6, 82.8],
+      "pr_auc": 0.757,
+      "cv_s": 0.07
+    },
+    "blink+meta": {
+      "f1": 79.3,
+      "ci": [75.1, 83.1],
+      "pr_auc": 0.781,
+      "cv_s": 0.11
+    },
+    "blink+meta +chat prior": {
+      "f1": 72.0,
+      "ci": [67.4, 76.4],
+      "pr_auc": 0.602
+    },
+    "blink+meta stacked": {
+      "f1": 81.9,
+      "ci": [78.0, 85.2],
+      "pr_auc": 0.822,
+      "cv_s": 0.25
+    },
+    "blink+meta stacked +chat prior": {
+      "f1": 76.9,
+      "ci": [72.5, 80.6],
+      "pr_auc": 0.641
+    },
+    "blink zero-shot": {
+      "f1": 68.0,
+      "ci": [63.6, 72.3],
+      "pr_auc": 0.543,
+      "cv_s": 0.04
+    },
+    "blink zero-shot, margin>0": {
+      "f1": 61.6,
+      "ci": [56.9, 65.9],
+      "pr_auc": 0.543,
+      "cv_s": 0.0
+    }
+  },
+  "content": {
+    "meta only": {
+      "f1": 49.7,
+      "ci": [42.7, 55.0],
+      "pr_auc": 0.526,
+      "cv_s": 0.32
+    },
+    "meta only +chat prior": {
+      "f1": 46.6,
+      "ci": [39.8, 51.7],
+      "pr_auc": 0.503
+    },
+    "tfidf": {
+      "f1": 68.7,
+      "ci": [61.9, 74.7],
+      "pr_auc": 0.746,
+      "cv_s": 1.85
+    },
+    "tfidf+meta": {
+      "f1": 57.9,
+      "ci": [51.2, 63.6],
+      "pr_auc": 0.622,
+      "cv_s": 1.57
+    },
+    "tfidf+meta +chat prior": {
+      "f1": 53.9,
+      "ci": [45.5, 60.3],
+      "pr_auc": 0.578
+    },
+    "fasttext": {
+      "f1": 54.4,
+      "ci": [48.7, 59.2],
+      "pr_auc": 0.626,
+      "cv_s": 1.79
+    },
+    "fasttext+meta": {
+      "f1": 43.0,
+      "ci": [36.8, 48.5],
+      "pr_auc": 0.583,
+      "cv_s": 1.98
+    },
+    "fasttext+meta +chat prior": {
+      "f1": 31.2,
+      "ci": [24.5, 36.9],
+      "pr_auc": 0.498
+    },
+    "tfidf+meta stacked": {
+      "f1": 67.1,
+      "ci": [59.5, 73.4],
+      "pr_auc": 0.729,
+      "cv_s": 3.04
+    },
+    "tfidf+meta stacked +chat prior": {
+      "f1": 62.6,
+      "ci": [54.7, 69.8],
+      "pr_auc": 0.669
+    },
+    "fasttext+meta stacked": {
+      "f1": 50.8,
+      "ci": [43.3, 57.4],
+      "pr_auc": 0.65,
+      "cv_s": 6.6
+    },
+    "fasttext+meta stacked +chat prior": {
+      "f1": 47.5,
+      "ci": [40.7, 53.5],
+      "pr_auc": 0.591
+    },
+    "e5": {
+      "f1": 81.7,
+      "ci": [75.7, 86.4],
+      "pr_auc": 0.86,
+      "cv_s": 0.21
+    },
+    "e5+meta": {
+      "f1": 62.5,
+      "ci": [55.2, 69.5],
+      "pr_auc": 0.648,
+      "cv_s": 0.3
+    },
+    "e5+meta +chat prior": {
+      "f1": 57.1,
+      "ci": [49.8, 63.2],
+      "pr_auc": 0.599
+    },
+    "e5+meta stacked": {
+      "f1": 78.1,
+      "ci": [72.0, 83.7],
+      "pr_auc": 0.849,
+      "cv_s": 0.54
+    },
+    "e5+meta stacked +chat prior": {
+      "f1": 73.2,
+      "ci": [66.1, 79.7],
+      "pr_auc": 0.78
+    },
+    "e5 zero-shot": {
+      "f1": 45.6,
+      "ci": [40.3, 50.9],
+      "pr_auc": 0.602,
+      "cv_s": 0.0
+    },
+    "gemma": {
+      "f1": 89.0,
+      "ci": [85.1, 92.6],
+      "pr_auc": 0.946,
+      "cv_s": 0.21
+    },
+    "gemma+meta": {
+      "f1": 79.6,
+      "ci": [72.0, 86.0],
+      "pr_auc": 0.848,
+      "cv_s": 0.43
+    },
+    "gemma+meta +chat prior": {
+      "f1": 73.7,
+      "ci": [65.6, 80.1],
+      "pr_auc": 0.779
+    },
+    "gemma+meta stacked": {
+      "f1": 90.0,
+      "ci": [85.9, 94.1],
+      "pr_auc": 0.955,
+      "cv_s": 0.91
+    },
+    "gemma+meta stacked +chat prior": {
+      "f1": 86.9,
+      "ci": [81.8, 91.7],
+      "pr_auc": 0.912
+    },
+    "gemma zero-shot": {
+      "f1": 63.0,
+      "ci": [56.0, 69.2],
+      "pr_auc": 0.77,
+      "cv_s": 0.0
+    },
+    "potion": {
+      "f1": 66.8,
+      "ci": [59.0, 73.5],
+      "pr_auc": 0.733,
+      "cv_s": 0.08
+    },
+    "potion+meta": {
+      "f1": 68.6,
+      "ci": [61.7, 74.7],
+      "pr_auc": 0.719,
+      "cv_s": 0.15
+    },
+    "potion+meta +chat prior": {
+      "f1": 61.0,
+      "ci": [53.3, 67.7],
+      "pr_auc": 0.669
+    },
+    "potion+meta stacked": {
+      "f1": 72.6,
+      "ci": [66.1, 78.5],
+      "pr_auc": 0.789,
+      "cv_s": 0.6
+    },
+    "potion+meta stacked +chat prior": {
+      "f1": 69.9,
+      "ci": [62.9, 76.5],
+      "pr_auc": 0.749
+    },
+    "potion zero-shot": {
+      "f1": 48.0,
+      "ci": [40.2, 56.1],
+      "pr_auc": 0.531,
+      "cv_s": 0.0
+    },
+    "blink": {
+      "f1": 69.3,
+      "ci": [62.8, 75.9],
+      "pr_auc": 0.753,
+      "cv_s": 0.11
+    },
+    "blink+meta": {
+      "f1": 63.7,
+      "ci": [55.5, 70.0],
+      "pr_auc": 0.717,
+      "cv_s": 0.19
+    },
+    "blink+meta +chat prior": {
+      "f1": 60.2,
+      "ci": [52.6, 67.0],
+      "pr_auc": 0.661
+    },
+    "blink+meta stacked": {
+      "f1": 75.7,
+      "ci": [70.8, 79.9],
+      "pr_auc": 0.81,
+      "cv_s": 0.61
+    },
+    "blink+meta stacked +chat prior": {
+      "f1": 72.7,
+      "ci": [66.2, 78.4],
+      "pr_auc": 0.737
+    },
+    "blink zero-shot": {
+      "f1": 41.2,
+      "ci": [33.9, 49.0],
+      "pr_auc": 0.481,
+      "cv_s": 0.0
+    }
+  },
+  "useful_dropped_at_spam_p95": {
+    "rules (mail score >= 3)": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.111
+    },
+    "meta only +chat prior": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.111
+    },
+    "meta only": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.083
+    },
+    "tfidf": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.139
+    },
+    "tfidf+meta +chat prior": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.111
+    },
+    "tfidf+meta": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.083
+    },
+    "fasttext": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.241
+    },
+    "fasttext+meta +chat prior": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.25
+    },
+    "fasttext+meta": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.463
+    },
+    "tfidf+meta stacked +chat prior": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.083
+    },
+    "tfidf+meta stacked": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.074
+    },
+    "fasttext+meta stacked +chat prior": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.111
+    },
+    "fasttext+meta stacked": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.259
+    },
+    "e5": {
+      "dropped_share": 0.009,
+      "dropped": 1,
+      "of": 113,
+      "spam_recall": 0.333
+    },
+    "e5+meta +chat prior": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.111
+    },
+    "e5+meta": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.083
+    },
+    "e5+meta stacked +chat prior": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.139
+    },
+    "e5+meta stacked": {
+      "dropped_share": 0.009,
+      "dropped": 1,
+      "of": 113,
+      "spam_recall": 0.296
+    },
+    "e5 zero-shot": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.019
+    },
+    "e5 zero-shot, margin>0": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.019
+    },
+    "gemma": {
+      "dropped_share": 0.018,
+      "dropped": 2,
+      "of": 113,
+      "spam_recall": 0.713
+    },
+    "gemma+meta +chat prior": {
+      "dropped_share": 0.009,
+      "dropped": 1,
+      "of": 113,
+      "spam_recall": 0.287
+    },
+    "gemma+meta": {
+      "dropped_share": 0.018,
+      "dropped": 2,
+      "of": 113,
+      "spam_recall": 0.593
+    },
+    "gemma+meta stacked +chat prior": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.593
+    },
+    "gemma+meta stacked": {
+      "dropped_share": 0.018,
+      "dropped": 2,
+      "of": 113,
+      "spam_recall": 0.852
+    },
+    "gemma zero-shot": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.065
+    },
+    "gemma zero-shot, margin>0": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.065
+    },
+    "potion": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.13
+    },
+    "potion+meta +chat prior": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.111
+    },
+    "potion+meta": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.102
+    },
+    "potion+meta stacked +chat prior": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.111
+    },
+    "potion+meta stacked": {
+      "dropped_share": 0.009,
+      "dropped": 1,
+      "of": 113,
+      "spam_recall": 0.185
+    },
+    "potion zero-shot": null,
+    "potion zero-shot, margin>0": null,
+    "blink": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.259
+    },
+    "blink+meta +chat prior": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.111
+    },
+    "blink+meta": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.111
+    },
+    "blink+meta stacked +chat prior": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.111
+    },
+    "blink+meta stacked": {
+      "dropped_share": 0.009,
+      "dropped": 1,
+      "of": 113,
+      "spam_recall": 0.315
+    },
+    "blink zero-shot": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.009
+    },
+    "blink zero-shot, margin>0": {
+      "dropped_share": 0.0,
+      "dropped": 0,
+      "of": 113,
+      "spam_recall": 0.009
+    }
+  },
+  "timing": {
+    "tfidf+meta": {
+      "msgs_per_s": 7129,
+      "size_bytes": 1286804,
+      "load_s": 0.015
+    },
+    "fasttext+meta": {
+      "msgs_per_s": 38584,
+      "size_bytes": 400732965,
+      "load_s": 0.247
+    }
+  }
+}
