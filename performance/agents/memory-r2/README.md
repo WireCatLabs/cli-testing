@@ -153,8 +153,8 @@ behaviour, and it did.
 | Row | Build | API cost | Size | Where models run |
 |---|---|---|---|---|
 | wcat-a, wcat-b | 232 s (configure 19 s, projects 8 s, import 206 s) | $0 | 311 MB: a 40 MB database, the rest the local EmbeddingGemma model and its runtime | locally |
-| mem0-b | about 7 minutes (413 s from the first to the last add after the pilot) | $0, free tier | 1,498 memories in Mem0's cloud | Mem0's servers |
-| openviking-b | 5,149 s | $0, but 2.95M gpt-5.6-terra tokens on the Codex subscription | 49 MB plus the local embedding model | summaries: gpt-5.6-terra at OpenAI. Embeddings: `qwen3-embedding:0.6b` in a local Ollama |
+| mem0-b | about 3.5 minutes for 760 of 773 adds, about 7 minutes with the retries of 19 refused adds (`status.csv`); Mem0's processing after the adds was not timed | $0, free tier | 1,498 memories in Mem0's cloud | Mem0's servers |
+| openviking-b | 5,149 s, 5 calls at a time instead of the default 32 | $0, but 2.95M gpt-5.6-terra tokens on the Codex subscription | 49 MB plus the local embedding model | summaries: gpt-5.6-terra at OpenAI. Embeddings: `qwen3-embedding:0.6b` in a local Ollama |
 | ceiling | none | $0 | 2.9 MB raw export | none |
 | Memory Bank | not run | about 10M Codex tokens, estimated | | |
 
@@ -278,7 +278,7 @@ ranked.** Report: [results/stage-3-joint-report.md](results/stage-3-joint-report
 
 - **mem0-b** is hosted Mem0 on the free tier with `infer=False`: it stores the raw messages, because Mem0's fact
   extraction fails on the free account's LLM quota. So this is Mem0 without its main feature. One add per chat-day,
-  mail thread or record, 1,498 memories, about 7 minutes to build. 33% of its calls printed over 12,000 characters, so
+  mail thread or record, 1,498 memories, about 7 minutes to build with retries. 33% of its calls printed over 12,000 characters, so
   counting big outputs by size its Pass@5 falls from 11 to 8.
 - **openviking-b** is OpenViking 0.5.6 on a local server, and it is not at its best here. 633 of 773 summaries are
   in English, because the host locale is `en_US`. Embeddings come from `qwen3-embedding:0.6b` on a local Ollama,
@@ -374,4 +374,4 @@ verdicts and 75 of 75 source calls agree in stage 3 (kappa 0.97). The kappa gate
   check's limit in length and thread size, and key mails also in hour and weekday (18 key mails, 29 key
   messages).
 - **The real owner's data.** The archive is synthetic. Real chats are messier.
-- **Build time on other machines.** Each store was built once, on this one machine.
+- **Build time on other machines.** Each final store's build was timed once, on this one machine.
