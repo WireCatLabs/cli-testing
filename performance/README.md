@@ -37,3 +37,5 @@
 - [funnel](funnel/README.md): wirecat-funnel, the tsnet helper for Tailscale Funnel: whether Tailscale's
   log upload stays off, and Funnel end to end.
 - [beeline](beeline/README.md): Beeline Cloud PBX call recordings, starting with local transcription speed.
+- [code](code/README.md): code history from GitHub — the `code_*` store design on synthetic data, and the gthb
+  agent benchmark (design).

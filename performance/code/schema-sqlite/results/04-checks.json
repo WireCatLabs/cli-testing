@@ -1,0 +1,135 @@
+{
+  "pathResults": [
+    {
+      "folder": "src/auth/",
+      "range": 166795,
+      "brute": 166795,
+      "ok": true
+    },
+    {
+      "folder": "src/billing/",
+      "range": 73769,
+      "brute": 73769,
+      "ok": true
+    },
+    {
+      "folder": "docs/",
+      "range": 104828,
+      "brute": 104828,
+      "ok": true
+    },
+    {
+      "folder": "src/",
+      "range": 396913,
+      "brute": 396913,
+      "ok": true
+    },
+    {
+      "folder": "packages/core/src/",
+      "range": 69772,
+      "brute": 69772,
+      "ok": true
+    },
+    {
+      "folder": "apps/api/src/anpreshi/",
+      "range": 2282,
+      "brute": 2282,
+      "ok": true
+    },
+    {
+      "folder": "src/auth (no slash)",
+      "range": 195217,
+      "brute": 195217,
+      "ok": true,
+      "nearMissRowsExcluded": 56695
+    }
+  ],
+  "sha": {
+    "sampled": 500,
+    "ok": 500,
+    "ambiguous7": 0,
+    "upperCaseInputMisses": 479,
+    "lastChar": {
+      "0": 38,
+      "1": 26,
+      "2": 38,
+      "3": 21,
+      "4": 25,
+      "5": 37,
+      "6": 32,
+      "7": 30,
+      "8": 32,
+      "9": 28,
+      "b": 33,
+      "f": 36,
+      "d": 31,
+      "e": 29,
+      "a": 35,
+      "c": 29
+    }
+  },
+  "shaToChange": {
+    "squashCommit": {
+      "total": 11148,
+      "found": 11148,
+      "pct": 100
+    },
+    "mergeCommitBranchCommit": {
+      "total": 54626,
+      "found": 54626,
+      "pct": 100
+    },
+    "rebasedCommitNotLast": {
+      "total": 43777,
+      "found": 44,
+      "pct": 0.1
+    }
+  },
+  "releases": [
+    {
+      "tag": "v2.0",
+      "truth": 98,
+      "docRoute": 33,
+      "docExtra": 0,
+      "mergeRoute": 98,
+      "both": 98,
+      "bothExtra": 0
+    },
+    {
+      "tag": "v2.1",
+      "truth": 110,
+      "docRoute": 44,
+      "docExtra": 0,
+      "mergeRoute": 110,
+      "both": 110,
+      "bothExtra": 0
+    },
+    {
+      "tag": "v2.2",
+      "truth": 111,
+      "docRoute": 37,
+      "docExtra": 0,
+      "mergeRoute": 111,
+      "both": 111,
+      "bothExtra": 0
+    },
+    {
+      "tag": "v2.3",
+      "truth": 97,
+      "docRoute": 35,
+      "docExtra": 0,
+      "mergeRoute": 97,
+      "both": 97,
+      "bothExtra": 0
+    },
+    {
+      "tag": "v2.4",
+      "truth": 69,
+      "docRoute": 22,
+      "docExtra": 0,
+      "mergeRoute": 69,
+      "both": 69,
+      "bothExtra": 0
+    }
+  ]
+}

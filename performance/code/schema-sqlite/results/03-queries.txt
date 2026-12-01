@@ -1,0 +1,220 @@
+               total        used        free      shared  buff/cache   available
+Mem:              59          16           4           0          38          42
+Swap:             14          10           4
+
+## Q1 — repo:, path range, 3 months, → revisions → change (2 ways) → closes
+ms=16.6 rows=100 flags=["USE TEMP B-TREE FOR DISTINCT","USE TEMP B-TREE FOR ORDER BY"]
+  CO-ROUTINE f
+  SEARCH code_revision_files USING INDEX code_revision_files_by_path (repository_id=? AND path>? AND path<?)
+  USE TEMP B-TREE FOR DISTINCT
+  SCAN f
+  SEARCH r USING INTEGER PRIMARY KEY (rowid=?)
+  SEARCH c USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN
+  CORRELATED SCALAR SUBQUERY 2
+  SEARCH cr USING INDEX code_change_revisions_by_sha (repository_id=? AND revision_external_id=?)
+  CORRELATED SCALAR SUBQUERY 3
+  SEARCH m USING COVERING INDEX code_changes_by_merge_revision (repository_id=? AND merge_revision_external_id=?)
+  SEARCH rel USING COVERING INDEX sqlite_autoindex_code_relations_1 (from_type=? AND from_id=? AND kind=?) LEFT-JOIN
+  USE TEMP B-TREE FOR ORDER BY
+
+## Q1-norepo — same, repository_id IN (12 repos of account 1)
+ms=43.19 rows=100 flags=["USE TEMP B-TREE FOR DISTINCT","USE TEMP B-TREE FOR ORDER BY"]
+  CO-ROUTINE f
+  SEARCH code_revision_files USING INDEX code_revision_files_by_path (repository_id=? AND path>? AND path<?)
+  USE TEMP B-TREE FOR DISTINCT
+  SCAN f
+  SEARCH r USING INTEGER PRIMARY KEY (rowid=?)
+  USE TEMP B-TREE FOR ORDER BY
+
+## Q1-noslash — path:src/auth (file OR folder) with repo IN
+ms=21.79 rows=4428 flags=["USE TEMP B-TREE FOR DISTINCT"]
+  MULTI-INDEX OR
+  INDEX 1
+  SEARCH code_revision_files USING INDEX code_revision_files_by_path (repository_id=? AND path=? AND committed_at>?)
+  INDEX 2
+  SEARCH code_revision_files USING INDEX code_revision_files_by_path (repository_id=? AND path>? AND path<?)
+  USE TEMP B-TREE FOR DISTINCT
+
+## Q2 — changes on the issue's paths, merged in 90 days before it, revert count
+ms=4.49 rows=20 flags=["USE TEMP B-TREE FOR ORDER BY"]
+  SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+  LIST SUBQUERY 2
+  SEARCH code_change_files USING COVERING INDEX code_change_files_by_path (repository_id=? AND path=?)
+  CORRELATED SCALAR SUBQUERY 1
+  SEARCH r USING COVERING INDEX code_relations_by_target (to_type=? AND to_id=? AND kind=?)
+  USE TEMP B-TREE FOR ORDER BY
+
+## Q3 — agents' changes this week by state
+ms=0.18 rows=1 flags=["USE TEMP B-TREE FOR GROUP BY"]
+  SEARCH code_changes USING INDEX code_changes_by_agent (account_id=? AND agent>?)
+  USE TEMP B-TREE FOR GROUP BY
+
+## Q3-rev — agents' revisions this week
+ms=1.68 rows=5 flags=[]
+  SEARCH code_revisions USING COVERING INDEX code_revisions_by_agent (account_id=? AND agent>?)
+
+## Q4 — words over 5 corpora, 2,000-candidate cap each
+ms=33.05 rows=7398 flags=[]
+  SCAN code_change_words VIRTUAL TABLE INDEX 32:M1
+  SCAN code_review_words VIRTUAL TABLE INDEX 32:M1
+  SCAN code_comment_words VIRTUAL TABLE INDEX 32:M1
+  SCAN code_revision_words VIRTUAL TABLE INDEX 32:M1
+  SCAN code_release_words VIRTUAL TABLE INDEX 32:M1
+
+## Q5 — one change's context: card, reviews, comments, revisions, relations, mentions
+ms=0.02 rows=5 flags=[]
+  SEARCH code_changes USING INDEX sqlite_autoindex_code_changes_2 (repository_id=? AND number=?)
+  SEARCH code_reviews USING INDEX code_reviews_by_change (change_id=?)
+  SEARCH code_comments USING INDEX code_comments_by_parent (commentable_type=? AND commentable_id=?)
+  SEARCH code_change_revisions USING INDEX sqlite_autoindex_code_change_revisions_1 (change_id=?)
+  SEARCH code_relations USING INDEX sqlite_autoindex_code_relations_1 (from_type=? AND from_id=?)
+  SEARCH code_relations USING INDEX code_relations_by_target (to_type=? AND to_id=?)
+  SEARCH mentions USING INDEX mentions_target (target_type=? AND target_id=?)
+
+## Q6 — mentions:ENG-1979, open changes
+ms=0.01 rows=1 flags=[]
+  SEARCH m USING INDEX mentions_kind_value (kind=? AND value=?)
+  SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+
+## Q7 — who knows src/billing/, recency-weighted, repo:
+ms=15.68 rows=10 flags=["USE TEMP B-TREE FOR GROUP BY","USE TEMP B-TREE FOR ORDER BY"]
+  SEARCH code_revision_files USING COVERING INDEX code_revision_files_by_path (repository_id=? AND path>? AND path<?)
+  USE TEMP B-TREE FOR GROUP BY
+  USE TEMP B-TREE FOR ORDER BY
+
+## Q7-norepo — same, repository_id IN
+ms=29.49 rows=10 flags=["USE TEMP B-TREE FOR GROUP BY","USE TEMP B-TREE FOR ORDER BY"]
+  SEARCH code_revision_files USING COVERING INDEX code_revision_files_by_path (repository_id=? AND path>? AND path<?)
+  USE TEMP B-TREE FOR GROUP BY
+  USE TEMP B-TREE FOR ORDER BY
+
+## Q8/Q9 — short sha (7) → revision → change
+ms=0 rows=2 flags=["USE TEMP B-TREE FOR ORDER BY"]
+  SEARCH code_revisions USING COVERING INDEX sqlite_autoindex_code_revisions_1 (repository_id=? AND external_id>? AND external_id<?)
+  MERGE (UNION)
+  LEFT
+  SEARCH code_change_revisions USING INDEX code_change_revisions_by_sha (repository_id=? AND revision_external_id=?)
+  USE TEMP B-TREE FOR ORDER BY
+  RIGHT
+  SEARCH code_changes USING COVERING INDEX code_changes_by_merge_revision (repository_id=? AND merge_revision_external_id=?)
+
+## Q8-norepo — short sha without repo: repository_id IN
+ms=0.01 rows=1 flags=[]
+  SEARCH code_revisions USING COVERING INDEX sqlite_autoindex_code_revisions_1 (repository_id=? AND external_id>? AND external_id<?)
+
+## Q10 — agent changes reverted within 7 days (change or merge revision)
+ms=12.84 rows=32 flags=[]
+  SEARCH c USING INDEX code_changes_by_merged (account_id=? AND merged_at>?)
+  CORRELATED SCALAR SUBQUERY 1
+  SEARCH r USING INDEX code_relations_by_target (to_type=? AND to_id=? AND kind=?)
+  SEARCH rc USING INTEGER PRIMARY KEY (rowid=?)
+  CORRELATED SCALAR SUBQUERY 2
+  SEARCH mr USING COVERING INDEX sqlite_autoindex_code_revisions_1 (repository_id=? AND external_id=?)
+  SEARCH r USING COVERING INDEX code_relations_by_target (to_type=? AND to_id=? AND kind=?)
+
+## Q11 — latency, merged in 30 days, agents vs people
+ms=0.01 rows=2 flags=["USE TEMP B-TREE FOR GROUP BY"]
+  SEARCH code_changes USING INDEX code_changes_by_merged (account_id=? AND merged_at>?)
+  USE TEMP B-TREE FOR GROUP BY
+
+## Q12 — open changes waiting for my review
+ms=0.65 rows=526 flags=[]
+  SEARCH r USING INDEX code_relations_by_target (to_type=? AND to_id=? AND kind=?)
+  SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+
+## Q13-doc — release v2.2: contains → change_revisions_by_revision only (as the doc routes it)
+ms=11.34 rows=37 flags=["USE TEMP B-TREE FOR DISTINCT"]
+  SEARCH k USING INDEX sqlite_autoindex_code_relations_1 (from_type=?)
+  SEARCH rl USING INTEGER PRIMARY KEY (rowid=?)
+  SEARCH cr USING INDEX code_change_revisions_by_revision (revision_id=?)
+  SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+  USE TEMP B-TREE FOR DISTINCT
+
+## Q13-fixed — same plus merge_revision_external_id
+ms=11.5 rows=111 flags=["USE TEMP B-TREE FOR DISTINCT"]
+  SEARCH k USING INDEX sqlite_autoindex_code_relations_1 (from_type=?)
+  SEARCH rl USING INTEGER PRIMARY KEY (rowid=?)
+  SEARCH v USING INTEGER PRIMARY KEY (rowid=?)
+  SEARCH c USING INDEX code_changes_by_merge_revision (repository_id=? AND merge_revision_external_id=?)
+  USE TEMP B-TREE FOR DISTINCT
+
+## Q14 — hot files 6 months: by_time → files by PK, group by path
+ms=20.88 rows=20 flags=["USE TEMP B-TREE FOR GROUP BY","USE TEMP B-TREE FOR ORDER BY"]
+  SEARCH r USING COVERING INDEX code_revisions_by_time (repository_id=? AND committed_at>?)
+  SEARCH f USING INDEX sqlite_autoindex_code_revision_files_1 (revision_id=?)
+  USE TEMP B-TREE FOR GROUP BY
+  USE TEMP B-TREE FOR ORDER BY
+
+## Q14-comments — review comments per path, 6 months
+ms=1.01 rows=20 flags=["USE TEMP B-TREE FOR ORDER BY"]
+  SEARCH code_comments USING COVERING INDEX code_comments_by_path (repository_id=? AND path>?)
+  USE TEMP B-TREE FOR ORDER BY
+
+## Q14-fix — fix: commits per path, 6 months
+ms=4.4 rows=20 flags=["USE TEMP B-TREE FOR GROUP BY","USE TEMP B-TREE FOR ORDER BY"]
+  SEARCH r USING INDEX code_revisions_by_time (repository_id=? AND committed_at>?)
+  SEARCH f USING INDEX sqlite_autoindex_code_revision_files_1 (revision_id=?)
+  USE TEMP B-TREE FOR GROUP BY
+  USE TEMP B-TREE FOR ORDER BY
+
+## Q15 — repo by name, latest release
+ms=0.01 rows=2 flags=[]
+  SEARCH code_repositories USING INDEX code_repositories_by_name (account_id=? AND full_name_folded=?)
+  SEARCH code_releases USING INDEX code_releases_by_time (repository_id=?)
+
+## Q16 — closing change of a tracker item (rest is tracker)
+ms=0.01 rows=15 flags=[]
+  SEARCH code_relations USING INDEX code_relations_by_target (to_type=? AND to_id=? AND kind=?)
+
+## Q17 — phrase in review comments → change merge time
+ms=15.16 rows=20 flags=[]
+  CO-ROUTINE w
+  SCAN code_comment_words VIRTUAL TABLE INDEX 32:M1
+  SEARCH k USING INDEX code_comments_by_parent (commentable_type=?)
+  SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+  BLOOM FILTER ON w (rowid=?)
+  SEARCH w USING AUTOMATIC COVERING INDEX (rowid=?)
+
+## Q18 — a board card's change by external id (rest is tracker)
+ms=0 rows=1 flags=[]
+  SEARCH code_changes USING COVERING INDEX sqlite_autoindex_code_changes_1 (account_id=? AND external_id=?)
+
+## Q19 — commits that changed README.md
+ms=0.01 rows=20 flags=[]
+  SEARCH f USING INDEX code_revision_files_by_path (repository_id=? AND path=?)
+  SEARCH r USING INTEGER PRIMARY KEY (rowid=?)
+
+## Q1-alt-time — time first: by_time → files by PK → path filter
+ms=0.6 rows=378 flags=["USE TEMP B-TREE FOR DISTINCT"]
+  SEARCH r USING COVERING INDEX code_revisions_by_time (repository_id=? AND committed_at>?)
+  SEARCH f USING INDEX sqlite_autoindex_code_revision_files_1 (revision_id=?)
+  USE TEMP B-TREE FOR DISTINCT
+
+| Q | ms | rows | flags |
+| Q1 | 16.6 | 100 | USE TEMP B-TREE FOR DISTINCT; USE TEMP B-TREE FOR ORDER BY |
+| Q1-norepo | 43.19 | 100 | USE TEMP B-TREE FOR DISTINCT; USE TEMP B-TREE FOR ORDER BY |
+| Q1-noslash | 21.79 | 4428 | USE TEMP B-TREE FOR DISTINCT |
+| Q2 | 4.49 | 20 | USE TEMP B-TREE FOR ORDER BY |
+| Q3 | 0.18 | 1 | USE TEMP B-TREE FOR GROUP BY |
+| Q3-rev | 1.68 | 5 | - |
+| Q4 | 33.05 | 7398 | - |
+| Q5 | 0.02 | 5 | - |
+| Q6 | 0.01 | 1 | - |
+| Q7 | 15.68 | 10 | USE TEMP B-TREE FOR GROUP BY; USE TEMP B-TREE FOR ORDER BY |
+| Q7-norepo | 29.49 | 10 | USE TEMP B-TREE FOR GROUP BY; USE TEMP B-TREE FOR ORDER BY |
+| Q8/Q9 | 0 | 2 | USE TEMP B-TREE FOR ORDER BY |
+| Q8-norepo | 0.01 | 1 | - |
+| Q10 | 12.84 | 32 | - |
+| Q11 | 0.01 | 2 | USE TEMP B-TREE FOR GROUP BY |
+| Q12 | 0.65 | 526 | - |
+| Q13-doc | 11.34 | 37 | USE TEMP B-TREE FOR DISTINCT |
+| Q13-fixed | 11.5 | 111 | USE TEMP B-TREE FOR DISTINCT |
+| Q14 | 20.88 | 20 | USE TEMP B-TREE FOR GROUP BY; USE TEMP B-TREE FOR ORDER BY |
+| Q14-comments | 1.01 | 20 | USE TEMP B-TREE FOR ORDER BY |
+| Q14-fix | 4.4 | 20 | USE TEMP B-TREE FOR GROUP BY; USE TEMP B-TREE FOR ORDER BY |
+| Q15 | 0.01 | 2 | - |
+| Q16 | 0.01 | 15 | - |
+| Q17 | 15.16 | 20 | - |
+| Q18 | 0 | 1 | - |
+| Q19 | 0.01 | 20 | - |
+| Q1-alt-time | 0.6 | 378 | USE TEMP B-TREE FOR DISTINCT |

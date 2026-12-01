@@ -1,0 +1,6 @@
+== store
+or ms 37.3 rows 4428 MULTI-INDEX OR | INDEX 1 | SEARCH code_revision_files USING INDEX code_revision_files_by_path (repository_id=? AND path=? AND committed_at>?) | INDEX 2 | SEARCH code_revision_files USING INDEX code_revision_files_by_path (repository_id=? AND path>? AND path<?) | USE TEMP B-TREE FOR DISTINCT
+unionAll ms 32.4 rows 4428 MERGE (UNION) | LEFT | SEARCH code_revision_files USING INDEX code_revision_files_by_path (repository_id=? AND path=? AND committed_at>?) | USE TEMP B-TREE FOR ORDER BY | RIGHT | SEARCH code_revision_files USING INDEX code_revision_files_by_path (repository_id=? AND path>? AND path<?) | USE TEMP B-TREE FOR ORDER BY
+== variant
+or ms 87.2 rows 4428 SEARCH code_revision_files USING COVERING INDEX code_revision_files_by_path (repository_id=?) | USE TEMP B-TREE FOR DISTINCT
+unionAll ms 11.5 rows 4428 MERGE (UNION) | LEFT | SEARCH code_revision_files USING COVERING INDEX code_revision_files_by_path (repository_id=? AND path=? AND committed_at>?) | USE TEMP B-TREE FOR ORDER BY | RIGHT | SEARCH code_revision_files USING COVERING INDEX code_revision_files_by_path (repository_id=? AND path>? AND path<?) | USE TEMP B-TREE FOR ORDER BY
