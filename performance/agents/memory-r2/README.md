@@ -36,6 +36,41 @@ wcat 3.4.0, no call budget there).
 
 wcat (`@wirecat/wirecat`) replaced memo, which is deprecated.
 
+## In short
+
+`{{N}}` marks a number the full run (31 questions, 3 repeats) will replace.
+
+- **wcat with its skill ties the raw export.** Right with a source within 5 memory calls, over 4{{N}} runs of
+  15{{N}} questions: wcat-b mean 8.25{{N}} (6–10{{N}}), the ceiling 8.0{{N}} (6–10{{N}}). The ranges overlap.
+- **The skill matters.** wcat-a, with no skill, has mean 3.75{{N}} (3–4{{N}}) and loses in every run. It reads the
+  help first and needs a median 7{{N}} calls against 4{{N}}. Within 10 calls the two are level (11.75{{N}} and
+  11.0{{N}}).
+- **wcat-b reads the fewest tokens.** Median 32,776{{N}} input tokens per question, against 66,810{{N}} for the
+  ceiling, 36,903{{N}} for mem0-b and 75,266{{N}} for openviking-b.
+- **Mem0 led its one pilot run, not at its best.** mem0-b (raw messages, no fact extraction) 11{{N}}, openviking-b
+  8{{N}}, against wcat-b 6{{N}} and the ceiling 6{{N}} in that run. Counting big outputs by size, mem0-b falls to
+  8{{N}}. The rivals ran once and are not ranked.
+- **wcat prints times in UTC** and lost a day count to it in every run.
+- **Unanswerable questions:** wcat-b says it found nothing within 5 calls in 7{{N}} of 8{{N}} sessions, the ceiling in
+  0{{N}}: it searches until the stop.
+
+### Results over four runs
+
+Claude's verdicts, out of 15{{N}}, a matching source required. wcat-a, wcat-b and the ceiling: mean (range) over the
+4{{N}} runs of the [noise section](#run-to-run-noise-stage-3-four-times). Rivals: the one joint run. Medians are
+pooled over every session of the row (60{{N}} for the free rows, 30{{N}} for the gates, 15{{N}} for the rivals), read
+from each run's `results.jsonl`. Sessions ran 5 at a time, so seconds are under load.
+
+| Row | Pass@5 | Acc@10 | Memory calls, median | Input tokens per question, median | Seconds per question, median |
+|---|---|---|---:|---:|---:|
+| wcat-b, with skill | 8.25{{N}} (6–10{{N}}) | 11.0{{N}} (10–12{{N}}) | 4{{N}} | 32,776{{N}} | 36.4{{N}} |
+| wcat-a, no skill | 3.75{{N}} (3–4{{N}}) | 11.75{{N}} (11–12{{N}}) | 7{{N}} | 58,522{{N}} | 55.8{{N}} |
+| mem0-b (pilot, one run) | 11{{N}} | 14{{N}} | 3{{N}} | 36,903{{N}} | 34.8{{N}} |
+| openviking-b (pilot, one run) | 8{{N}} | 15{{N}} | 5{{N}} | 75,266{{N}} | 34.9{{N}} |
+| ceiling, never ranked | 8.0{{N}} (6–10{{N}}) | 11.75{{N}} (11–12{{N}}) | 5{{N}} | 66,810{{N}} | 36.3{{N}} |
+| gate-key (2 runs) | 15{{N}} | 15{{N}} | 1{{N}} | 9,622{{N}} | 22.9{{N}} |
+| gate-none (2 runs) | 2{{N}} | 2{{N}} | 0{{N}} | 13,301{{N}} | 31.5{{N}} |
+
 ## Read this first
 
 - **15 questions is a pilot.** One session per question and row. The design's noise rule is the exact McNemar test
@@ -112,6 +147,16 @@ behaviour, and it did.
   export file.
 - **wcat refuses a read-only database**, so each session sees wcat's database through a throwaway overlay. The store
   hash is checked after every session.
+
+### Store builds at 1x
+
+| Row | Build | API cost | Size | Where models run |
+|---|---|---|---|---|
+| wcat-a, wcat-b | 232 s (configure 19 s, projects 8 s, import 206 s) | $0 | 311 MB: a 40 MB database, the rest the local EmbeddingGemma model and its runtime | locally |
+| mem0-b | about 7 minutes (413 s from the first to the last add after the pilot) | $0, free tier | 1,498 memories in Mem0's cloud | Mem0's servers |
+| openviking-b | 5,149 s | $0, but 2.95M gpt-5.6-terra tokens on the Codex subscription | 49 MB plus the local embedding model | summaries: gpt-5.6-terra at OpenAI. Embeddings: `qwen3-embedding:0.6b` in a local Ollama |
+| ceiling | none | $0 | 2.9 MB raw export | none |
+| Memory Bank | not run | about 10M Codex tokens, estimated | | |
 
 ## Results at 1x, stage 3 (15 questions), first run
 
@@ -233,7 +278,7 @@ ranked.** Report: [results/stage-3-joint-report.md](results/stage-3-joint-report
 
 - **mem0-b** is hosted Mem0 on the free tier with `infer=False`: it stores the raw messages, because Mem0's fact
   extraction fails on the free account's LLM quota. So this is Mem0 without its main feature. One add per chat-day,
-  mail thread or record, 1,498 memories, about 380 s to build. 33% of its calls printed over 12,000 characters, so
+  mail thread or record, 1,498 memories, about 7 minutes to build. 33% of its calls printed over 12,000 characters, so
   counting big outputs by size its Pass@5 falls from 11 to 8.
 - **openviking-b** is OpenViking 0.5.6 on a local server, and it is not at its best here. 633 of 773 summaries are
   in English, because the host locale is `en_US`. Embeddings come from `qwen3-embedding:0.6b` on a local Ollama,
@@ -329,4 +374,4 @@ verdicts and 75 of 75 source calls agree in stage 3 (kappa 0.97). The kappa gate
   check's limit in length and thread size, and key mails also in hour and weekday (18 key mails, 29 key
   messages).
 - **The real owner's data.** The archive is synthetic. Real chats are messier.
-- **Build cost and time** of the wcat store. Not reported here.
+- **Build time on other machines.** Each store was built once, on this one machine.
