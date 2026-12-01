@@ -58,12 +58,15 @@ const once = async (search, text, keep) => {
   log = null
   // A hit with its later records, so a changed rank or a changed later line both show.
   const refs = found.items.map((i) => [i.ref, ...(i.later ?? []).map(({ ref }) => ref)].join("+"))
-  return { ms, statements, refs, sqls }
+  return { ms, statements, refs, sqls, found }
 }
 const median = (values) => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)]
 for (const text of QUESTIONS) {
   const w = await once(builds.with, text, !!process.env.SQL)
   const wo = await once(builds.without, text, !!process.env.SQL)
+  // FULL=<file> keeps the whole answer of the run with the person step, to compare two builds byte for byte.
+  if (process.env.FULL)
+    (await import("node:fs")).appendFileSync(process.env.FULL, `${JSON.stringify({ text, found: w.found })}\n`)
   if (process.env.SQL === "all") {
     const counts = w.sqls.reduce((m, s) => m.set(s, (m.get(s) ?? 0) + 1), new Map())
     process.stderr.write(`--- ${text}: ${w.sqls.length}\n`)

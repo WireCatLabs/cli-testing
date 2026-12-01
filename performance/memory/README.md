@@ -14,4 +14,5 @@ Measurements of what WireCat hands an agent about facts that change over time.
   output +0 to 25%. Shipped on by default (2026-11-30).
 - [stale-facts/person](stale-facts/person/README.md): a person named in the question puts the first hits of their
   private chat on top. The 4 questions whose fact and correction were not in the top 50 now show both at rank 1 or 2;
-  about 170 to 290 more SQL statements and up to 160 ms per named person (2026-11-30).
+  about 170 to 290 more SQL statements and up to 160 ms per named person (2026-11-30). Follow-ups cut a search all
+  from about 1,000 statements to 360 to 550 with the same answers (cli-core 3.8.4 and 3.8.6, 2026-12-01).
