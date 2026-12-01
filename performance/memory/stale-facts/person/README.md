@@ -45,12 +45,13 @@ The relation list is there because a sketch run matched "my sister" to a contact
   gave the same places.
 - **Machine**: Linux, AMD Ryzen AI 9 HX 470, 59 GB RAM.
 - **Scripts**:
-  - [run.py](run.py): the 6 questions through wcat, before and after, `--json --limit 10`, 3 runs each. Where each
-    chain record sits ([results.json](results.json)), and the after page with `--compact`.
+  - [run.py](run.py): the 6 questions through one wcat build, `--json --limit 10`, 3 runs each, saved under the
+    build's name. Where each chain record sits ([results.json](results.json)), and the page with `--compact`. Run it
+    once per build; the throwaway folder is `PERSON_RUN_DIR`.
   - [cost.mjs](cost.mjs): `searchAll` from a cli-core build and from a copy with the person step taken out, in one
     process with the model kept warm, runs in turns. SQL statements counted at `node:sqlite`. First run 10 runs on
-    the 3.8.0 branch build; the follow-up below 20 runs on 3.8.0 and 3.8.1. Its paths name a temporary copy, since
-    removed.
+    the 3.8.0 branch build; the follow-ups below 20 runs each. The database is the throwaway HOME's.
+  - [ab.mjs](ab.mjs): time only, two cli-core builds in one process, called in turns, for a machine under load.
 
 ## Results
 
@@ -142,6 +143,59 @@ compared byte for byte. [run.py](run.py) on wcat 3.9.0 and 3.10.0 gave the same 
 
 **Also in 3.8.1.** A compact `later:` line keeps 200 characters, not 120. In R2 the line now reads "Sunday, May 25,
 at 3 pm instead." Before, it ended "at 3…".
+
+## Follow-up: read once per search, and "shop" (cli-core 3.8.4)
+
+Run 2026-12-01, same store and machine.
+
+**Why.** The 3.8.1 trace above showed what was left: each step of a messages search read the index state again
+(about 13 statements: the word index's state, the stems' state twice, the stemmers) and found the chat a `chat:`
+names again (about 8). The person step's search inside a chat paid it again, and so did every search, named person
+or not. A second run of the same trace showed a bug: in R2, "shop" matched a contact saved as "Small appliance
+shop" (chat 438560). The search inside that chat added 113 statements and one hit at rank 4 (BUG-15).
+
+**The change.** cli-core 3.8.4 ([#3548](https://github.com/WireCatLabs/cli-core/pull/3548)), wcat 3.10.1
+([#963](https://github.com/WireCatLabs/wirecat/pull/963)):
+
+- `search all` makes one map per search and passes it on every query. The index state, the stemmers and each chat a
+  `chat:` names are read once per search. Nothing is kept between searches.
+- A fixed list of place and business words (shop, cafe, repair, магазин …) is never read as a part of a name. A
+  lowercase given name ("xinran") still is.
+
+**Statements**, `searchAll` alone ([cost.mjs](cost.mjs)). Before is cli-core main at the 3.8.2 release, after is
+#3548 on the same main (raw: [cost-3.8.2.jsonl](cost-3.8.2.jsonl), [cost-pr3548.jsonl](cost-pr3548.jsonl)):
+
+| Question | whole search, before → after | person step, before → after |
+| --- | ---: | ---: |
+| R1 · Mingxuan | 1,018 → 889 | +127 → +57 |
+| R2 · Boss Shen's shop | 1,044 → 800 | +240 → +55 |
+| R2 · Shen Xinyi's cafe | 1,023 → 892 | +127 → +55 |
+| R6 · xinran | 957 → 826 | +123 → +51 |
+| C1 · Jianing | 934 → 805 | +122 → +52 |
+| C8 · Yunfei | 902 → 773 | +123 → +53 |
+| names nobody: anniversary dinner | 764 → 705 | +4 → +4 |
+| names nobody: parking space | 806 → 747 | +4 → +4 |
+
+A search that names a person runs about 130 fewer statements, and one that names nobody about 60 fewer. A named
+person's chat now costs 51 to 57 statements, not 122 to 127. In R2 the read-once map alone gives 845 statements;
+the shop rule takes off the other 45 and the second person.
+
+**Ranks.** In 7 of the 8 questions every hit, its order and its `later` records were the same, compared byte for
+byte. In R2 the shop chat's hit left rank 4 and every hit below moved up one place. The cupping message at rank 6
+moved to 5 and now shows its `later` line, because only the first 5 hits get one. A build with the read-once map but
+without the shop rule gave R2's page unchanged, so the map changes no rank. [run.py](run.py) on wcat 3.10.1 gave the
+same places as on 3.10.0 for all 6 questions ([results.json](results.json)); its whole-call seconds there were taken
+under the load described next, so they say nothing of speed.
+
+**Milliseconds: no difference measured.** The machine ran other sessions' jobs (load average 26, then 55). That
+doubled every search to 2.5 to 4 s, so the before and after runs of [cost.mjs](cost.mjs) cannot be compared.
+[ab.mjs](ab.mjs) calls both builds in one process in turns, so both see the same load. Its medians of 10 differ by
+−212 to +713 ms, with no direction ([ab-3.8.2-pr3548.jsonl](ab-3.8.2-pr3548.jsonl)). The statements cut are cheap
+lookups of one row, so a few ms per search is the likely gain, below this noise.
+
+**What is left of the 700 to 800.** In every search about 190 statements find a note's first chunk with a vector
+(`SELECT min(k.id) … FROM chunks k JOIN embeddings v`) and 150 read a document by id (`SELECT * FROM documents WHERE
+id = ?`), one per candidate note. They are the notes lane's own, not query preparation, and this change leaves them.
 
 ## What it showed
 
