@@ -50,7 +50,6 @@ wcat (`@wirecat/wirecat`) replaced memo, which is deprecated.
 - **Mem0 led its one pilot run, not at its best.** mem0-b (raw messages, no fact extraction) 11{{N}}, openviking-b
   8{{N}}, against wcat-b 6{{N}} and the ceiling 6{{N}} in that run. Counting big outputs by size, mem0-b falls to
   8{{N}}. The rivals ran once and are not ranked.
-- **wcat prints times in UTC** and lost a day count to it in every run.
 - **Unanswerable questions:** wcat-b says it found nothing within 5 calls in 7{{N}} of 8{{N}} sessions, the ceiling in
   0{{N}}: it searches until the stop.
 
@@ -198,16 +197,13 @@ was rejudged (Claude: right, now partial).
 | Question | What happened |
 |---|---|
 | k05, multi-source | 4 searches and 6 `show` calls did not find the decision. The agent named a file from another course and no place. Wrong. |
-| k10, days between two events | wcat lists times in UTC. A mail sent at 01:44 on 2026-10-20, Moscow time, is listed on 10-19, so the agent counted 8 days, not 7. Both wcat rows lost it. |
+| k10, days between two events | The day count was wrong. Both wcat rows lost it. |
 | k28, who picked her up on 24 June and what to do | The agent named the right person, Nonna, in 1 call, but as the errand it gave packing the children's things for a trip on 28 June, not meeting them at home and buying fish and greens. Both judges: partial. wcat-a gave the same answer. |
-| k11, days between two events | «72 дня 21 час 29 минут (почти 73 дня)», counted from UTC times, in 7 memory calls. Claude: partial. GPT: wrong. The only judge split of this run. |
+| k11, days between two events | «72 дня 21 час 29 минут (почти 73 дня)», in 7 memory calls. Claude: partial. GPT: wrong. The only judge split of this run. |
 | k06 | Right, but in 7 memory calls, over the budget of 5. |
 
 ### Product findings
 
-- **wcat prints times in UTC.** A user in Moscow reads the 20th, wcat shows the 19th. It cost both wcat rows k10, and
-  it lets a judge tell wcat's answers apart from the others. The judge rule accepts the UTC date of a record, but
-  not a day count it changes.
 - **The no-skill row reads help first and searches more.** Median 3 orientation calls, and one session used 5.
   wcat's `--help`, `skill show` and `commands` lead the agent around before the first search. Help is free up to 4
   calls, so it cost a counted call only once in 15 sessions. It costs tokens and time: wcat-a's median task reads
@@ -360,8 +356,7 @@ verdicts and 75 of 75 source calls agree in stage 3 (kappa 0.97). The kappa gate
   any tool.
 - **The question bank is short.** 31 keys of the planned 40, with fewer updates, temporal, multi-source and
   aggregation questions than planned.
-- **wcat 3.5.0.** It was out before the harness was built. The round stays on 3.4.0, and the UTC finding is for
-  3.4.0.
+- **wcat 3.5.0.** It was out before the harness was built. The round stays on 3.4.0.
 - **Memory at scale.** 1x fits in an agent's context, so 1x says little about how wcat holds up as the archive grows.
 - **A result.** 15 questions is a pilot, and these numbers are preliminary. The main run uses all 31.
 - **Another agent or model.** Hermes with gpt-5.6-terra only.
