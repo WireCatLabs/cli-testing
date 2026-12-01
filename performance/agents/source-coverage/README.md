@@ -68,7 +68,7 @@ rows stay in the private folder, only totals leave it.
 | Rare words | [search-check/rareword.py](search-check/rareword.py) | the question's rarest words and the chats that hold them |
 | Grep parity | [search-check/parity.py](search-check/parity.py), [missed.py](search-check/missed.py) | `search messages` finds every message the export agent's grep finds; lists the word forms it misses |
 | Two focus questions | [search-check/q2.py](search-check/q2.py), [msgs.py](search-check/msgs.py), [eval.py](search-check/eval.py) | rank of the answer for the focus pair, all chats and in chat, in both searches |
-| Name to chat | [search-check/names.py](search-check/names.py) | how a word spreads over chats and how often it is capitalised |
+| Name to chat | [search-check/names.py](search-check/names.py) | how a word spreads over chats and how often it is capitalised; `names.py <answer-chat-id> <stem>...`, the chat id stays out of this repository |
 | Time of one query | [search-check/prof.sh](search-check/prof.sh), [exit-time.mjs](search-check/exit-time.mjs) | one query with timestamps per stage |
 | Local build | [search-check/sync.sh](search-check/sync.sh), [tg.sh](search-check/tg.sh), [m.sh](search-check/m.sh), [c.sh](search-check/c.sh) | build a cli-core worktree into tg and run one search |
 
