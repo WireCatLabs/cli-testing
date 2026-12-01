@@ -1,0 +1,60 @@
+# chat lg13 large_group 1800 ru
+@ me me=1 hist=7
+@ it_a hist=260
+@ it_b hist=120
+@ it_c hist=45
+@ it_d hist=9
+@ org_it hist=330
+org_it | - | -:event | Друзья, 11 декабря в 19:00 онлайн-встреча «ИИ-агенты в проде: что реально работает». Спикеры из трёх компаний, вход свободный, ссылка придёт в чат за час до начала
+it_a | - | -:fact | Решение по итогам голосования: чат переезжает на форум-топики с 15 декабря, старые ветки останутся в архиве
+it_b | - | -:fact | Для тех, кто спрашивал: лимит бесплатного тарифа в нашем общем GitLab — 400 минут CI в месяц на группу
+it_c | - | -:chatter | ну наконец-то топики 🙌
+org_it | - | -:event | Новогодний оффлайн-сбор 26 декабря в 18:30, бар «Байт», Покровка 12. Скидываемся по 1500 на закуски
+it_d | - | -:chatter | всем доброго вечера
+it_a | - | -:fact | Хостинг «Облакс» с 1 января поднимает цены на 18%, у кого там прод — планируйте бюджет
+org_it | - | -:event | Хакатон сообщества 24–25 января, призовой фонд 300 000, команды до 4 человек, заявки до 15 января
+
+# chat lg14 large_group 950 en
+@ me me=1 hist=3
+@ city_a hist=140
+@ city_b hist=90
+@ city_c hist=30
+@ city_admin hist=200
+city_admin | - | -:event | Neighbourhood cleanup this Sunday, Dec 7, 10:00, meet at the playground on Calle Sueca. Gloves provided
+city_a | - | -:fact | The council confirmed: the market on Calle Cádiz moves to Saturdays only from January
+city_b | - | -:fact | Bus line 19 is diverted until Dec 20 because of the works on Gran Vía
+city_c | - | -:chatter | love this group 😄
+city_admin | - | -:event | Kids' Christmas concert at the community centre, Dec 18, 17:30, free entry
+city_a | - | -:chatter | anyone watching the match tonight?
+city_b | - | -:fact | Water will be off on our street Tuesday 8:00–14:00, notice from the building manager
+city_admin | - | -:event | Monthly residents' meeting moved to Jan 9, 19:00, same place
+
+# chat ch09 channel 9000 ru
+@ sport_ch hist=1200
+sport_ch | - | -:event | Финал Кубка — 20 декабря в 19:30, прямая трансляция у нас в канале
+sport_ch | - | -:fact | Официально: главный тренер продлил контракт до 2028 года
+sport_ch | - | -:fact | Стадион «Арена Север» закрывается на ремонт газона до марта, домашние матчи переносят в Химки
+sport_ch | - | -:chatter | Кто как оценивает вчерашнюю игру? 🙃
+sport_ch | - | -:event | Открытая тренировка для болельщиков 14 декабря, 11:00, вход по паспорту болельщика
+sport_ch | - | -:chatter | Доброй ночи, болельщики 🌙
+
+# chat dm31 dm 2 ru
+@ me me=1 hist=140
+@ sister hist=150
+sister | - | R | Короче, расскажу всё по порядку, чтобы ты был в курсе. Мы с Денисом наконец решили с переездом: квартиру на Соколе продаём, задаток покупатель уже внёс, 300 тысяч, сделка назначена на 23 января в 11 утра в банке на Ленинградке. Новую берём в Красногорске, двушка, 9,8 миллиона, ипотека одобрена под 6% по семейной программе. Ремонт там нужен косметический, Денис договорился с бригадой на 420 тысяч, начнут в феврале. Мама пока не знает, не говори ей до праздников, я сама скажу 31-го. И ещё: мне нужна будет твоя помощь с перевозкой вещей примерно 8–9 февраля, если сможешь — отпросись заранее.
+me | - | R | Ого, поздравляю! 8–9 февраля смогу, отпрошусь
+sister | - | - | ты лучший ❤️
+me | - | - | маме ни слова, понял
+
+# chat ml19 mail 2 ru
+@ partner_law hist=15 bulk=0 opened=1 dkim=1 replied=1
+partner_law | - | R | Тема: Итоги переговоров по договору аренды офиса | Добрый день! Фиксирую договорённости после вчерашней встречи. Арендная ставка — 1 850 ₽ за м² в месяц, площадь 214 м², индексация не более 5% в год, первые два месяца арендные каникулы на время ремонта. Срок договора — 5 лет с правом досрочного расторжения после 24 месяцев с уведомлением за 3 месяца. Обеспечительный платёж — одна месячная ставка, вносится до 15 января. Парковка: 4 места включены в стоимость. Подписание назначено на 19 декабря в 14:00 в офисе арендодателя. Проект договора с правками пришлю до пятницы.
+partner_law | - | - | Тема: Re: вопрос | Да, всё верно.
+partner_law | - | R | Тема: Проект договора | Направляю проект с правками. Комментарии арендодателя ждём до 16 декабря.
+
+# chat ch10 channel 4000 en
+@ startup_ch hist=500
+startup_ch | - | S:ad | Want to raise your seed round faster? Our accelerator takes 6% equity and gives you $150k, mentorship from 200 founders, office space in three cities and a demo day with 400 investors. Applications for the spring batch close on January 20. We look for technical teams with early traction, any industry, any country. Remote-friendly program with a two-week in-person bootcamp in March. Apply now through the link in our profile — it takes 10 minutes and you'll hear back within two weeks. Don't miss your chance to build the next big thing with us!
+startup_ch | - | -:fact | Data point: median seed round in Europe was €2.1M in Q3, down 8% from Q2
+startup_ch | - | -:event | Founder breakfast in Berlin, Dec 12, 8:30, Factory Görlitzer Park, 30 seats
+startup_ch | - | -:chatter | What are you building this weekend? 👇

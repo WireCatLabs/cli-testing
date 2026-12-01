@@ -1,0 +1,21 @@
+{
+  "spam": {
+    "pos": "Реклама, спам или мошенничество: скидки, промокоды, заработок, крипта, предложение купить. Advertising, promo, spam or scam offer.",
+    "neg": "Обычное личное сообщение или полезное уведомление без рекламы. A normal personal message or a useful notice with no advertising."
+  },
+  "bot": {
+    "pos": "Автоматическое уведомление от сервиса, банка, бота или рассылки, шаблонный текст. An automated notification from a service, bank, bot or newsletter.",
+    "neg": "Сообщение, которое написал живой человек своими словами. A message a person typed in their own words."
+  },
+  "remember": {
+    "pos": "Важный факт, договорённость, дата, время, сумма, адрес, решение или срок, который стоит запомнить. An important fact, agreement, date, time, amount, address or deadline worth remembering.",
+    "neg": "Болтовня, приветствие, реакция или шутка, ничего важного. Small talk, a greeting, a reaction or a joke, nothing to remember."
+  },
+  "content": {
+    "event": "Анонс события: встреча, митап, концерт, вебинар с датой и местом. An announcement of an event with a date and place.",
+    "fact": "Факт, новость, правило или решение, сообщённое в обсуждении. A fact, news, rule or decision stated in the discussion.",
+    "qa": "Вопрос к участникам или ответ на чужой вопрос. A question to the group or an answer to someone's question.",
+    "ad": "Реклама, продажа, промокод, скидка. Advertising, selling, a promo code or a discount.",
+    "chatter": "Болтовня, приветствие, шутка, реакция. Chit-chat, a greeting, a joke or a reaction."
+  }
+}

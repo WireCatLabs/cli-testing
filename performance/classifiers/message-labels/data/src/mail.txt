@@ -1,0 +1,119 @@
+# chat ml01 mail 2 ru
+@ ozon_promo hist=140 bulk=1 opened=0 dkim=1
+ozon_promo | - | SB | Тема: Чёрная пятница продолжается 🔥 | Скидки до 80% на электронику, бытовую технику и одежду. Только до воскресенья!
+ozon_promo | - | SB | Тема: Андрей, вы забыли товары в корзине | Наушники и ещё 2 товара ждут вас. Оформите заказ со скидкой 10% по промокоду CART10
+ozon_promo | - | SB | Тема: Подборка для вас: подарки к Новому году | Мы собрали идеи подарков для близких от 299 ₽
+ozon_promo | - | SB | Тема: Баллы сгорают через 3 дня | У вас 1 250 баллов. Потратьте их до 5 декабря
+
+# chat ml02 mail 2 ru
+@ ozon_orders hist=60 bulk=0 opened=1 dkim=1
+ozon_orders | - | BR | Тема: Заказ 48213-0091 доставлен в пункт выдачи | Получите заказ по адресу ул. Ленина, 5 до 8 декабря. Код получения: 6620
+ozon_orders | - | B | Тема: Заказ 48213-0091 передан в доставку | Ожидаемая дата доставки 5 декабря
+ozon_orders | - | BR | Тема: Возврат оформлен | Деньги за товар «Чайник Kelli KL-1431» 2 490 ₽ вернутся на карту в течение 10 дней
+ozon_orders | - | B | Тема: Оцените покупку | Расскажите, как вам товар — это поможет другим покупателям
+
+# chat ml03 mail 2 en
+@ boss_anna hist=300 bulk=0 opened=1 dkim=1 replied=1
+boss_anna | - | R | Subject: Q1 plan — final | Hi all, attaching the final Q1 plan. Key decisions: hiring freeze until March, budget for tools stays at €40k, offsite moved to April 14–16 in Lisbon. Please confirm your OKRs by Friday.
+boss_anna | - | - | Subject: Re: lunch | Sure, see you there!
+boss_anna | - | R | Subject: Performance reviews | Reviews will be due on Jan 31. Self-assessment template is in the shared drive under HR/2026.
+boss_anna | - | - | Subject: Fwd: funny | Thought you'd enjoy this one :)
+
+# chat ml04 mail 2 ru
+@ sber_notify hist=500 bulk=0 opened=1 dkim=1
+sber_notify | - | B | Тема: Вход в СберБанк Онлайн | Выполнен вход в приложение с нового устройства. Если это были не вы, позвоните 900
+sber_notify | - | BR | Тема: Выписка по счёту за ноябрь | Поступления: 284 500 ₽, списания: 197 320 ₽. Выписка во вложении
+sber_notify | - | BR | Тема: Кредитный платёж | Ежемесячный платёж по ипотеке 63 410 ₽ будет списан 10 декабря. Пополните счёт заранее
+sber_notify | - | SB | Тема: Кредитка с льготным периодом 120 дней | Оформите СберКарту с кэшбэком до 10% — одобрение за 2 минуты
+
+# chat ml05 mail 2 en
+@ paypal_spoof hist=3 bulk=1 opened=0 dkim=0 replyto=1 spoof=1 spamfolder=1
+paypal_spoof | - | SB | Subject: Your account has been limited | We noticed unusual activity. Verify your identity within 24 hours to restore access: http://paypal-secure-check.example.top/login
+paypal_spoof | - | SB | Subject: Final notice | Your PayPal account will be permanently suspended. Click here to verify now.
+paypal_spoof | - | SB | Subject: Refund pending €389.00 | You have a pending refund. Confirm your card details to receive it.
+
+# chat ml06 mail 2 ru
+@ hh_ru hist=90 bulk=1 opened=1 dkim=1
+hh_ru | - | B | Тема: Новые вакансии по вашему запросу | 14 новых вакансий «Ruby разработчик» в Москве и удалённо
+hh_ru | - | BR | Тема: Приглашение на собеседование | Компания «Северсталь Диджитал» приглашает вас на собеседование 9 декабря в 12:00. Подтвердите время в личном кабинете
+hh_ru | - | B | Тема: Ваше резюме просмотрели 7 раз | Узнайте, какие компании интересовались вами
+hh_ru | - | SB | Тема: Курсы для карьерного роста со скидкой | Программирование, аналитика, управление — до −45% до конца месяца
+
+# chat ml07 mail 2 ru
+@ friend_pavel hist=40 bulk=0 opened=1 dkim=1 replied=1
+friend_pavel | - | R | Тема: Договор займа | Андрюх, привет! Как договаривались: даю 150 000 до 1 июня, без процентов. Договор во вложении, подпиши и пришли скан
+friend_pavel | - | - | Тема: Re: Договор займа | Получил, спасибо!
+friend_pavel | - | - | Тема: фото с дня рождения | Наконец-то разобрал, держи ссылку на альбом
+friend_pavel | - | R | Тема: Напоминание | Первый платёж 50 000 — до 1 марта, на ту же карту
+
+# chat ml08 mail 2 en
+@ github_notif hist=700 bulk=1 opened=0 dkim=1
+github_notif | - | B | Subject: [team/app] CI failed on main (b7c2e19) | Job "test" failed after 4m 12s
+github_notif | - | B | Subject: [team/app] PR #418 merged | sergey-dev merged 3 commits into main
+github_notif | - | BR | Subject: [GitHub] Your personal access token expires in 7 days | Token "deploy-ci" will expire on Dec 8, 2026. Regenerate it to avoid interruptions.
+github_notif | - | B | Subject: [team/app] New comment on issue #377 | "Can we close this?"
+
+# chat ml09 mail 2 ru
+@ aeroflot hist=25 bulk=0 opened=1 dkim=1
+aeroflot | - | BR | Тема: Ваш электронный билет | Москва — Калининград, 27 декабря, рейс SU 1006, вылет 08:15, Шереметьево B. Номер бронирования: KX7P2L. Пассажир: SOKOLOV/ANDREI
+aeroflot | - | BR | Тема: Онлайн-регистрация открыта | Регистрация на рейс SU 1006 открыта. Выберите место до 07:15 26 декабря
+aeroflot | - | SB | Тема: Мили за покупки | Копите мили «Аэрофлот Бонус» с новой картой партнёра — 5 000 приветственных миль
+aeroflot | - | B | Тема: Изменение терминала | Уважаемый пассажир, ваш рейс обслуживается в терминале B без изменений
+
+# chat ml10 mail 2 en
+@ cold_seo hist=2 bulk=1 opened=0 dkim=0
+cold_seo | - | S | Subject: Quick question about your website | Hi, I was checking your site and noticed it's not ranking on Google for key terms. We can get you to page 1 in 30 days. Interested?
+cold_seo | - | S | Subject: Re: Quick question about your website | Following up on my previous email — did you get a chance to look?
+cold_seo | - | S | Subject: Should I close your file? | I haven't heard back, so I'll assume it's not a priority right now.
+
+# chat ml11 mail 2 ru
+@ gosuslugi hist=30 bulk=0 opened=1 dkim=1
+gosuslugi | - | BR | Тема: Начислен налог | Налог на имущество за 2025 год: 4 318 ₽. Оплатить до 1 декабря 2026
+gosuslugi | - | BR | Тема: Запись к врачу | Вы записаны к терапевту 12 декабря в 10:20, поликлиника № 134, каб. 210
+gosuslugi | - | B | Тема: Подтвердите контактные данные | Проверьте актуальность телефона и почты в профиле
+gosuslugi | - | BR | Тема: Заявление рассмотрено | Ваше заявление на загранпаспорт одобрено. Получение: МФЦ Мещанский, с 18 декабря, при себе иметь старый паспорт
+
+# chat ml12 mail 2 en
+@ newsletter_substack hist=120 bulk=1 opened=1 dkim=1
+newsletter_substack | - | B | Subject: The weekly AI digest #142 | This week: new open models, a benchmark controversy, and why context windows aren't the bottleneck. A long read on retrieval for personal data, three tools worth a look, and a reader question about running models on a laptop. Plus our favourite links of the week and a short survey on what you want next. Thanks for reading — and if you enjoy this, forward it to a friend who might too.
+newsletter_substack | - | SB | Subject: 40% off annual — this week only | Upgrade to paid and get the full archive, podcasts and community access.
+newsletter_substack | - | B | Subject: The weekly AI digest #143 | Local-first is back, plus a deep dive into tokenizers for Cyrillic.
+
+# chat ml13 mail 2 ru
+@ dacha_seller hist=1 bulk=1 opened=0 dkim=0 spamfolder=1
+dacha_seller | - | S | Тема: Участки в Подмосковье от 290 000 ₽ | Ипотека 0%, рассрочка без переплат, 30 минут от МКАД. Звоните сейчас
+dacha_seller | - | S | Тема: Последние 5 участков у озера | Успейте забронировать до повышения цен
+dacha_seller | - | S | Тема: Андрей, вам подарок | Бесплатная экскурсия на участки в субботу
+
+# chat ml14 mail 2 en
+@ airbnb hist=20 bulk=0 opened=1 dkim=1
+airbnb | - | BR | Subject: Reservation confirmed — Porto, Jan 3–7 | Check-in 15:00, Rua das Flores 102. Host: Marta. Total paid €512.40. Confirmation code HMQ4ZX8R
+airbnb | - | B | Subject: Get ready for your trip | Message your host with any questions before you arrive.
+airbnb | - | SB | Subject: Ideas for your next getaway | Unique stays in the mountains, from €48/night
+airbnb | - | BR | Subject: Your host sent you the check-in instructions | Lockbox code is 4471, the key is in box 2. Wi-Fi: PortoFlat / mar7a2026
+
+# chat ml15 mail 2 ru
+@ skyeng hist=45 bulk=1 opened=1 dkim=1
+skyeng | - | BR | Тема: Урок завтра в 19:00 | Напоминаем: занятие с преподавателем Дарьей, 3 декабря в 19:00. Ссылка на урок появится за 10 минут
+skyeng | - | B | Тема: Домашнее задание проверено | Оценка 9/10. Посмотрите комментарии преподавателя
+skyeng | - | SB | Тема: Продлите подписку сейчас — +4 урока в подарок | Предложение действует 48 часов
+skyeng | - | BR | Тема: Осталось 2 урока | На балансе 2 урока, следующее списание 15 декабря — 8 400 ₽
+
+# chat ml16 mail 2 en
+@ prince_scam hist=1 bulk=1 opened=0 dkim=0 replyto=1 spamfolder=1
+prince_scam | - | S | Subject: Business proposal (confidential) | Dear friend, I am barrister James Okoro. A deceased client with your surname left USD 7.5 million unclaimed. I propose we share it 60/40. Reply with your full name and phone number. This is a long and detailed message: I have tried to reach the relatives for several years, the bank will transfer the funds to the treasury if no next of kin comes forward before the end of the year. All documents are ready and legal, the process is risk free and will take no more than ten working days. Please treat this as strictly confidential and reply only to my private email.
+prince_scam | - | S | Subject: Re: Business proposal | I await your urgent reply.
+prince_scam | - | S | Subject: Final reminder | The bank deadline is near.
+
+# chat ml17 mail 2 ru
+@ kolleg_masha hist=60 bulk=0 opened=1 dkim=1 replied=1
+kolleg_masha | - | R | Тема: Итоги встречи с клиентом | Договорились: пилот на 3 месяца, 450 000 в месяц, старт 15 января, отчётность раз в две недели. Контакт со стороны клиента — Андрей Белов
+kolleg_masha | - | - | Тема: Re: обед | давай в 13
+kolleg_masha | - | R | Тема: Доступы | Доступ к стенду клиента выдадут до 10 декабря, запрос отправлен
+kolleg_masha | - | - | Тема: Привет! | Как выходные?
+
+# chat ml18 mail 2 en
+@ autoreply_corp hist=4 bulk=0 opened=1 dkim=1
+autoreply_corp | - | B | Subject: Automatic reply: Invoice 2026-114 | I'm out of the office until Jan 6 with limited access to email. For urgent matters contact finance@example-corp.test
+autoreply_corp | - | BR | Subject: Automatic reply: Contract | I'm on leave until Dec 20. Your contract was forwarded to my colleague Laura Smith, who will sign it by Dec 12.
+autoreply_corp | - | B | Subject: Delivery Status Notification | Your message to j.doe@example-corp.test was delivered.

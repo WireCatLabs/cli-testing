@@ -1,0 +1,4 @@
+{
+  "tfidf+meta": { "msgs_per_s": 9821, "size_bytes": 1286804, "load_s": 0.013 },
+  "fasttext+meta": { "msgs_per_s": 52785, "size_bytes": 400732965, "load_s": 0.154 }
+}
