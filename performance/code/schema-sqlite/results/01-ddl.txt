@@ -1,0 +1,10 @@
+{
+  "sqlite": "3.53.3",
+  "statements": 67,
+  "docStatements": 49,
+  "failed": []
+}
+[
+  [Object: null prototype] { type: 'index', n: 35 },
+  [Object: null prototype] { type: 'table', n: 60 }
+]

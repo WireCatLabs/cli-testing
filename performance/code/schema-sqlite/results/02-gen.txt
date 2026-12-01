@@ -1,0 +1,58 @@
+               total        used        free      shared  buff/cache   available
+Mem:              59          17           5           0          36          41
+Swap:             14          10           4
+repo 1 org1/monorepo: 150378 revisions, 20614 changes, 162 releases
+repo 2 org1/repo1: 20050 revisions, 2789 changes, 22 releases
+repo 3 org1/repo2: 15042 revisions, 1786 changes, 16 releases
+repo 4 org1/repo3: 9616 revisions, 1625 changes, 13 releases
+repo 5 org1/repo4: 12033 revisions, 1794 changes, 13 releases
+repo 6 org1/repo5: 10097 revisions, 1362 changes, 11 releases
+repo 7 org1/repo6: 9022 revisions, 1209 changes, 10 releases
+repo 8 org1/repo7: 8051 revisions, 1052 changes, 9 releases
+repo 9 org1/repo8: 7069 revisions, 947 changes, 6 releases
+repo 10 org1/repo9: 7021 revisions, 1002 changes, 7 releases
+repo 11 org1/repo10: 6018 revisions, 925 changes, 6 releases
+repo 12 org1/repo11: 6053 revisions, 725 changes, 6 releases
+repo 13 org2/repo12: 5049 revisions, 804 changes, 5 releases
+repo 14 org2/repo13: 5029 revisions, 700 changes, 5 releases
+repo 15 org2/repo14: 4011 revisions, 595 changes, 4 releases
+repo 16 org2/repo15: 4030 revisions, 585 changes, 4 releases
+repo 17 org2/repo16: 3583 revisions, 546 changes, 3 releases
+repo 18 org3/repo17: 3007 revisions, 403 changes, 3 releases
+repo 19 org3/repo18: 2505 revisions, 299 changes, 2 releases
+repo 20 org3/repo19: 2054 revisions, 258 changes, 2 releases
+creating indexes
+indexes 3426 ms
+{
+  fkViolations: 0,
+  ident: 1215,
+  rev: 289718,
+  change: 40020,
+  review: 60094,
+  comment: 106687,
+  release: 309,
+  mention: 0
+}
+	Command being timed: "node --no-warnings gen.mjs /var/tmp/claude/claude-1000/gthb-review-b/store.db 1"
+	User time (seconds): 15.63
+	System time (seconds): 1.20
+	Percent of CPU this job got: 107%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:15.62
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1555352
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 471896
+	Voluntary context switches: 1398
+	Involuntary context switches: 1476
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 2248112
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

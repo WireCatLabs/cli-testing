@@ -1,0 +1,5 @@
+               total        used        free      shared  buff/cache   available
+Mem:              59          16           2           0          41          42
+Swap:             14          11           3
+{"db":"/var/tmp/claude/claude-1000/gthb-review-b/write-a.db","pages":50,"revisions":5000,"files":31443,"ms":1159,"usPerRevision":232,"usPerFileRow":36.9}
+{"db":"/var/tmp/claude/claude-1000/gthb-review-b/write-b.db","pages":50,"revisions":5000,"files":31443,"ms":809,"usPerRevision":162,"usPerFileRow":25.7}

@@ -1,0 +1,208 @@
+{
+ "sqlite": "3.53.3",
+ "rows": {
+  "revisions": 289718,
+  "revisionFiles": 1874544,
+  "changes": 40020,
+  "reviews": 60094,
+  "reviewsWithBody": 30048,
+  "comments": 106687,
+  "lineComments": 64223,
+  "releases": 309,
+  "containsRelations": 144861
+ },
+ "totalMb": 854.4,
+ "wordIndexesMb": 67.5,
+ "revisionFilesWithIndexesMb": 256.8,
+ "revisionFilesMbPerMillionRows": 137,
+ "vectors": {
+  "texts": 466782,
+  "mb384": 717,
+  "mb768": 1434,
+  "revisionsMb384": 445,
+  "revisionsShare": 62
+ },
+ "q17": {
+  "join": {
+   "ms": 14.87,
+   "rows": 20,
+   "plan": [
+    "CO-ROUTINE w",
+    "SCAN code_comment_words VIRTUAL TABLE INDEX 32:M1",
+    "SEARCH k USING COVERING INDEX code_comments_by_parent (commentable_type=?)",
+    "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)",
+    "BLOOM FILTER ON w (rowid=?)",
+    "SEARCH w USING AUTOMATIC COVERING INDEX (rowid=?)"
+   ]
+  },
+  "crossJoin": {
+   "ms": 2.46,
+   "rows": 20,
+   "plan": [
+    "CO-ROUTINE w",
+    "SCAN code_comment_words VIRTUAL TABLE INDEX 32:M1",
+    "SCAN w",
+    "SEARCH k USING INTEGER PRIMARY KEY (rowid=?)",
+    "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+   ]
+  }
+ },
+ "sizes": [
+  {
+   "name": "code_revisions",
+   "mb": 172.9
+  },
+  {
+   "name": "code_revision_files",
+   "mb": 130
+  },
+  {
+   "name": "code_revision_files_by_path",
+   "mb": 104.6
+  },
+  {
+   "name": "code_comments",
+   "mb": 54.7
+  },
+  {
+   "name": "code_change_files",
+   "mb": 53.1
+  },
+  {
+   "name": "code_changes",
+   "mb": 49.3
+  },
+  {
+   "name": "code_change_files_by_path",
+   "mb": 41.8
+  },
+  {
+   "name": "code_revision_words_data",
+   "mb": 35.2
+  },
+  {
+   "name": "code_relations",
+   "mb": 22.8
+  },
+  {
+   "name": "code_revision_files_by_author",
+   "mb": 22.2
+  },
+  {
+   "name": "code_revision_parents",
+   "mb": 16.4
+  },
+  {
+   "name": "sqlite_autoindex_code_relations_1",
+   "mb": 15.9
+  },
+  {
+   "name": "code_reviews",
+   "mb": 14.2
+  },
+  {
+   "name": "sqlite_autoindex_code_revisions_1",
+   "mb": 14
+  },
+  {
+   "name": "code_comment_words_data",
+   "mb": 12.2
+  },
+  {
+   "name": "code_change_words_data",
+   "mb": 10.9
+  },
+  {
+   "name": "code_change_revisions",
+   "mb": 10.5
+  },
+  {
+   "name": "code_change_revisions_by_sha",
+   "mb": 9.8
+  },
+  {
+   "name": "code_relations_by_target",
+   "mb": 6.2
+  },
+  {
+   "name": "code_revisions_by_author",
+   "mb": 4.9
+  },
+  {
+   "name": "code_revisions_by_time",
+   "mb": 4.6
+  },
+  {
+   "name": "mentions",
+   "mb": 3.8
+  },
+  {
+   "name": "code_revision_parents_by_parent",
+   "mb": 3.8
+  },
+  {
+   "name": "code_review_words_data",
+   "mb": 3.6
+  },
+  {
+   "name": "code_revision_words_docsize",
+   "mb": 3.3
+  },
+  {
+   "name": "code_comments_by_path",
+   "mb": 3.3
+  },
+  {
+   "name": "code_comments_by_parent",
+   "mb": 3.1
+  },
+  {
+   "name": "code_revisions_by_committer",
+   "mb": 3
+  },
+  {
+   "name": "sqlite_autoindex_code_comments_1",
+   "mb": 2.8
+  },
+  {
+   "name": "code_change_revisions_by_revision",
+   "mb": 2.4
+  },
+  {
+   "name": "code_revisions_by_agent",
+   "mb": 2
+  },
+  {
+   "name": "code_comments_by_author",
+   "mb": 1.8
+  },
+  {
+   "name": "code_changes_by_merge_revision",
+   "mb": 1.6
+  },
+  {
+   "name": "sqlite_autoindex_mentions_1",
+   "mb": 1.5
+  },
+  {
+   "name": "code_comment_words_docsize",
+   "mb": 1.2
+  },
+  {
+   "name": "mentions_kind_value",
+   "mb": 1.1
+  },
+  {
+   "name": "code_reviews_by_change",
+   "mb": 1
+  },
+  {
+   "name": "code_reviews_by_author",
+   "mb": 1
+  },
+  {
+   "name": "code_comments_by_review",
+   "mb": 1
+  }
+ ]
+}

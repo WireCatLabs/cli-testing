@@ -1,0 +1,331 @@
+{
+ "plan": [
+  "SCAN CONSTANT ROW",
+  "SCALAR SUBQUERY 3",
+  "CO-ROUTINE walk",
+  "SETUP",
+  "SCAN CONSTANT ROW",
+  "RECURSIVE STEP",
+  "SCAN w",
+  "SEARCH p USING INDEX sqlite_autoindex_code_revision_parents_1 (revision_id=?)",
+  "SEARCH r USING INTEGER PRIMARY KEY (rowid=?)",
+  "SCAN walk"
+ ],
+ "repos": [
+  {
+   "repo": 1,
+   "revisions": 150378,
+   "generation": {
+    "pagedVsFull": 0,
+    "invariantBroken": 0,
+    "risesPushed": 101822379,
+    "boundaryRevisions": 0,
+    "backdated": 1485,
+    "future": 54
+   },
+   "pairs": 503,
+   "wrong": 0,
+   "byKind": {
+    "ancestor": {
+     "pairs": 120,
+     "wrong": 0,
+     "trueCount": 120,
+     "visited": {
+      "median": 21325,
+      "p90": 55042,
+      "max": 73268
+     },
+     "ms": {
+      "median": 16.53,
+      "max": 82.05
+     }
+    },
+    "near-miss": {
+     "pairs": 120,
+     "wrong": 0,
+     "trueCount": 0,
+     "visited": {
+      "median": 2,
+      "p90": 18,
+      "max": 67
+     },
+     "ms": {
+      "median": 0,
+      "max": 0.01
+     }
+    },
+    "backdated-A": {
+     "pairs": 120,
+     "wrong": 0,
+     "trueCount": 45,
+     "visited": {
+      "median": 29946,
+      "p90": 59579,
+      "max": 68576
+     },
+     "ms": {
+      "median": 37.89,
+      "max": 74.27
+     }
+    },
+    "backdated-B": {
+     "pairs": 111,
+     "wrong": 0,
+     "trueCount": 60,
+     "visited": {
+      "median": 2315,
+      "p90": 39226,
+      "max": 53317
+     },
+     "ms": {
+      "median": 2.82,
+      "max": 54.51
+     }
+    },
+    "A=B": {
+     "pairs": 12,
+     "wrong": 0,
+     "trueCount": 12,
+     "visited": {
+      "median": 1,
+      "p90": 1,
+      "max": 1
+     },
+     "ms": {
+      "median": 0,
+      "max": 0
+     }
+    },
+    "future-A": {
+     "pairs": 20,
+     "wrong": 0,
+     "trueCount": 4,
+     "visited": {
+      "median": 7140,
+      "p90": 46985,
+      "max": 61895
+     },
+     "ms": {
+      "median": 8.06,
+      "max": 54.16
+     }
+    }
+   },
+   "early": {
+    "visitedFull": 55624,
+    "existsMs": 62.34,
+    "countMs": 64.66
+   }
+  },
+  {
+   "repo": 4,
+   "revisions": 9616,
+   "generation": {
+    "pagedVsFull": 0,
+    "invariantBroken": 0,
+    "risesPushed": 0,
+    "boundaryRevisions": 12,
+    "backdated": 85,
+    "future": 0
+   },
+   "pairs": 258,
+   "wrong": 0,
+   "byKind": {
+    "ancestor": {
+     "pairs": 60,
+     "wrong": 0,
+     "trueCount": 60,
+     "visited": {
+      "median": 1569,
+      "p90": 3844,
+      "max": 4438
+     },
+     "ms": {
+      "median": 2.05,
+      "max": 3.79
+     }
+    },
+    "near-miss": {
+     "pairs": 60,
+     "wrong": 0,
+     "trueCount": 0,
+     "visited": {
+      "median": 11,
+      "p90": 48,
+      "max": 85
+     },
+     "ms": {
+      "median": 0.01,
+      "max": 0.05
+     }
+    },
+    "backdated-A": {
+     "pairs": 60,
+     "wrong": 0,
+     "trueCount": 24,
+     "visited": {
+      "median": 1848,
+      "p90": 3868,
+      "max": 4509
+     },
+     "ms": {
+      "median": 1.77,
+      "max": 4.77
+     }
+    },
+    "backdated-B": {
+     "pairs": 57,
+     "wrong": 0,
+     "trueCount": 33,
+     "visited": {
+      "median": 385,
+      "p90": 2946,
+      "max": 4151
+     },
+     "ms": {
+      "median": 0.71,
+      "max": 3.42
+     }
+    },
+    "A=B": {
+     "pairs": 6,
+     "wrong": 0,
+     "trueCount": 6,
+     "visited": {
+      "median": 1,
+      "p90": 1,
+      "max": 1
+     },
+     "ms": {
+      "median": 0,
+      "max": 0
+     }
+    },
+    "boundary-A": {
+     "pairs": 15,
+     "wrong": 0,
+     "trueCount": 10,
+     "visited": {
+      "median": 3864,
+      "p90": 4567,
+      "max": 4742
+     },
+     "ms": {
+      "median": 3.76,
+      "max": 4.83
+     }
+    }
+   },
+   "early": {
+    "visitedFull": 3494,
+    "existsMs": 3.54,
+    "countMs": 3.63
+   }
+  },
+  {
+   "repo": 13,
+   "revisions": 5049,
+   "generation": {
+    "pagedVsFull": 0,
+    "invariantBroken": 0,
+    "risesPushed": 544969,
+    "boundaryRevisions": 0,
+    "backdated": 47,
+    "future": 3
+   },
+   "pairs": 248,
+   "wrong": 0,
+   "byKind": {
+    "ancestor": {
+     "pairs": 60,
+     "wrong": 0,
+     "trueCount": 60,
+     "visited": {
+      "median": 929,
+      "p90": 1896,
+      "max": 2566
+     },
+     "ms": {
+      "median": 0.49,
+      "max": 1.47
+     }
+    },
+    "near-miss": {
+     "pairs": 60,
+     "wrong": 0,
+     "trueCount": 0,
+     "visited": {
+      "median": 2,
+      "p90": 4,
+      "max": 23
+     },
+     "ms": {
+      "median": 0,
+      "max": 0.02
+     }
+    },
+    "backdated-A": {
+     "pairs": 60,
+     "wrong": 0,
+     "trueCount": 23,
+     "visited": {
+      "median": 868,
+      "p90": 1926,
+      "max": 2349
+     },
+     "ms": {
+      "median": 0.69,
+      "max": 2.18
+     }
+    },
+    "backdated-B": {
+     "pairs": 52,
+     "wrong": 0,
+     "trueCount": 37,
+     "visited": {
+      "median": 325,
+      "p90": 1353,
+      "max": 2359
+     },
+     "ms": {
+      "median": 0.16,
+      "max": 1.32
+     }
+    },
+    "A=B": {
+     "pairs": 6,
+     "wrong": 0,
+     "trueCount": 6,
+     "visited": {
+      "median": 1,
+      "p90": 1,
+      "max": 1
+     },
+     "ms": {
+      "median": 0,
+      "max": 0
+     }
+    },
+    "future-A": {
+     "pairs": 10,
+     "wrong": 0,
+     "trueCount": 4,
+     "visited": {
+      "median": 409,
+      "p90": 2228,
+      "max": 2228
+     },
+     "ms": {
+      "median": 0.28,
+      "max": 2.17
+     }
+    }
+   },
+   "early": {
+    "visitedFull": 1748,
+    "existsMs": 1.09,
+    "countMs": 1.62
+   }
+  }
+ ]
+}

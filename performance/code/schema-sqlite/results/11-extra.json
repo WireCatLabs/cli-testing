@@ -1,0 +1,56 @@
+{
+ "generations": {
+  "1": {
+   "revisions": 150378,
+   "pages": 1504,
+   "riseUpdates": 560868,
+   "distinctRisen": 134866,
+   "deferredWrites": 150378,
+   "mismatchVsFull": 0
+  },
+  "13": {
+   "revisions": 5049,
+   "pages": 51,
+   "riseUpdates": 7282,
+   "distinctRisen": 4240,
+   "deferredWrites": 5049,
+   "mismatchVsFull": 0
+  }
+ },
+ "ageWalk": [
+  {
+   "age": "1 week",
+   "visited": 1,
+   "ms": 0.1
+  },
+  {
+   "age": "1 month",
+   "visited": 1,
+   "ms": 0
+  },
+  {
+   "age": "3 months",
+   "visited": 134,
+   "ms": 0.1
+  },
+  {
+   "age": "6 months",
+   "visited": 134,
+   "ms": 0.1
+  },
+  {
+   "age": "1 year",
+   "visited": 134,
+   "ms": 0.1
+  }
+ ],
+ "rebase": {
+  "repo": 1,
+  "rebasedNotLast": 22119,
+  "found": 22092,
+  "recallPct": 99.9,
+  "mapped": 22092,
+  "falseMatches": 0,
+  "note": "match on title + author only; gen.mjs does not keep authored_at on replayed commits"
+ }
+}

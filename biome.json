@@ -69,7 +69,8 @@
         "performance/projects/evidence/**",
         "performance/projects/review/**",
         "performance/projects/fixture.ts",
-        "performance/documents/html-readers/**"
+        "performance/documents/html-readers/**",
+        "performance/code/schema-sqlite/**"
       ],
       "formatter": {
         "enabled": false
