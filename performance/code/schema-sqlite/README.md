@@ -264,7 +264,8 @@ would take about three quarters of the store's 910 MiB again.
 
 ## The revised design
 
-A re-run against the revised design (PR #3539 at `87b6feeb4`) was started on 2026-12-01 in another session. When
-this page was written, its output held only the data generation step: the same 289,718 commits and 40,020 PRs,
-generated in 13.1 s (`02-gen.txt` of that run). Its query, check and ancestry results will be added here as a second section when that run
+A re-run against the revised design (PR #3539 at `87b6feeb4`) was started on 2026-12-01 in another session, with
+its own copies of the scripts (the revised DDL renames `state` to `status`, adds comment kinds, a merge method and
+graph-based releases). When this page was written, that run had finished generation (the same 289,718 commits and
+40,020 PRs, in 13.1 s), queries, Q17, checks and generations, and was still running. Its query, check and ancestry results will be added here as a second section when that run
 finishes.
