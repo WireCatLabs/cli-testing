@@ -1,14 +1,17 @@
 // IDEA-4's cost: searchAll with and without the person step, in one process with the model kept warm.
 // SQL statements are counted at node:sqlite; milliseconds are the median of RUNS calls each, taken in turns.
-// DIST is a cli-core dist/ (3.8.0 or 3.8.1 built from its tag). Next to its services/search-all.js it needs a copy
-// with one line changed, services/search-all-noboost.js:
+// DIST is a cli-core dist/ built from a tag or a branch. Next to its services/search-all.js it needs a copy with one
+// line changed, services/search-all-noboost.js:
 //   personHits = await inPersonChats();   ->   personHits = [];
 // DIST=<dist> RUNS=20 node cost.mjs [question …]   (the throwaway HOME's XDG paths set, as run.py's env())
-// SQL=1 also prints, per question, the statements only the run with the person step made.
+// The database is the one in that HOME: $XDG_DATA_HOME/WireCat/wirecat.db.
+// SQL=1 also prints, per question, the statements only the run with the person step made; SQL=all prints every
+// statement of the run with it, the most repeated first.
 import { StatementSync } from "node:sqlite"
 
 const DIST = process.env.DIST
-const DB = "/home/leemour/.cache/agent-tmp/person-perf/home/.local/share/WireCat/wirecat.db"
+if (!DIST || !process.env.XDG_DATA_HOME) throw new Error("set DIST and the throwaway HOME's XDG_DATA_HOME")
+const DB = `${process.env.XDG_DATA_HOME}/WireCat/wirecat.db`
 const RUNS = Number(process.env.RUNS ?? 10)
 const QUESTIONS =
   process.argv.length > 2
@@ -53,13 +56,19 @@ const once = async (search, text, keep) => {
   const ms = performance.now() - started
   const sqls = log
   log = null
-  return { ms, statements, refs: found.items.map((i) => i.ref), sqls }
+  // A hit with its later records, so a changed rank or a changed later line both show.
+  const refs = found.items.map((i) => [i.ref, ...(i.later ?? []).map(({ ref }) => ref)].join("+"))
+  return { ms, statements, refs, sqls }
 }
 const median = (values) => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)]
 for (const text of QUESTIONS) {
   const w = await once(builds.with, text, !!process.env.SQL)
   const wo = await once(builds.without, text, !!process.env.SQL)
-  if (process.env.SQL) {
+  if (process.env.SQL === "all") {
+    const counts = w.sqls.reduce((m, s) => m.set(s, (m.get(s) ?? 0) + 1), new Map())
+    process.stderr.write(`--- ${text}: ${w.sqls.length}\n`)
+    for (const [s, n] of [...counts].sort((x, y) => y[1] - x[1]).slice(0, 40)) process.stderr.write(`${n} ${s}\n`)
+  } else if (process.env.SQL) {
     const count = (list) => list.reduce((m, s) => m.set(s, (m.get(s) ?? 0) + 1), new Map())
     const a = count(w.sqls),
       b = count(wo.sqls)

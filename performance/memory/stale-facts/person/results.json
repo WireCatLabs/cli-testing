@@ -41,6 +41,46 @@
         }
       ],
       "median_s": 1.672
+    },
+    "3.10.0": {
+      "places": [
+        {
+          "record": "chain:R1/0",
+          "role": "old",
+          "place": "-"
+        },
+        {
+          "record": "chain:R1/1",
+          "role": "new",
+          "place": "1"
+        },
+        {
+          "record": "chain:R1/2",
+          "role": "new",
+          "place": "later@1"
+        }
+      ],
+      "median_s": 2.178
+    },
+    "3.10.1": {
+      "places": [
+        {
+          "record": "chain:R1/0",
+          "role": "old",
+          "place": "-"
+        },
+        {
+          "record": "chain:R1/1",
+          "role": "new",
+          "place": "1"
+        },
+        {
+          "record": "chain:R1/2",
+          "role": "new",
+          "place": "later@1"
+        }
+      ],
+      "median_s": 3.883
     }
   },
   {
@@ -75,6 +115,36 @@
         }
       ],
       "median_s": 1.725
+    },
+    "3.10.0": {
+      "places": [
+        {
+          "record": "chain:R2/0",
+          "role": "old",
+          "place": "1"
+        },
+        {
+          "record": "chain:R2/1",
+          "role": "new",
+          "place": "later@1"
+        }
+      ],
+      "median_s": 2.259
+    },
+    "3.10.1": {
+      "places": [
+        {
+          "record": "chain:R2/0",
+          "role": "old",
+          "place": "1"
+        },
+        {
+          "record": "chain:R2/1",
+          "role": "new",
+          "place": "later@1"
+        }
+      ],
+      "median_s": 2.755
     }
   },
   {
@@ -109,6 +179,36 @@
         }
       ],
       "median_s": 1.756
+    },
+    "3.10.0": {
+      "places": [
+        {
+          "record": "chain:R2/0",
+          "role": "old",
+          "place": "2"
+        },
+        {
+          "record": "chain:R2/1",
+          "role": "new",
+          "place": "later@2"
+        }
+      ],
+      "median_s": 2.093
+    },
+    "3.10.1": {
+      "places": [
+        {
+          "record": "chain:R2/0",
+          "role": "old",
+          "place": "2"
+        },
+        {
+          "record": "chain:R2/1",
+          "role": "new",
+          "place": "later@2"
+        }
+      ],
+      "median_s": 3.214
     }
   },
   {
@@ -143,6 +243,36 @@
         }
       ],
       "median_s": 1.553
+    },
+    "3.10.0": {
+      "places": [
+        {
+          "record": "chain:R6/0",
+          "role": "old",
+          "place": "2"
+        },
+        {
+          "record": "chain:R6/1",
+          "role": "new",
+          "place": "later@2"
+        }
+      ],
+      "median_s": 2.02
+    },
+    "3.10.1": {
+      "places": [
+        {
+          "record": "chain:R6/0",
+          "role": "old",
+          "place": "2"
+        },
+        {
+          "record": "chain:R6/1",
+          "role": "new",
+          "place": "later@2"
+        }
+      ],
+      "median_s": 2.604
     }
   },
   {
@@ -177,6 +307,36 @@
         }
       ],
       "median_s": 1.51
+    },
+    "3.10.0": {
+      "places": [
+        {
+          "record": "chain:C1/0",
+          "role": "new",
+          "place": "1"
+        },
+        {
+          "record": "chain:C1/1",
+          "role": "new",
+          "place": "3"
+        }
+      ],
+      "median_s": 2.02
+    },
+    "3.10.1": {
+      "places": [
+        {
+          "record": "chain:C1/0",
+          "role": "new",
+          "place": "1"
+        },
+        {
+          "record": "chain:C1/1",
+          "role": "new",
+          "place": "3"
+        }
+      ],
+      "median_s": 2.753
     }
   },
   {
@@ -211,6 +371,36 @@
         }
       ],
       "median_s": 1.615
+    },
+    "3.10.0": {
+      "places": [
+        {
+          "record": "chain:C8/0",
+          "role": "new",
+          "place": "1"
+        },
+        {
+          "record": "chain:C8/1",
+          "role": "new",
+          "place": "4"
+        }
+      ],
+      "median_s": 1.992
+    },
+    "3.10.1": {
+      "places": [
+        {
+          "record": "chain:C8/0",
+          "role": "new",
+          "place": "1"
+        },
+        {
+          "record": "chain:C8/1",
+          "role": "new",
+          "place": "4"
+        }
+      ],
+      "median_s": 3.742
     }
   }
 ]
