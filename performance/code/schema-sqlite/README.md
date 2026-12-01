@@ -23,14 +23,14 @@ It fed the review of PR #3539 and the revised design (second section below).
 
 ## Setup
 
-- **Runtime**: Node 24.19.0, `node:sqlite`, SQLite 3.53.3. The store's own pragmas: WAL, `foreign_keys = ON`,
+- **Runtime**: Node 24.19.0, `node:sqlite`, SQLite 3.53.3 ([00-env.txt](results/00-env.txt), [01-ddl.txt](results/01-ddl.txt)). The store's own pragmas: WAL, `foreign_keys = ON`,
   `busy_timeout = 5000`, the default cache for queries. No `ANALYZE`, because cli-core does not run it.
 - **Machine**: AMD Ryzen AI 9 HX 370 (24 threads), 59 GB RAM, Linux 7.0. Other sessions' builds shared the machine:
   `free -g` during the runs showed 15–17 GB used and 10–11 GB of swap in use
-  ([02-gen.txt](results/02-gen.txt), [08-write.txt](results/08-write.txt)). When this page was written, `lscpu`
-  showed the CPU at 66% of a 2,000 MHz cap. Read single milliseconds as rough; the plans and the row counts are
-  exact.
-- **Times**: warm, the median of 5 runs after one unmeasured run.
+  ([02-gen.txt](results/02-gen.txt), [08-write.txt](results/08-write.txt)). Read single milliseconds as rough: the
+  same OR query took 21.8 ms in one run and 37.3 ms in another. The plans and the row counts are exact.
+- **Times**: warm, the median of 5 runs after one unmeasured run, except the age walk (one run each) and the write
+  test (one run each).
 - **Schema**: [ddl-df585ecc.sql](ddl-df585ecc.sql) holds the doc's four table blocks, copied verbatim. All 49
   statements run ([01-ddl.txt](results/01-ddl.txt)). [schema.mjs](schema.mjs) adds what the doc references but
   does not define: `accounts` and `mentions` in cli-core's shape (`docs/storage/schema.md`), and the six word
@@ -42,15 +42,16 @@ Synthetic, from [gen.mjs](gen.mjs) with a fixed seed (42). Nothing comes from Gi
 
 - 3 accounts, 20 repositories: one monorepo of 150,378 commits and 19 repositories of 2,000 to 20,000. 300 users, 5
   bots and 100 email-only identities per account.
-- **A commit graph with all three merge methods.** 30% of main-line commits are direct; the rest come from branches
-  (on average 2.5 commits; 5% are long, 20–80 commits, with main merged back in). 85% of PRs merge, 10% close, 5%
+- **A commit graph with all three merge methods.** At each step the generator makes a direct main-line commit
+  (30%) or a branch (70%): short branches average 2.5 commits, 5% are long (20–80 commits, with main merged back
+  in). 85% of PRs merge, 10% close, 5%
   stay open. Merges are split evenly between merge commits, squash and rebase.
 - **Hard cases on purpose**: 1% of commits are backdated (1–700 days), 0.03% are dated 5 years in the future, one
   repository stores only its newest 80% (a backfill boundary), 2% of merged PRs are reverted later.
 - **Paths**: a tree of 30,000 paths in the monorepo, deep folders, hot files on a Zipf curve, about 6 files per
   commit. Near-miss neighbours of `src/auth/` exist on purpose: `src/auth` (a file), `src/auth.ts`,
   `src/auth-old/`, `src/auth0/`.
-- 15% of commits and 20% of branches are by coding agents. PR bodies name a ticket (`ENG-n`).
+- 20% of branches are by coding agents (every commit on them), and 15% of the other commits. PR bodies name a ticket (`ENG-n`).
 - Releases every 300 main-line commits. `contains` holds what the tag reaches and the previous tag does not, as
   `git` compares them.
 
@@ -64,20 +65,21 @@ Synthetic, from [gen.mjs](gen.mjs) with a fixed seed (42). Nothing comes from Gi
 | Releases | 309 |
 | `contains` relations | 144,861 |
 
-The store is 910 MB. A second store at scale 0.02 (6,034 commits) gives the same plan for every query
+The store is 910 MiB. A second store at scale 0.02 (6,034 commits, [10-small-totals.json](results/10-small-totals.json)) gives the same plan for every query
 ([10-plan-diff.txt](results/10-plan-diff.txt) differs only in a `free` line), so a small seed checks plans
 faithfully, but not cost.
 
 ### The command
 
 ```sh
-node performance/code/schema-sqlite/run.mjs /var/tmp/code-schema-sqlite
+node performance/code/schema-sqlite/run.mjs <work folder>
 ```
 
 [run.mjs](run.mjs) runs every step below in order and writes `out/` in the work folder. It needs about 5 GB free
 there at scale 1 (the store, a WITHOUT ROWID copy and two copies the write test changes). A second argument scales
-the data: `0.1` makes a store of 29,455 commits, checked end to end on 2026-12-01. The small store for the plan
-comparison is always scale 0.02.
+the data: `0.1` makes a store of about 29,000 commits. The small store for the plan comparison is always scale 0.02.
+Its file names differ a little from results/ below: run.mjs splits the write and OR/UNION outputs per store,
+writes the variant's sizes into `13-counts-variant.json`, and leaves the plan diff to `diff`.
 
 | Script | What it does |
 | --- | --- |
@@ -92,8 +94,13 @@ comparison is always scale 0.02.
 | [noslash.mjs](noslash.mjs) | `path:src/auth` (file or folder) as OR and as UNION |
 | [counts.mjs](counts.mjs) | Row counts, sizes from `dbstat`, the vector arithmetic, Q17 with CROSS JOIN |
 
-The run on this page was made step by step by hand, with the same scripts. Its outputs are in
-[results/](results/), under the names that run used. Two notes on them:
+The run on this page was made step by step by hand, with these scripts. Its outputs are in [results/](results/),
+under the names that run used. Notes on them:
+
+- `queries.mjs` was last edited after [03-queries.txt](results/03-queries.txt) and
+  [06-variant-queries.txt](results/06-variant-queries.txt) were written.
+  [10-small-queries.txt](results/10-small-queries.txt) came from the final version: it runs the same 27 queries,
+  and every plan line equals 03-queries.txt.
 
 - The age walk in [11-extra.json](results/11-extra.json) came from an earlier `extra.mjs` that stopped the walk
   at the wrong commit (1 to 134 rows visited). [12-agewalk.json](results/12-agewalk.json) is the corrected script,
@@ -135,12 +142,14 @@ repo" runs the query over the 12 repositories of one account.
 | Q15 | repository by name, latest release | | <0.1 | <0.1 | 2 |
 | Q16 | the PR that closed a ticket | relations by target | <0.1 | <0.1 | 15 |
 | Q17 | a phrase in review comments → PR | driven by `commentable_type=?`: the whole table | 15.2 | 13.5 | 20 |
-| Q17, CROSS JOIN | word hits first | | 2.4 | 2.5 | 20 |
+| Q17, two columns, JOIN | same, reading only comment id and PR number | as Q17 | 15.5 | 14.9 | 20 |
+| Q17, two columns, CROSS JOIN | word hits first | | 2.4 | 2.5 | 20 |
 | Q18 | a PR by its external id | | <0.1 | <0.1 | 1 |
 | Q19 | commits that changed `README.md` | path index | <0.1 | <0.1 | 20 |
 
-Q17 with CROSS JOIN is from [13-counts.json](results/13-counts.json). The `path:src/auth` forms are compared in
-[09-noslash.txt](results/09-noslash.txt): as a UNION, 32.4 ms on the store and 11.5 ms on the variant.
+The two-column Q17 pair is from [13-counts.json](results/13-counts.json). The `path:src/auth` forms are compared
+in one run in [09-noslash.txt](results/09-noslash.txt): OR 37.3 ms and UNION 32.4 ms on the store, OR 87.2 ms and
+UNION 11.5 ms on the variant.
 
 ### Correctness against brute force and the seeded truth
 
@@ -197,8 +206,8 @@ Cost by A's age, B = the monorepo's newest commit, A on its first-parent line, f
 order (newest first, pages of 100) and each rise pushed down to the children in topological order, the monorepo
 took 560,868 updates, and 134,866 of 150,378 commits (90%) were rewritten at least once. Repository 13: 7,282
 updates, 4,240 of 5,049 commits. Leaving generations empty until the round ends and filling them in one oldest-first
-pass writes each commit once (150,378 writes). A plain queue without the topological order, in
-ancestry.mjs, pushed 101,822,379 rises on the monorepo.
+pass writes each commit once by definition (150,378 writes; not timed). A plain stack without the topological
+order, in ancestry.mjs, pushed 101,822,379 rises on the monorepo.
 
 ### Writes and size
 
@@ -207,40 +216,42 @@ ancestry.mjs, pushed 101,822,379 rises on the monorepo.
 | 50 pages × 100 commits, 31,443 file rows ([08-write.txt](results/08-write.txt)) | 1,159 ms | 809 ms |
 | per commit | 232 µs | 162 µs |
 | per file row | 36.9 µs | 25.7 µs |
-| Store size ([13-counts.json](results/13-counts.json), [13-counts-variant.json](results/13-counts-variant.json)) | 910.3 MB | 854.4 MB |
-| `code_revision_files` with its 3 indexes | 284.3 MB | 256.8 MB |
-| the same per 1M rows | 152 MB | 137 MB |
-| All 6 word indexes | 67.5 MB | 67.5 MB |
+| Store size ([13-counts.json](results/13-counts.json), [13-counts-variant.json](results/13-counts-variant.json)) | 910.3 MiB | 854.4 MiB |
+| `code_revision_files` with its indexes (3 on the store, 2 on the variant, whose key is the table) | 284.3 MiB | 256.8 MiB |
+| the same per 1M rows | 152 MiB | 137 MiB |
+| All 6 word indexes | 67.5 MiB | 67.5 MiB |
 
 Caveat: `variant.mjs` ends with `VACUUM` and the store was not vacuumed, so part of the variant's gain in writes
 and size may come from `VACUUM`, not from WITHOUT ROWID.
 
 **Vectors, by arithmetic, not measured.** One chunk per text row (the doc's open question 6): 289,718 commits +
 40,020 PRs + 30,048 reviews with a body + 106,687 comments + 309 releases = 466,782 texts. At 384 dimensions × 4
-bytes that is 717 MB, of which commits are 445 MB (62%). At 768 dimensions, 1,434 MB. The vectors would cost close
-to the rest of the store.
+bytes that is 717 MB (684 MiB), of which commits are 445 MB (62%). At 768 dimensions, 1,434 MB. The vectors alone
+would take about three quarters of the store's 910 MiB again.
 
 ## What it showed
 
-1. **The DDL runs as written**, and every query is index-driven. At this size no query in the list takes more than
+1. **The DDL runs as written**, and every query plan is a SEARCH on an index, with no full SCAN of a large table
+   (but see 5: some of those searches read nearly a whole table). At this size no query in the list takes more than
    45 ms warm on the store; the OR form of `path:src/auth` took 88 ms on the variant.
-2. **A rebased commit cannot be traced to its PR** with the doc's two routes: 0.1% recall. For a rebase merge,
+2. **A rebased commit cannot be traced to its PR** with the doc's two routes: 0.1% recall over all 20 repositories. For a rebase merge,
    GitHub's docs describe the merge commit sha as the commit the base branch was updated to
    ([pulls API](https://docs.github.com/en/rest/pulls/pulls?apiVersion=2022-11-28#get-a-pull-request)). A first-parent walk from it, matching title
-   and author, finds 99.9% with no false matches.
+   and author, finds 99.9% in the monorepo (the only repository it was run on), with no false matches.
 3. **The doc's release route finds about a third of a release's PRs** (35%): it misses squash and rebase merges.
    Adding the PR's merge commit finds all of them in this data.
 4. **Generations rewrite 90% of a large repository's commits** when filled newest first with propagation. One
-   future-dated commit rewrites all its stored descendants. Filling them once at the end of the round fixes it.
+   future-dated commit must raise all its stored descendants (inferred from the rule, not measured apart). Filling them once at the end of the round fixes it.
 5. **A plan test that checks only "no SCAN" passes three bad plans**: Q13 (`from_type=?`), Q17
    (`commentable_type=?`) and the OR form on the variant (`repository_id=?`). Each is a SEARCH that reads nearly a
    whole table. The test needs the key columns each plan must use.
 6. **WITHOUT ROWID on the four child lists** makes the path index covering (Q1: 16.6 → 6.6 ms), and cuts writes
    (232 → 162 µs per commit) and size (152 → 137 MB per 1M file rows), with the `VACUUM` caveat above. It turned the
    OR form of `path:src/auth` into a whole-repository read; a UNION fixes that.
-7. Smaller: a UNIQUE release tag fixes Q13's plan (11.3 → 0.1 ms); CROSS JOIN fixes Q17 (15.2 → 2.4 ms); a narrow
+7. Smaller: a UNIQUE release tag fixes Q13's plan (11.3 → 0.1 ms); CROSS JOIN fixes Q17 (15.5 → 2.4 ms on the two-column form); a narrow
    date window is faster time first (0.6 ms against 16.6 ms on a hot folder); short shas need folding to lower case.
-8. An ancestry depth cap of 10,000 covers about 6–9 months of a repository with 30,000 commits a year.
+8. An ancestry depth cap of 10,000 rows visited covers about 7 months of the monorepo (8,303 rows at 6 months,
+   16,426 at 1 year); a cap of 10,000 first-parent steps covers about a year (10,031 steps).
 
 ## What was not measured
 
@@ -255,5 +266,5 @@ to the rest of the store.
 
 A re-run against the revised design (PR #3539 at `87b6feeb4`) was started on 2026-12-01 in another session. When
 this page was written, its output held only the data generation step: the same 289,718 commits and 40,020 PRs,
-generated in 13.1 s. Its query, check and ancestry results will be added here as a second section when that run
+generated in 13.1 s (`02-gen.txt` of that run). Its query, check and ancestry results will be added here as a second section when that run
 finishes.

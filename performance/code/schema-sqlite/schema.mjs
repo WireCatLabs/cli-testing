@@ -2,8 +2,9 @@
 // references. CODE_DDL points at another design's DDL file.
 import { readFileSync } from "node:fs"
 import { DatabaseSync } from "node:sqlite"
+import { fileURLToPath } from "node:url"
 
-const DDL = process.env.CODE_DDL ?? new URL("./ddl-df585ecc.sql", import.meta.url).pathname
+const DDL = process.env.CODE_DDL ?? fileURLToPath(new URL("./ddl-df585ecc.sql", import.meta.url))
 
 export const docStatements = () =>
   readFileSync(DDL, "utf8")
@@ -12,7 +13,7 @@ export const docStatements = () =>
     .map((s) => s.trim())
     .filter(Boolean)
 
-// Real shapes from cli-core FETCH_HEAD docs/storage/schema.md (accounts, mentions) — not in CODE.md.
+// Shapes from cli-core's docs/storage/schema.md (accounts, mentions): CODE.md references them without DDL.
 export const STUBS = [
   `CREATE TABLE accounts (id INTEGER PRIMARY KEY, provider TEXT NOT NULL, external_id TEXT NOT NULL, name TEXT,
     created_at INTEGER NOT NULL, settings TEXT, status TEXT, updated_at INTEGER NOT NULL, scope TEXT NOT NULL,
@@ -43,7 +44,7 @@ export const open = (path) => {
   return db
 }
 
-// Runs every statement; returns the ones that fail. indexes=false skips CREATE INDEX (bulk load first).
+// indexes=false skips CREATE INDEX so the bulk load runs first.
 export const createSchema = (db, { indexes = true } = {}) => {
   const failed = []
   const all = [...STUBS, ...docStatements(), ...FTS]

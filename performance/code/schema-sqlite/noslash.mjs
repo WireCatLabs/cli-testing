@@ -1,4 +1,4 @@
-// path:src/auth (file or folder) with repository_id IN, three spellings, on a given db
+// path:src/auth (file or folder) with repository_id IN, as OR and as UNION, on a given db
 import { open } from "./schema.mjs"
 const db = open(process.argv[2])
 const R = "1,2,3,4,5,6,7,8,9,10,11,12", T = Date.UTC(2026, 11, 1) - 90 * 86400000

@@ -1,16 +1,17 @@
 // The whole measurement in one command. The work folder needs about 5 GB free at scale 1: the store, its WITHOUT ROWID
-// variant and two copies the write test changes. Outputs land in <work>/out with the names used in results/.
+// variant and two copies the write test changes. Outputs land in <work>/out (README: how they map to results/).
 // Usage: node run.mjs <work folder> [scale=1]
 import { execFileSync } from "node:child_process"
-import { copyFileSync, mkdirSync, writeFileSync } from "node:fs"
+import { copyFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
+import { fileURLToPath } from "node:url"
 
 const [work, scale = "1"] = process.argv.slice(2)
 if (!work) {
   console.error("usage: node run.mjs <work folder> [scale=1]")
   process.exit(2)
 }
-const here = new URL(".", import.meta.url).pathname
+const here = fileURLToPath(new URL(".", import.meta.url))
 const out = join(work, "out")
 mkdirSync(out, { recursive: true })
 const db = (name) => join(work, name)
@@ -25,6 +26,7 @@ const step = (file, script, args, env = {}) => {
   writeFileSync(join(out, file), text)
 }
 const copyDb = (from, to) => {
+  for (const s of ["-wal", "-shm"]) rmSync(db(to) + s, { force: true })
   copyFileSync(db(from), db(to))
   copyFileSync(db(from.replace(/\.db$/, ".truth.json")), db(to.replace(/\.db$/, ".truth.json")))
 }

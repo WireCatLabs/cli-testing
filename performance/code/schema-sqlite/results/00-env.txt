@@ -1,0 +1,10 @@
+# taken 2026-12-01 when the page was written, not during the run
+v24.19.0
+sqlite 3.53.3
+CPU(s):                                  24
+Model name:                              AMD Ryzen AI 9 HX 370 w/ Radeon 890M
+CPU(s) scaling MHz:                      155%
+CPU max MHz:                             2000.0000
+               total        used        free      shared  buff/cache   available
+Mem:              59          20          12           0          28          39
+Linux 7.0.0-44-generic

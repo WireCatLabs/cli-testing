@@ -1,4 +1,4 @@
-// Synthetic code store: 3 accounts, 20 repositories, ~300k revisions with a DAG, ~2M revision files, 30k changes.
+// Synthetic code store: 3 accounts, 20 repositories, ~300k revisions with a DAG, ~2M revision files, 40k changes.
 // Usage: node gen.mjs <db path> [scale=1]
 import { rmSync, writeFileSync } from "node:fs"
 import { createSchema, docIndexes, open } from "./schema.mjs"
