@@ -69,12 +69,12 @@ A test on the owner's real data follows [Testing agents on real data](../../docs
   run at 10x or 100x (2026-11-29).
 
 - [memory-r2](memory-r2/README.md): an agent with wcat in a normal setup (a 3-line prompt, a budget of memory calls,
-  1,500 synthetic records of one invented owner), Hermes with gpt-5.6-terra, pilot stages at 1x. On 15 questions,
-  right with a source within 5 memory calls, over 4 runs: wcat with its skill mean 8.25 (6 to 10) and the raw export
-  searched with rg (the ceiling, not ranked) mean 8.0 (6 to 10), a tie within noise. wcat without its skill 3 to 4: it
-  reads the help first, rephrases searches and re-reads records.
-  Mem0 (raw messages, no fact extraction) and OpenViking ran once each as an unranked pilot, not at their best: 11
-  and 8, against wcat 6 and the ceiling 6 in that run, wcat's lowest of 4. 10x and 100x have not run (2026-12-01).
+  1,500 synthetic records of one invented owner), Hermes with gpt-5.6-terra, 31 questions, 3 runs at 1x. Right with a
+  source within 5 memory calls, mean of 31: Mem0 (hosted, raw messages, no fact extraction, an unranked pilot) 21.3,
+  wcat with its skill 18.3, the raw export searched with rg (the ceiling, not ranked) 14.7, OpenViking (unranked
+  pilot) 12.7, wcat without its skill 10.0. Within 10 calls all memory rows score 25 to 28. wcat with its skill reads
+  the fewest input tokens (median 34,010 per question against about 95,000 for the ceiling). 10x and 100x have not
+  run (2026-12-01).
 
 - [agent-memory-trials](agent-memory-trials/README.md): Danil Pismenny's agent memory design on synthetic Russian
   rules, Hermes with gpt-5.6-terra: with one frozen top-5 search memo applies 30 of 78 known rules (Mem0 and
