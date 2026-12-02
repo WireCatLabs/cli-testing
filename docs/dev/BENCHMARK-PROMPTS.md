@@ -41,7 +41,8 @@ Inputs:
 Do:
 1. Tick "Before every stage" in BENCHMARK-CHECKLISTS.md, line by line.
 2. Run the stage under the watchdog:
-   watch.py --idle-minutes 15 --progress <run folder> -- stage.py stage <arguments>
+   watch.py --idle-minutes 15 --max-minutes <twice the expected time> --progress <run folder> \
+     --halt runs/<size>/HALT.md -- stage.py stage <arguments>
 3. Tick "After every batch". On any trip, follow "When a gate or an expectation trips" and stop there.
 4. Never pass `--amendment` for a change the round config does not hold. Do not fix the harness yourself during the
    stage. A harness fix is its own change with its own review.

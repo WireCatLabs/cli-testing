@@ -50,10 +50,13 @@ and where this round stands on the practices of published benchmarks
 ## 1. Data build
 
 1. The generator runs under the watchdog (`watch.py`), with its output folder as a progress path. A writer that
-   loops or hangs stops with exit 124 and writes `STALLED.md`. (C6)
+   loops or hangs stops with exit 124 and writes `STALLED.md`. Give it `--max-minutes` too, for example twice the
+   expected time. (C6)
 2. The data checks run as code and pass. A failing check stops the build and goes to the owner. (C3)
 3. The key lint passes (`stage.py keycheck`, and again before every stage). It fails on a relative time word in a
-   question («сегодня», "today" and the like), a multi-part key (aggregation, multisource, temporal, cancel) with no
+   question by stem («сегодня», «сегодняшней», «вчерашн…», «на днях», «недавно», «в последний раз», «на прошлой
+   неделе», «в этом месяце», "today" and the like, while «сейчас» is allowed because update questions ask for the
+   current value), a multi-part key (aggregation, multisource, temporal, cancel) with no
    required parts, an unanswerable question whose key cites evidence, an answer with no evidence, and evidence ids
    missing from the data. (C3)
 4. Every question has a fixed "now" (an as-of date) that the key is computed from, and the agent sees that date or
@@ -103,11 +106,21 @@ and where this round stands on the practices of published benchmarks
 
 ## 3. Before every stage
 
-1. Gate **G0 configuration** passes: `config.json` in the stage folder matches the round config and the previous
-   stage's `config.json`. A difference from the round config always blocks. A change since the previous stage passes
-   only with `stage.py stage … --amendment AM-<n>`, and only when the round config holds that amendment. G0 found a
-   real drift on its first run: the declared prompt hash was stale since a later change added the rivals' tool
-   sentences. (C1)
+1. Gate **G0 configuration** passes. The round config's `g0:` block declares one dotted key per line: wcat and tool
+   versions, agent commit, model and provider, prompt version and sha256, time zone, judge models and judge-text
+   sha256, `mem0.infer`, the OpenViking embedding and VLM. `config.json` in the stage folder records the effective
+   values. (C1)
+   - A difference from the `g0:` block, or a declared key missing in the stage, always blocks.
+   - Rival keys are checked only when that rival runs.
+   - Each value is compared with the newest earlier stage that recorded it, so a free-row stage in between does not
+     hide a rival change. A blocked stage's `config.json` is marked `blocked` and never becomes the baseline. Folders
+     named `aside-*` are skipped.
+   - A change since that stage passes only with `stage.py stage … --amendment AM-<n>`, and only for the changed keys
+     whose names appear in that amendment's text.
+   - A rival service that fails to start writes `BLOCKED.md`.
+
+   G0 found a real drift on its first run: the declared prompt hash was stale since a later change added the rivals'
+   tool sentences.
 2. The **preflight** passes: each row's own search finds a known record through the session's real path (jail, shim,
    relay), the store holds what its build recorded, and no fallback answered. (C1, C2, C9)
 3. The key lint passes for these questions (data build, item 3). (C3)
@@ -116,7 +129,9 @@ and where this round stands on the practices of published benchmarks
 6. The previous stage's review file starts with `verdict: go` and is newer than that stage's last session. (C10)
 7. The network is closed: only the model's host and the row's own service are reachable. (C5)
 8. Quota and reset time of each subscription are checked, and the API fallback is priced. (C14)
-9. The stage runs under the watchdog, with the stage folder as a progress path. (C6)
+9. The stage runs under the watchdog, with the stage folder as a progress path, a `--max-minutes` budget and
+   `--halt runs/<size>/HALT.md`, so a stall also stops the next stage. The watchdog stops the whole process group
+   and kills it 30 seconds later if it is still there. The stage runs its cleanup on that stop. (C6)
 10. Reused sessions: their stored prompts are byte-identical to today's questions and the store, prompt and config
     hashes match. Otherwise run them again. (C12)
 
@@ -134,7 +149,8 @@ and where this round stands on the practices of published benchmarks
    the unanswerable ones. A miss on both the ceiling and the answer-key row is a key bug until shown otherwise. (C3)
 7. **G6 setup health**: the skill reached the row that should have it, and only that row. (C1)
 8. **G9 tool errors**: each error pattern stays within the share the reference runs showed for that row, plus 0.05.
-   A known handicap (the `tg` sign-in hand-off) is listed, not ignored, and above its share it halts. (C2, C7)
+   A known handicap (the `tg` sign-in hand-off) is listed, not ignored, and above its share it halts. With under 10
+   sessions of a row (a pilot), a pattern halts only when the reference never showed it. (C2, C7)
 9. **G10 expectations**: `EXPECTATIONS.md` in the stage folder lists each deviation with what to inspect. A halt
    kind writes `HALT.md`. A report kind is read and explained in the report. Kinds are listed below. (C2, C15)
 10. A question that no scored row answers in any run goes to a key audit before the stage is scored, as Anthropic
@@ -154,23 +170,28 @@ kinds stay exact, path kinds stay the same, scores become report-only shares.
 
 | Kind | Halts | Trips when |
 | --- | --- | --- |
-| `sessions` | yes | An asked question is missing, or a session did not complete or is invalid |
+| `sessions` | yes | A requested row or question has no session, or a session did not complete or is invalid |
+| `leaks` | yes | A session has a non-empty G2 leaks list |
 | `gate score` | yes | The answer-key row is not right with source, or the no-memory row is right on an answerable question |
 | `gate cell` | yes | A gate cell that was stable in every reference run flips |
-| `verb mix` | yes | A command's share of a row's memory commands moves over 0.15 from the reference, or a new command passes 0.15 (10+ sessions) |
-| `verb output` | yes | The median output size of a memory product's own command is under a third or over three times the reference |
+| `verb mix` | yes | A command's share of a row's memory commands moves over 0.15 from the reference, or a new command passes 0.15 (10+ sessions of the row) |
+| `verb output` | yes | The median output size of a memory product's own command falls under a third of the reference minimum (10+ calls). Over three times the maximum is only reported |
 | `tool errors` | yes | An error pattern's share passes the reference maximum plus 0.05 |
 | `web` | yes | A row that never named a web host does |
 | `cell` | no | A scored cell stable in every reference run flips |
-| `row score` | no | A row score moves over 3 from the reference range (over 0.15 of share at another size) |
+| `row score` | no | Pass@5 src or Acc@10 src (cell judge) moves over 3 from the reference range over the same questions (over 0.15 of share at another size) |
 | `calls`, `median calls`, `over stop` | no | Calls move over 3 from the reference range |
-| `input tokens` | no | Under a third or over three times the reference range |
-| `seconds` | no | Over three times the reference maximum plus 60 |
 | `all rows fail` | no | No scored row answers a question: audit the key first |
 
 `verb output` is what catches a silent fallback whatever the error text says. With OpenViking's embedder down, its
-`ov find` printed a median of about 570 characters against 26,000 to 38,000 in the reference runs. Measured on the
-reference runs themselves (derive from two, check the third), G10 gave 0 halts and 28 to 46 reports per run.
+`ov find` printed a median of about 570 characters against 26,000 to 38,000 in the reference runs.
+
+A stage that asks only some questions is compared with the reference runs' sums over the same questions. Under 10
+sessions of a row, the command mix and the output size are not compared. Before that rule, 2- and 5-question subsets
+of the reference runs halted in 45 to 47 of 60 checks. After it, 0 of 60, and the embedder-down sessions still halt.
+
+Measured on the reference runs themselves (derive from two, check the third), G10 gives 0 halts and 27, 42 and 35
+reports. On the real stage 1 it gives 0 halts and 5 reports, on the joint stage 3 0 halts and 1 report.
 
 ## 5. Judges
 
@@ -197,7 +218,8 @@ reference runs themselves (derive from two, check the third), G10 gave 0 halts a
 
 1. Every table is recomputed by a committed script from `results.jsonl` and the verdicts. `provenance.py check
    <folder>` passes on each report folder. The `provenance` block in `tables.json` holds `harness_commit`,
-   `harness_dirty`, `counting_sha256`, `bank_sha256`, `results_sha256` and `verdicts_sha256`. (C8)
+   `harness_dirty`, `counting_sha256` (the counting module and the scoring rule only), `bank_sha256`,
+   `results_sha256` and `verdicts_sha256`. (C8)
 2. Every table or paragraph of numbers in a page or a post carries the stamp that `provenance.py stamp <folder>`
    prints: `<!-- numbers: runs/1x/full31-run-3 sha256:<first 12 hex of tables.json> -->`, with the path relative to
    the round root. `provenance.py check <folder> --doc <file>` passes. A recount or rejudge after the stamp fails
@@ -245,12 +267,12 @@ The batch is not scored until this is done.
 
    | Deviation | Code and files to check |
    | --- | --- |
-   | Calls or tokens off the band, G1, G4 | The counting code and the shim log of the session, the canary |
+   | Calls off the band, G1, G4 | The counting code and the shim log of the session, the canary |
    | Score cell flip, G5, G7 | The judge sheet, the key and its required parts, the evidence records in the data |
    | Verb mix, tool errors, G9, preflight | The tool wrapper or relay, the server and model logs, the store build record |
    | G0, G3, G6 | `config.json` against the previous stage, the round config and its amendments |
    | Web use, G2 | The egress log, the jail mounts, the masked sheets |
-   | Seconds off the band, a stall | The watchdog's `STALLED.md`, the provider's limit messages, the model latency |
+   | A stall, a slow batch | The watchdog's `STALLED.md`, the provider's limit messages, the model latency |
 
 5. **Recheck health.** Run the preflight alone for the tripped rows. Compare the store against its build record.
 6. **Review.** A fresh agent that did not run the batch gets the run folder, the code diff and this list, never the
@@ -297,7 +319,7 @@ stages and is frozen with them, not mid-round. No practice was rejected.
 | A second, independent check of keys and source fields | [SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/), [ABC](https://arxiv.org/html/2507.02825v5) T.7 | For 10x | An agent of another model family reads each key against its evidence, value and author, plus a data check of the exported author field per kind. Now: the key lint, and G10 sends a question no row answers to a key audit |
 | Required, optional and forbidden key parts judged per part, partial items in calibration | [2604.20006](https://arxiv.org/html/2604.20006v1) | For 10x | Required parts exist and the key lint enforces them. Forbidden parts (stale and trap values) change the judge prompt, so they go in with the judge freeze before 10x data |
 | A fixed as-of date per question, given to the agent | [LongMemEval run_generation.py](https://github.com/xiaowu0162/LongMemEval/blob/main/src/generation/run_generation.py) | For 10x | A prompt change is a new prompt version (r2-2), the same for every row. The key lint already blocks relative time words |
-| A stall watchdog on every step | [Inspect errors and limits](https://inspect.aisi.org.uk/errors-and-limits.html) | Adopted now | `watch.py`: 15 minutes idle, stops the process group, writes `STALLED.md`. Sessions keep their 20-minute timeout |
+| A stall watchdog on every step | [Inspect errors and limits](https://inspect.aisi.org.uk/errors-and-limits.html) | Adopted now | `watch.py`: 15 minutes idle and a total budget, stops the process group, writes `STALLED.md` and can write `HALT.md`. Sessions keep their 20-minute timeout |
 | Out-of-scope actions counted per row | [Inspect sandboxing](https://inspect.aisi.org.uk/sandboxing.html), [HAL](https://arxiv.org/abs/2510.11977) | Adopted now in part, rest for 10x | G2, the egress log and `web` per session, and G10 halts when a row that never went online does. For 10x: a per-row count of reads outside the row's store |
 | Paired differences with question-clustered standard errors and a minimum detectable gap | [Anthropic statistics](https://www.anthropic.com/research/statistical-approach-to-model-evals), [Inspect metrics](https://inspect.aisi.org.uk/metrics.html) | For 10x | A script over results and verdicts. At 1x the post quotes the mean and range only, and a gap of 1 or 2 of 31 questions is a tie |
 | Rival configs sent to maintainers, one published rival number reproduced | [Anthropic on HELM](https://www.anthropic.com/research/evaluating-ai-systems) | For 10x, before rivals are ranked | Mem0 and OpenViking stay unranked pilots until then. Reproducing a number costs API or subscription use: the owner decides |
@@ -305,3 +327,17 @@ stages and is frozen with them, not mid-round. No practice was rejected.
 Other practices are checklist lines for now: rival record dates ([mem0#3944](https://github.com/mem0ai/mem0/issues/3944),
 store build 5), answer order per judge and self-preference (judges 4 and 6), a human-labelled sample (judges 7), a
 "no data" baseline row (report 5), and a bank version with a holdout (data build 8).
+
+## Known gaps
+
+What the checks above do not catch yet. Work around each one by hand until it is fixed.
+
+- One OpenViking port and one Ollama serve every size. A 1x stage could talk to the 10x server, and one size's
+  cleanup could stop the other's. Run the rival stages of different sizes one at a time until ports are per size.
+  (C9)
+- The post stamp proves the tables did not change. It does not prove that the post's numbers equal them, or that no
+  newer run supersedes them. The fact checker compares them by hand. (C8)
+- A fallback whose output looks normal in size shows only as a lower score. A probe that only a search by meaning
+  passes is planned for 10x. (C2)
+- The owner as author is not linted. The second annotator before 10x covers it. (C3)
+- A new hand-off that fails with the same error text as the known `tg` one hides inside its known share in G9. (C7)
