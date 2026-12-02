@@ -73,8 +73,8 @@ A test on the owner's real data follows [Testing agents on real data](../../docs
   source within 5 memory calls, mean of 31: Mem0 (hosted, raw messages, no fact extraction, an unranked pilot) 21.3,
   wcat with its skill 18.3, the raw export searched with rg (the ceiling, not ranked) 14.7, OpenViking (unranked
   pilot) 12.7, wcat without its skill 10.0. Within 10 calls all memory rows score 25 to 28. wcat with its skill reads
-  the fewest input tokens (median 34,010 per question against about 95,000 for the ceiling). 10x and 100x have not
-  run (2026-12-01).
+  the fewest input tokens of the memory rows (median 34,010 per question against about 95,000 for the ceiling). 10x
+  and 100x have not run (2026-12-01).
 
 - [agent-memory-trials](agent-memory-trials/README.md): Danil Pismenny's agent memory design on synthetic Russian
   rules, Hermes with gpt-5.6-terra: with one frozen top-5 search memo applies 30 of 78 known rules (Mem0 and

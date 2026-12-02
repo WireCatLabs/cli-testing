@@ -167,7 +167,7 @@ behaviour, and it did.
 |---|---|---|---|---|
 | wcat-a, wcat-b | 232 s (configure 19 s, projects 8 s, import 206 s) | $0 | 311 MB: a 40 MB database, the rest the local EmbeddingGemma model and its runtime | locally |
 | mem0-b | about 7.5 minutes of adds, first to last, with the retries of 19 refused adds; Mem0's processing after the adds was not timed | $0, free tier | 1,498 memories in Mem0's cloud | Mem0's servers |
-| openviking-b | 5,149 s, 5 calls at a time instead of the default 32 | $0, but 2.95M gpt-5.6-terra tokens on the Codex subscription | 58 MB, 773 files, plus the local embedding model | summaries: gpt-5.6-terra at OpenAI. Embeddings: `qwen3-embedding:0.6b` in a local Ollama |
+| openviking-b | 5,149 s, 5 calls at a time instead of the default 32 | $0, but 2.95M gpt-5.6-terra tokens on the Codex subscription | 49 MB of data (58 MB with logs and inputs), 773 files, plus the local embedding model | summaries: gpt-5.6-terra at OpenAI. Embeddings: `qwen3-embedding:0.6b` in a local Ollama |
 | ceiling | none | $0 | 2.9 MB raw export | none |
 | Memory Bank | not run | about 10M Codex tokens, estimated | | |
 
@@ -203,8 +203,8 @@ Acc@10 with a matching source by type:
 | unanswerable | 5 | 14/15 | 9/15 | 12/15 | 13/15 | 14/15 |
 
 - **wcat-b against the ceiling** is ahead on cancellations and unanswerable questions: it stops when nothing is there,
-  while the ceiling searches until the stop. It is weakest on multi-source and temporal questions, where mem0-b and
-  openviking-b do better at 5 calls.
+  while the ceiling searches until the stop.
+- **wcat-b's weak spots** are multi-source and temporal questions, where mem0-b and openviking-b do better at 5 calls.
 - **mem0-b** passes every look-alike and near-name session at 5 calls.
 
 ### Questions wcat-b fails in every run
