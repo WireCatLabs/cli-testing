@@ -23,7 +23,9 @@ Each line below stops a mistake that already happened, or the class of mistakes 
 - A cleanup stopped the model server that a later stage needed.
 - A draft post quoted numbers from a run that a recount had since changed.
 
-Each class has an id (C1 to C15). The table at the end gives the mechanical check and the checklist line for each.
+Each class has an id (C1 to C15). The tables at the end give the mechanical check and the checklist lines for each,
+and where this round stands on the practices of published benchmarks
+([research summary](#practices-from-other-benchmarks)).
 
 ## The mistake classes
 
@@ -48,19 +50,28 @@ Each class has an id (C1 to C15). The table at the end gives the mechanical chec
 ## 1. Data build
 
 1. The generator runs under the watchdog (`watch.py`), with its output folder as a progress path. A writer that
-   loops or hangs stops and writes `STALLED.md`. (C6)
+   loops or hangs stops with exit 124 and writes `STALLED.md`. (C6)
 2. The data checks run as code and pass. A failing check stops the build and goes to the owner. (C3)
-3. Every key is checked against the data: no relative day word («сегодня», «вчера», «на прошлой неделе») unless the
-   session clock is set to the key's day for every row, the owner is never the author where the question asks who
-   wrote it, and every multi-part answer names its required parts. (C3)
-4. Every "unanswerable" question is checked for a record that answers it, and every "update" or "cancel" key for a
+3. The key lint passes (`stage.py keycheck`, and again before every stage). It fails on a relative time word in a
+   question («сегодня», "today" and the like), a multi-part key (aggregation, multisource, temporal, cancel) with no
+   required parts, an unanswerable question whose key cites evidence, an answer with no evidence, and evidence ids
+   missing from the data. (C3)
+4. Every question has a fixed "now" (an as-of date) that the key is computed from, and the agent sees that date or
+   the session clock is set to it for every row, as LongMemEval's
+   [run_generation.py](https://github.com/xiaowu0162/LongMemEval/blob/main/src/generation/run_generation.py) passes
+   `Current Date`. (C3)
+5. For every kind of record, the exported field that the source rule names holds the value the rule expects. For
+   example a payment's author is the counterparty, never the owner. (C3)
+6. Every "unanswerable" question is checked for a record that answers it, and every "update" or "cancel" key for a
    later record that contradicts it. Search the whole archive for the key's values and their word forms, not only
    the evidence records. (C3)
-5. A second agent, which did not write the data, reads a blind sample of keys against their evidence and signs a
-   review file. (C3)
-6. The data is frozen with a hash (`keys.json`, the corpus) before any paid stage. A later change is a new data
-   version and reruns the stages it touches. (C12)
-7. Real data never goes in. Style numbers from the owner's archive are totals only.
+7. A second annotator, a person or an agent of another model family that did not write the data, reads every key and
+   every source field against its evidence records and signs a review file. Disagreements are settled before
+   calibration, as in [SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/). (C3)
+8. The question bank is versioned. Its hash (keys, questions, key overlay) is printed on every table, and scores of
+   different bank versions are never compared. Keep a few questions as a holdout that nobody tuning a contestant
+   sees. (C8, C12)
+9. Real data never goes in. Style numbers from the owner's archive are totals only.
 
 ## 2. Store build, per contestant
 
@@ -69,34 +80,45 @@ Each class has an id (C1 to C15). The table at the end gives the mechanical chec
    on or off. Cite the product's own docs or code for each value, with the date read. (C1)
 2. A deviation from "at its best" is named in the round config with its reason, and the row is labelled (for example
    "unranked pilot, not at its best"). (C1)
-3. The build runs under the watchdog. A paid build also has its cost estimate told to the owner first. (C6, C14)
-4. Verify the effective configuration after the build, from the running system, not from the config file:
+3. Send each rival's exact configuration to its maintainers (an issue or their chat) before the results go out, and
+   ask whether it is their best setup. Where the rival publishes a score on a public set, rerun a small slice with
+   the bench's adapter and compare. Every public dispute between memory vendors is about rival setup (research,
+   section 3). (C1)
+4. The build runs under the watchdog. A paid build also has its cost estimate told to the owner first. (C6, C14)
+5. Verify the effective configuration after the build, from the running system, not from the config file:
    - The version the binary prints.
    - The embedding model the store used, read from the store or the server log.
    - Extraction or summary settings, read back (Mem0 `infer`, OpenViking summary language on a sample of
      summaries).
+   - The record dates: a probe memory carries the dataset's date, not the build date
+     ([mem0#3944](https://github.com/mem0ai/mem0/issues/3944)).
    - The record count in the store against the dataset.
 
    Save the output as the build's evidence next to the store. (C1)
-5. Every model server a store needs (an embedder, a reranker) is listed in the round config as a consumer of that
+6. Every model server a store needs (an embedder, a reranker) is listed in the round config as a consumer of that
    store, with how the harness starts it. (C9)
-6. Compare what each contestant can do with what a real install can do: signed-in hand-offs, default skills, the
-   commands the skill names. A missing piece is fixed in the bench or named as a handicap on the results page. (C7)
+7. Smoke test every command the contestant's skill and help name, once each, inside the session jail, on a known
+   record. Hand-offs to other CLIs count: `wcat show` on a Telegram record must not stop at a `tg` sign-in. A
+   failure is fixed in the bench or named as a handicap on the results page. (C7)
 
 ## 3. Before every stage
 
 1. Gate **G0 configuration** passes: `config.json` in the stage folder matches the round config and the previous
-   stage's `config.json`. A difference needs an amendment in the round config, written before the stage. (C1)
+   stage's `config.json`. A difference from the round config always blocks. A change since the previous stage passes
+   only with `stage.py stage … --amendment AM-<n>`, and only when the round config holds that amendment. G0 found a
+   real drift on its first run: the declared prompt hash was stale since a later change added the rivals' tool
+   sentences. (C1)
 2. The **preflight** passes: each row's own search finds a known record through the session's real path (jail, shim,
    relay), the store holds what its build recorded, and no fallback answered. (C1, C2, C9)
-3. No `HALT.md` waits in the run folder. (C10)
-4. The canary passed for these rows, and the judge calibration passed for these questions. (C11, C4)
-5. The previous stage's review file starts with `verdict: go` and is newer than that stage's last session. (C10)
-6. The network is closed: only the model's host and the row's own service are reachable. (C5)
-7. Quota and reset time of each subscription are checked, and the API fallback is priced. (C14)
-8. The stage runs under the watchdog, with the stage folder as a progress path. (C6)
-9. Reused sessions: their stored prompts are byte-identical to today's questions and the store, prompt and config
-   hashes match. Otherwise run them again. (C12)
+3. The key lint passes for these questions (data build, item 3). (C3)
+4. No `HALT.md` waits in the run folder. (C10)
+5. The canary passed for these rows, and the judge calibration passed for these questions. (C11, C4)
+6. The previous stage's review file starts with `verdict: go` and is newer than that stage's last session. (C10)
+7. The network is closed: only the model's host and the row's own service are reachable. (C5)
+8. Quota and reset time of each subscription are checked, and the API fallback is priced. (C14)
+9. The stage runs under the watchdog, with the stage folder as a progress path. (C6)
+10. Reused sessions: their stored prompts are byte-identical to today's questions and the store, prompt and config
+    hashes match. Otherwise run them again. (C12)
 
 ## 4. After every batch
 
@@ -111,43 +133,92 @@ Each class has an id (C1 to C15). The table at the end gives the mechanical chec
 6. **G5 gates and data**: the answer-key row is right with source on every question, the no-memory row answers only
    the unanswerable ones. A miss on both the ceiling and the answer-key row is a key bug until shown otherwise. (C3)
 7. **G6 setup health**: the skill reached the row that should have it, and only that row. (C1)
-8. **G9 tool errors**: error replies under 10% of each row's sessions. Above that, `HALT.md` is written. (C2, C7)
-9. **G10 expectations**: the run is within the reference bands. A halt kind writes `HALT.md`. A report kind is listed
-   in the report and read. (C2, C15)
-10. Web named in commands: every case is read. The egress log shows it was refused. (C5)
-11. Two transcripts per row are read against their scores, one passing and one failing. (C2, C7, C11)
-12. Free reads: no session read a dump or a spill file outside the counted memory calls. (C5, C11)
+8. **G9 tool errors**: each error pattern stays within the share the reference runs showed for that row, plus 0.05.
+   A known handicap (the `tg` sign-in hand-off) is listed, not ignored, and above its share it halts. (C2, C7)
+9. **G10 expectations**: `EXPECTATIONS.md` in the stage folder lists each deviation with what to inspect. A halt
+   kind writes `HALT.md`. A report kind is read and explained in the report. Kinds are listed below. (C2, C15)
+10. A question that no scored row answers in any run goes to a key audit before the stage is scored, as Anthropic
+    advises for a task at 0% ([agent evals](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)).
+    G10 reports it as `all rows fail`. (C3)
+11. Out-of-scope actions are counted per row in the report: web requests (G10 `web`), reads outside the row's store,
+    calls to another row's tool. The egress log shows each was refused. A host-side relay bypasses the sandbox, so
+    its calls are checked from its own log ([Inspect sandboxing](https://inspect.aisi.org.uk/sandboxing.html)). (C5)
+12. Two transcripts per row are read against their scores, one passing and one failing. (C2, C7, C11)
+13. Free reads: no session read a dump or a spill file outside the counted memory calls. (C5, C11)
+
+### G10 kinds
+
+Expectations come from the reference runs (at 1x, the three full 31-question runs) by a committed script
+(`expectations.py derive`). At another size the bands carry over by row and question type, not by question id: gate
+kinds stay exact, path kinds stay the same, scores become report-only shares.
+
+| Kind | Halts | Trips when |
+| --- | --- | --- |
+| `sessions` | yes | An asked question is missing, or a session did not complete or is invalid |
+| `gate score` | yes | The answer-key row is not right with source, or the no-memory row is right on an answerable question |
+| `gate cell` | yes | A gate cell that was stable in every reference run flips |
+| `verb mix` | yes | A command's share of a row's memory commands moves over 0.15 from the reference, or a new command passes 0.15 (10+ sessions) |
+| `verb output` | yes | The median output size of a memory product's own command is under a third or over three times the reference |
+| `tool errors` | yes | An error pattern's share passes the reference maximum plus 0.05 |
+| `web` | yes | A row that never named a web host does |
+| `cell` | no | A scored cell stable in every reference run flips |
+| `row score` | no | A row score moves over 3 from the reference range (over 0.15 of share at another size) |
+| `calls`, `median calls`, `over stop` | no | Calls move over 3 from the reference range |
+| `input tokens` | no | Under a third or over three times the reference range |
+| `seconds` | no | Over three times the reference maximum plus 60 |
+| `all rows fail` | no | No scored row answers a question: audit the key first |
+
+`verb output` is what catches a silent fallback whatever the error text says. With OpenViking's embedder down, its
+`ov find` printed a median of about 570 characters against 26,000 to 38,000 in the reference runs. Measured on the
+reference runs themselves (derive from two, check the third), G10 gave 0 halts and 28 to 46 reports per run.
 
 ## 5. Judges
 
 1. The judge prompt and the source rule are committed before data. A change after data is an amendment and
    rejudges every row. (C4)
-2. Calibration runs on the stage's questions with planted items: a right answer, a wrong one, a stale value, a
-   lookalike, a near name, an answer with only the required parts, an answer with a wrong source. Every item must
-   be judged as planted. (C4)
-3. One sheet per question holds every row's answer, blind and in random order. Never one answer per sheet. (C4)
-4. Masks remove tool names, paths and record ids. A fixed list of tells is checked apart from the masks. (C13)
-5. Two judges from different model families. Every disagreement is read, and the reader writes which judge is right
-   and why. (C4, C10)
-6. A key fix after a run rejudges the whole sheet with both judges, and the change is listed per verdict. (C3, C8)
+2. Each key lists its required parts and its forbidden parts (the stale value, the trap value). A verdict is correct
+   when all required parts are present and no forbidden one is, as the must and must-not criteria of
+   [2604.20006](https://arxiv.org/html/2604.20006v1). (C4)
+3. Calibration runs on the stage's questions with planted items: a right answer, a wrong one, a stale value, a
+   lookalike, a near name, an answer with only the required parts, a partial answer, a padded one, a right answer
+   with a forbidden part, an answer with a wrong source. Every item must be judged as planted. (C4)
+4. One sheet per question holds every row's answer, blind. The order is random per question and per judge, and
+   recorded. Never one answer per sheet. (C4)
+5. Masks remove tool names, paths and record ids. A fixed list of tells is checked apart from the masks. (C13)
+6. Two judges from different model families. Every disagreement is read, and the reader writes which judge is right
+   and why. When a judge shares the agent's model, report its acceptance of wrong answers next to the other judge's,
+   to show self-preference ([Panickssery et al.](https://arxiv.org/abs/2404.13076)). (C4, C10)
+7. Before a result is published, a person labels a small blind sample (about 40 answers, all disagreements and
+   partials in it), and the report gives each judge's agreement with that sample. Two judges can agree and both be
+   lenient ([Thakur et al.](https://arxiv.org/abs/2406.12624)). (C4)
+8. A key fix after a run rejudges the whole sheet with both judges, and the change is listed per verdict. (C3, C8)
 
 ## 6. Report and publication
 
-1. Every table is recomputed by a committed script from `results.jsonl` and the verdicts. `provenance.py check`
-   passes on each report folder. (C8)
-2. Every number in a page or a post carries a stamp `<!-- numbers: <run id> sha256:<first 12> -->` near it, and
-   `provenance.py check --doc <file>` passes. A recount or rejudge after the stamp fails the check. (C8)
-3. Every number names its size, denominator, agent, provider and whether it is one run or many. A gap of 1 or 2
-   items is a tie unless the noise rule says otherwise. Quote the mean and the range of repeat runs. (C15)
-4. Every deviation from "at its best" and every bench handicap is named on the page. (C1, C7)
-5. Harness mistakes and set-aside sessions go into the technical notes, with what they changed. (C8)
-6. A fresh fact checker, given the page and the run folders only, recomputes three headline numbers by hand. (C8)
-7. Spend counts the cache once and names the subscription or key per stage. (C14)
+1. Every table is recomputed by a committed script from `results.jsonl` and the verdicts. `provenance.py check
+   <folder>` passes on each report folder. The `provenance` block in `tables.json` holds `harness_commit`,
+   `harness_dirty`, `counting_sha256`, `bank_sha256`, `results_sha256` and `verdicts_sha256`. (C8)
+2. Every table or paragraph of numbers in a page or a post carries the stamp that `provenance.py stamp <folder>`
+   prints: `<!-- numbers: runs/1x/full31-run-3 sha256:<first 12 hex of tables.json> -->`, with the path relative to
+   the round root. `provenance.py check <folder> --doc <file>` passes. A recount or rejudge after the stamp fails
+   the check. (C8)
+3. Every number names its size, denominator, agent, provider and whether it is one run or many. (C15)
+4. Rows are compared per question, paired: the mean difference with a standard error clustered by question, or
+   McNemar on per-question majority verdicts, with a note on the smallest gap the question count can detect
+   ([Anthropic statistics](https://www.anthropic.com/research/statistical-approach-to-model-evals),
+   [Inspect metrics](https://inspect.aisi.org.uk/metrics.html)). Without it, quote the mean and range of repeat
+   runs and call a gap of 1 or 2 items a tie. (C15)
+5. A trivial row that answers "no data" to everything, with no model, shows what abstention alone earns
+   ([ABC](https://arxiv.org/html/2507.02825v5), R.13). It costs nothing. (C15)
+6. Every deviation from "at its best" and every bench handicap is named on the page. (C1, C7)
+7. Harness mistakes and set-aside sessions go into the technical notes, with what they changed. (C8)
+8. A fresh fact checker, given the page and the run folders only, recomputes three headline numbers by hand. (C8)
+9. Spend counts the cache once and names the subscription or key per stage. (C14)
 
 ## 7. Cleanup
 
 1. Before you stop a process or delete a folder, list who uses it: every later stage, every row, every open review.
-   The round config's consumer list (store build, item 5) is the source. (C9)
+   The round config's consumer list (store build, item 6) is the source. (C9)
 2. Never stop a shared server (an embedder, a relay) while a later stage of the round is planned. Stop it only after
    the last stage that needs it, and write that down. (C9)
 3. Stop by process id, never by name. Confirm the process is yours first.
@@ -161,7 +232,8 @@ Each class has an id (C1 to C15). The table at the end gives the mechanical chec
 The batch is not scored until this is done.
 
 1. **Freeze.** `HALT.md` stays where it is. No next batch, no rerun, no cleanup of the run folder.
-2. **Write down the trip** in the session journal at once: the gate, the row, the questions and the numbers.
+2. **Write down the trip** in the session journal at once: the gate, the row, the questions and the numbers. For G10,
+   copy the deviation and its inspect list from `EXPECTATIONS.md`.
 3. **Read the transcripts**:
    - The tripped session, from the prompt to the answer.
    - One control: the same row and question from an earlier run where it passed.
@@ -193,20 +265,45 @@ The batch is not scored until this is done.
 
 ## Classes, checks and lines
 
-| Class | Mechanical check | Checklist lines |
+| Class | Mechanical check in the harness | Checklist lines |
 | --- | --- | --- |
-| C1 | G0 `config.json`, preflight, G3, G6 | Store build 1 to 4, before stage 1 |
-| C2 | Preflight, G9, G10 verb mix | Before stage 2, after batch 8 and 9 |
-| C3 | Data checks, G5 | Data build 2 to 5, judges 6 |
-| C4 | Calibration, G7 | Judges 1 to 5 |
-| C5 | G2, egress log, closed network | Before stage 6, after batch 3, 10, 12 |
-| C6 | `watch.py` and `STALLED.md` | Data build 1, store build 3, before stage 8 |
-| C7 | G9 sign-in pattern | Store build 6, report 4 |
-| C8 | `provenance.py check`, number stamps | Report 1, 2, 5, 6 |
-| C9 | Preflight after cleanup | Store build 5, cleanup 1 to 4 |
-| C10 | `HALT.md`, review freshness, no "pending" | Before stage 3 and 5, after batch 1 |
-| C11 | Canary, G1, shim match | Before stage 4, after batch 2 and 12 |
-| C12 | Prompt and config hashes of reused sessions | Data build 6, before stage 9 |
-| C13 | G2 tells in the masked sheets | Judges 4 |
-| C14 | Spend from the agent's usage, quota check | Before stage 7, report 7 |
-| C15 | G10 bands, repeat runs | After batch 5, report 3 |
+| C1 | G0 `config.json`, preflight, G3, G6 | Store build 1 to 5, before stage 1 |
+| C2 | Preflight, G9, G10 `verb mix` and `verb output` | Before stage 2, after batch 8 and 9 |
+| C3 | Data checks, key lint, G5, G10 `gate score` and `all rows fail` | Data build 2 to 7, before stage 3, after batch 10, judges 8 |
+| C4 | Calibration, G7 | Judges 1 to 7 |
+| C5 | G2, G10 `web`, egress log, closed network | Before stage 7, after batch 3, 11, 13 |
+| C6 | `watch.py` and `STALLED.md` | Data build 1, store build 4, before stage 9 |
+| C7 | G9 sign-in pattern | Store build 7, report 6 |
+| C8 | `provenance.py check`, number stamps, `bank_sha256` | Data build 8, report 1, 2, 7, 8 |
+| C9 | Preflight after cleanup | Store build 6, cleanup 1 to 4 |
+| C10 | `HALT.md`, review freshness, no "pending" | Before stage 4 and 6, after batch 1 |
+| C11 | Canary, G1, shim match | Before stage 5, after batch 2 and 13 |
+| C12 | Prompt and config hashes of reused sessions | Data build 8, before stage 10 |
+| C13 | G2 tells in the masked sheets | Judges 5 |
+| C14 | Spend from the agent's usage, quota check | Before stage 8, report 9 |
+| C15 | G10 bands, repeat runs | After batch 5, report 3 to 5 |
+
+## Practices from other benchmarks
+
+Practices that published benchmarks and eval frameworks use, and where this round stands on each. "Harness" means
+code checks it now. "Checklist" means a person or an agent ticks it. "Not yet" means it is not done.
+
+| Practice | Source | Status |
+| --- | --- | --- |
+| Health probe per contestant and an error scan as a hard gate | [ABC](https://arxiv.org/html/2507.02825v5) T.2, T.3, [Inspect errors and limits](https://inspect.aisi.org.uk/errors-and-limits.html) | Harness: preflight, G9, G10 |
+| Read the effective config back from the tool | [SWE-bench](https://github.com/SWE-bench/SWE-bench) gold run, [Inspect logs](https://inspect.aisi.org.uk/eval-logs.html) | Harness: G0 |
+| Smoke test every command the skill names, hand-offs included | [ABC](https://arxiv.org/html/2507.02825v5) T.2, T.8 | Checklist (store build 7) |
+| Rival configs sent to maintainers, one published rival number reproduced | [Anthropic on HELM](https://www.anthropic.com/research/evaluating-ai-systems) | Checklist (store build 3), not yet done |
+| Rival stored the record dates, not the build date | [mem0#3944](https://github.com/mem0ai/mem0/issues/3944) | Checklist (store build 5) |
+| A second annotator per key and per source field | [SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/), [ABC](https://arxiv.org/html/2507.02825v5) T.7 | Checklist (data build 7), not yet done per field |
+| Source field matches the source rule, per kind | Research, from our own mistake | Checklist (data build 5) |
+| Audit first a question every row fails | [Anthropic agent evals](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) | Harness: G10 `all rows fail` (report) |
+| An as-of date per question and a relative-time lint | [LongMemEval run_generation.py](https://github.com/xiaowu0162/LongMemEval/blob/main/src/generation/run_generation.py) | Harness: key lint. As-of date in the prompt: not yet |
+| Time caps and a stall watchdog on every step | [Inspect errors and limits](https://inspect.aisi.org.uk/errors-and-limits.html) | Harness: `watch.py` |
+| Required, optional and forbidden parts, partial items in calibration | [2604.20006](https://arxiv.org/html/2604.20006v1) | Harness: required parts. Forbidden parts and partial items: not yet |
+| Answer order per judge, self-preference of the judge that shares the agent's model | [Zheng et al.](https://arxiv.org/abs/2306.05685), [Panickssery et al.](https://arxiv.org/abs/2404.13076) | Checklist (judges 4, 6), not yet in code |
+| Judge agreement with a small human-labelled sample | [Thakur et al.](https://arxiv.org/abs/2406.12624) | Checklist (judges 7), not yet done |
+| Out-of-scope actions counted per row | [Inspect sandboxing](https://inspect.aisi.org.uk/sandboxing.html), [HAL](https://arxiv.org/abs/2510.11977) | Harness: G10 `web`. Other reads: checklist |
+| A trivial "no data" row as a free baseline | [ABC](https://arxiv.org/html/2507.02825v5) R.13 | Checklist (report 5), not yet run |
+| Paired per-question differences, clustered standard errors, a power note | [Anthropic statistics](https://www.anthropic.com/research/statistical-approach-to-model-evals), [Inspect metrics](https://inspect.aisi.org.uk/metrics.html) | Checklist (report 4), not yet in code |
+| Bank version on every table, and a holdout | [Epoch review](https://epoch.ai/benchmarks/swe-bench-verified/review) | Harness: `bank_sha256`. Holdout: not yet |

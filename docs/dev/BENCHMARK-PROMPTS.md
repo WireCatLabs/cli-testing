@@ -43,12 +43,14 @@ Do:
 2. Run the stage under the watchdog:
    watch.py --idle-minutes 15 --progress <run folder> -- stage.py stage <arguments>
 3. Tick "After every batch". On any trip, follow "When a gate or an expectation trips" and stop there.
-4. Do not fix the harness yourself during the stage. A harness fix is its own change with its own review.
+4. Never pass `--amendment` for a change the round config does not hold. Do not fix the harness yourself during the
+   stage. A harness fix is its own change with its own review.
 
 Report, in this order:
 - One line: the stage passed its gates, or which gate stopped it.
 - Each gate G0 to G10: pass, fail or pending, with the detail line. Every pending one with what resolves it.
-- Every G10 deviation with its kind (halt or report) and what you read for it.
+- Every G10 deviation from EXPECTATIONS.md with its kind (halt or report) and what you read for it.
+- Any amendment used (`--amendment AM-<n>`) and the config.json difference it covers.
 - Sessions run, wall time, tokens per subscription, any limit message.
 - The run id and the path of REPORT.md and tables.json.
 - What you did not check.
@@ -96,7 +98,7 @@ Inputs: the generator at harness commit <sha>, the design section <name>, the qu
 Do:
 1. Tick "Data build" in BENCHMARK-CHECKLISTS.md.
 2. Run the generator under the watchdog, with the output folder as a progress path.
-3. Run the data checks. A failure stops you and goes into the report as it is.
+3. Run the data checks and the key lint (`stage.py keycheck`). A failure stops you and goes into the report as it is.
 4. Never use real messages, names or documents. Style comes from totals only.
 
 Report:
@@ -117,14 +119,15 @@ Inputs: the results page <path>, the run folders it cites <paths>, the voice gui
 
 Do:
 1. Tick "Report and publication" in BENCHMARK-CHECKLISTS.md.
-2. Take every number from a tables.json that `provenance.py check` passes. Put the stamp
-   `<!-- numbers: <run id> sha256:<first 12> -->` next to each table or paragraph of numbers.
+2. Take every number from a tables.json that `provenance.py check <folder>` passes. Put the stamp that
+   `provenance.py stamp <folder>` prints next to each table or paragraph of numbers:
+   `<!-- numbers: runs/<size>/<run> sha256:<first 12 hex of tables.json> -->`.
 3. Quote the mean and the range of repeat runs. Call a gap of 1 or 2 items a tie unless the noise rule says otherwise.
 4. Name every deviation from "at its best" and every bench handicap.
 5. Repeat only what the results page states. No new claims in the post.
 
 Report:
-- The file, and `provenance.py check --doc <file>` output.
+- The file, and the `provenance.py check <folder> --doc <file>` output.
 - Each headline number with its run id.
 - Claims you left out because the page does not support them.
 ```
@@ -137,7 +140,7 @@ Role: you check <page or post> against the data. You did not write it.
 Inputs (only these): the text <path> and the run folders it cites <paths>. Not the writer's notes.
 
 Do:
-1. Run `provenance.py check --doc <file>` and `provenance.py check <report folder>` for each cited run.
+1. Run `provenance.py check <report folder> --doc <file>` for each cited run.
 2. Recompute 3 headline numbers by hand from results.jsonl and the verdicts.
 3. For every claim, find the table row or transcript that supports it. A claim without one is a finding.
 4. Check each number names its size, denominator, agent, provider and run count.
