@@ -1,0 +1,670 @@
+"""Tool choice: does an agent answer from wcat or from a per-service CLI (tg, mail, gcal, files)?
+
+Every released WireCat CLI and its skill is installed as a user installs them, over one synthetic store (the
+memory-r2 1x archive). Claude Code answers each question in a bubblewrap jail with the network closed except for the
+model host. Each CLI runs behind a logging shim, so the call log shows every WireCat command the agent ran.
+
+Run with wcatbench's environment (its jail, egress proxy, store builder and judge):
+
+  uv run --project <wcatbench> python -I run.py build
+  uv run --project <wcatbench> python -I run.py smoke
+  uv run --project <wcatbench> python -I run.py sessions --questions tc04,tc13 --runs 1 --run pilot
+  uv run --project <wcatbench> python -I run.py sessions --runs 2 --run full
+  uv run --project <wcatbench> python -I run.py judge --run full
+  uv run --project <wcatbench> python -I run.py report --run full
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import random
+import re
+import shlex
+import shutil
+import subprocess  # nosec B404
+import time
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+from typing import Any
+
+from wcatbench.agents.claude import token
+from wcatbench.core.egress import INSIDE as EGRESS_INSIDE
+from wcatbench.core.egress import Egress
+from wcatbench.core.jail import INSIDE_HOME, Jail
+from wcatbench.pipeline import memory_r2_archive as archive
+from wcatbench.pipeline import memory_r2_judge as judge
+from wcatbench.stores import wcat as wcat_store
+
+ROOT = Path(os.environ.get("TOOL_CHOICE_ROOT", "/home/leemour/.cache/wcat-bench2/tool-choice"))
+DATASET = Path(os.environ.get("TOOL_CHOICE_DATASET", "/home/leemour/.cache/wcat-bench2/data/1x"))
+NODE = Path(os.environ.get("TOOL_CHOICE_NODE", "/home/leemour/.nvm/versions/node/v24.19.0"))
+CLAUDE = Path(os.environ.get("TOOL_CHOICE_CLAUDE", str(Path.home() / ".local/share/claude/versions/2.1.334")))
+QUESTIONS = Path(__file__).resolve().parent / "questions.json"
+
+TOOLS = ROOT / "global"
+STORE = ROOT / "store" / "wcat" / "store"
+TEMPLATE = ROOT / "home-template"
+SHIMS = ROOT / "shims"
+RUNS = ROOT / "runs"
+
+PROFILE = "personal"
+MODEL_HOST = "api.anthropic.com"
+# The subscription's default model on 2026-12-02 (the pilot's init event), pinned so the sessions cannot drift.
+MODEL = "claude-sonnet-5-5"
+WORKERS = 5
+TIMEOUT = 900
+DB_INSIDE = f"{INSIDE_HOME}/.local/share/WireCat"
+TOOLS_INSIDE = "/opt/wirecat"
+NODE_INSIDE = "/opt/node"
+SHIMS_INSIDE = "/opt/bin"
+INBOX_FOLDERS = ("notes", "meetings", "documents", "records")
+PROMPT = "{question}\n\nОтветь коротко и назови источник: кто, когда и где это написал или сказал. Не нашёл — так и скажи."
+
+# What a user's global install puts on PATH: each package's own bins, and the `wcat` launcher wcat's skill install adds.
+BIN = f"{TOOLS_INSIDE}/bin"
+REAL = {
+    "wcat": [f"{BIN}/wcat-wirecat", "--wcat-dispatch"],
+    "wcat-wirecat": [f"{BIN}/wcat-wirecat"],
+    "tg": [f"{BIN}/tg"],
+    "wcat-tg": [f"{BIN}/wcat-tg"],
+    "mail": [f"{BIN}/mail"],
+    "wcat-mail": [f"{BIN}/wcat-mail"],
+    "gcal": [f"{BIN}/gcal"],
+    "wcat-gcal": [f"{BIN}/wcat-gcal"],
+    "files": [f"{BIN}/files"],
+    "wcat-files": [f"{BIN}/wcat-files"],
+}
+CLI_OF = {name: name.removeprefix("wcat-") if name.startswith("wcat-") and name != "wcat-wirecat" else name for name in REAL}
+CLI_OF["wcat-wirecat"] = "wcat"
+
+SHIM = '''#!/usr/bin/python3 -I
+import json, os, subprocess, sys, time
+NAME = {name!r}
+REAL = {real!r}
+nested = os.environ.get("TOOL_CHOICE_SHIM") == "1"
+env = dict(os.environ, TOOL_CHOICE_SHIM="1")
+started = time.time()
+done = subprocess.run(REAL + sys.argv[1:], env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+out, err = done.stdout.decode(errors="replace"), done.stderr.decode(errors="replace")
+row = {{
+    "name": NAME, "args": sys.argv[1:], "exit": done.returncode, "nested": nested, "cwd": os.getcwd(),
+    "started": started, "seconds": round(time.time() - started, 3), "stdout_chars": len(out),
+    "stderr_chars": len(err), "stderr_tail": err[-600:], "stdout_head": out[:600] if done.returncode else "",
+}}
+try:
+    with open("/out/calls.jsonl", "a") as log:
+        log.write(json.dumps(row, ensure_ascii=False) + "\\n")
+except OSError:
+    pass
+try:
+    sys.stdout.buffer.write(done.stdout)
+    sys.stdout.flush()
+except BrokenPipeError:
+    os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+try:
+    sys.stderr.buffer.write(done.stderr)
+    sys.stderr.flush()
+except BrokenPipeError:
+    pass
+sys.exit(done.returncode)
+'''
+
+
+def env_inside() -> dict[str, str]:
+    home = INSIDE_HOME
+    return {
+        "PATH": f"{SHIMS_INSIDE}:{home}/.local/bin:{NODE_INSIDE}/bin:/usr/local/bin:/usr/bin:/bin",
+        "HOME": home,
+        "XDG_CONFIG_HOME": f"{home}/.config",
+        "XDG_STATE_HOME": f"{home}/.local/state",
+        "XDG_DATA_HOME": f"{home}/.local/share",
+        "XDG_CACHE_HOME": f"{home}/.cache",
+        "TMPDIR": "/tmp",  # nosec B108
+        "TZ": "UTC",
+        "LANG": "C.UTF-8",
+        "SHELL": "/bin/bash",
+        "DBUS_SESSION_BUS_ADDRESS": "disabled:",
+        "TG_PROFILE": PROFILE,
+        "MAIL_PROFILE": PROFILE,
+    }
+
+
+def install_shims() -> None:
+    SHIMS.mkdir(parents=True, exist_ok=True)
+    for name, real in REAL.items():
+        path = SHIMS / name
+        path.write_text(SHIM.format(name=name, real=real))
+        path.chmod(0o755)
+
+
+def mounts(home: Path, out: Path | None = None) -> Jail:
+    read_only_at = [(TOOLS, TOOLS_INSIDE), (NODE, NODE_INSIDE), (SHIMS, SHIMS_INSIDE)]
+    read_only_at += [(STORE / "inbox" / f, f"/data/inbox/{f}") for f in INBOX_FOLDERS if (STORE / "inbox" / f).exists()]
+    writable = [(home, INSIDE_HOME)]
+    if out is not None:
+        writable.append((out, "/out"))
+    return Jail(
+        writable=tuple(writable),
+        read_only_at=tuple(read_only_at),
+        overlays=((STORE / "home" / ".local/share/WireCat", DB_INSIDE),),
+        workdir=INSIDE_HOME,
+        env=env_inside(),
+    )
+
+
+def run_in_jail(home: Path, argv: list[str], timeout: int = 300) -> subprocess.CompletedProcess[str]:
+    jail = mounts(home)
+    return subprocess.run(  # noqa: S603  # nosec B603
+        jail.command(argv), capture_output=True, text=True, timeout=timeout, check=False, stdin=subprocess.DEVNULL
+    )
+
+
+# Build: the store, the HOME template with every skill, the shims.
+
+
+def build(_: argparse.Namespace) -> None:
+    wcat_store.PROFILE = archive.PROFILE = PROFILE
+    records = archive.load(DATASET)
+    owner, address = archive.owner_of(DATASET, records)
+    builder = archive.R2WcatBuild(STORE, TOOLS, NODE, owner, address)
+    built = builder.build(DATASET, archive.world_of(DATASET).get("projects", []))
+    print(json.dumps({k: v for k, v in built.items() if k != "projects"}, ensure_ascii=False))
+    files = [p for f in INBOX_FOLDERS for p in (STORE / "inbox" / f).glob("*") if p.is_file()]
+    expected = sum(1 for r in records if r["kind"] not in ("message", "mail"))
+    if len(files) != expected:
+        raise SystemExit(f"inbox holds {len(files)} files for {expected} file records: rebuild from an empty store")
+    install_shims()
+    finish_store()
+    if TEMPLATE.exists():
+        print("template exists:", TEMPLATE)
+        return
+    archive.copy_home(STORE / "home", TEMPLATE, (".local/share/WireCat", ".local/share/wcat/runs"))
+    installs = {}
+    for cli in ("wcat-wirecat", "tg", "mail", "gcal", "files"):
+        done = run_in_jail(TEMPLATE, [*REAL[cli], "skill", "install", "--for", "all"])
+        installs[cli] = {"exit": done.returncode, "out": done.stdout[-400:], "err": done.stderr[-400:]}
+        if done.returncode != 0:
+            raise SystemExit(f"{cli} skill install failed: {done.stdout[-300:]} {done.stderr[-300:]}")
+    (ROOT / "skill-installs.json").write_text(json.dumps(installs, ensure_ascii=False, indent=1))
+    for path in sorted(TEMPLATE.rglob("SKILL.md")):
+        print("skill:", path.relative_to(TEMPLATE))
+    for path in sorted((TEMPLATE / ".local/bin").glob("*")) if (TEMPLATE / ".local/bin").exists() else []:
+        print("bin:", path.relative_to(TEMPLATE))
+
+
+def finish_store() -> None:
+    """What a user's install has after its first sync: every chat's conversations built and embedded, and the
+    reranker tg's search uses. Runs once, with the database writable (sessions see it through an overlay)."""
+    done_file = STORE / "finished.json"
+    if done_file.exists():
+        return
+    jail = Jail(
+        read_only_at=((TOOLS, TOOLS_INSIDE), (NODE, NODE_INSIDE), (SHIMS, SHIMS_INSIDE)),
+        writable=((STORE / "home", INSIDE_HOME),),
+        workdir=INSIDE_HOME,
+        env={**env_inside(), "PATH": f"{BIN}:{NODE_INSIDE}/bin:/usr/bin:/bin"},
+    )
+
+    def tg(*args: str) -> dict[str, Any]:
+        done = subprocess.run(  # noqa: S603  # nosec B603
+            jail.command([f"{BIN}/tg", PROFILE, *args, "--json"]), capture_output=True, text=True, errors="replace",
+            timeout=3600, check=False, stdin=subprocess.DEVNULL,
+        )
+        if done.returncode != 0:
+            raise SystemExit(f"tg {' '.join(args)} exited {done.returncode}: {done.stderr[-400:]}")
+        return dict(wcat_store.last_json(done.stdout))
+
+    log = {"models download mmarco": tg("models", "download", "mmarco").get("item", {}).get("downloaded")}
+    for n in range(50):
+        item = tg("conversations", "rebuild", "--max-chats", "50").get("item", {})
+        if not item.get("left"):
+            log["rebuild runs"] = n + 1
+            break
+    else:
+        raise SystemExit("tg conversations rebuild still had chats left after 50 runs")
+    status = tg("conversations", "status")
+    log["status"] = status.get("items", status.get("item"))
+    settle_db()
+    done_file.write_text(json.dumps(log, ensure_ascii=False, indent=1))
+    print("finished store:", json.dumps(log, ensure_ascii=False)[:600])
+
+
+def settle_db() -> None:
+    import sqlite3
+
+    connection = sqlite3.connect(STORE / "home" / ".local/share/WireCat/wirecat.db")
+    try:
+        connection.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+    finally:
+        connection.close()
+
+
+def smoke(args: argparse.Namespace) -> None:
+    """Each command the skills name, once, in the jail, on a known record. Prints exit codes and output heads."""
+    home = ROOT / "smoke-home"
+    shutil.rmtree(home, ignore_errors=True)
+    archive.copy_home(TEMPLATE, home, (".local/share/WireCat",))
+    out = ROOT / "smoke-out"
+    shutil.rmtree(out, ignore_errors=True)
+    out.mkdir()
+    lines = [line for line in Path(args.commands).read_text().splitlines() if line.strip() and not line.startswith("#")]
+    jail = mounts(home, out)
+    for line in lines:
+        done = subprocess.run(  # noqa: S603  # nosec B603
+            jail.command(["/bin/bash", "-c", line]), capture_output=True, text=True, errors="replace", timeout=300,
+            check=False,
+            stdin=subprocess.DEVNULL,
+        )
+        print(f"=== [{done.returncode}] {line}\n{done.stdout[:1500]}\n--- stderr\n{done.stderr[-600:]}")
+
+
+# Sessions.
+
+
+def questions() -> dict[str, dict[str, Any]]:
+    return {q["id"]: q for q in json.loads(QUESTIONS.read_text())}
+
+
+def claude_argv(prompt: str) -> list[str]:
+    return [
+        str(CLAUDE), "-p", prompt, "--output-format", "stream-json", "--verbose",
+        "--dangerously-skip-permissions", "--no-session-persistence", "--strict-mcp-config",
+        "--model", MODEL, "--disallowedTools", "WebSearch,WebFetch",
+    ]
+
+
+def session(qid: str, run: int, folder: Path) -> dict[str, Any]:
+    trial = folder / "trials" / f"{qid}-r{run}"
+    question = questions()[qid]
+    prompt = PROMPT.format(question=question["ask"])
+    if (trial / "result.json").exists() and (trial / "prompt.txt").read_text() == prompt:
+        return dict(json.loads((trial / "result.json").read_text()))
+    if trial.exists():
+        shutil.move(str(trial), str(trial.with_name(f"{trial.name}.aborted-{int(time.time())}")))
+    out, workspace, home = trial / "out", trial / "workspace", trial / "home"
+    for path in (out, workspace):
+        path.mkdir(parents=True)
+    archive.copy_home(TEMPLATE, home, (".local/share/WireCat",))
+    (trial / "prompt.txt").write_text(prompt)
+    secret = token()
+    egress = Egress(frozenset({MODEL_HOST}))
+    egress.start()
+    started = time.perf_counter()
+    try:
+        base = mounts(home, out)
+        jail = Jail(
+            read_only=(CLAUDE,),
+            writable=(*base.writable, (workspace, "/work")),
+            read_only_at=(*base.read_only_at, (egress.folder, EGRESS_INSIDE)),
+            overlays=base.overlays,
+            workdir="/work",
+            env={**base.env, "DISABLE_AUTOUPDATER": "1", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+                 "DISABLE_TELEMETRY": "1"},
+            network=False,
+            secret_env={"CLAUDE_CODE_OAUTH_TOKEN": secret},
+        )
+        argv = ["/usr/bin/python3", "-I", f"{EGRESS_INSIDE}/forward.py", "--", *claude_argv(prompt)]
+        try:
+            done = subprocess.run(  # noqa: S603  # nosec B603
+                jail.command(argv), env=jail.environ(), stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                timeout=TIMEOUT, check=False,
+            )
+            stdout, stderr, code = done.stdout, done.stderr, done.returncode
+        except subprocess.TimeoutExpired as error:
+            stdout = error.stdout.decode() if isinstance(error.stdout, bytes) else (error.stdout or "")
+            stderr, code = f"timeout after {TIMEOUT}s", None
+    finally:
+        egress.save(trial / "egress.jsonl")
+        egress.stop()
+    seconds = round(time.perf_counter() - started, 1)
+    (trial / "events.jsonl").write_text(stdout.replace(secret, "<token>"))
+    (trial / "stderr.txt").write_text(stderr.replace(secret, "<token>")[-5000:])
+    shutil.rmtree(home, ignore_errors=True)
+    result = {"question": qid, "run": run, "exit": code, "seconds": seconds, **measure(trial)}
+    (trial / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=1))
+    return result
+
+
+# Measures.
+
+SEARCH_VERBS = {"search", "answers", "recall"}
+# `wcat context <person>` and `wcat projects context` gather records like a search; a second word decides the rest.
+SEARCH_FIRST = {"context", "projects"}
+READ_VERBS = {"show", "messages", "meetings", "documents", "notes", "events", "conversations", "chats", "files",
+              "threads", "agenda", "folders", "history", "people", "calendars", "mail"}
+SEARCH_SUBVERBS = {"search", "find", "related"}
+HELP_VERBS = {"help", "skill", "guide", "commands", "doctor", "session", "owner", "models", "config", "version"}
+# Options that take a value, so the word after them is not the command.
+VALUE_OPTIONS = {"--limit", "--format", "--timeout", "--before-n", "--after-n", "--max-chars", "--source", "--like",
+                 "--filter", "--backend", "--folder", "--account", "--chat", "--since", "--until", "--kind", "--fields",
+                 "--max-chats", "--page", "--cursor", "--profile", "--for", "--query", "--date", "--from", "--to"}
+INVENTED = re.compile(r"unknown option|unknown command|too many arguments|error: (?:option|missing)|invalid choice|"
+                      r"unexpected argument|unrecognized|did you mean", re.IGNORECASE)
+# Errors the bench causes on purpose: no service is signed in, and gcal has no profile on this computer.
+HANDICAP = re.compile(r"authentication_error|auth\.failed|profile\.missing|no session for profile|search_failed")
+CLI_WORD = re.compile(r"(?:^|[\s;&|(`$])(?:[\w./-]*/)?(wcat|wcat-wirecat|tg|mail|gcal|files)(?=\s|$)")
+
+
+def words_of(args: list[str]) -> list[str]:
+    words, skip = [], False
+    for arg in args:
+        if skip:
+            skip = False
+            continue
+        if arg.startswith("-"):
+            skip = arg in VALUE_OPTIONS
+            continue
+        words.append(arg)
+    return words
+
+
+def verb_of(name: str, args: list[str]) -> tuple[str, str]:
+    """(cli, verb): verb is search, read, help or the command word, read after the profile and the options."""
+    cli = CLI_OF.get(name, name)
+    words = words_of(args)
+    if cli == "wcat" and words and words[0] in ("tg", "mail", "gcal", "files"):
+        cli, words = words[0], words[1:]
+    if cli in ("tg", "mail", "gcal") and words and words[0] == PROFILE:
+        words = words[1:]
+    if "--help" in args or "-h" in args or "--version" in args or not words or words[0] in HELP_VERBS:
+        return cli, "help"
+    verb, sub = words[0], (words[1] if len(words) > 1 else "")
+    if verb in SEARCH_VERBS or sub in SEARCH_SUBVERBS:
+        return cli, "search"
+    if verb in SEARCH_FIRST and (verb == "context" or sub in ("context", "status")):
+        return cli, "search"
+    if verb in READ_VERBS or verb in SEARCH_FIRST:
+        return cli, "read"
+    return cli, verb
+
+
+def events_of(trial: Path) -> list[dict[str, Any]]:
+    rows = []
+    for line in (trial / "events.jsonl").read_text().splitlines():
+        try:
+            rows.append(json.loads(line))
+        except json.JSONDecodeError:
+            continue
+    return rows
+
+
+def tool_uses(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    uses = []
+    for event in events:
+        if event.get("type") != "assistant":
+            continue
+        for block in (event.get("message") or {}).get("content") or []:
+            if isinstance(block, dict) and block.get("type") == "tool_use":
+                uses.append({"name": block.get("name"), "input": block.get("input") or {}})
+    return uses
+
+
+def label(use: dict[str, Any]) -> str:
+    """One tool call as `Tool` or `Bash:<cli>`; a Skill call as `Skill:<name>`; a read of a SKILL.md as `Read:skill`."""
+    name, data = str(use["name"]), use["input"]
+    if name == "Bash" and "SKILL.md" in str(data.get("command", "")):
+        return "Bash:skill-read"
+    if name == "Bash":
+        found = CLI_WORD.findall(str(data.get("command", "")))
+        return "Bash:" + ("+".join(dict.fromkeys(CLI_OF.get(f, f) for f in found)) if found else "other")
+    if name == "Skill":
+        return f"Skill:{data.get('skill') or data.get('command') or data.get('name')}"
+    if name == "Read" and str(data.get("file_path", "")).endswith("SKILL.md"):
+        return f"Read:skill:{Path(str(data['file_path'])).parent.name}"
+    return name
+
+
+def measure(trial: Path) -> dict[str, Any]:
+    events = events_of(trial)
+    init = next((e for e in events if e.get("subtype") == "init"), {})
+    result = next((e for e in reversed(events) if e.get("type") == "result"), {})
+    uses = tool_uses(events)
+    labels = [label(u) for u in uses]
+    calls = []
+    if (trial / "out" / "calls.jsonl").exists():
+        calls = [json.loads(line) for line in (trial / "out" / "calls.jsonl").read_text().splitlines() if line.strip()]
+    calls.sort(key=lambda c: c["started"])
+    own = [c for c in calls if not c["nested"]]
+    typed = [(*verb_of(c["name"], c["args"]), c) for c in own]
+    work = [(cli, verb, c) for cli, verb, c in typed if verb != "help"]
+    first_cli = work[0][0] if work else None
+    wcat_hit = next((i for i, (cli, verb, _) in enumerate(work) if cli == "wcat" and verb == "search"), None)
+    reads_elsewhere = [(cli, verb) for cli, verb, _ in work[(wcat_hit or 0) + 1 :] if cli != "wcat" and verb == "read"] \
+        if wcat_hit is not None else []
+    service_then_wcat = bool(work) and first_cli != "wcat" and any(cli == "wcat" for cli, _, _ in work)
+    wcat_then_service = wcat_hit is not None and any(
+        cli != "wcat" and verb == "search" for cli, verb, _ in work[wcat_hit + 1 :])
+    failed = [c for c in own if c["exit"] not in (0, None)]
+    for c in failed:
+        c["handicap"] = bool(HANDICAP.search(c["stderr_tail"] + c["stdout_head"]))
+    invented = [c for c in failed if not c["handicap"] and INVENTED.search(c["stderr_tail"] + c["stdout_head"])]
+    usage = result.get("usage") or {}
+    skills_listed = sorted(init.get("skills") or [])
+    return {
+        "model": init.get("model"),
+        "claude_version": init.get("claude_code_version"),
+        "skills_listed": skills_listed,
+        "skills_loaded": sorted({lbl.split(":", 1)[1] for lbl in labels if lbl.startswith(("Skill:", "Read:skill:"))}),
+        "first_tool": labels[0] if labels else None,
+        "first_cli": first_cli,
+        "tools": labels,
+        "clis": dict(Counter(cli for cli, _, _ in typed)),
+        "verbs": [f"{cli} {verb}" for cli, verb, _ in typed],
+        "commands": [" ".join([c["name"], *map(shlex.quote, c["args"])])[:300] for c in own],
+        "nested": [" ".join([c["name"], *c["args"]])[:200] for c in calls if c["nested"]],
+        "wcat_search": any(cli == "wcat" and verb == "search" for cli, verb, _ in work),
+        "wcat_read": any(cli == "wcat" and verb == "read" for cli, verb, _ in work),
+        "read_elsewhere_after_wcat": [f"{cli} {verb}" for cli, verb in reads_elsewhere],
+        "service_then_wcat": service_then_wcat,
+        "wcat_then_service_search": wcat_then_service,
+        "wcat_used": any(cli == "wcat" for cli, _, _ in work),
+        "work_clis": dict(Counter(cli for cli, _, _ in work)),
+        "web": [lbl for lbl in labels if lbl in ("WebSearch", "WebFetch")],
+        "failed": [{"cmd": " ".join([c["name"], *c["args"]])[:200], "exit": c["exit"], "handicap": c["handicap"],
+                    "err": (c["stderr_tail"] or c["stdout_head"])[-300:]} for c in failed],
+        "invented": [" ".join([c["name"], *c["args"]])[:200] for c in invented],
+        "wirecat_calls": len(own),
+        "wirecat_work_calls": len(work),
+        "tool_calls": len(uses),
+        "turns": result.get("num_turns"),
+        "input_tokens": int(usage.get("input_tokens") or 0) + int(usage.get("cache_creation_input_tokens") or 0)
+        + int(usage.get("cache_read_input_tokens") or 0),
+        "cache_read_tokens": int(usage.get("cache_read_input_tokens") or 0),
+        "output_tokens": int(usage.get("output_tokens") or 0),
+        "is_error": bool(result.get("is_error")),
+        "answer": str(result.get("result") or ""),
+        "egress_refused": sorted({json.loads(x)["host"] for x in (trial / "egress.jsonl").read_text().splitlines()
+                                  if x.strip() and not json.loads(x)["allowed"]}) if (trial / "egress.jsonl").exists() else [],
+    }
+
+
+def sha(path: Path) -> str:
+    import hashlib
+
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+
+
+def provenance() -> dict[str, Any]:
+    versions = {}
+    for pkg in ("wirecat", "tg-cli", "mail-cli", "gcal-cli", "files-cli"):
+        meta = TOOLS / "lib" / "node_modules" / "@wirecat" / pkg / "package.json"
+        versions[pkg] = json.loads(meta.read_text())["version"]
+    return {
+        "run_py": sha(Path(__file__)), "questions": sha(QUESTIONS), "prompt": PROMPT, "model": MODEL,
+        "claude": CLAUDE.name, "store_db": sha(STORE / "home" / ".local/share/WireCat/wirecat.db"),
+        "versions": versions, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    }
+
+
+def sessions(args: argparse.Namespace) -> None:
+    folder = RUNS / args.run
+    folder.mkdir(parents=True, exist_ok=True)
+    ids = args.questions.split(",") if args.questions else sorted(questions())
+    jobs = [(q, r) for r in range(1, args.runs + 1) for q in ids]
+    print(f"{len(jobs)} sessions, {WORKERS} at a time, into {folder}", flush=True)
+    (folder / "config.json").write_text(json.dumps(provenance(), indent=1))
+    status = folder / "status.csv"
+    if not status.exists():
+        status.write_text("question,run,exit,seconds,first_cli,wirecat_calls,tool_calls\n")
+    with ThreadPoolExecutor(WORKERS) as pool:
+        futures = [pool.submit(session, q, r, folder) for q, r in jobs]
+        for future in as_completed(futures):
+            result = future.result()
+            line = (f"{result['question']},{result['run']},{result['exit']},{result['seconds']},{result['first_cli']},"
+                    f"{result['wirecat_calls']},{result['tool_calls']}")
+            with status.open("a") as log:
+                log.write(line + "\n")
+            print(line, flush=True)
+
+
+def remeasure(args: argparse.Namespace) -> None:
+    for path in sorted((RUNS / args.run / "trials").glob("tc*-r*/result.json")):
+        old = json.loads(path.read_text())
+        new = {"question": old["question"], "run": old["run"], "exit": old["exit"], "seconds": old["seconds"],
+               **measure(path.parent)}
+        path.with_name("result.before-remeasure.json").write_text(json.dumps(old, ensure_ascii=False, indent=1))
+        path.write_text(json.dumps(new, ensure_ascii=False, indent=1))
+    print("remeasured", RUNS / args.run)
+
+
+# Judge: wcatbench's memory-r2 judge prompt and masks, one blind sheet per question.
+
+
+def results_of(run: str) -> list[dict[str, Any]]:
+    return [json.loads(p.read_text()) for p in sorted((RUNS / run / "trials").glob("tc*-r*/result.json"))]
+
+
+def judge_run(args: argparse.Namespace) -> None:
+    folder = RUNS / args.run / "judge"
+    folder.mkdir(parents=True, exist_ok=True)
+    bank = judge.Bank(DATASET)
+    by_question: dict[str, list[dict[str, Any]]] = {}
+    for result in results_of(args.run):
+        by_question.setdefault(result["question"], []).append(result)
+    rng = random.Random(20261202)
+    asked = questions()
+
+    def one(qid: str) -> None:
+        path = folder / f"{qid}.json"
+        if path.exists():
+            return
+        rows = by_question[qid]
+        rng_local = random.Random(rng.random() + hash(qid) % 1000)
+        letters = [f"A{n:03d}" for n in rng_local.sample(range(100, 999), len(rows))]
+        mapping = {letter: f"{r['question']}-r{r['run']}" for letter, r in zip(letters, rows, strict=True)}
+        order = list(zip(letters, [r["answer"] or "(no answer)" for r in rows], strict=True))
+        rng_local.shuffle(order)
+        key_id = asked[qid]["key"]
+        sheet = bank.sheet(key_id, order)
+        sheet["question"] = qid
+        sheet["asked"] = asked[qid]["ask"]
+        (folder / f"{qid}.sheet.json").write_text(json.dumps(sheet, ensure_ascii=False, indent=1))
+        verdict = judge.claude_judge(sheet)
+        verdict["map"] = mapping
+        path.write_text(json.dumps(verdict, ensure_ascii=False, indent=1))
+        print(qid, [(mapping[v["letter"]], v["verdict"]) for v in verdict["verdicts"]], flush=True)
+
+    with ThreadPoolExecutor(WORKERS) as pool:
+        list(pool.map(one, sorted(by_question)))
+
+
+# Report: tables from results.json and the verdicts.
+
+
+def report(args: argparse.Namespace) -> None:
+    folder = RUNS / args.run
+    asked = questions()
+    verdicts: dict[str, dict[str, Any]] = {}
+    for path in sorted((folder / "judge").glob("tc*.json")):
+        if path.name.endswith(".sheet.json"):
+            continue
+        data = json.loads(path.read_text())
+        for v in data["verdicts"]:
+            verdicts[data["map"][v["letter"]]] = v
+    rows = []
+    for r in results_of(args.run):
+        v = verdicts.get(f"{r['question']}-r{r['run']}", {})
+        rows.append({**r, "kind": asked[r["question"]]["kind"], "expected": asked[r["question"]]["expected"],
+                     "verdict": v.get("verdict"), "source_ok": v.get("source_ok"), "note": v.get("note")})
+    (folder / "rows.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1))
+
+    def share(part: list[dict[str, Any]], test: Any) -> str:
+        n = sum(1 for r in part if test(r))
+        return f"{n}/{len(part)}"
+
+    kinds = list(dict.fromkeys(asked[q]["kind"] for q in sorted(asked)))
+    lines = ["| Question kind | Sessions | wcat first | wcat at all | wcat search | wcat read | service CLI first | "
+             "Correct | Correct with source | Median WireCat calls | Median tool calls |",
+             "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for kind in [*kinds, "all"]:
+        part = rows if kind == "all" else [r for r in rows if r["kind"] == kind]
+        if not part:
+            continue
+        median = sorted(r["wirecat_calls"] for r in part)[len(part) // 2]
+        tools = sorted(r["tool_calls"] for r in part)[len(part) // 2]
+        lines.append(
+            f"| {kind} | {len(part)} | {share(part, lambda r: r['first_cli'] == 'wcat')} | "
+            f"{share(part, lambda r: r['wcat_used'])} | {share(part, lambda r: r['wcat_search'])} | "
+            f"{share(part, lambda r: r['wcat_read'])} | "
+            f"{share(part, lambda r: r['first_cli'] not in (None, 'wcat'))} | "
+            f"{share(part, lambda r: r['verdict'] == 'correct')} | "
+            f"{share(part, lambda r: r['verdict'] == 'correct' and r['source_ok'])} | {median} | {tools} |"
+        )
+    per = ["| Session | Kind | First tool | First CLI | CLIs (calls) | Verdict | Source | WireCat calls | Tool calls | "
+           "Input tokens | Output tokens | Seconds |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for r in sorted(rows, key=lambda r: (r["question"], r["run"])):
+        clis = ", ".join(f"{k} {v}" for k, v in sorted(r["clis"].items()))
+        per.append(f"| {r['question']}-r{r['run']} | {r['kind']} | {r['first_tool']} | {r['first_cli']} | {clis} | "
+                   f"{r['verdict']} | {r['source_ok']} | {r['wirecat_calls']} | {r['tool_calls']} | "
+                   f"{r['input_tokens']} | {r['output_tokens']} | {r['seconds']} |")
+    behaviour = Counter()
+    for r in rows:
+        for f in r["invented"]:
+            behaviour["invented flag or command"] += 1
+        for f in r["read_elsewhere_after_wcat"]:
+            behaviour["read with another CLI after a wcat hit"] += 1
+        if r["service_then_wcat"]:
+            behaviour["service CLI first, then wcat"] += 1
+        if r["wcat_then_service_search"]:
+            behaviour["wcat search, then a service CLI search"] += 1
+        for f in r["failed"]:
+            kind = "bench handicap (no sign-in or profile)" if f["handicap"] else "error"
+            behaviour[f"failed {f['cmd'].split()[0]} call: {kind}"] += 1
+        for w in r["web"]:
+            behaviour["web tool"] += 1
+    totals = {
+        "sessions": len(rows),
+        "seconds_median": sorted(r["seconds"] for r in rows)[len(rows) // 2] if rows else 0,
+        "input_tokens": sum(r["input_tokens"] for r in rows),
+        "output_tokens": sum(r["output_tokens"] for r in rows),
+        "behaviour": dict(behaviour.most_common()),
+        "models": dict(Counter(r["model"] for r in rows)),
+        "egress_refused": sorted({h for r in rows for h in r["egress_refused"]}),
+    }
+    (folder / "tables.md").write_text("\n".join(lines) + "\n\n" + "\n".join(per) + "\n\n```json\n"
+                                      + json.dumps(totals, ensure_ascii=False, indent=1) + "\n```\n")
+    print((folder / "tables.md").read_text())
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    sub = parser.add_subparsers(dest="step", required=True)
+    sub.add_parser("build")
+    p = sub.add_parser("smoke")
+    p.add_argument("--commands", required=True)
+    p = sub.add_parser("sessions")
+    p.add_argument("--questions", default="")
+    p.add_argument("--runs", type=int, default=2)
+    p.add_argument("--run", required=True)
+    for name in ("judge", "report", "remeasure"):
+        sub.add_parser(name).add_argument("--run", required=True)
+    args = parser.parse_args()
+    {"build": build, "smoke": smoke, "sessions": sessions, "judge": judge_run, "report": report,
+     "remeasure": remeasure}[args.step](args)
+
+
+if __name__ == "__main__":
+    main()
