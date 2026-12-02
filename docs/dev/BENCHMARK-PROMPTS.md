@@ -41,10 +41,13 @@ Inputs:
 Do:
 1. Tick "Before every stage" in BENCHMARK-CHECKLISTS.md, line by line.
 2. Run the stage under the watchdog:
-   watch.py --idle-minutes 15 --max-minutes <twice the expected time> --progress <run folder> \
+   watch.py --idle-minutes 15 --max-minutes <twice the expected time> \
+     --progress runs/<size>/<stage folder> --progress runs/<size>/status.csv \
      --halt runs/<size>/HALT.md -- stage.py stage <arguments>
+   The paths are relative to the round root (WCATBENCH_R2_ROOT).
 3. Tick "After every batch". On any trip, follow "When a gate or an expectation trips" and stop there.
-4. Never pass `--amendment` for a change the round config does not hold. Do not fix the harness yourself during the
+4. Check the row list against the round config: a row left out of `--rows` is not caught by any gate. Never
+   pass `--amendment` for a change the round config does not hold. Do not fix the harness yourself during the
    stage. A harness fix is its own change with its own review.
 
 Report, in this order:
@@ -141,7 +144,8 @@ Role: you check <page or post> against the data. You did not write it.
 Inputs (only these): the text <path> and the run folders it cites <paths>. Not the writer's notes.
 
 Do:
-1. Run `provenance.py check <report folder> --doc <file>` for each cited run.
+1. Run `provenance.py check <report folder> --doc <file>` for each cited run. A warning on a folder written before
+   the provenance block means you recompute its numbers by hand.
 2. Recompute 3 headline numbers by hand from results.jsonl and the verdicts.
 3. For every claim, find the table row or transcript that supports it. A claim without one is a finding.
 4. Check each number names its size, denominator, agent, provider and run count.

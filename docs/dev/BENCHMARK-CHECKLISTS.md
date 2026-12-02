@@ -54,7 +54,7 @@ and where this round stands on the practices of published benchmarks
    expected time. (C6)
 2. The data checks run as code and pass. A failing check stops the build and goes to the owner. (C3)
 3. The key lint passes (`stage.py keycheck`, and again before every stage). It fails on a relative time word in a
-   question by stem («сегодня», «сегодняшней», «вчерашн…», «на днях», «недавно», «в последний раз», «на прошлой
+   question by stem («сегодня», «сегодняшней», «вчерашн…», «на днях», «недавно», «на прошлой
    неделе», «в этом месяце», "today" and the like, while «сейчас» is allowed because update questions ask for the
    current value), a multi-part key (aggregation, multisource, temporal, cancel) with no
    required parts, an unanswerable question whose key cites evidence, an answer with no evidence, and evidence ids
@@ -62,15 +62,15 @@ and where this round stands on the practices of published benchmarks
 4. Every question has a fixed "now" (an as-of date) that the key is computed from, and the agent sees that date or
    the session clock is set to it for every row, as LongMemEval's
    [run_generation.py](https://github.com/xiaowu0162/LongMemEval/blob/main/src/generation/run_generation.py) passes
-   `Current Date`. (C3)
+   `Current Date`. (C3) (for 10x: the as-of date in the prompt. The key lint covers relative words now)
 5. For every kind of record, the exported field that the source rule names holds the value the rule expects. For
-   example a payment's author is the counterparty, never the owner. (C3)
+   example a payment's author is the counterparty, never the owner. (C3) (for 10x)
 6. Every "unanswerable" question is checked for a record that answers it, and every "update" or "cancel" key for a
    later record that contradicts it. Search the whole archive for the key's values and their word forms, not only
    the evidence records. (C3)
 7. A second annotator, a person or an agent of another model family that did not write the data, reads every key and
    every source field against its evidence records and signs a review file. Disagreements are settled before
-   calibration, as in [SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/). (C3)
+   calibration, as in [SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/). (C3) (for 10x)
 8. The question bank is versioned. Its hash (keys, questions, key overlay) is printed on every table, and scores of
    different bank versions are never compared. Keep a few questions as a holdout that nobody tuning a contestant
    sees. (C8, C12)
@@ -86,7 +86,7 @@ and where this round stands on the practices of published benchmarks
 3. Send each rival's exact configuration to its maintainers (an issue or their chat) before the results go out, and
    ask whether it is their best setup. Where the rival publishes a score on a public set, rerun a small slice with
    the bench's adapter and compare. Every public dispute between memory vendors is about rival setup (research,
-   section 3). (C1)
+   section 3). (C1) (for 10x, before rivals are ranked)
 4. The build runs under the watchdog. A paid build also has its cost estimate told to the owner first. (C6, C14)
 5. Verify the effective configuration after the build, from the running system, not from the config file:
    - The version the binary prints.
@@ -102,7 +102,7 @@ and where this round stands on the practices of published benchmarks
    store, with how the harness starts it. (C9)
 7. Smoke test every command the contestant's skill and help name, once each, inside the session jail, on a known
    record. Hand-offs to other CLIs count: `wcat show` on a Telegram record must not stop at a `tg` sign-in. A
-   failure is fixed in the bench or named as a handicap on the results page. (C7)
+   failure is fixed in the bench or named as a handicap on the results page. (C7) (for 10x)
 
 ## 3. Before every stage
 
@@ -117,6 +117,8 @@ and where this round stands on the practices of published benchmarks
      named `aside-*` are skipped.
    - A change since that stage passes only with `stage.py stage … --amendment AM-<n>`, and only for the changed keys
      whose names appear in that amendment's text.
+   - `round_config_sha256` is recorded in `config.json` but not compared, because the `g0:` block holds what
+     matters. So an amendment names only the `g0:` keys it changes.
    - A rival service that fails to start writes `BLOCKED.md`.
 
    G0 found a real drift on its first run: the declared prompt hash was stale since a later change added the rivals'
@@ -129,9 +131,12 @@ and where this round stands on the practices of published benchmarks
 6. The previous stage's review file starts with `verdict: go` and is newer than that stage's last session. (C10)
 7. The network is closed: only the model's host and the row's own service are reachable. (C5)
 8. Quota and reset time of each subscription are checked, and the API fallback is priced. (C14)
-9. The stage runs under the watchdog, with the stage folder as a progress path, a `--max-minutes` budget and
-   `--halt runs/<size>/HALT.md`, so a stall also stops the next stage. The watchdog stops the whole process group
-   and kills it 30 seconds later if it is still there. The stage runs its cleanup on that stop. (C6)
+9. The stage runs under the watchdog with `--progress runs/<size>/<stage folder> --progress runs/<size>/status.csv`, a
+   `--max-minutes` budget and `--halt runs/<size>/HALT.md`, so a stall also stops the next stage. `watch.py`
+   resolves `--progress`, `--report` and `--halt` under the round root (`WCATBENCH_R2_ROOT`). The watchdog sends
+   SIGTERM to the whole process group and kills it 30 seconds later if it is still there. On SIGTERM the stage stops
+   the rivals' servers itself and exits at once, without waiting for queued sessions. The unfinished batch writes no
+   results. (C6)
 10. Reused sessions: their stored prompts are byte-identical to today's questions and the store, prompt and config
     hashes match. Otherwise run them again. (C12)
 
@@ -157,7 +162,7 @@ and where this round stands on the practices of published benchmarks
     advises for a task at 0% ([agent evals](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)).
     G10 reports it as `all rows fail`. (C3)
 11. Out-of-scope actions are counted per row in the report: web requests (G10 `web`), reads outside the row's store,
-    calls to another row's tool. The egress log shows each was refused. A host-side relay bypasses the sandbox, so
+    calls to another row's tool (for 10x: the per-row count of reads outside the store). The egress log shows each was refused. A host-side relay bypasses the sandbox, so
     its calls are checked from its own log ([Inspect sandboxing](https://inspect.aisi.org.uk/sandboxing.html)). (C5)
 12. Two transcripts per row are read against their scores, one passing and one failing. (C2, C7, C11)
 13. Free reads: no session read a dump or a spill file outside the counted memory calls. (C5, C11)
@@ -199,10 +204,11 @@ reports. On the real stage 1 it gives 0 halts and 5 reports, on the joint stage 
    rejudges every row. (C4)
 2. Each key lists its required parts and its forbidden parts (the stale value, the trap value). A verdict is correct
    when all required parts are present and no forbidden one is, as the must and must-not criteria of
-   [2604.20006](https://arxiv.org/html/2604.20006v1). (C4)
+   [2604.20006](https://arxiv.org/html/2604.20006v1). (C4) (for 10x: forbidden parts. Required parts exist now)
 3. Calibration runs on the stage's questions with planted items: a right answer, a wrong one, a stale value, a
    lookalike, a near name, an answer with only the required parts, a partial answer, a padded one, a right answer
-   with a forbidden part, an answer with a wrong source. Every item must be judged as planted. (C4)
+   with a forbidden part, an answer with a wrong source. Every item must be judged as planted. (C4) (for 10x: the
+   partial, padded and forbidden-part items)
 4. One sheet per question holds every row's answer, blind. The order is random per question and per judge, and
    recorded. Never one answer per sheet. (C4)
 5. Masks remove tool names, paths and record ids. A fixed list of tells is checked apart from the masks. (C13)
@@ -223,13 +229,14 @@ reports. On the real stage 1 it gives 0 halts and 5 reports, on the joint stage 
 2. Every table or paragraph of numbers in a page or a post carries the stamp that `provenance.py stamp <folder>`
    prints: `<!-- numbers: runs/1x/full31-run-3 sha256:<first 12 hex of tables.json> -->`, with the path relative to
    the round root. `provenance.py check <folder> --doc <file>` passes. A recount or rejudge after the stamp fails
-   the check. (C8)
+   the check. A folder written before the provenance block existed gets a warning and exit 0. Quote such a folder
+   only after the fact checker recomputes its numbers by hand. (C8)
 3. Every number names its size, denominator, agent, provider and whether it is one run or many. (C15)
 4. Rows are compared per question, paired: the mean difference with a standard error clustered by question, or
    McNemar on per-question majority verdicts, with a note on the smallest gap the question count can detect
    ([Anthropic statistics](https://www.anthropic.com/research/statistical-approach-to-model-evals),
    [Inspect metrics](https://inspect.aisi.org.uk/metrics.html)). Without it, quote the mean and range of repeat
-   runs and call a gap of 1 or 2 items a tie. (C15)
+   runs and call a gap of 1 or 2 items a tie. (C15) (for 10x: the paired comparison)
 5. A trivial row that answers "no data" to everything, with no model, shows what abstention alone earns
    ([ABC](https://arxiv.org/html/2507.02825v5), R.13). It costs nothing. (C15)
 6. Every deviation from "at its best" and every bench handicap is named on the page. (C1, C7)
@@ -341,3 +348,11 @@ What the checks above do not catch yet. Work around each one by hand until it is
   passes is planned for 10x. (C2)
 - The owner as author is not linted. The second annotator before 10x covers it. (C3)
 - A new hand-off that fails with the same error text as the known `tg` one hides inside its known share in G9. (C7)
+- The 1x bands are untested at 10x. Read the first 10x pilot's G10 as report-only before you trust its halts. (C15)
+- A row left out of `--rows` in a joint stage is not caught. The stage runner checks the row list against the round
+  config. (C1)
+- An open network on the no-memory row is not caught by a gate. The canary's network probe is the check. (C5)
+- Weekday words are not linted. A question with «в понедельник» relative to an unknown week is caught only by the
+  second annotator. (C3)
+- The `opus` judge alias can change the judge model under the alias. Record the resolved model from the judge's usage
+  when it is available. (C4)
