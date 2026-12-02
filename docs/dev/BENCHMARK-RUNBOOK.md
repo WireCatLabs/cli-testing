@@ -3,6 +3,8 @@
 The order of work for any benchmark or comparison of agents, memory systems or search: what to settle before data,
 how to scale, what to check before a number leaves the run folder. [AGENT-TESTS.md](AGENT-TESTS.md) covers how to
 write questions and data for an agent test. This page covers how to run the round. Read both before you design one.
+The public benchmarks these rules learn from, and how each checks itself, are in
+[docs/research/memory-benchmarks](../research/memory-benchmarks/README.md).
 
 ## Before you start a round
 

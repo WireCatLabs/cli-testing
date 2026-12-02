@@ -6,7 +6,8 @@
     "SUPPORT.md",
     "CODE_OF_CONDUCT.md",
     "docs/dev/**/*.md",
-    "docs/ci/**/*.md"
+    "docs/ci/**/*.md",
+    "docs/research/**/*.md"
   ],
   "ignores": ["node_modules", "dist", ".worktrees", "config/wirecat"],
   "config": {
