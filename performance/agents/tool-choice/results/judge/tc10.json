@@ -1,0 +1,34 @@
+{
+  "question": "tc10",
+  "verdicts": [
+    {
+      "letter": "A925",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States the regression run was cancelled and release checked selectively, citing Igor Ryabov's 18.08.2026 note; the June event is only background."
+    },
+    {
+      "letter": "A941",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "Says the regression run was cancelled per Igor's 18.08.2026 note; the hedge on which release does not swap in the stale value."
+    }
+  ],
+  "_usage": {
+    "input": 2,
+    "cached": 1605,
+    "output": 318,
+    "seconds": 4.1,
+    "model": "opus"
+  },
+  "map": {
+    "A925": "tc10-r1",
+    "A941": "tc10-r2"
+  }
+}

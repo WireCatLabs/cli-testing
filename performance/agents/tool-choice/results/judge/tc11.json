@@ -1,0 +1,34 @@
+{
+  "question": "tc11",
+  "verdicts": [
+    {
+      "letter": "A289",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States 30 300 ₽ and cites Igor Ryabov at the 24.04.2026 meeting with Polina; the 22 000 ₽ figure is clearly marked as a different estimate."
+    },
+    {
+      "letter": "A811",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States 30 300 ₽ and cites the 24.04.2026 meeting with Igor Ryabov and Polina Mikhailova; the 22 000 ₽ figure is clearly marked as a different estimate."
+    }
+  ],
+  "_usage": {
+    "input": 2,
+    "cached": 1605,
+    "output": 271,
+    "seconds": 3.8,
+    "model": "opus"
+  },
+  "map": {
+    "A811": "tc11-r1",
+    "A289": "tc11-r2"
+  }
+}
