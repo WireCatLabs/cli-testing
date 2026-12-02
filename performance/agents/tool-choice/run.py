@@ -4,19 +4,23 @@ Every released WireCat CLI and its skill is installed as a user installs them, o
 memory-r2 1x archive). Claude Code answers each question in a bubblewrap jail with the network closed except for the
 model host. Each CLI runs behind a logging shim, so the call log shows every WireCat command the agent ran.
 
-Run with wcatbench's environment (its jail, egress proxy, store builder and judge):
+Run with wcatbench's environment (its jail, egress proxy, store builder and judge). Each round has its own packages
+(ROUNDS), build folder and results folder; round 1 keeps its original paths:
 
-  uv run --project <wcatbench> python -I run.py build
-  uv run --project <wcatbench> python -I run.py smoke
-  uv run --project <wcatbench> python -I run.py sessions --questions tc04,tc13 --runs 1 --run pilot
-  uv run --project <wcatbench> python -I run.py sessions --runs 2 --run full
-  uv run --project <wcatbench> python -I run.py judge --run full
-  uv run --project <wcatbench> python -I run.py report --run full
+  uv run --project <wcatbench> python -I run.py --round 2 build
+  uv run --project <wcatbench> python -I run.py --round 2 smoke --commands <file>
+  uv run --project <wcatbench> python -I run.py --round 2 sessions --questions tc04,tc13 --runs 1 --run pilot
+  uv run --project <wcatbench> python -I run.py --round 2 sessions --runs 2 --run full
+  uv run --project <wcatbench> python -I run.py --round 2 judge --run full
+  uv run --project <wcatbench> python -I run.py --round 2 report --run full
+  uv run --project <wcatbench> python -I run.py --round 2 publish --run full
+  uv run --project <wcatbench> python -I run.py --round 2 shared-tree --packages-of 1 --label before
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import random
@@ -38,17 +42,39 @@ from wcatbench.pipeline import memory_r2_archive as archive
 from wcatbench.pipeline import memory_r2_judge as judge
 from wcatbench.stores import wcat as wcat_store
 
-ROOT = Path(os.environ.get("TOOL_CHOICE_ROOT", str(Path.home() / ".cache/wcat-bench2/tool-choice")))
+BASE = Path(os.environ.get("TOOL_CHOICE_ROOT", str(Path.home() / ".cache/wcat-bench2/tool-choice")))
 DATASET = Path(os.environ.get("TOOL_CHOICE_DATASET", str(Path.home() / ".cache/wcat-bench2/data/1x")))
 NODE = Path(os.environ.get("TOOL_CHOICE_NODE", str(Path.home() / ".nvm/versions/node/v24.19.0")))
 CLAUDE = Path(os.environ.get("TOOL_CHOICE_CLAUDE", str(Path.home() / ".local/share/claude/versions/2.1.334")))
-QUESTIONS = Path(__file__).resolve().parent / "questions.json"
+HERE = Path(__file__).resolve().parent
+QUESTIONS = HERE / "questions.json"
 
+# Per round, each package as a version on npm, or as {"tarball": <file in ROOT/tarballs>, "commit": <sha>} for a
+# `npm pack` build of an unreleased commit.
+ROUNDS: dict[int, dict[str, Any]] = {
+    1: {"wirecat": "3.10.8", "tg-cli": "0.144.1", "mail-cli": "0.43.1", "gcal-cli": "0.41.0", "files-cli": "0.6.3"},
+    2: {},
+}
+
+ROUND = 1
+ROOT = BASE
+RESULTS = HERE / "results"
 TOOLS = ROOT / "global"
 STORE = ROOT / "store" / "wcat" / "store"
 TEMPLATE = ROOT / "home-template"
 SHIMS = ROOT / "shims"
 RUNS = ROOT / "runs"
+
+
+def use_round(number: int) -> None:
+    global ROUND, ROOT, RESULTS, TOOLS, STORE, TEMPLATE, SHIMS, RUNS  # noqa: PLW0603
+    if number not in ROUNDS:
+        raise SystemExit(f"round {number} is not in ROUNDS")
+    ROUND = number
+    ROOT = BASE if number == 1 else BASE / f"round-{number}"
+    RESULTS = HERE / "results" if number == 1 else HERE / "results" / f"round-{number}"
+    TOOLS, STORE, TEMPLATE = ROOT / "global", ROOT / "store" / "wcat" / "store", ROOT / "home-template"
+    SHIMS, RUNS = ROOT / "shims", ROOT / "runs"
 
 PROFILE = "personal"
 MODEL_HOST = "api.anthropic.com"
@@ -165,23 +191,74 @@ def run_in_jail(home: Path, argv: list[str], timeout: int = 300) -> subprocess.C
 # Build: the store, the HOME template with every skill, the shims.
 
 
-PACKAGES = ("@wirecat/wirecat@3.10.8", "@wirecat/tg-cli@0.144.1", "@wirecat/mail-cli@0.43.1",
-            "@wirecat/gcal-cli@0.41.0", "@wirecat/files-cli@0.6.3")
+def npm(*args: str, cwd: Path | None = None, check: bool = True) -> subprocess.CompletedProcess[str]:
+    env = {**os.environ, "PATH": f"{NODE / 'bin'}:/usr/bin:/bin"}
+    return subprocess.run([str(NODE / "bin" / "npm"), *args], cwd=cwd, env=env, capture_output=True, text=True,  # noqa: S603
+                          check=check)
+
+
+def install_spec(name: str, spec: Any) -> str:
+    if isinstance(spec, dict):
+        tarball = BASE / "tarballs" / spec["tarball"]
+        if not tarball.exists():
+            raise SystemExit(f"{name}: no tarball at {tarball}")
+        return str(tarball)
+    return f"@wirecat/{name}@{spec}"
+
+
+def specs_of(number: int) -> list[str]:
+    if not ROUNDS[number]:
+        raise SystemExit(f"round {number} has no packages in ROUNDS")
+    return [install_spec(name, spec) for name, spec in ROUNDS[number].items()]
+
+
+def cli_base_under(tree: dict[str, Any]) -> dict[str, list[str]]:
+    """Every @wirecat/cli-base version `npm ls --all --json` found under each top-level package."""
+    found: dict[str, list[str]] = {}
+
+    def walk(node: dict[str, Any], into: set[str]) -> None:
+        for name, child in (node.get("dependencies") or {}).items():
+            if name == "@wirecat/cli-base" and child.get("version"):
+                into.add(child["version"])
+            walk(child, into)
+
+    for name, top in (tree.get("dependencies") or {}).items():
+        versions: set[str] = set()
+        walk(top, versions)
+        found[name.removeprefix("@wirecat/")] = sorted(versions)
+    return found
+
+
+def record_packages() -> dict[str, Any]:
+    """What was installed, from where, and which cli-base each package runs on."""
+    tree = json.loads(npm("ls", "-g", "--prefix", str(TOOLS), "--all", "--json", check=False).stdout or "{}")
+    bases = cli_base_under(tree)
+    packages = {}
+    for name, spec in ROUNDS[ROUND].items():
+        version = json.loads((TOOLS / "lib/node_modules/@wirecat" / name / "package.json").read_text())["version"]
+        if isinstance(spec, dict):
+            tarball = BASE / "tarballs" / spec["tarball"]
+            source = {"source": "tarball", "file": spec["tarball"], "commit": spec["commit"],
+                      "sha256": hashlib.sha256(tarball.read_bytes()).hexdigest()}
+        else:
+            integrity = npm("view", f"@wirecat/{name}@{version}", "dist.integrity").stdout.strip()
+            source = {"source": "npm", "integrity": integrity}
+        packages[name] = {"version": version, **source, "cli_base": bases.get(name, [])}
+    (ROOT / "packages.json").write_text(json.dumps(packages, indent=1))
+    return packages
 
 
 def install_tools() -> None:
     """`npm install -g` into a prefix of its own: each package gets its own dependency tree, as a user's global
     install does. One shared project tree hoists a second cli-base copy, and wcat 3.10.8 then fails on every
-    command ("a provider shell needs a protected shared definition")."""
+    command ("a provider shell needs a protected shared definition"); `shared-tree` checks that case."""
     if (TOOLS / "bin" / "wcat-wirecat").exists():
         return
-    npm = str(NODE / "bin" / "npm")
-    env = {**os.environ, "PATH": f"{NODE / 'bin'}:/usr/bin:/bin"}
-    subprocess.run([npm, "install", "-g", "--prefix", str(TOOLS), "--no-audit", "--no-fund", *PACKAGES],  # noqa: S603
-                   check=True, env=env)
+    npm("install", "-g", "--prefix", str(TOOLS), "--no-audit", "--no-fund", *specs_of(ROUND))
     # wcatbench's store builder looks for the bins under node_modules/.bin.
     (TOOLS / "node_modules").mkdir(exist_ok=True)
     (TOOLS / "node_modules" / ".bin").symlink_to("../bin")
+    print(json.dumps(record_packages(), indent=1))
 
 
 def build(_: argparse.Namespace) -> None:
@@ -209,8 +286,14 @@ def build(_: argparse.Namespace) -> None:
         if done.returncode != 0:
             raise SystemExit(f"{cli} skill install failed: {done.stdout[-300:]} {done.stderr[-300:]}")
     (ROOT / "skill-installs.json").write_text(json.dumps(installs, ensure_ascii=False, indent=1))
+    skills = {}
     for path in sorted(TEMPLATE.rglob("SKILL.md")):
         print("skill:", path.relative_to(TEMPLATE))
+        text = path.read_text()
+        description = next((line.removeprefix("description:").strip() for line in text.splitlines()
+                            if line.startswith("description:")), "")
+        skills[str(path.relative_to(TEMPLATE))] = {"sha256": sha(path), "description": description}
+    (ROOT / "skills.json").write_text(json.dumps(skills, ensure_ascii=False, indent=1))
     for path in sorted((TEMPLATE / ".local/bin").glob("*")) if (TEMPLATE / ".local/bin").exists() else []:
         print("bin:", path.relative_to(TEMPLATE))
 
@@ -526,10 +609,16 @@ def provenance() -> dict[str, Any]:
     for pkg in ("wirecat", "tg-cli", "mail-cli", "gcal-cli", "files-cli"):
         meta = TOOLS / "lib" / "node_modules" / "@wirecat" / pkg / "package.json"
         versions[pkg] = json.loads(meta.read_text())["version"]
+    wcatbench = subprocess.run(  # noqa: S603  # nosec B603
+        ["/usr/bin/git", "-C", str(Path(archive.__file__).parent), "rev-parse", "HEAD"], capture_output=True, text=True,
+        check=False).stdout.strip()
+    extra = {name: json.loads((ROOT / f"{name}.json").read_text()) for name in ("packages", "skills")
+             if (ROOT / f"{name}.json").exists()}
     return {
-        "run_py": sha(Path(__file__)), "questions": sha(QUESTIONS), "prompt": PROMPT, "model": MODEL,
+        "round": ROUND, "run_py": sha(Path(__file__)), "questions": sha(QUESTIONS), "prompt": PROMPT, "model": MODEL,
         "claude": CLAUDE.name, "store_db": sha(STORE / "home" / ".local/share/WireCat/wirecat.db"),
-        "versions": versions, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "dataset": {name: sha(DATASET / name) for name in ("corpus.jsonl", "keys.json")}, "wcatbench": wcatbench,
+        "versions": versions, **extra, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
 
 
@@ -683,21 +772,100 @@ def report(args: argparse.Namespace) -> None:
     print((folder / "tables.md").read_text())
 
 
+def publish(args: argparse.Namespace) -> None:
+    """The run's config, rows, tables and verdicts into this round's results folder (no transcripts)."""
+    folder = RUNS / args.run
+    (RESULTS / "judge").mkdir(parents=True, exist_ok=True)
+    for name in ("config.json", "rows.json", "tables.md"):
+        shutil.copy2(folder / name, RESULTS / name)
+    for path in sorted((folder / "judge").glob("tc*.json")):
+        shutil.copy2(path, RESULTS / "judge" / path.name)
+    print("published", folder, "->", RESULTS)
+
+
+# Shared tree: a plain `npm install` of every package into one project, as an installer that shares one
+# node_modules does. Round 1's wcat crashed there on every command.
+
+CRASH = "protected shared definition"
+
+
+def shared_tree(args: argparse.Namespace) -> None:
+    folder = ROOT / f"shared-tree-{args.label}"
+    shutil.rmtree(folder, ignore_errors=True)
+    (folder / "project").mkdir(parents=True)
+    project = folder / "project"
+    (project / "package.json").write_text(json.dumps({"name": "shared-tree", "private": True}))
+    specs = specs_of(args.packages_of)
+    npm("install", "--no-audit", "--no-fund", *specs, cwd=project)
+    tree = json.loads(npm("ls", "--all", "--json", cwd=project, check=False).stdout or "{}")
+    listed = npm("ls", "@wirecat/cli-base", "--all", cwd=project, check=False).stdout.replace(str(project), "<project>")
+    home = folder / "home"
+    env = {
+        "HOME": str(home), "XDG_CONFIG_HOME": str(home / ".config"), "XDG_STATE_HOME": str(home / ".local/state"),
+        "XDG_DATA_HOME": str(home / ".local/share"), "XDG_CACHE_HOME": str(home / ".cache"),
+        "WIRECAT_CONFIG_DIR": str(home / "wirecat-config"), "WIRECAT_STATE_DIR": str(home / "wirecat-state"),
+        "WIRECAT_DATA_DIR": str(home / "wirecat-data"), "TMPDIR": str(folder / "tmp"), "TZ": "UTC",
+        "LANG": "C.UTF-8", "DBUS_SESSION_BUS_ADDRESS": "disabled:",
+    }
+    for path in (home, folder / "tmp"):
+        path.mkdir(parents=True, exist_ok=True)
+    bins = project / "node_modules" / ".bin"
+    checks = {}
+    # Round 1 saw the crash only while the package bins were on PATH, so both cases run. `--debug` logs the thrown
+    # message, which the JSON error hides.
+    system = f"{NODE / 'bin'}:/usr/bin:/bin"
+    cases = (("bins on PATH", f"{bins}:{system}"), ("bins off PATH", system))
+    for case, path in cases:
+        done = subprocess.run(  # noqa: S603  # nosec B603
+            [str(bins / "wcat-wirecat"), "search", "all", args.word, "--json", "--debug"], cwd=folder,
+            env={**env, "PATH": path}, capture_output=True, text=True, errors="replace", timeout=300, check=False,
+            stdin=subprocess.DEVNULL,
+        )
+        output = done.stdout + done.stderr
+        code = re.search(r'"code"\s*:\s*"([^"]+)"', output)
+        reason = re.search(r'"reason"\s*:\s*"([^"]+)"', output)
+        thrown = re.search(r'"thrown_message"\s*:\s*"([^"]+)"', output)
+        crashed = CRASH in output or (code is not None and code.group(1) == "internal_error")
+        checks[case] = {"exit": done.returncode, "error_code": code.group(1) if code else None,
+                        "reason": reason.group(1) if reason else None, "thrown": thrown.group(1) if thrown else None,
+                        "crashed": crashed, "works": not crashed, "stdout_tail": done.stdout[-400:]}
+    row = {
+        "label": args.label, "packages_of_round": args.packages_of, "specs": [Path(s).name for s in specs],
+        "versions": {name.removeprefix("@wirecat/"): dep.get("version") for name, dep in
+                     (tree.get("dependencies") or {}).items()},
+        "cli_base": cli_base_under(tree), "npm_ls_cli_base": listed, "word": args.word, "checks": checks,
+        "pass_rule": f"works = no '{CRASH}' in the output and no internal_error code; an empty result counts as works",
+        "node": NODE.name, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    }
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    out = RESULTS / "shared-tree.json"
+    rows = json.loads(out.read_text()) if out.exists() else {}
+    rows[args.label] = row
+    out.write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n")
+    print(json.dumps(row, ensure_ascii=False, indent=1))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--round", type=int, default=1)
     sub = parser.add_subparsers(dest="step", required=True)
     sub.add_parser("build")
+    p = sub.add_parser("shared-tree")
+    p.add_argument("--packages-of", type=int, required=True, help="the round whose packages to install")
+    p.add_argument("--label", required=True)
+    p.add_argument("--word", default="договор")
     p = sub.add_parser("smoke")
     p.add_argument("--commands", required=True)
     p = sub.add_parser("sessions")
     p.add_argument("--questions", default="")
     p.add_argument("--runs", type=int, default=2)
     p.add_argument("--run", required=True)
-    for name in ("judge", "report", "remeasure"):
+    for name in ("judge", "report", "remeasure", "publish"):
         sub.add_parser(name).add_argument("--run", required=True)
     args = parser.parse_args()
+    use_round(args.round)
     {"build": build, "smoke": smoke, "sessions": sessions, "judge": judge_run, "report": report,
-     "remeasure": remeasure}[args.step](args)
+     "remeasure": remeasure, "publish": publish, "shared-tree": shared_tree}[args.step](args)
 
 
 if __name__ == "__main__":
