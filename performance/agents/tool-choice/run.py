@@ -225,6 +225,20 @@ def finish_store() -> None:
             break
     else:
         raise SystemExit("tg conversations rebuild still had chats left after 50 runs")
+    # rebuild builds group chats by itself; a dialog or a channel is built when named (`--chat`), as a user's
+    # search of it would ask for.
+    import sqlite3
+
+    database = sqlite3.connect(f"file:{STORE / 'home' / '.local/share/WireCat/wirecat.db'}?mode=ro", uri=True)
+    try:
+        ready = {row["chat"] for row in tg("conversations", "status").get("items", [])}
+        chats = [str(r[0]) for r in database.execute(
+            "SELECT external_id FROM chats WHERE kind IN ('dialog', 'channel', 'group', 'supergroup')")]
+    finally:
+        database.close()
+    log["built by name"] = [c for c in chats if c not in ready]
+    for chat in log["built by name"]:
+        tg("conversations", "rebuild", "--chat", chat)
     status = tg("conversations", "status")
     log["status"] = status.get("items", status.get("item"))
     settle_db()
