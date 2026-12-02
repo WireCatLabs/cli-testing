@@ -74,12 +74,21 @@ A test on the owner's real data follows [Testing agents on real data](../../docs
   6 of 13 commands when every word had to match, 13 of 13 when ranked by the words that match; short phrases
   unchanged at 13 of 13 (2026-11-12).
 
-- [full-use-round](full-use-round/README.md): memo as it is built (every kind imported, projects, the whole CLI)
-  against Memory Bank, Mem0 and OpenViking on one synthetic Russian company, Hermes with gpt-5.6-terra. At 1x every
-  store applies all 78 checks. With a matching source, Mem0, OpenViking and Memory Bank answer 15 of 15 questions and
-  memo 14 (it set aside a «Пеликан 2.0» message on q01). memo costs the most input tokens per task (407K against
-  147K to 268K for the other stores), because one search returns whole records. A raw export searched with rg is
-  the ceiling row, 78 and 15. The two judges agree on all 95 answers. 10x and 100x follow (2026-11-29).
+- [full-use-round](full-use-round/README.md): memo as it is built (every kind imported, projects, the whole CLI) against
+  Memory Bank, Mem0 and OpenViking on one synthetic Russian company, Hermes with gpt-5.6-terra. At 1x every store
+  applies all 78 checks. With a matching source, Mem0, OpenViking and Memory Bank answer 15 of 15 questions and memo 14
+  (it set aside a «Пеликан 2.0» message on q01). memo costs the most input tokens per task (407K against 147K to 268K
+  for the other stores), because one search returns whole records. A raw export searched with rg is the ceiling row, 78
+  and 15. The two judges agree on all 95 answers. Kept as the edge case of an agent under a heavy search procedure, not
+  run at 10x or 100x (2026-11-29).
+
+- [memory-r2](memory-r2/README.md): an agent with wcat in a normal setup (a 3-line prompt, a budget of memory calls,
+  1,500 synthetic records of one invented owner), Hermes with gpt-5.6-terra, 31 questions, 3 runs at 1x. Right with a
+  source within 5 memory calls, mean of 31: Mem0 (hosted, raw messages, no fact extraction, an unranked pilot) 21.3,
+  wcat with its skill 18.3, the raw export searched with rg (the ceiling, not ranked) 14.7, OpenViking (unranked
+  pilot) 12.7, wcat without its skill 10.0. Within 10 calls all memory rows score 25 to 28. wcat with its skill reads
+  the fewest input tokens of the memory rows (median 34,010 per question against about 95,000 for the ceiling). 10x
+  and 100x have not run (2026-12-01).
 
 - [agent-memory-trials](agent-memory-trials/README.md): Danil Pismenny's agent memory design on synthetic Russian
   rules, Hermes with gpt-5.6-terra: with one frozen top-5 search memo applies 30 of 78 known rules (Mem0 and

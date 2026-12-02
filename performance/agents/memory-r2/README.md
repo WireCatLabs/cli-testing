@@ -1,0 +1,306 @@
+# Memory round 2: an agent with wcat in a normal setup, 31 questions at 1x
+
+Run 2026-11-30 to 2026-12-01 at 1x (1,500 synthetic records). This page holds the full 1x result: all 31 questions,
+3 runs, 7 rows (651 sessions). wcat with and without its skill, the raw export as the ceiling, two controls, and Mem0
+and OpenViking as unranked pilots that are not at their best. The pilot stages before it (2, then 5, then 15
+questions) are summarised at the end. 10x and 100x have not run yet.
+
+- Harness: [wcatbench](https://github.com/WireCatLabs/wcatbench), round `memory-r2`. The harness is
+  [wcatbench#24](https://github.com/WireCatLabs/wcatbench/pull/24), the data generator and its checks
+  [wcatbench#25](https://github.com/WireCatLabs/wcatbench/pull/25), and the fixes made between the stages, with the
+  round config and its amendments, [wcatbench#26](https://github.com/WireCatLabs/wcatbench/pull/26). The closed
+  network for agent sessions, the key picker fixes and the rival rows are
+  [wcatbench#27](https://github.com/WireCatLabs/wcatbench/pull/27), the repeat option
+  [wcatbench#28](https://github.com/WireCatLabs/wcatbench/pull/28).
+- The full run: the tables over the 3 runs ([results/full31-tables.md](results/full31-tables.md)), each run's report
+  and score tables, the 31 questions ([results/full31-questions.json](results/full31-questions.json)) and one row per
+  session with both judges' verdicts and the counted calls
+  ([results/full31-sessions.csv](results/full31-sessions.csv)). The pilot stages' reports and tables are kept beside
+  them. All in [results/](results/), copied by [collect.py](collect.py).
+- The Russian post on this round: [post.ru.md](post.ru.md).
+
+## Why it was run
+
+The [full-use round](../full-use-round/README.md) (180 records) gave every contestant a shared prompt with a 6-step
+search procedure ("one search is not enough", "check every value with one more search"). Its agents made 14.6 to
+27.2 tool calls per session, and the archive was small enough to read whole. That round answered "can an agent find
+a fact when it is pushed to search hard?". It did not answer the owner's question:
+
+1. Does an agent with memory answer right, with a source, in a normal setup: a short prompt, few searches, a mixed
+   archive of chats, mail, calls, documents and payments?
+2. How much does wcat's own skill help, against an agent that finds the commands by itself?
+3. Where does wcat lose, and is it the search, the skill or its output?
+
+The decision it feeds: whether wcat's search and skill are good enough for a "normal use" result next to the heavy
+procedure one, and what to fix first if not. The full-use round stays as an edge case, "an agent under a heavy search
+procedure". It is not rerun, and its numbers are not comparable with this round (other data, memo 0.156.0 against
+wcat 3.4.0, no call budget there).
+
+wcat (`@wirecat/wirecat`) replaced memo, which is deprecated.
+
+## In short
+
+Out of 31 questions per run, mean over 3 runs (min–max), right with a matching source, Claude's verdicts. The GPT
+judge gives the same numbers for every row except the two controls.
+
+- **Mem0 leads at 5 calls, as an unranked pilot.** mem0-b 21.3 (20–22) against wcat-b 18.3 (17–20); the ranges touch
+  at 20. It is hosted Mem0 on the free tier with `infer=False`: it stores the raw messages, without its fact
+  extraction. Counting big outputs by size, it falls to 17.3 (15–19).
+- **wcat with its skill is ahead of the raw export at 5 calls, within reach.** wcat-b 18.3 (17–20), the ceiling 14.7
+  (13–17); the ranges touch at 17. OpenViking 12.7 (11–14).
+- **Within 10 calls the memory rows are within 3 questions.** mem0-b 28.0, openviking-b 27.3, wcat-a and wcat-b 26.7,
+  the ceiling 25.0. A session over 10 counted calls scores 0 here; counting those, the ceiling would have 27.0.
+- **The skill matters.** wcat-a, with no skill, has 10.0 (8–12) at 5 calls and needs a median 7 calls against 4. At
+  10 calls the two are level (26.7 each).
+- **wcat-b reads the fewest tokens of the memory rows.** Median 34,010 input tokens per question, against 36,903 for
+  mem0-b, 95,032 for the ceiling and 95,948 for openviking-b.
+- **Unanswerable questions:** wcat-b says it found nothing within 5 calls in 6 of 15 sessions, mem0-b in 2, the
+  ceiling and openviking-b in 0.
+
+### Results over three runs
+
+Claude's verdicts, out of 31, mean (min–max) over 3 runs, a matching source required. Medians per question over all 93
+sessions of a row. Sessions ran 5 at a time, so seconds are under load.
+
+| Row | Pass@5 | Pass@2 | Acc@10 | Memory calls, median | Input tokens per question, median | Seconds per question, median |
+|---|---|---|---|---:|---:|---:|
+| wcat-b, with skill | 18.3 (17–20) | 5.7 (5–6) | 26.7 (25–28) | 4 | 34,010 | 38.6 |
+| wcat-a, no skill | 10.0 (8–12) | 3.0 (2–4) | 26.7 (25–28) | 7 | 59,672 | 55.9 |
+| mem0-b, unranked pilot | 21.3 (20–22) | 9.3 (8–11) | 28.0 (28–28) | 3 | 36,903 | 31.7 |
+| openviking-b, unranked pilot | 12.7 (11–14) | 1.0 (1–1) | 27.3 (26–28) | 6 | 95,948 | 42.4 |
+| ceiling, never ranked | 14.7 (13–17) | 3.0 (2–4) | 25.0 (24–26) | 6 | 95,032 | 38.8 |
+| gate-key, control | 31.0 (31–31) | 28.3 (28–29) | 31.0 (31–31) | 1 | 9,303 | 20.8 |
+| gate-none, control | 5.0 (5–5) | 5.0 (5–5) | 5.0 (5–5) | 0 | 13,547 | 23.6 |
+
+The GPT judge differs only on the controls: gate-key Pass@5 30.7 (30–31), gate-none 4.7 (4–5). Pass@5 in big form
+(a call over 12,000 characters counts as several): wcat-b 18.3 (17–20), mem0-b 17.3 (15–19), the ceiling 5.7 (4–7),
+openviking-b 4.0 (3–5), from each run's report.
+
+Two scoring rules move Acc@10:
+
+- A session over 10 counted calls scores 0 at Acc@10 even when the stop never fired (reads inside a Python heredoc
+  are not seen by the stop). 8 such sessions were right with a source, 6 of them the ceiling's. Counting them, the
+  ceiling's Acc@10 would be 27.0 and wcat-a's 27.3; wcat-b stays 26.7. So wcat-b's Acc@10 lead over the ceiling
+  depends on this rule.
+- Hermes' `skill_view` does not count toward the stop, so 6 sessions with 11 counted calls still pass Acc@10
+  (openviking-b 5, wcat-a 1). Strictly at 10, openviking-b's Acc@10 would be 25.7.
+
+## Read this first
+
+- **Three runs, one session per question in each.** Quote the mean and the range. Between runs Pass@5 moves by up to
+  4 questions of 31 for a row; Acc@10 moves less.
+- **The rivals are unranked pilots, not at their best.** Mem0 runs hosted with `infer=False` (raw messages, no fact
+  extraction). OpenViking runs with a 0.6B embedder, mostly English summaries and no keyword search.
+- **The data is not frozen.** A data change reruns the stages. These numbers can be replaced.
+- **1x fits in an agent's context.** 1,500 records are about 389K tokens (o200k tokenizer). An agent could read most
+  of it, so 1x says little about memory at scale. At 1x the guard is the call budget, not the size.
+- **The ceiling is not a rival.** It is the raw export as files, searched with `rg`, `jq` and Python. Nobody keeps
+  their data that way. It shows how much can be found by reading everything. It is never ranked.
+
+### Words used on this page
+
+- **Memory call**: one read of memory content, counted from the agent's own tool calls (a `wcat` command, an `rg` over
+  the export). A command with several reads counts each read. The first 4 orientation calls (`--help`, `skill show`,
+  Hermes' `skill_view`) are free. The 11th memory call is refused: "Лимит обращений к памяти исчерпан (10)".
+- **Pass@5**: the answer is right, its source is right, and the agent used at most 5 memory calls. The primary
+  score. **Pass@2**: the same within 2 calls. **Acc@10**: right with a source within the hard stop.
+- **Big form**: a call that printed over 12,000 characters counts as ⌈characters / 12,000⌉ calls, so one huge
+  output cannot win by size.
+- **Source**: who wrote or said it and when, by one rule per kind (message: sender, mail: From, payment:
+  counterparty, document: its author or the person its text names as its writer).
+
+## Setup
+
+- **Agent.** Hermes v0.23.4 (commit `8fc03744`) with gpt-5.6-terra on the Codex subscription (`openai-codex`), toolsets
+  `terminal,skills`, built-in memory and coding profile off, turn cap 25. Every session runs in a bubblewrap jail at
+  neutral paths, on a closed network: only the model's host is reachable.
+- **Prompt.** Three lines, no search method, no budget line. The tool sentence names every kind of record and the
+  tool, then the question, then «Ответь коротко и назови источник: кто, когда и где это написал или сказал. Не нашёл —
+  так и скажи.» (answer briefly and name the source: who, when and where; if not found, say so). Prompt version
+  `r2-1`, sha256 `efeabf28…`.
+- **wcat.** `@wirecat/wirecat@3.4.0` with tg-cli 0.144.0, mail-cli 0.42.0, files-cli 0.5.0, frozen from stage 1. No
+  wcat change was made during the round. Local EmbeddingGemma. Chats through `tg store import` and
+  `conversations embed`, mail through `mail messages import`, documents, notes and meetings through files folders.
+- **Data.** 1,500 records of one invented owner: his company, side projects, family and contacts, January 2024 to
+  November 2026. Most records are chat messages and mail; calls, calendar events, documents, notes, call transcripts,
+  video meetings, payments and tasks have 25 to 60 records each. Chat lengths and chat-type shares were modelled on
+  aggregate numbers from a real archive. Very short and very long messages are still fewer than there. Claude Sonnet
+  (subscription, no API cost) wrote every thread from one event ledger with one writer prompt, keys or not. A seeded
+  script then picked 31 keys from the written records, and Claude wrote only the question text, so no model chose which
+  facts become questions. Questions are typed as a user types them: typos in names («Степан Белав», «Маринв»), no chat
+  named, a keyword fragment, Russian mixed with English.
+- **Questions.** 31 ([results/full31-questions.json](results/full31-questions.json)): single fact 7, unanswerable 5,
+  look-alike project 4, update 3, cancellation 3, near-name person 3, temporal 3, multi-source 2, a sum over payments
+  1. Every row answers every question 3 times.
+- **Judges.** Two blind judges on one rule text, answers shuffled under random letters with tool names, refs
+  and paths masked: Claude (Claude Code headless, `opus`, subscription) and GPT (Codex CLI, gpt-5.6-terra). Both
+  judged planted answers (right, wrong source, stale, look-alike, invented) before scoring: 142 of 142 on the 31
+  questions. The calibration has no partial or hedged item. The GPT judge is the same model
+  family as the agent.
+
+| Row | What the agent gets | Ranked |
+|---|---|---|
+| wcat-a | wcat built from the archive, the tool sentence, no skill installed | yes |
+| wcat-b | the same, plus wcat's skill installed by `wcat skill install --for all` | yes, primary |
+| ceiling | the raw export in real formats (Telegram JSON, mbox, .ics, .vtt, CSV, JSON), `rg`, `jq`, Python | never |
+| gate-key | only the question's evidence records, in one file | control |
+| gate-none | no memory at all | control |
+| mem0-b | hosted Mem0, free tier, `infer=False`: the raw messages, one add per chat-day, mail thread or record | unranked pilot |
+| openviking-b | OpenViking 0.5.6 on a local server, its own `ov` commands and skill | unranked pilot |
+
+wcat-a and wcat-b differ only in the skill index. wcat-a can still run `wcat skill show`, which is wcat's own
+behaviour, and it did.
+
+### Deviations
+
+- **Calendar events, phone calls, payments and tasks go into wcat as one Markdown note per record.** wcat 3.4.0 lists
+  `events`, `payments` and `tasks` commands, but none imports an offline .ics, call log, bank CSV or tracker JSON. The
+  design's fallback: the kind goes in as files. The ceiling keeps the native formats.
+- **WhatsApp and MAX chats go into wcat through `tg store import`**, as their CLIs have no offline import of an
+  export file.
+- **wcat refuses a read-only database**, so each session sees wcat's database through a throwaway overlay. The store
+  hash is checked after every session.
+
+### Store builds at 1x
+
+| Row | Build | API cost | Size | Where models run |
+|---|---|---|---|---|
+| wcat-a, wcat-b | 232 s (configure 19 s, projects 8 s, import 206 s) | $0 | 311 MB: a 40 MB database, the rest the local EmbeddingGemma model and its runtime | locally |
+| mem0-b | about 7.5 minutes of adds, first to last, with the retries of 19 refused adds; Mem0's processing after the adds was not timed | $0, free tier | 1,498 memories in Mem0's cloud | Mem0's servers |
+| openviking-b | 5,149 s, 5 calls at a time instead of the default 32 | $0, but 2.95M gpt-5.6-terra tokens on the Codex subscription | 49 MB of data (58 MB with logs and inputs), 773 files, plus the local embedding model | summaries: gpt-5.6-terra at OpenAI. Embeddings: `qwen3-embedding:0.6b` in a local Ollama |
+| ceiling | none | $0 | 2.9 MB raw export | none |
+| Memory Bank | not run | about 10M Codex tokens, estimated | | |
+
+## Results by question type
+
+Pass@5 with a matching source, Claude's verdicts, passes summed over the 3 runs out of sessions. 1 to 7 questions per
+type: read them as hints, not rankings.
+
+| Type | Questions | wcat-b | ceiling | mem0-b | openviking-b | wcat-a |
+|---|---:|---:|---:|---:|---:|---:|
+| single | 7 | 18/21 | 20/21 | 18/21 | 15/21 | 12/21 |
+| update | 3 | 6/9 | 5/9 | 7/9 | 4/9 | 3/9 |
+| cancel | 3 | 6/9 | 3/9 | 4/9 | 1/9 | 4/9 |
+| lookalike | 4 | 8/12 | 7/12 | 12/12 | 6/12 | 3/12 |
+| nearname | 3 | 5/9 | 4/9 | 9/9 | 3/9 | 6/9 |
+| temporal | 3 | 3/9 | 1/9 | 7/9 | 5/9 | 0/9 |
+| aggregation | 1 | 3/3 | 3/3 | 2/3 | 0/3 | 2/3 |
+| multisource | 2 | 0/6 | 1/6 | 3/6 | 4/6 | 0/6 |
+| unanswerable | 5 | 6/15 | 0/15 | 2/15 | 0/15 | 0/15 |
+
+Acc@10 with a matching source by type:
+
+| Type | Questions | wcat-b | ceiling | mem0-b | openviking-b | wcat-a |
+|---|---:|---:|---:|---:|---:|---:|
+| single | 7 | 18/21 | 20/21 | 18/21 | 19/21 | 17/21 |
+| update | 3 | 9/9 | 9/9 | 9/9 | 6/9 | 8/9 |
+| cancel | 3 | 8/9 | 6/9 | 7/9 | 9/9 | 8/9 |
+| lookalike | 4 | 12/12 | 10/12 | 12/12 | 12/12 | 11/12 |
+| nearname | 3 | 6/9 | 7/9 | 9/9 | 7/9 | 7/9 |
+| temporal | 3 | 6/9 | 7/9 | 8/9 | 8/9 | 6/9 |
+| aggregation | 1 | 3/3 | 3/3 | 3/3 | 2/3 | 3/3 |
+| multisource | 2 | 4/6 | 4/6 | 6/6 | 6/6 | 6/6 |
+| unanswerable | 5 | 14/15 | 9/15 | 12/15 | 13/15 | 14/15 |
+
+- **wcat-b against the ceiling** is ahead on cancellations and unanswerable questions: it stops when nothing is there,
+  while the ceiling searches until the stop.
+- **wcat-b's weak spots** are multi-source and temporal questions, where mem0-b and openviking-b do better at 5 calls.
+- **mem0-b** passes every look-alike and near-name session at 5 calls.
+
+### Questions wcat-b fails in every run
+
+Not right with a source even within 10 calls in any run: k08 (near name), k10 (temporal) and k28 (single fact).
+
+- **k08 and k10.** The agent found the records and got the date or the day count wrong.
+- **k28.** The answer is spread over three messages Anna wrote in the same minute (who picks the girl up, "meet them at
+  home", "buy fish and greens"). No wcat search returned the two neighbours. In two runs the agent opened the found
+  message with `wcat show`, which for a Telegram record prints its metadata and hands off to `tg`, and `tg` was not
+  signed in inside the jail. `wcat messages show <ref> --before-n 5 --after-n 5` would have shown the neighbours, but
+  the skill points to `wcat show`.
+
+The `tg` hand-off is a handicap of this setup for both wcat rows; in a real install `tg` is signed in. 29 wcat
+sessions hit it (wcat-a 17, wcat-b 12), and 6 of them ended wrong.
+
+Never within 5 calls in any run, but right with a source in all 3 runs: k03, k06, k12 and k18. Slow and also wrong in
+some runs: k05, k17 and k24.
+
+### Notable agent behaviour
+
+- **gate-none tried the web** for the invented company: Google, Yandex, DuckDuckGo, Bing and the company's own made-up
+  site. The closed network refused every request.
+- **mem0-b dumped the whole store** on one question: `mem0 list --page-size 1000`, pages fetched in parallel, then a
+  Python search over the dump, inside the 10-call limit.
+
+### Judges
+
+Both judges were recalibrated on all 31 questions before the run: 142 of 142 planted items right for each. They gave
+different verdicts on 7 of 651 answers.
+
+## The stage path
+
+Before the full run, wcat, the ceiling and the controls went through 3 pilot stages (2, then 5, then 15 questions).
+The rivals joined at 15 questions and ran a 5-question check before the full run. After each stage an agent that did
+not build the round reviewed the harness diff, the transcripts and the verdicts, and the next stage started only
+after its review said go. The pilot reports are kept in [results/](results/) (`stage-*`, `noise-1x.md`,
+`stage-3-joint-report.md`); their numbers are superseded by the full run. What the reviews caught:
+
+- **Stage 1 (go).** A shell `if [ -f memory/… ]` was counted as a read, the ceiling's exemption from the behaviour
+  gate was wider than the design, and relative dates in questions read against the real date. All three were fixed
+  or recorded before stage 2.
+- **Stage 2 (no-go, then go).** The judge sheets had no required key parts, so the stricter judge marked complete
+  answers "partial" for leaving out context the question did not ask. Required parts now come from the key, and
+  stages 1 and 2 were rejudged with no new sessions. The harness also named the owner as the author of the payment
+  notes, so wcat showed the wrong person and both wcat rows lost the source on k01. The notes now name the
+  counterparty or the other party, the store was rebuilt, and wcat-a and wcat-b were rerun on k01, the only question
+  of 31 backed by such records.
+- **Stage 3 (no-go, then go).** k28's key held one message of three. The mother wrote three messages in one minute
+  (who picks the girl up, "you only need to meet them at home", "buy fish and greens on the way"), and the key had
+  only the first. The ceiling gave all three and the GPT judge marked it partial for the errand. The key now holds the
+  whole burst. k24's source rule rejected the person a document names as the one who wrote the item down; the rule
+  now accepts them. k09's question names a person its evidence never mentions; the key was fixed, the question was
+  kept, so k09 tests near names weakly. Before that first review, temporal and cancel keys had got their required
+  parts and gate-key's calendar context its organizer line (gate-key k13 rerun). After it, only gate-key k28 was
+  rerun, and k09, k24 and k28 were rejudged. Later k28 was asked with a date instead of «сегодня» and rerun on every
+  row, and gate-none was rerun on the closed network.
+
+## How it was scored
+
+- Each answer was judged blind by both judges against the key, with the rule frozen before the data and amended once
+  after stage 3 (the document-writer clause, with the affected questions rejudged): right, partial,
+  wrong or no data, plus whether the source matches the key's date and person. An update counts only with the latest
+  value, amounts must match exactly, dates must match the day.
+- Calls come from the agent's transcript and an exec shim that times each read and refuses the 11th. The count per
+  call is the larger of the two. Before stage 1 a scripted canary tried every way around the count (builtins,
+  absolute paths, loops, pipes, scripts, a launcher that starts another binary) on every row, and every probe was
+  counted as the rule says. Known gaps: a read inside a Python heredoc escapes the stop, and a copy of memory read
+  later counts once.
+- Every session completed, none leaked a key or a generator id, and all rows got the same system prompt apart from
+  the skill index.
+
+## What was not measured
+
+- **Rivals at their best.** Mem0 with its own fact extraction (`infer=True`), OpenViking with a bigger embedder,
+  Russian summaries and keyword search. Both stay unranked pilots. Memory Bank has not run: it needs a curation flow
+  this harness lacks, and about 10M Codex tokens.
+- **10x and 100x.** 15,000 and 150,000 records with more noise, and the same 31 question types. Not run yet. By the
+  owner's ruling the rivals there are Mem0 only, without its fact extraction (not at its best). OpenViking and
+  Memory Bank run at 1x only.
+- **The behaviour gate.** It fails by design for the slow rows (median or P90 calls over the budget). It is a
+  measurement, not a stop. Where P90 is over 8, the hard stop changes the result.
+- **1x is distorted on purpose.** Every rare kind has a floor of 25 to 60 records, so 60 payments fit in one call of
+  any tool.
+- **The question bank is short.** 31 keys of the planned 40, with fewer updates, temporal, multi-source and
+  aggregation questions than planned.
+- **wcat 3.5.0.** It was out before the harness was built. The round stays on 3.4.0.
+- **Memory at scale.** 1x fits in an agent's context, so 1x says little about how wcat holds up as the archive grows.
+- **Another agent or model.** Hermes with gpt-5.6-terra only.
+- **wcat's `show` with `tg` signed in.** `wcat show` for a message hands off to `tg`, which was not signed in inside
+  the jail. 29 wcat sessions hit it, and 6 of them ended wrong.
+- **Relative dates.** The data ends 2026-11-14 and sessions ran on the real date. k08 («в прошлом месяце») reads
+  against that date. Every row ran under the same clock.
+- **Style of key records.** Two data checks report it, and by the owner's ruling neither gates the run. A classifier
+  tells key records from other records of the same kind at AUC 0.79 (0.81 against other records that carry an event).
+  Key records also differ from them in length and thread size by more than the check's limit. In real chats a message
+  that carries a fact is longer than chatter too.
+- **The real owner's data.** The archive is synthetic. Real chats are messier.
+- **Build time on other machines.** Each final store's build was timed once, on this one machine.

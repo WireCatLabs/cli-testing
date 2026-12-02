@@ -1,7 +1,9 @@
 # Full-use round: memo as it is built, against agent memory systems, at 1x
 
 Run 2026-11-28 and 2026-11-29 at 1x. Synthetic data in Russian, written from scratch for this round. This page holds
-the 1x results. The 10x and 100x results follow on this page in a second change.
+the 1x results. Since 2026-11-29 this round stays as an edge case, an agent under a heavy search procedure, and is
+not run at 10x or 100x. An agent in a normal setup, with a call budget and bigger archives, is tested in
+[memory-r2](../memory-r2/README.md); the two rounds are not comparable.
 
 - Harness: [wcatbench](https://github.com/WireCatLabs/wcatbench), round `full-use`, pre-registered in
   [configs/rounds/full-use.yml](https://github.com/WireCatLabs/wcatbench/blob/15ec2bb/configs/rounds/full-use.yml),
@@ -431,7 +433,7 @@ and kept in [results/1x-blind-superseded/](results/1x-blind-superseded/). Their 
 
 - **1x cannot separate the rivals.** Every contestant is at the ceiling on the coding checks and within one answer on
   the questions, so this size cannot tell them apart on accuracy. Only cost separates them here.
-- 10x and 100x. They are not run yet and follow in a second change.
+- 10x and 100x. This round is not run at those sizes. Scale will be tested in [memory-r2](../memory-r2/README.md).
 - **memo does not keep a Word file's author.** memo keeps the .docx date, not the author in its core properties, so
   for that one document memo cannot show who wrote it. No question needs that author (the document is only a stale
   trap in q05). Reported as memo's gap: [wirecat#920](https://github.com/WireCatLabs/wirecat/issues/920).
