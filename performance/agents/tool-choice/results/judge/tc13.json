@@ -1,0 +1,34 @@
+{
+  "question": "tc13",
+  "verdicts": [
+    {
+      "letter": "A544",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "Names the Romashka file and the materials section, citing Igor/Kostya on 2026-03-22 and Kostya on 2026-04-08."
+    },
+    {
+      "letter": "A824",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "Gives both required parts with matching sources on 2026-03-22 and 2026-04-08."
+    }
+  ],
+  "_usage": {
+    "input": 2,
+    "cached": 1605,
+    "output": 214,
+    "seconds": 3.6,
+    "model": "opus"
+  },
+  "map": {
+    "A544": "tc13-r1",
+    "A824": "tc13-r2"
+  }
+}

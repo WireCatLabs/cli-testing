@@ -1,0 +1,34 @@
+{
+  "question": "tc08",
+  "verdicts": [
+    {
+      "letter": "A307",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "Gives the updated 22 000 ₽ from Илья Гришин on 2026-04-13 and marks 1 360 ₽ as the superseded value."
+    },
+    {
+      "letter": "A392",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States the current 22 000 ₽ with the correct source (Илья Гришин, 13.04.2026) and treats the old figure only as history."
+    }
+  ],
+  "_usage": {
+    "input": 2,
+    "cached": 1605,
+    "output": 233,
+    "seconds": 3.3,
+    "model": "opus"
+  },
+  "map": {
+    "A392": "tc08-r1",
+    "A307": "tc08-r2"
+  }
+}

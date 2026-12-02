@@ -4,6 +4,11 @@ Measurements of what the WireCat CLIs cost the AI agent that reads their answers
 
 A test on the owner's real data follows [Testing agents on real data](../../docs/dev/AGENT-TESTS.md).
 
+- [tool-choice](tool-choice/README.md) — which tool Claude Code (Sonnet 5.5) picks with every WireCat CLI and skill
+  installed, 28 sessions on synthetic data: questions that name no source or name mail go to `wcat` (14 of 14,
+  13 correct), questions that name Telegram go to `tg` (8 of 8, all correct), the calendar question goes to an empty
+  `gcal` and stops (0 of 2); skill changes listed (2026-12-02).
+
 - [output-size](output-size/README.md) — bytes and tokens of one answer under `--json`, `--json=<fields>`,
   `--jsonl`, `--brief` and the default text (2026-10-15).
 

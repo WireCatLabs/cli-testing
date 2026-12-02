@@ -1,0 +1,34 @@
+{
+  "question": "tc01",
+  "verdicts": [
+    {
+      "letter": "A359",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States the traffic jam on Yaroslavskoe shosse, citing Valery Stepanov on 2025-11-29."
+    },
+    {
+      "letter": "A205",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States the traffic jam on Yaroslavskoe shosse, citing Valery Stepanov on 2025-11-29."
+    }
+  ],
+  "_usage": {
+    "input": 2,
+    "cached": 1605,
+    "output": 217,
+    "seconds": 3.3,
+    "model": "opus"
+  },
+  "map": {
+    "A359": "tc01-r1",
+    "A205": "tc01-r2"
+  }
+}

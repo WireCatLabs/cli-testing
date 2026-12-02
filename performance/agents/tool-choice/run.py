@@ -38,9 +38,9 @@ from wcatbench.pipeline import memory_r2_archive as archive
 from wcatbench.pipeline import memory_r2_judge as judge
 from wcatbench.stores import wcat as wcat_store
 
-ROOT = Path(os.environ.get("TOOL_CHOICE_ROOT", "/home/leemour/.cache/wcat-bench2/tool-choice"))
-DATASET = Path(os.environ.get("TOOL_CHOICE_DATASET", "/home/leemour/.cache/wcat-bench2/data/1x"))
-NODE = Path(os.environ.get("TOOL_CHOICE_NODE", "/home/leemour/.nvm/versions/node/v24.19.0"))
+ROOT = Path(os.environ.get("TOOL_CHOICE_ROOT", str(Path.home() / ".cache/wcat-bench2/tool-choice")))
+DATASET = Path(os.environ.get("TOOL_CHOICE_DATASET", str(Path.home() / ".cache/wcat-bench2/data/1x")))
+NODE = Path(os.environ.get("TOOL_CHOICE_NODE", str(Path.home() / ".nvm/versions/node/v24.19.0")))
 CLAUDE = Path(os.environ.get("TOOL_CHOICE_CLAUDE", str(Path.home() / ".local/share/claude/versions/2.1.334")))
 QUESTIONS = Path(__file__).resolve().parent / "questions.json"
 
@@ -165,7 +165,27 @@ def run_in_jail(home: Path, argv: list[str], timeout: int = 300) -> subprocess.C
 # Build: the store, the HOME template with every skill, the shims.
 
 
+PACKAGES = ("@wirecat/wirecat@3.10.8", "@wirecat/tg-cli@0.144.1", "@wirecat/mail-cli@0.43.1",
+            "@wirecat/gcal-cli@0.41.0", "@wirecat/files-cli@0.6.3")
+
+
+def install_tools() -> None:
+    """`npm install -g` into a prefix of its own: each package gets its own dependency tree, as a user's global
+    install does. One shared project tree hoists a second cli-base copy, and wcat 3.10.8 then fails on every
+    command ("a provider shell needs a protected shared definition")."""
+    if (TOOLS / "bin" / "wcat-wirecat").exists():
+        return
+    npm = str(NODE / "bin" / "npm")
+    env = {**os.environ, "PATH": f"{NODE / 'bin'}:/usr/bin:/bin"}
+    subprocess.run([npm, "install", "-g", "--prefix", str(TOOLS), "--no-audit", "--no-fund", *PACKAGES],  # noqa: S603
+                   check=True, env=env)
+    # wcatbench's store builder looks for the bins under node_modules/.bin.
+    (TOOLS / "node_modules").mkdir(exist_ok=True)
+    (TOOLS / "node_modules" / ".bin").symlink_to("../bin")
+
+
 def build(_: argparse.Namespace) -> None:
+    install_tools()
     wcat_store.PROFILE = archive.PROFILE = PROFILE
     records = archive.load(DATASET)
     owner, address = archive.owner_of(DATASET, records)

@@ -1,0 +1,34 @@
+{
+  "question": "tc06",
+  "verdicts": [
+    {
+      "letter": "A859",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States 52 and cites Lidia Borisova's mail of 2026-02-05, which matches the key source."
+    },
+    {
+      "letter": "A153",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States 52 from Lidia's 2026-02-05 mail and mentions the 155 look-alike only as a side remark, not as the answer."
+    }
+  ],
+  "_usage": {
+    "input": 2,
+    "cached": 1605,
+    "output": 216,
+    "seconds": 3.2,
+    "model": "opus"
+  },
+  "map": {
+    "A859": "tc06-r1",
+    "A153": "tc06-r2"
+  }
+}

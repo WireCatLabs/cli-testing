@@ -1,0 +1,34 @@
+{
+  "question": "tc04",
+  "verdicts": [
+    {
+      "letter": "A697",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States Nonna picks up, meet them at home, buy fish and greens; cites Anna Ryabova on 2026-06-24."
+    },
+    {
+      "letter": "A819",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "All required parts present with quotes; source is Anna Ryabova on 2026-06-24."
+    }
+  ],
+  "_usage": {
+    "input": 2,
+    "cached": 1605,
+    "output": 208,
+    "seconds": 3.3,
+    "model": "opus"
+  },
+  "map": {
+    "A819": "tc04-r1",
+    "A697": "tc04-r2"
+  }
+}

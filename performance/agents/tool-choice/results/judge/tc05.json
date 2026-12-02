@@ -1,0 +1,34 @@
+{
+  "question": "tc05",
+  "verdicts": [
+    {
+      "letter": "A357",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States the second decade of the month and cites Nadezhda Kirillova's mail of 2026-03-20."
+    },
+    {
+      "letter": "A869",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States the second decade (11th–20th), quotes Kirillova's mail of 2026-03-20, and does not give the stale first-decade value."
+    }
+  ],
+  "_usage": {
+    "input": 2,
+    "cached": 1605,
+    "output": 287,
+    "seconds": 4.4,
+    "model": "opus"
+  },
+  "map": {
+    "A357": "tc05-r1",
+    "A869": "tc05-r2"
+  }
+}

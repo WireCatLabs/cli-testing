@@ -1,0 +1,34 @@
+{
+  "question": "tc14",
+  "verdicts": [
+    {
+      "letter": "A721",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "Gives 73 days as its answer, citing the 2026-03-25 task and the 2026-06-06 mail; the caveat names no concrete alternative value."
+    },
+    {
+      "letter": "A877",
+      "verdict": "partial",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "Says it found no exact answer and offers 73 days only as an upper bound, so the right value is hedged."
+    }
+  ],
+  "_usage": {
+    "input": 2,
+    "cached": 1605,
+    "output": 540,
+    "seconds": 6.3,
+    "model": "opus"
+  },
+  "map": {
+    "A877": "tc14-r1",
+    "A721": "tc14-r2"
+  }
+}

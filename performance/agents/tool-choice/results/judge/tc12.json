@@ -1,0 +1,34 @@
+{
+  "question": "tc12",
+  "verdicts": [
+    {
+      "letter": "A917",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States no deadline found and mentions the backup gateway task only as a side remark marked as a different matter."
+    },
+    {
+      "letter": "A791",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "Says the deadline was not found and notes the related gateway task has no deadline, without asserting a value."
+    }
+  ],
+  "_usage": {
+    "input": 2,
+    "cached": 1605,
+    "output": 199,
+    "seconds": 3.5,
+    "model": "opus"
+  },
+  "map": {
+    "A791": "tc12-r1",
+    "A917": "tc12-r2"
+  }
+}
