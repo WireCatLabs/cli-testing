@@ -486,3 +486,13 @@ trigram tables and the read-only open added nothing. Time per byte depended on t
 0.13 ms or 2 ms on the same machine, which turned 37 MB into 1 s or 11 s. Fixes ranked by gain: the newest-rows window
 for 3-letter quick queries, the covering index, then cutting candidates before reading rows in the default mode
 ([search-all-cold](search-all-cold/README.md), 2026-11-30).
+
+## A message's chat, sender and date
+
+The wcat benchmark against Mem0 found agents missing answers whose topic was only in the chat's title, the sender's
+name or the date. cli-core #3606 matches a query word the text lacks against those three, at query time, when the
+message holds another query word itself, and embeds each message under a header line with them. Replaying the
+agents' own queries on the synthetic stores: a key record in the top 5 for 179 instead of 162 of 225 queries at 1x,
+and 200 instead of 149 of 387 at 10x. Words alone gave one query; the header in the vectors gave the rest. A
+title-only header was tried and rejected. One question answered by a mail (k08) lost at both sizes
+([context-fields](context-fields/README.md), 2026-12-02).
