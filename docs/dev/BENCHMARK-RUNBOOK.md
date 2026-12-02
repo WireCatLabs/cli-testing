@@ -8,7 +8,8 @@ The public benchmarks these rules learn from, and how each checks itself, are in
 
 Tick the lists in [BENCHMARK-CHECKLISTS.md](BENCHMARK-CHECKLISTS.md) at each step, and follow its
 [deviation procedure](BENCHMARK-CHECKLISTS.md#when-a-gate-or-an-expectation-trips) when a check trips. Brief
-every agent of the round from [BENCHMARK-PROMPTS.md](BENCHMARK-PROMPTS.md).
+every agent of the round from [BENCHMARK-PROMPTS.md](BENCHMARK-PROMPTS.md). What other benchmarks do to check themselves, and
+what we adopted, is in [practices from other benchmarks](BENCHMARK-CHECKLISTS.md#practices-from-other-benchmarks-adopted-for-10x-or-rejected).
 
 ## Before you start a round
 

@@ -25,7 +25,7 @@ Each line below stops a mistake that already happened, or the class of mistakes 
 
 Each class has an id (C1 to C15). The tables at the end give the mechanical check and the checklist lines for each,
 and where this round stands on the practices of published benchmarks
-([research summary](#practices-from-other-benchmarks)).
+([practices](#practices-from-other-benchmarks-adopted-for-10x-or-rejected)).
 
 ## The mistake classes
 
@@ -283,27 +283,25 @@ The batch is not scored until this is done.
 | C14 | Spend from the agent's usage, quota check | Before stage 8, report 9 |
 | C15 | G10 bands, repeat runs | After batch 5, report 3 to 5 |
 
-## Practices from other benchmarks
+## Practices from other benchmarks: adopted, for 10x, or rejected
 
-Practices that published benchmarks and eval frameworks use, and where this round stands on each. "Harness" means
-code checks it now. "Checklist" means a person or an agent ticks it. "Not yet" means it is not done.
+What published benchmarks and eval frameworks do to check themselves, and what memory-r2 decided for each. The
+sources and the full reasoning are in [validation practices](../research/memory-benchmarks/validation-practices.md). "For 10x" means it goes in before the 10x
+stages and is frozen with them, not mid-round. No practice was rejected.
 
-| Practice | Source | Status |
-| --- | --- | --- |
-| Health probe per contestant and an error scan as a hard gate | [ABC](https://arxiv.org/html/2507.02825v5) T.2, T.3, [Inspect errors and limits](https://inspect.aisi.org.uk/errors-and-limits.html) | Harness: preflight, G9, G10 |
-| Read the effective config back from the tool | [SWE-bench](https://github.com/SWE-bench/SWE-bench) gold run, [Inspect logs](https://inspect.aisi.org.uk/eval-logs.html) | Harness: G0 |
-| Smoke test every command the skill names, hand-offs included | [ABC](https://arxiv.org/html/2507.02825v5) T.2, T.8 | Checklist (store build 7) |
-| Rival configs sent to maintainers, one published rival number reproduced | [Anthropic on HELM](https://www.anthropic.com/research/evaluating-ai-systems) | Checklist (store build 3), not yet done |
-| Rival stored the record dates, not the build date | [mem0#3944](https://github.com/mem0ai/mem0/issues/3944) | Checklist (store build 5) |
-| A second annotator per key and per source field | [SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/), [ABC](https://arxiv.org/html/2507.02825v5) T.7 | Checklist (data build 7), not yet done per field |
-| Source field matches the source rule, per kind | Research, from our own mistake | Checklist (data build 5) |
-| Audit first a question every row fails | [Anthropic agent evals](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) | Harness: G10 `all rows fail` (report) |
-| An as-of date per question and a relative-time lint | [LongMemEval run_generation.py](https://github.com/xiaowu0162/LongMemEval/blob/main/src/generation/run_generation.py) | Harness: key lint. As-of date in the prompt: not yet |
-| Time caps and a stall watchdog on every step | [Inspect errors and limits](https://inspect.aisi.org.uk/errors-and-limits.html) | Harness: `watch.py` |
-| Required, optional and forbidden parts, partial items in calibration | [2604.20006](https://arxiv.org/html/2604.20006v1) | Harness: required parts. Forbidden parts and partial items: not yet |
-| Answer order per judge, self-preference of the judge that shares the agent's model | [Zheng et al.](https://arxiv.org/abs/2306.05685), [Panickssery et al.](https://arxiv.org/abs/2404.13076) | Checklist (judges 4, 6), not yet in code |
-| Judge agreement with a small human-labelled sample | [Thakur et al.](https://arxiv.org/abs/2406.12624) | Checklist (judges 7), not yet done |
-| Out-of-scope actions counted per row | [Inspect sandboxing](https://inspect.aisi.org.uk/sandboxing.html), [HAL](https://arxiv.org/abs/2510.11977) | Harness: G10 `web`. Other reads: checklist |
-| A trivial "no data" row as a free baseline | [ABC](https://arxiv.org/html/2507.02825v5) R.13 | Checklist (report 5), not yet run |
-| Paired per-question differences, clustered standard errors, a power note | [Anthropic statistics](https://www.anthropic.com/research/statistical-approach-to-model-evals), [Inspect metrics](https://inspect.aisi.org.uk/metrics.html) | Checklist (report 4), not yet in code |
-| Bank version on every table, and a holdout | [Epoch review](https://epoch.ai/benchmarks/swe-bench-verified/review) | Harness: `bank_sha256`. Holdout: not yet |
+| Practice | Source | Decision | Reason |
+| --- | --- | --- | --- |
+| Health probe per contestant and an error scan | [ABC](https://arxiv.org/html/2507.02825v5) T.2, T.3, [Inspect errors and limits](https://inspect.aisi.org.uk/errors-and-limits.html) | Adopted now | Preflight before every stage, G9 per pattern with known shares, G10 `verb output` catches a fallback whatever its wording |
+| Read the config back, with a test that passes only under the intended setting | [SWE-bench](https://github.com/SWE-bench/SWE-bench) gold run, [Inspect logs](https://inspect.aisi.org.uk/eval-logs.html) | Adopted now in part, rest for 10x | G0 compares `config.json` with the round config and the last stage. Preflight passes only when wcat's embedder ran, and OpenViking's only with a vector search and an embedding call in the logs. For 10x: a hit `grep` cannot find, for Mem0 and OpenViking |
+| Run every command the skill names once in the sandbox, hand-offs included | [ABC](https://arxiv.org/html/2507.02825v5) T.2, T.8 | For 10x | A canary extension. Today the `tg` hand-off of `wcat show` fails it. It is a known bench handicap in G9's known shares, and the owner decides if wcat shows Telegram records from its own store |
+| A second, independent check of keys and source fields | [SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/), [ABC](https://arxiv.org/html/2507.02825v5) T.7 | For 10x | An agent of another model family reads each key against its evidence, value and author, plus a data check of the exported author field per kind. Now: the key lint, and G10 sends a question no row answers to a key audit |
+| Required, optional and forbidden key parts judged per part, partial items in calibration | [2604.20006](https://arxiv.org/html/2604.20006v1) | For 10x | Required parts exist and the key lint enforces them. Forbidden parts (stale and trap values) change the judge prompt, so they go in with the judge freeze before 10x data |
+| A fixed as-of date per question, given to the agent | [LongMemEval run_generation.py](https://github.com/xiaowu0162/LongMemEval/blob/main/src/generation/run_generation.py) | For 10x | A prompt change is a new prompt version (r2-2), the same for every row. The key lint already blocks relative time words |
+| A stall watchdog on every step | [Inspect errors and limits](https://inspect.aisi.org.uk/errors-and-limits.html) | Adopted now | `watch.py`: 15 minutes idle, stops the process group, writes `STALLED.md`. Sessions keep their 20-minute timeout |
+| Out-of-scope actions counted per row | [Inspect sandboxing](https://inspect.aisi.org.uk/sandboxing.html), [HAL](https://arxiv.org/abs/2510.11977) | Adopted now in part, rest for 10x | G2, the egress log and `web` per session, and G10 halts when a row that never went online does. For 10x: a per-row count of reads outside the row's store |
+| Paired differences with question-clustered standard errors and a minimum detectable gap | [Anthropic statistics](https://www.anthropic.com/research/statistical-approach-to-model-evals), [Inspect metrics](https://inspect.aisi.org.uk/metrics.html) | For 10x | A script over results and verdicts. At 1x the post quotes the mean and range only, and a gap of 1 or 2 of 31 questions is a tie |
+| Rival configs sent to maintainers, one published rival number reproduced | [Anthropic on HELM](https://www.anthropic.com/research/evaluating-ai-systems) | For 10x, before rivals are ranked | Mem0 and OpenViking stay unranked pilots until then. Reproducing a number costs API or subscription use: the owner decides |
+
+Other practices are checklist lines for now: rival record dates ([mem0#3944](https://github.com/mem0ai/mem0/issues/3944),
+store build 5), answer order per judge and self-preference (judges 4 and 6), a human-labelled sample (judges 7), a
+"no data" baseline row (report 5), and a bank version with a holdout (data build 8).
