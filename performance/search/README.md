@@ -51,6 +51,11 @@ row reads. Default 3-letter searches read 44.8 → 20.2 MB cold, people 38.0 →
 81 store as it is, with the same hits and no write; a lane out of time is skipped; the warm messages regression is
 halved (52 → 27 ms over 5 queries), cold bytes unchanged. [Index build during serve](search-all-cold/README.md#index-build-during-serve) (cli-core #3522): the v82 build takes about 1.5 s on a 1.9 GB store, and the first quick search sent to `commands --serve` waited for it (2.8 s). Now the idle work leaves the migration to `store migrate` or a sync, and that search answers in 0.6–0.8 s.
 
+[Search a message with its chat, sender and date](context-fields/README.md) (2 December) replays the agents' queries
+from the wcat benchmark on synthetic stores. Matching the chat title, sender and local date, and embedding each
+message under a header line with them, brought a key record into the top 5 for 179 instead of 162 of 225 queries at
+1x, and 200 instead of 149 of 387 at 10x. One mail-answered question (k08) got worse at both sizes.
+
 [Experiment B, rounds 12–14](experiment-b-rounds-12-14/README.md) (19–24 November) tuned `tg search conversations`
 on a copy of one person's Telegram store, totals only. Ranking words by rarity inside each chat gave more than every
 meaning tweak together: shown answers went from 19 to 24 of 30. A fresh set and a held-out set from a separate writer
@@ -138,6 +143,7 @@ archive copy, and released `memo search all` 6.6 s → 1.4 s with identical resu
 | [coverage-step/](coverage-step/README.md) | The coverage step every message search paid, and word-end patterns checked only up to the page, before and after at 100k and 1M (2026-11-11) |
 | [infix-chat-text/](infix-chat-text/README.md) | `*word*` in chat-message text through `messages_fts`, timed through `searchStore` at 100k and 1M, before and after (2026-11-11) |
 | [stemming/](stemming/README.md) | Do Russian and Spanish word forms get found: Snowball stems against trigrams on UD treebanks, with the cost and the gate of the stem index (2026-10-05) |
+| [context-fields/](context-fields/README.md) | Recall@5 when a message is also matched by its chat title, sender and date: 1x 162 → 179, 10x 149 → 200 of the replayed queries (2026-12-02) |
 | [everywhere/](everywhere/README.md) | Latency of a bare word that also looks in transcripts, file names and file text (2026-10-13) |
 | [envelope-s4/](envelope-s4/README.md) | Ranking before and after search moved onto the list envelope: identical (2026-10-14) |
 | [vector-index/](vector-index/README.md) | Storage and index options for search by meaning, 100k and 1M chunks: packed blocks recommended; then Core's `vec0` index measured at 100k and 600k (2026-10-25) |

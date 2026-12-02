@@ -1,0 +1,11 @@
+#!/bin/sh
+# wcat in a sandbox: HOME is the store copy WHOME, no network, no D-Bus. WDEV=1 runs the worktree build, else 3.10.8.
+T=/home/leemour/.cache/wcat-bench2/tools
+MEMO=${MEMO:-}
+if [ -n "$WRAW" ]; then BIN=""; elif [ -n "$WDEV" ]; then BIN="node ${MEMO:?a wirecat checkout with dist/}/dist/bin/wcat-wirecat.js"; else BIN="/opt/wcat/node_modules/.bin/wcat-wirecat --wcat-dispatch"; fi
+exec env -i PATH=/opt/wcat/node_modules/.bin:/opt/node/bin:/usr/bin:/bin HOME=/home/agent TZ=${WTZ:-UTC} DBUS_SESSION_BUS_ADDRESS=disabled: \
+  XDG_CONFIG_HOME=/home/agent/.config XDG_STATE_HOME=/home/agent/.local/state XDG_DATA_HOME=/home/agent/.local/share XDG_CACHE_HOME=/home/agent/.cache \
+  bwrap --unshare-net --die-with-parent --ro-bind /usr /usr --ro-bind /etc /etc --symlink usr/lib /lib --symlink usr/lib64 /lib64 --symlink usr/bin /bin \
+  --dev /dev --proc /proc --tmpfs /tmp --bind ${WHOME:?} /home/agent \
+  --ro-bind ${WTOOL:-$T/wcat} /opt/wcat --ro-bind /home/leemour/Projects/AI /home/leemour/Projects/AI --ro-bind /home/leemour/.nvm/versions/node/v24.19.0 /opt/node \
+  --chdir /home/agent $BIN "$@"
