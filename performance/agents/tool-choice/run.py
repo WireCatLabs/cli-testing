@@ -36,6 +36,7 @@ from typing import Any
 
 from wcatbench.agents.claude import token
 from wcatbench.core.egress import INSIDE as EGRESS_INSIDE
+from wcatbench.core.egress import MODEL_HOSTS as EGRESS_CODEX_HOSTS
 from wcatbench.core.egress import Egress
 from wcatbench.core.jail import INSIDE_HOME, Jail
 from wcatbench.pipeline import memory_r2_archive as archive
@@ -76,10 +77,21 @@ def use_round(number: int) -> None:
     TOOLS, STORE, TEMPLATE = ROOT / "global", ROOT / "store" / "wcat" / "store", ROOT / "home-template"
     SHIMS, RUNS = ROOT / "shims", ROOT / "runs"
 
+
 PROFILE = "personal"
 MODEL_HOST = "api.anthropic.com"
 # The subscription's default model on 2026-12-02 (the pilot's init event), pinned so the sessions cannot drift.
 MODEL = "claude-sonnet-5-5"
+
+# Codex CLI from round 2, signed in with a ChatGPT plan in a CODEX_HOME made for benchmarks only. That folder is bound
+# at its own path, writable, so a token refresh lands where it came from; it is never copied.
+CODEX = Path(os.environ.get("TOOL_CHOICE_CODEX", str(Path.home() / ".local/bin/codex"))).resolve()
+CODEX_HOME = Path(os.environ.get("TOOL_CHOICE_CODEX_HOME", str(Path.home() / ".cache/codex-bench")))
+# The first model of the bundled catalog of codex-cli 0.134.0 (`codex debug models --bundled`), at its default effort.
+CODEX_MODEL = "gpt-5.5"
+CODEX_EFFORT = "medium"
+AGENTS = ("claude", "codex")
+AGENT = "claude"
 WORKERS = 5
 TIMEOUT = 900
 DB_INSIDE = f"{INSIDE_HOME}/.local/share/WireCat"
@@ -393,7 +405,89 @@ def claude_argv(prompt: str) -> list[str]:
     ]
 
 
-def session(qid: str, run: int, folder: Path) -> dict[str, Any]:
+def codex_argv(prompt: str) -> list[str]:
+    # The jail is the sandbox, as `--dangerously-skip-permissions` is for Claude; Codex's own sandbox cannot nest in it.
+    return [
+        CODEX_INSIDE, "exec", "--json", "--model", CODEX_MODEL, "-c", f'model_reasoning_effort="{CODEX_EFFORT}"',
+        "-c", 'web_search="disabled"', "--dangerously-bypass-approvals-and-sandbox", "--skip-git-repo-check",
+        "--ephemeral", "--ignore-user-config", "--cd", "/work", prompt,
+    ]
+
+
+CODEX_INSIDE = "/opt/codex/codex"
+SKILL_FILE = re.compile(r"[\w./~-]*/skills/([\w.-]+)/SKILL\.md")
+
+
+def codex_skills(home: Path, folder: Path) -> list[str]:
+    """The skills Codex puts in its prompt, from `codex debug prompt-input` in the session's jail: no model call."""
+    scratch = folder / "codex-probe"
+    scratch.mkdir(parents=True, exist_ok=True)
+    base = mounts(home)
+    jail = Jail(writable=(*base.writable, (scratch, "/probe")),
+                read_only_at=(*base.read_only_at, (CODEX, CODEX_INSIDE)), overlays=base.overlays, workdir="/probe",
+                env={**base.env, "CODEX_HOME": "/probe"}, network=False)
+    done = subprocess.run(  # noqa: S603  # nosec B603
+        jail.command([CODEX_INSIDE, "debug", "prompt-input", "--ignore-user-config", "x"]), capture_output=True,
+        text=True, timeout=60, check=False, stdin=subprocess.DEVNULL)
+    shutil.rmtree(scratch, ignore_errors=True)
+    return sorted(set(re.findall(r"\(file: [^)]*?/skills/([\w.-]+)/SKILL\.md\)", done.stdout)))
+
+
+def codex_events(raw: str, skills: list[str]) -> str:
+    """Codex's `exec --json` events in the shape measure() reads from Claude's stream: one init, a tool_use per
+    command (a read of a SKILL.md as a Read, so it counts as a loaded skill), one result with the last message.
+    Codex's input_tokens already include the cached part, so it is split out once, not added again."""
+    rows: list[dict[str, Any]] = [{"type": "system", "subtype": "init", "model": CODEX_MODEL,
+                                   "claude_code_version": f"codex {codex_version()}", "skills": skills}]
+    answer, usage, turns = "", {"input_tokens": 0, "cache_read_input_tokens": 0, "output_tokens": 0}, 0
+    error = False
+    for line in raw.splitlines():
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        kind, item = event.get("type"), event.get("item") or {}
+        if kind == "item.completed" and item.get("type") == "command_execution":
+            command = unwrap_shell(str(item.get("command", "")))
+            skill = SKILL_FILE.search(command)
+            use = {"type": "tool_use", "name": "Read", "input": {"file_path": skill.group(0)}} if skill and \
+                not CLI_WORD.search(command) else {"type": "tool_use", "name": "Bash", "input": {"command": command}}
+            rows.append({"type": "assistant", "message": {"content": [use]}})
+        elif kind == "item.completed" and item.get("type") == "web_search":
+            rows.append({"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "WebSearch",
+                                                                         "input": {}}]}})
+        elif kind == "item.completed" and item.get("type") == "agent_message":
+            answer = str(item.get("text", ""))
+        elif kind == "turn.completed":
+            turns += 1
+            got = event.get("usage") or {}
+            cached = int(got.get("cached_input_tokens") or 0)
+            usage["input_tokens"] += int(got.get("input_tokens") or 0) - cached
+            usage["cache_read_input_tokens"] += cached
+            usage["output_tokens"] += int(got.get("output_tokens") or 0)
+        elif kind in ("turn.failed", "error"):
+            error = True
+    rows.append({"type": "result", "result": answer, "usage": usage, "num_turns": turns, "is_error": error})
+    return "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
+
+
+def unwrap_shell(command: str) -> str:
+    """Codex reports `/bin/bash -lc '<command>'`; Claude's Bash input is the command itself."""
+    try:
+        words = shlex.split(command)
+    except ValueError:
+        return command
+    if len(words) == 3 and Path(words[0]).name in ("bash", "sh", "zsh") and words[1] in ("-c", "-lc"):
+        return words[2]
+    return command
+
+
+def codex_version() -> str:
+    done = subprocess.run([str(CODEX), "--version"], capture_output=True, text=True, check=False)  # noqa: S603
+    return done.stdout.strip().removeprefix("codex-cli ")
+
+
+def session(qid: str, run: int, folder: Path, agent: str = "claude") -> dict[str, Any]:
     trial = folder / "trials" / f"{qid}-r{run}"
     question = questions()[qid]
     prompt = PROMPT.format(question=question["ask"])
@@ -406,24 +500,38 @@ def session(qid: str, run: int, folder: Path) -> dict[str, Any]:
         path.mkdir(parents=True)
     archive.copy_home(TEMPLATE, home, (".local/share/WireCat",))
     (trial / "prompt.txt").write_text(prompt)
-    secret = token()
-    egress = Egress(frozenset({MODEL_HOST}))
+    base = mounts(home, out)
+    if agent == "claude":
+        secret = token()
+        hosts = frozenset({MODEL_HOST})
+        extra: dict[str, Any] = {
+            "read_only": (CLAUDE,), "writable": (), "read_only_at": (),
+            "env": {"DISABLE_AUTOUPDATER": "1", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+                    "DISABLE_TELEMETRY": "1"},
+            "secret_env": {"CLAUDE_CODE_OAUTH_TOKEN": secret},
+        }
+        agent_argv = claude_argv(prompt)
+    else:
+        secret, skills = "", codex_skills(home, trial)
+        hosts = EGRESS_CODEX_HOSTS
+        extra = {"read_only": (), "writable": ((CODEX_HOME, str(CODEX_HOME)),),
+                 "read_only_at": ((CODEX, CODEX_INSIDE),), "env": {"CODEX_HOME": str(CODEX_HOME)}, "secret_env": {}}
+        agent_argv = codex_argv(prompt)
+    egress = Egress(hosts)
     egress.start()
     started = time.perf_counter()
     try:
-        base = mounts(home, out)
         jail = Jail(
-            read_only=(CLAUDE,),
-            writable=(*base.writable, (workspace, "/work")),
-            read_only_at=(*base.read_only_at, (egress.folder, EGRESS_INSIDE)),
+            read_only=extra["read_only"],
+            writable=(*base.writable, (workspace, "/work"), *extra["writable"]),
+            read_only_at=(*base.read_only_at, (egress.folder, EGRESS_INSIDE), *extra["read_only_at"]),
             overlays=base.overlays,
             workdir="/work",
-            env={**base.env, "DISABLE_AUTOUPDATER": "1", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
-                 "DISABLE_TELEMETRY": "1"},
+            env={**base.env, **extra["env"]},
             network=False,
-            secret_env={"CLAUDE_CODE_OAUTH_TOKEN": secret},
+            secret_env=extra["secret_env"],
         )
-        argv = ["/usr/bin/python3", "-I", f"{EGRESS_INSIDE}/forward.py", "--", *claude_argv(prompt)]
+        argv = ["/usr/bin/python3", "-I", f"{EGRESS_INSIDE}/forward.py", "--", *agent_argv]
         try:
             done = subprocess.run(  # noqa: S603  # nosec B603
                 jail.command(argv), env=jail.environ(), stdin=subprocess.DEVNULL, capture_output=True, text=True,
@@ -437,10 +545,15 @@ def session(qid: str, run: int, folder: Path) -> dict[str, Any]:
         egress.save(trial / "egress.jsonl")
         egress.stop()
     seconds = round(time.perf_counter() - started, 1)
-    (trial / "events.jsonl").write_text(stdout.replace(secret, "<token>"))
-    (trial / "stderr.txt").write_text(stderr.replace(secret, "<token>")[-5000:])
+    if agent == "claude":
+        (trial / "events.jsonl").write_text(stdout.replace(secret, "<token>"))
+        (trial / "stderr.txt").write_text(stderr.replace(secret, "<token>")[-5000:])
+    else:
+        (trial / "codex-events.jsonl").write_text(stdout)
+        (trial / "events.jsonl").write_text(codex_events(stdout, skills))
+        (trial / "stderr.txt").write_text(stderr[-5000:])
     shutil.rmtree(home, ignore_errors=True)
-    result = {"question": qid, "run": run, "exit": code, "seconds": seconds, **measure(trial)}
+    result = {"question": qid, "run": run, "agent": agent, "exit": code, "seconds": seconds, **measure(trial)}
     (trial / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=1))
     return result
 
@@ -615,8 +728,11 @@ def provenance() -> dict[str, Any]:
     extra = {name: json.loads((ROOT / f"{name}.json").read_text()) for name in ("packages", "skills")
              if (ROOT / f"{name}.json").exists()}
     return {
-        "round": ROUND, "run_py": sha(Path(__file__)), "questions": sha(QUESTIONS), "prompt": PROMPT, "model": MODEL,
-        "claude": CLAUDE.name, "store_db": sha(STORE / "home" / ".local/share/WireCat/wirecat.db"),
+        "round": ROUND, "agent": AGENT, "run_py": sha(Path(__file__)), "questions": sha(QUESTIONS), "prompt": PROMPT,
+        **({"model": MODEL, "claude": CLAUDE.name} if AGENT == "claude" else
+           {"model": CODEX_MODEL, "effort": CODEX_EFFORT, "codex": codex_version(), "codex_sha256": sha(CODEX),
+            "egress_hosts": sorted(EGRESS_CODEX_HOSTS), "login": "ChatGPT plan, benchmark CODEX_HOME"}),
+        "store_db": sha(STORE / "home" / ".local/share/WireCat/wirecat.db"),
         "dataset": {name: sha(DATASET / name) for name in ("corpus.jsonl", "keys.json")}, "wcatbench": wcatbench,
         "versions": versions, **extra, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
@@ -633,7 +749,7 @@ def sessions(args: argparse.Namespace) -> None:
     if not status.exists():
         status.write_text("question,run,exit,seconds,first_cli,wirecat_calls,tool_calls\n")
     with ThreadPoolExecutor(WORKERS) as pool:
-        futures = [pool.submit(session, q, r, folder) for q, r in jobs]
+        futures = [pool.submit(session, q, r, folder, AGENT) for q, r in jobs]
         for future in as_completed(futures):
             result = future.result()
             line = (f"{result['question']},{result['run']},{result['exit']},{result['seconds']},{result['first_cli']},"
@@ -646,7 +762,8 @@ def sessions(args: argparse.Namespace) -> None:
 def remeasure(args: argparse.Namespace) -> None:
     for path in sorted((RUNS / args.run / "trials").glob("tc*-r*/result.json")):
         old = json.loads(path.read_text())
-        new = {"question": old["question"], "run": old["run"], "exit": old["exit"], "seconds": old["seconds"],
+        new = {"question": old["question"], "run": old["run"], "agent": old.get("agent", "claude"), "exit": old["exit"],
+               "seconds": old["seconds"],
                **measure(path.parent)}
         path.with_name("result.before-remeasure.json").write_text(json.dumps(old, ensure_ascii=False, indent=1))
         path.write_text(json.dumps(new, ensure_ascii=False, indent=1))
@@ -775,12 +892,13 @@ def report(args: argparse.Namespace) -> None:
 def publish(args: argparse.Namespace) -> None:
     """The run's config, rows, tables and verdicts into this round's results folder (no transcripts)."""
     folder = RUNS / args.run
-    (RESULTS / "judge").mkdir(parents=True, exist_ok=True)
+    into = RESULTS if AGENT == "claude" else RESULTS / AGENT
+    (into / "judge").mkdir(parents=True, exist_ok=True)
     for name in ("config.json", "rows.json", "tables.md"):
-        shutil.copy2(folder / name, RESULTS / name)
+        shutil.copy2(folder / name, into / name)
     for path in sorted((folder / "judge").glob("tc*.json")):
-        shutil.copy2(path, RESULTS / "judge" / path.name)
-    print("published", folder, "->", RESULTS)
+        shutil.copy2(path, into / "judge" / path.name)
+    print("published", folder, "->", into)
 
 
 # Shared tree: a plain `npm install` of every package into one project, as an installer that shares one
@@ -848,6 +966,8 @@ def shared_tree(args: argparse.Namespace) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--round", type=int, default=1)
+    parser.add_argument("--agent", choices=AGENTS, default="claude",
+                        help="codex runs from round 2; its run folders end in -codex")
     sub = parser.add_subparsers(dest="step", required=True)
     sub.add_parser("build")
     p = sub.add_parser("shared-tree")
@@ -864,6 +984,10 @@ def main() -> None:
         sub.add_parser(name).add_argument("--run", required=True)
     args = parser.parse_args()
     use_round(args.round)
+    global AGENT  # noqa: PLW0603
+    AGENT = args.agent
+    if AGENT != "claude" and getattr(args, "run", None):
+        args.run = f"{args.run}-{AGENT}"
     {"build": build, "smoke": smoke, "sessions": sessions, "judge": judge_run, "report": report,
      "remeasure": remeasure, "publish": publish, "shared-tree": shared_tree}[args.step](args)
 
