@@ -2,7 +2,8 @@
 
 How to test an AI agent that answers from the owner's messages, mail or notes, with WireCat or with a rival. Read it
 before you design such a test, and check the list again before you score one. How to run the round (pricing,
-pilot, independent review, gates) is in [BENCHMARK-RUNBOOK.md](BENCHMARK-RUNBOOK.md).
+pilot, independent review, gates) is in [BENCHMARK-RUNBOOK.md](BENCHMARK-RUNBOOK.md). The checklists for each step are in
+[BENCHMARK-CHECKLISTS.md](BENCHMARK-CHECKLISTS.md).
 
 ## Why this page exists
 

@@ -6,6 +6,11 @@ write questions and data for an agent test. This page covers how to run the roun
 The public benchmarks these rules learn from, and how each checks itself, are in
 [docs/research/memory-benchmarks](../research/memory-benchmarks/README.md).
 
+Tick the lists in [BENCHMARK-CHECKLISTS.md](BENCHMARK-CHECKLISTS.md) at each step, and follow its
+[deviation procedure](BENCHMARK-CHECKLISTS.md#when-a-gate-or-an-expectation-trips) when a check trips. Brief
+every agent of the round from [BENCHMARK-PROMPTS.md](BENCHMARK-PROMPTS.md). What other benchmarks do to check themselves, and
+what we adopted, is in [practices from other benchmarks](BENCHMARK-CHECKLISTS.md#practices-from-other-benchmarks-adopted-for-10x-or-rejected).
+
 ## Before you start a round
 
 Tick every line before the first session. Each links to the rule and its reason.
@@ -133,11 +138,15 @@ below names the mistake it prevents.
    - the environment, mount and prompt diff per contestant;
    - the pilot transcripts: tools used, refused commands, empty results, anything the contestant should not have seen;
    - leakage: answer keys, hidden tests, generator ids.
-9. **Fix, rerun the pilot, review the fix.** Only then run the full stage. A harness fix later means rerunning the
+9. **A trip stops the batch.** A gate or an expectation out of its band follows the
+   [deviation procedure](BENCHMARK-CHECKLISTS.md#when-a-gate-or-an-expectation-trips) before anything else runs.
+10. **Fix, rerun the pilot, review the fix.** Only then run the full stage. A harness fix later means rerunning the
    contestants it touches, with both rows kept.
 
 ## 4. Before a number leaves the run folder
 
+- Tick [Report and publication](BENCHMARK-CHECKLISTS.md#6-report-and-publication): each number carries a stamp
+  with its run id, and the provenance check passes.
 - Recount every table with a committed script from the per-check rows, and have the reviewer recompute 3 headline
   numbers by hand.
 - Read 2 transcripts per contestant after blind scoring, against the scores.
