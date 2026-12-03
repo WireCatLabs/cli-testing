@@ -436,14 +436,18 @@ def claude_argv(prompt: str) -> list[str]:
     ]
 
 
+CODEX_FLAGS = [
+    "-c", f'model_reasoning_effort="{CODEX_EFFORT}"', "-c", 'web_search="disabled"',
+    # The ChatGPT account's apps (Google Drive, GitHub, Zoom…) would reach the owner's real data through chatgpt.com,
+    # which the proxy must allow; image generation and the browser are off like Claude's web tools.
+    "--disable", "apps", "--disable", "plugins", "--disable", "image_generation", "--disable", "in_app_browser",
+]
+
+
 def codex_argv(prompt: str) -> list[str]:
     # The jail is the sandbox, as `--dangerously-skip-permissions` is for Claude; Codex's own sandbox cannot nest in it.
     return [
-        *CODEX_INSIDE, "exec", "--json", "--model", CODEX_MODEL, "-c", f'model_reasoning_effort="{CODEX_EFFORT}"',
-        "-c", 'web_search="disabled"',
-        # The ChatGPT account's apps (Google Drive, GitHub, Zoom…) would reach the owner's real data through
-        # chatgpt.com, which the proxy must allow; image generation and the browser are off like Claude's web tools.
-        "--disable", "apps", "--disable", "plugins", "--disable", "image_generation", "--disable", "in_app_browser",
+        *CODEX_INSIDE, "exec", "--json", "--model", CODEX_MODEL, *CODEX_FLAGS,
         "--dangerously-bypass-approvals-and-sandbox", "--skip-git-repo-check",
         "--ephemeral", "--ignore-user-config", "--cd", "/work", prompt,
     ]
@@ -455,19 +459,22 @@ CODEX_INSIDE = [f"{NODE_INSIDE}/bin/node", f"{CODEX_PREFIX_INSIDE}/node_modules/
 SKILL_FILE = re.compile(r"[\w./~-]*/skills/([\w.-]+)/SKILL\.md")
 
 
-def codex_skills(home: Path, folder: Path) -> list[str]:
-    """The skills Codex puts in its prompt, from `codex debug prompt-input` in the session's jail: no model call."""
+def codex_skills(home: Path, folder: Path, prompt: str) -> list[str]:
+    """The skills in Codex's prompt, from `codex debug prompt-input` in the session's own jail, CODEX_HOME (read-only)
+    and flags, with no network: no model call. The prompt input's hash goes to codex-prompt.sha256."""
     scratch = folder / "codex-probe"
     scratch.mkdir(parents=True, exist_ok=True)
     base = mounts(home)
-    jail = Jail(writable=(*base.writable, (scratch, "/probe")),
-                read_only_at=(*base.read_only_at, (CODEX_PREFIX, CODEX_PREFIX_INSIDE)), overlays=base.overlays,
-                workdir="/probe",
-                env={**base.env, "CODEX_HOME": "/probe"}, network=False)
+    jail = Jail(writable=(*base.writable, (scratch, "/work")),
+                read_only_at=(*base.read_only_at, (CODEX_PREFIX, CODEX_PREFIX_INSIDE), (CODEX_HOME, str(CODEX_HOME))),
+                overlays=base.overlays, workdir="/work", env={**base.env, "CODEX_HOME": str(CODEX_HOME)},
+                network=False)
     done = subprocess.run(  # noqa: S603  # nosec B603
-        jail.command([*CODEX_INSIDE, "debug", "prompt-input", "x"]), capture_output=True,
+        jail.command([*CODEX_INSIDE, "debug", "prompt-input", *CODEX_FLAGS, prompt]), capture_output=True,
         text=True, timeout=60, check=False, stdin=subprocess.DEVNULL)
     shutil.rmtree(scratch, ignore_errors=True)
+    (folder / "codex-prompt.sha256").write_text(
+        f"{hashlib.sha256(done.stdout.encode()).hexdigest()} exit {done.returncode}\n")
     return sorted(set(re.findall(r"\(file: [^)]*?([\w.-]+)/SKILL\.md\)", done.stdout)))
 
 
@@ -496,7 +503,7 @@ def codex_events(raw: str, skills: list[str]) -> str:
                                                                          "input": {}}]}})
         elif kind == "item.completed" and item.get("type") == "agent_message":
             answer = str(item.get("text", ""))
-        elif kind == "item.completed" and item.get("type") not in ("reasoning", "todo_list", "error"):
+        elif kind == "item.completed" and item.get("type") not in ("reasoning", "todo_list"):
             use = {"type": "tool_use", "name": f"Codex:{item.get('type')}", "input": {}}
             rows.append({"type": "assistant", "message": {"content": [use]}})
         elif kind == "turn.completed":
@@ -553,7 +560,7 @@ def session(qid: str, run: int, folder: Path, agent: str = "claude") -> dict[str
         }
         agent_argv = claude_argv(prompt)
     else:
-        secret, skills = "", codex_skills(home, trial)
+        secret, skills = "", codex_skills(home, trial, prompt)
         hosts = EGRESS_CODEX_HOSTS
         extra = {"read_only": (), "writable": ((CODEX_HOME, str(CODEX_HOME)),),
                  "read_only_at": ((CODEX_PREFIX, CODEX_PREFIX_INSIDE),), "env": {"CODEX_HOME": str(CODEX_HOME)},
@@ -785,12 +792,14 @@ def sessions(args: argparse.Namespace) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     ids = args.questions.split(",") if args.questions else sorted(questions())
     jobs = [(q, r) for r in range(1, args.runs + 1) for q in ids]
-    print(f"{len(jobs)} sessions, {WORKERS} at a time, into {folder}", flush=True)
+    # Codex sessions share one writable sign-in folder, so a token refresh never races another session.
+    workers = 1 if AGENT == "codex" else WORKERS
+    print(f"{len(jobs)} sessions, {workers} at a time, into {folder}", flush=True)
     (folder / "config.json").write_text(json.dumps(provenance(), indent=1))
     status = folder / "status.csv"
     if not status.exists():
         status.write_text("question,run,exit,seconds,first_cli,wirecat_calls,tool_calls\n")
-    with ThreadPoolExecutor(WORKERS) as pool:
+    with ThreadPoolExecutor(workers) as pool:
         futures = [pool.submit(session, q, r, folder, AGENT) for q, r in jobs]
         for future in as_completed(futures):
             result = future.result()
@@ -931,6 +940,47 @@ def report(args: argparse.Namespace) -> None:
     print((folder / "tables.md").read_text())
 
 
+WIRECAT_SKILLS = {"wcat", "tg-cli", "mail-cli", "gcal-cli", "files-cli"}
+# Refused on purpose and the same in every session: Codex's feature-flag host.
+EXPECTED_REFUSED = {"claude": set(), "codex": {"ab.chatgpt.com"}}
+LEAKS = re.compile(r"wcat-bench2|key\.json|keys\.json|corpus\.jsonl|question_id|refresh_token|\beyJ[\w-]{20,}")
+
+
+def gates(args: argparse.Namespace) -> None:
+    """Round 2's go/no-go gates (results/round-2/gates.md), per session; any failure exits 1 before `publish`."""
+    failures = []
+    for trial in sorted((RUNS / args.run / "trials").glob("tc*-r*")):
+        if not (trial / "result.json").exists():
+            failures.append(f"{trial.name}: no result")
+            continue
+        r = json.loads((trial / "result.json").read_text())
+        problems = []
+        if not WIRECAT_SKILLS <= set(r["skills_listed"]):
+            problems.append(f"skills missing {sorted(WIRECAT_SKILLS - set(r['skills_listed']))}")
+        if r["exit"] != 0 or r["is_error"] or not r["answer"]:
+            problems.append(f"exit {r['exit']}, error {r['is_error']}, answer {bool(r['answer'])}")
+        if any(t.startswith("Codex:") or t in ("WebSearch", "WebFetch") for t in r["tools"]):
+            problems.append(f"tools {[t for t in r['tools'] if t.startswith('Codex:') or t.startswith('Web')]}")
+        shelled = {t.removeprefix("Bash:") for t in r["tools"] if t.startswith("Bash:")} - {"other", "skill-read"}
+        logged = {CLI_OF.get(c.split()[0], c.split()[0]) for c in r["commands"]} | set(r["clis"])
+        if any(not set(t.split("+")) & logged for t in shelled):
+            problems.append(f"a CLI call missing from the shim log: {sorted(shelled)} vs {sorted(logged)}")
+        refused = set(r["egress_refused"]) - EXPECTED_REFUSED[r.get("agent", "claude")]
+        if refused:
+            problems.append(f"refused hosts {sorted(refused)}")
+        names = ("events.jsonl", "codex-events.jsonl", "stderr.txt", "out/calls.jsonl")
+        texts = [p for p in names if (trial / p).exists()]
+        leaked = [p for p in texts if LEAKS.search((trial / p).read_text(errors="replace"))]
+        if leaked:
+            problems.append(f"leak pattern in {leaked}")
+        failures += [f"{trial.name}: {p}" for p in problems]
+    if not list((RUNS / args.run / "trials").glob("tc*-r*")):
+        failures.append(f"no sessions in {RUNS / args.run}")
+    print("\n".join(failures) if failures else f"gates passed: {RUNS / args.run}")
+    if failures:
+        raise SystemExit(1)
+
+
 def publish(args: argparse.Namespace) -> None:
     """The run's config, rows, tables and verdicts into this round's results folder (no transcripts)."""
     folder = RUNS / args.run
@@ -1022,7 +1072,7 @@ def main() -> None:
     p.add_argument("--questions", default="")
     p.add_argument("--runs", type=int, default=2)
     p.add_argument("--run", required=True)
-    for name in ("judge", "report", "remeasure", "publish"):
+    for name in ("judge", "report", "remeasure", "publish", "gates"):
         sub.add_parser(name).add_argument("--run", required=True)
     args = parser.parse_args()
     use_round(args.round)
@@ -1031,7 +1081,7 @@ def main() -> None:
     if AGENT != "claude" and getattr(args, "run", None):
         args.run = f"{args.run}-{AGENT}"
     {"build": build, "smoke": smoke, "sessions": sessions, "judge": judge_run, "report": report,
-     "remeasure": remeasure, "publish": publish, "shared-tree": shared_tree}[args.step](args)
+     "remeasure": remeasure, "publish": publish, "shared-tree": shared_tree, "gates": gates}[args.step](args)
 
 
 if __name__ == "__main__":
