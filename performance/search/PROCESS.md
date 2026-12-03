@@ -496,3 +496,12 @@ agents' own queries on the synthetic stores: a key record in the top 5 for 179 i
 and 200 instead of 149 of 387 at 10x. Words alone gave one query; the header in the vectors gave the rest. A
 title-only header was tried and rejected. One question answered by a mail (k08) lost at both sizes
 ([context-fields](context-fields/README.md), 2026-12-02).
+
+## A month in the question, a mail's recipient
+
+The month boost gave a hit inside the named period +0.5 on a `1 - rank/100` scale, so it passed up to 50 better
+hits; on the agents' queries every lower gain scored better. cli-core #3667 sets 0.015 (a hit passes only the one above
+it) and matches a name word against a mail's recipients as it does against the sender. Replaying all agent queries:
+key record in the top 5 1x 415 → 422, 10x 263 → 270; at #1 245 → 259 and 181 → 190; no question worse, the date
+questions included. An any-word fallback for a list of key words no record holds all of was measured and dropped: it
+lowered the #1 count by 16 at each size ([ranking-faults](ranking-faults/README.md), 2026-12-03).

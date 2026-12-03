@@ -56,6 +56,13 @@ from the wcat benchmark on synthetic stores. Matching the chat title, sender and
 message under a header line with them, brought a key record into the top 5 for 179 instead of 162 of 225 queries at
 1x, and 200 instead of 149 of 387 at 10x. One mail-answered question (k08) got worse at both sizes.
 
+[Three ranking faults](ranking-faults/README.md) (3 December) replays every agent query of the 31 questions again.
+A month in a question now moves a hit past only the one above it, instead of up to 50: a month often says when
+the thing happens, not when it was written. A mail is now found by its recipient's name. A key record in the top 5
+for 422 instead of 415 of 593 queries at 1x, and 270 instead of 263 of 482 at 10x; at #1 259 instead of 245, and 190
+instead of 181. No question got worse. A short message that Mem0 ranks #1 and wcat #12 is a list of key words no record
+holds all of; an any-word fallback fixed it but lowered the #1 count, and was dropped.
+
 [Experiment B, rounds 12–14](experiment-b-rounds-12-14/README.md) (19–24 November) tuned `tg search conversations`
 on a copy of one person's Telegram store, totals only. Ranking words by rarity inside each chat gave more than every
 meaning tweak together: shown answers went from 19 to 24 of 30. A fresh set and a held-out set from a separate writer
@@ -144,6 +151,7 @@ archive copy, and released `memo search all` 6.6 s → 1.4 s with identical resu
 | [infix-chat-text/](infix-chat-text/README.md) | `*word*` in chat-message text through `messages_fts`, timed through `searchStore` at 100k and 1M, before and after (2026-11-11) |
 | [stemming/](stemming/README.md) | Do Russian and Spanish word forms get found: Snowball stems against trigrams on UD treebanks, with the cost and the gate of the stem index (2026-10-05) |
 | [context-fields/](context-fields/README.md) | Recall@5 when a message is also matched by its chat title, sender and date: 1x 162 → 179, 10x 149 → 200 of the replayed queries (2026-12-02) |
+| [ranking-faults/](ranking-faults/README.md) | A month in the question as a weak hint, mail found by its recipient's name: key in the top 5 for 1x 415 → 422, 10x 263 → 270 replayed queries, none worse; a short message ranked #12 has its cause found, fix rejected (2026-12-03) |
 | [everywhere/](everywhere/README.md) | Latency of a bare word that also looks in transcripts, file names and file text (2026-10-13) |
 | [envelope-s4/](envelope-s4/README.md) | Ranking before and after search moved onto the list envelope: identical (2026-10-14) |
 | [vector-index/](vector-index/README.md) | Storage and index options for search by meaning, 100k and 1M chunks: packed blocks recommended; then Core's `vec0` index measured at 100k and 600k (2026-10-25) |
