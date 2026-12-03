@@ -90,11 +90,15 @@ MODEL = "claude-sonnet-5-5"
 
 # Codex CLI from round 2, signed in with a ChatGPT plan in a CODEX_HOME made for benchmarks only. That folder is bound
 # at its own path, writable, so a token refresh lands where it came from; it is never copied.
-CODEX = Path(os.environ.get("TOOL_CHOICE_CODEX", str(Path.home() / ".local/bin/codex"))).resolve()
+# `npm install --prefix <BASE>/codex-0.173.0 @openai/codex@0.173.0`, the newest release on 2026-12-03. The 0.134.0 on
+# this computer was refused: its default gpt-5.5 is not in a ChatGPT sign-in's catalog, and gpt-5.6-terra "requires a
+# newer version of Codex" (round 2 smoke).
+CODEX_PREFIX = Path(os.environ.get("TOOL_CHOICE_CODEX_PREFIX", str(BASE / "codex-0.173.0")))
+CODEX = CODEX_PREFIX / "node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex"
 CODEX_HOME = Path(os.environ.get("TOOL_CHOICE_CODEX_HOME", str(Path.home() / ".cache/codex-bench")))
-# The first model of the bundled catalog of codex-cli 0.134.0 (`codex debug models --bundled`), at its default effort.
-CODEX_MODEL = "gpt-5.5"
-CODEX_EFFORT = "medium"
+# Codex 0.173.0's default: the first model of its catalog (`codex debug models --bundled`) at that model's default effort.
+CODEX_MODEL = os.environ.get("TOOL_CHOICE_CODEX_MODEL", "gpt-6.2-sol")
+CODEX_EFFORT = os.environ.get("TOOL_CHOICE_CODEX_EFFORT", "low")
 AGENTS = ("claude", "codex")
 AGENT = "claude"
 WORKERS = 5
@@ -435,13 +439,19 @@ def claude_argv(prompt: str) -> list[str]:
 def codex_argv(prompt: str) -> list[str]:
     # The jail is the sandbox, as `--dangerously-skip-permissions` is for Claude; Codex's own sandbox cannot nest in it.
     return [
-        CODEX_INSIDE, "exec", "--json", "--model", CODEX_MODEL, "-c", f'model_reasoning_effort="{CODEX_EFFORT}"',
-        "-c", 'web_search="disabled"', "--dangerously-bypass-approvals-and-sandbox", "--skip-git-repo-check",
+        *CODEX_INSIDE, "exec", "--json", "--model", CODEX_MODEL, "-c", f'model_reasoning_effort="{CODEX_EFFORT}"',
+        "-c", 'web_search="disabled"',
+        # The ChatGPT account's apps (Google Drive, GitHub, Zoom…) would reach the owner's real data through
+        # chatgpt.com, which the proxy must allow; image generation and the browser are off like Claude's web tools.
+        "--disable", "apps", "--disable", "plugins", "--disable", "image_generation", "--disable", "in_app_browser",
+        "--dangerously-bypass-approvals-and-sandbox", "--skip-git-repo-check",
         "--ephemeral", "--ignore-user-config", "--cd", "/work", prompt,
     ]
 
 
-CODEX_INSIDE = "/opt/codex/codex"
+CODEX_PREFIX_INSIDE = "/opt/codex"
+# The npm launcher, as `codex` on a user's PATH runs it: it finds the vendor binary, its code-mode host and rg.
+CODEX_INSIDE = [f"{NODE_INSIDE}/bin/node", f"{CODEX_PREFIX_INSIDE}/node_modules/@openai/codex/bin/codex.js"]
 SKILL_FILE = re.compile(r"[\w./~-]*/skills/([\w.-]+)/SKILL\.md")
 
 
@@ -451,13 +461,13 @@ def codex_skills(home: Path, folder: Path) -> list[str]:
     scratch.mkdir(parents=True, exist_ok=True)
     base = mounts(home)
     jail = Jail(writable=(*base.writable, (scratch, "/probe")),
-                read_only_at=(*base.read_only_at, (CODEX, CODEX_INSIDE)), overlays=base.overlays, workdir="/probe",
+                read_only_at=(*base.read_only_at, (CODEX_PREFIX, CODEX_PREFIX_INSIDE)), overlays=base.overlays, workdir="/probe",
                 env={**base.env, "CODEX_HOME": "/probe"}, network=False)
     done = subprocess.run(  # noqa: S603  # nosec B603
-        jail.command([CODEX_INSIDE, "debug", "prompt-input", "x"]), capture_output=True,
+        jail.command([*CODEX_INSIDE, "debug", "prompt-input", "x"]), capture_output=True,
         text=True, timeout=60, check=False, stdin=subprocess.DEVNULL)
     shutil.rmtree(scratch, ignore_errors=True)
-    return sorted(set(re.findall(r"\(file: [^)]*?/skills/([\w.-]+)/SKILL\.md\)", done.stdout)))
+    return sorted(set(re.findall(r"\(file: [^)]*?([\w.-]+)/SKILL\.md\)", done.stdout)))
 
 
 def codex_events(raw: str, skills: list[str]) -> str:
@@ -485,6 +495,9 @@ def codex_events(raw: str, skills: list[str]) -> str:
                                                                          "input": {}}]}})
         elif kind == "item.completed" and item.get("type") == "agent_message":
             answer = str(item.get("text", ""))
+        elif kind == "item.completed" and item.get("type") not in ("reasoning", "todo_list", "error"):
+            rows.append({"type": "assistant", "message": {"content": [{"type": "tool_use", "name": f"Codex:{item.get('type')}",
+                                                                         "input": {}}]}})
         elif kind == "turn.completed":
             turns += 1
             got = event.get("usage") or {}
@@ -542,7 +555,7 @@ def session(qid: str, run: int, folder: Path, agent: str = "claude") -> dict[str
         secret, skills = "", codex_skills(home, trial)
         hosts = EGRESS_CODEX_HOSTS
         extra = {"read_only": (), "writable": ((CODEX_HOME, str(CODEX_HOME)),),
-                 "read_only_at": ((CODEX, CODEX_INSIDE),), "env": {"CODEX_HOME": str(CODEX_HOME)}, "secret_env": {}}
+                 "read_only_at": ((CODEX_PREFIX, CODEX_PREFIX_INSIDE),), "env": {"CODEX_HOME": str(CODEX_HOME)}, "secret_env": {}}
         agent_argv = codex_argv(prompt)
     egress = Egress(hosts)
     egress.start()
