@@ -91,15 +91,13 @@ A test on the owner's real data follows [Testing agents on real data](../../docs
   run at 10x or 100x (2026-11-29).
 
 - [memory-r2](memory-r2/README.md): an agent with wcat in a normal setup (a 3-line prompt, a budget of memory calls,
-  1,500 synthetic records of one invented owner), Hermes with gpt-5.6-terra, 31 questions, 3 runs at 1x. Right with a
-  source within 5 memory calls, mean of 31: Mem0 (hosted, raw messages, no fact extraction, an unranked pilot) 21.3,
-  wcat with its skill 18.3, the raw export searched with rg (the ceiling, not ranked) 14.7, OpenViking (unranked
-  pilot) 12.7, wcat without its skill 10.0. Within 10 calls all memory rows score 25 to 28. wcat with its skill reads
-  the fewest input tokens of the memory rows (median 34,010 per question against about 95,000 for the ceiling)
-  (2026-12-01). Update 2026-12-03: wcat 3.10.11 at 1x and 10x with every finished rival on the same sheets. At 1x
-  wcat-b 24.7 and wcat-a 24.0, Mem0 16.3, MemPalace 12.7, Supermemory 6.7, OpenViking 4.0, Memory Bank 1.3, Basic
-  Memory and Zep 0 (big-output form). At 10x wcat-b 23.0, Mem0 14.3. Setup and causes per rival:
-  [memory-r2/rivals.md](memory-r2/rivals.md).
+  1,500 synthetic records of one invented owner, 15,000 at 10x), Hermes with gpt-5.6-terra, 31 questions, 3 runs per
+  size. Latest (2026-12-03, wcat 3.10.11, every finished rival on the same blind sheets): right with a source within 5
+  memory calls, big-output form, Claude's verdicts, mean of 3 runs. At 1x wcat-b 24.7, wcat-a 24.0, and the unranked
+  rivals Mem0 16.3 (raw messages, not its best), MemPalace 12.7, Supermemory 6.7, OpenViking 4.0, Memory Bank 1.3,
+  Basic Memory and Zep 0. At 10x wcat-b 23.0, Mem0 14.3. Setup and causes per rival:
+  [memory-r2/rivals.md](memory-r2/rivals.md). The first run (wcat 3.4.0, 2026-12-01, superseded) is kept on the same
+  page.
 
 - [agent-memory-trials](agent-memory-trials/README.md): Danil Pismenny's agent memory design on synthetic Russian
   rules, Hermes with gpt-5.6-terra: with one frozen top-5 search memo applies 30 of 78 known rules (Mem0 and

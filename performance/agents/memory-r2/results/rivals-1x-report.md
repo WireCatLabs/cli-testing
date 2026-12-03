@@ -1,9 +1,12 @@
 # Memory round 2 at 1x: more rivals (2026-12-02)
 
-Status: **memory-bank-b done: 31 questions × 3 runs in Europe/Moscow, as every row now runs (AM-9), with run 1 judged
-on shared sheets with the Moscow re-measure's run 1. Joint judging of runs 2 and 3 waits for that re-measure's runs 2
-and 3. hindsight-b: no sessions yet; its store is still consolidating** (see below). Both rows are **unranked pilots**
-(AM-11).
+> **wcat rows here are wcat 3.10.8, superseded.** The current numbers for every row are the joint sheets with wcat
+> 3.10.11: see wcat-3111-report.md (FULL-31-wcat-3.10.11.md in the round folder), which replace this file's tables.
+
+Status (2026-12-03): **done for memory-bank-b, mem0-b, mempalace-b, basic-memory-b, zep-a and supermemory-a**, each
+31 questions × 3 runs in Europe/Moscow (AM-9), judged on shared sheets. **Not finished: hindsight-b** (its store is
+still consolidating) **and graphiti-a** (its build is at 80 of 773 units). Cognee has not started. Every rival row is an
+**unranked pilot**.
 
 ## Why
 
@@ -79,7 +82,9 @@ shared sheets as `runs/1x/rivals-mem0/joint-msk-run-1..3` (Claude; GPT gives 14,
 Reused verdicts that changed on mem0-b's shared sheets: 10, 7 and 7 (`changed` in each tables.json). In the plain form
 mem0-b is level with wcat-b; the big-output form charges its long outputs (whole documents are single memories, top-k
 10), which puts it below wcat-a. Mem0 at its best (`infer=True`, AM-19) was priced by a 20-unit pilot at $0.0109 a unit
-on the owner's OpenRouter key: 1x would cost $8.4–13.5, over what is left, so it is not built.
+on the owner's OpenRouter key (model deepseek/deepseek-v4.1-flash, synthetic data only). It is not built because
+extraction kept almost nothing: 1 memory from 20 units in the first pilot, and 4 memories in 2 units in a second pilot
+with Mem0's `custom_instructions`, against a bar of 15 of 20 units set before the pilot (AM-19).
 
 **By question type:** every memory-bank-b point is an unanswerable question (15 right-with-source verdicts over the
 3 runs, Claude, all on k17–k21); single 0/7, lookalike 0/4, update 0/3, cancel 0/3, nearname 0/3, temporal 0/3,
@@ -138,6 +143,9 @@ supermemory-a 6, 1, 4; basic-memory-b 9, 3, 6; zep-a 6, 3, 2 (`changed` in each 
 
 ## Not measured
 
-- hindsight-b sessions (store not finished), MemPalace, Basic Memory, Cognee (secondary candidates, `rivals/PLAN.md`).
+- hindsight-b and graphiti-a sessions (stores not finished); Cognee (not started).
+- Mem0 at its best (`infer=True`): two pilots, not built (AM-19).
 - Memory Bank with `raw/` kept beside the bank; Memory Bank with another curating agent.
-- Cost in money: every model call ran on the Claude and Codex subscriptions, $0 API.
+- Rivals other than mem0-b at 10x.
+- Cost in money: the agent and judge calls ran on the Claude and Codex subscriptions, $0. The two Mem0-best pilots
+  cost about $0.27 on OpenRouter; the hosted rivals stayed on their free plans.

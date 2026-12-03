@@ -24,10 +24,10 @@ other rows? This feeds the public wcat-vs-rivals claims and the open Mem0 red fl
   folder, never the owner's, and was deleted after it was measured. Script: `<tables>/fresh-build.py`.
   These sessions did not use it.
 
-  | Size | Records | Wall time | Embed runs | Sync runs (failed) | Size on disk | Load average, 1 min (start → end) |
+  | Size | Records | Wall time | Embed runs | Sync runs (failed), time | Size on disk | Load average, 1 min (start → end) |
   |---|---|---|---|---|---|---|
-  | 1x | 1,500 | 863 s (14.4 min) | 1, 190 s | 10 (4) | 314 MB | 34.8 → 32.9 |
-  | 10x | 15,000 | 3,359 s (56 min) | 1,414 s in total | 1,774 s in total (1 failed) | 501 MB | 32.9 → 38.4 |
+  | 1x | 1,500 | 863 s (14.4 min) | 1, 190 s | 10 (4), 572 s | 314 MB | 34.8 → 32.9 |
+  | 10x | 15,000 | 3,359 s (56 min) | 5, 1,414 s | 73 (1), 1,774 s | 501 MB | 32.9 → 38.4 |
 
   - The machine was busy with the Graphiti build and the rival sessions; the 15-minute load average was 48–56, so the
     times are not those of a quiet machine.
@@ -253,7 +253,9 @@ wcat-b is now 23.0 against mem0-b's 14.3. Limits:
   sessions, no judge calls) and all pass G10 with no HALT.md.
 - 3.4.0 skill check (one look, no rerun): the 3.4.0 stages' wcat-b HOME was written by `wcat skill install`, which reported
   `version: 3.4.0` (`<tables>/moved-from-home/stores-1x/aside-2026-12-02-wcat-3.4.0/homes/wcat-b.skill-install.json`).
-  So the 3.4.0 runs had the pinned skill; the global-wcat problem did not reach them.
+  One transcript confirms it: the wcat-b k01 session of 2026-12-01 (`runs/1x/repeat-1/trials/wcat-b/k01/hermes-home-after/state.db`)
+  names version 3.4.0 six times and 3.10.8 never. The same check on a 3.10.11 session finds 3.10.11 six times. So the 3.4.0
+  runs had the pinned skill; the global-wcat problem did not reach them.
 - 10x run 3: G3 failed on k10. Hermes' start-up probe wrote another Python toolchain line into wcat-b's system prompt
   under load. That session was moved aside (`k10.aside-g3-python-probe`) and run again; G3 then passed.
 - No Codex limit reply in any session (all 372 completed); no wcat command timed out.

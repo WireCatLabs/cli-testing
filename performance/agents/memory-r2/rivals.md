@@ -4,7 +4,7 @@ Run 2026-12-02 to 2026-12-03 on the round's synthetic 1x set (1,500 records, 773
 on the [round page](README.md#update-2026-12-03-wcat-31011-and-every-rival-on-one-sheet), on one blind sheet per
 question with wcat 3.10.11. This page holds the setup of each rival, how its agent behaved, and what explains its
 score. The harness is [wcatbench#43](https://github.com/WireCatLabs/wcatbench/pull/43) (round `memory-r2`,
-amendments AM-12 and AM-14 to AM-19).
+amendments AM-11, AM-12, AM-14 to AM-16, AM-18 and AM-19).
 
 ## Why it was run
 
@@ -90,13 +90,14 @@ an answer that is right with its source within 5 memory calls; in the big-output
 - **supermemory-a: 6.7 (6–8) in the big-output form, 21.0 (19–24) in the plain form.** In the plain form it is close
   to mem0-b (22.0). More than half of its calls print over 12,000 characters, and the big-output form charges for that.
 - **basic-memory-b: 0.0 at Pass@5, 22.0 (20–24) at Acc@10.** It finds answers, but late: its median session uses all
-  10 memory calls. Its `--json` output escapes Cyrillic (`с…`), which makes every result longer, and it reads
+  10 memory calls. Its `--json` output escapes Cyrillic (`\u0441…` for `с`), which makes every result longer, and it reads
   about 250K input tokens per session, 5 times mempalace-b.
 - **zep-a: 0.0 at Pass@5, 10.0 (7–12) at Acc@10.** Most sessions spend 9–10 calls learning the CLI (help pages; Zep's
   agent skill covers its SDK, not zepctl), and zepctl's default search fails with "--limit is not supported with
   scope auto". This is how the tool ships; the prompt was not tuned for it.
-- **Mem0 at its best was not built.** Two pilots of 20 units with its fact extraction (`infer=True`) on an OpenRouter
-  model: the first kept 1 memory from 20 units, the second, with Mem0's documented `custom_instructions` asking for
+- **Mem0 at its best was not built.** Two pilots of 20 units with its fact extraction (`infer=True`), on the model
+  `deepseek/deepseek-v4.1-flash` through OpenRouter with synthetic data only. That model is an exception to the
+  round's no-Chinese-servers rule, approved by the owner for synthetic data in this round. The first kept 1 memory from 20 units, the second, with Mem0's documented `custom_instructions` asking for
   every name and date, kept 4 memories in 2 units. The bar set before the pilot was 15 of 20 units. The two pilots
   cost $0.27 in all. Interpretation: Mem0's extraction is made for facts about a user in a conversation, not for an
   archive of other people's messages.
@@ -104,7 +105,7 @@ an answer that is right with its source within 5 memory calls; in the big-output
 ## A finding about secrets
 
 `supermemory --help` prints the first 30 characters of the API key it was given. The relay masked only the whole
-key, so the prefix reached the agent's transcript in the first pilot. The relay now masks any run of 8 or more
+key, so in the first pilot the prefix reached the agent's transcript and, through it, the model provider. The relay now masks any run of 8 or more
 characters that starts a key, and the canary checks every rival CLI's help output for one. The sessions on this page
 ran after the fix.
 

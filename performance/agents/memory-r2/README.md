@@ -29,22 +29,39 @@ again at 1x and 10x (31 questions × 3 runs per size), and every finished rival 
 per question. The decision it feeds: which wcat-against-rivals claims hold, and whether Mem0's lead at 10x on wcat
 3.10.8 still stands. How each rival was set up and why it scored as it did: [rivals.md](rivals.md).
 
-**Setup.** As in the first run, with three changes. wcat is pinned at 3.10.11 (tg-cli 0.144.2, mail-cli 0.43.2), on a
-copy of the earlier store embedded again the way a user upgrades it. Five rivals were added: MemPalace, Basic Memory,
-Zep Cloud, Supermemory and Memory Bank. A Hermes skill page no longer adds output pages in the big-output form; it
-still counts as orientation. Only wcat-a and wcat-b got new sessions; the other rows' sessions of 2026-12-02 are
-reused and judged again. Every session (1,116 at 1x, 558 at 10x) was counted again from its transcript with one rule.
-Harness: [wcatbench#41](https://github.com/WireCatLabs/wcatbench/pull/41),
+**Setup.** As in the first run, with these changes, each named in the round config:
+
+- AM-9: sessions run in Europe/Moscow instead of UTC; the big-output form (a call over 12,000 characters counts as
+  several) is the headline; reads of the agent's scratch files count as memory calls.
+- AM-10: fixes to the 10x answer keys.
+- AM-11, AM-12, AM-14 to AM-16, AM-18 and AM-19: the rival rows. AM-12 also counts `--version`, `-V` and a tool's
+  `instructions` as orientation.
+- AM-13: wcat pinned at 3.10.11 (tg-cli 0.144.2, mail-cli 0.43.2), on a copy of the earlier store embedded again the
+  way a user upgrades it; a Hermes skill page no longer adds output pages in the big-output form (it still counts as
+  orientation). This rule changes counts only for wcat-a and gate-none.
+
+Only wcat-a and wcat-b got new sessions. ceiling, gate-key and gate-none reuse their sessions of 2026-12-02; the rival
+rows reuse their own sessions, run 2026-12-02 and 2026-12-03. Every row was judged again on one blind sheet per
+question with the 3.10.11 runs, run n with run n, and every session (1,116 at 1x, 558 at 10x) was counted again from
+its transcript with one rule. These joint-sheet numbers replace each family's own numbers, including the ones in the
+copied rival reports. Re-judging changed some reused verdicts against the 3.10.11 runs' own sheets: 4, 1 and 2 in runs
+1–3 at 1x, and 0, 4 and 7 at 10x. Harness: [wcatbench#41](https://github.com/WireCatLabs/wcatbench/pull/41),
 [#42](https://github.com/WireCatLabs/wcatbench/pull/42) and [#43](https://github.com/WireCatLabs/wcatbench/pull/43).
 
-**In short.**
+**In short.** Claude's verdicts, 3 runs, Pass@5 in the big-output form unless named. The rivals are unranked pilots.
 
-- **wcat leads at both sizes.** At 1x wcat-b 24.7 and wcat-a 24.0 at Pass@5, against mem0-b 16.3 and mempalace-b 12.7.
+- **wcat leads at both sizes.** At 1x wcat-b 24.7 and wcat-a 24.0, against mem0-b 16.3 and mempalace-b 12.7.
   At 10x wcat-b 23.0, wcat-a 21.0, mem0-b 14.3.
-- **Mem0's 10x lead is gone.** On wcat 3.10.8 wcat-b had 14.0 at 10x; on 3.10.11 it has 23.0. In the earlier runs
-  Mem0 won 5 questions at 10x on wcat's search and output; 3.10.11 gets all of them in at least 2 of 3 runs.
+- **At 10x, wcat 3.10.11 pulls ahead of Mem0.** On wcat 3.10.8, wcat-b and mem0-b were level on the headline at 10x
+  (14.0 against 14.3), with Mem0 ahead in the plain form (17.0 against 14.3) and at Acc@10 (23.7 against 19.0). On
+  3.10.11 wcat-b has 23.0. The 14.0 and the 23.0 come from different sheets (3.10.8's and the joint ones). Of the 5
+  questions Mem0 won at 10x on 3.10.8, 4 were wcat's search or output, and 1 (k16) was the agent's date arithmetic;
+  3.10.11 gets each of them in at least 2 of 3 runs.
 - **In the plain form, mem0-b and supermemory-a come close at 1x** (22.0 and 21.0 against wcat-b's 24.7). Their long
   outputs cost them in the big-output form.
+- **mem0-b is not Mem0 at its best.** It stores raw messages (`infer=False`). Its fact extraction was tried in two
+  20-unit pilots and kept 1 and then 4 memories, against a bar of 15 of 20 units, so it was not built
+  ([rivals.md](rivals.md#why-each-scored-as-it-did)).
 - **Basic Memory and Zep score almost nothing within 5 calls.** Basic Memory finds answers only late (Acc@10 22.0);
   Zep's agent spends most calls learning its CLI. See [rivals.md](rivals.md).
 
@@ -108,7 +125,7 @@ wcat 3.4.0, no call budget there).
 
 wcat (`@wirecat/wirecat`) replaced memo, which is deprecated.
 
-## In short
+## First run (wcat 3.4.0, superseded)
 
 Out of 31 questions per run, mean over 3 runs (min–max), right with a matching source, Claude's verdicts. The GPT
 judge gives the same numbers for every row except the two controls.

@@ -1,5 +1,8 @@
 # Memory round 2 at 10x: Mem0 (raw adds) against the 10x Moscow runs (2026-12-03)
 
+> **wcat rows here are wcat 3.10.8, superseded.** The current numbers for every row are the joint sheets with wcat
+> 3.10.11: see wcat-3111-report.md (FULL-31-wcat-3.10.11.md in the round folder), which replace this file's tables.
+
 ## Why
 
 FULL-31 at 10x ran without Mem0: its free plan was read as 1,000 reads a month. The owner's dashboard showed 10,000
@@ -7,7 +10,7 @@ FULL-31 at 10x ran without Mem0: its free plan was read as 1,000 reads a month. 
 
 ## Setup
 
-- Store: hosted Mem0, `infer=False` (raw adds, not its best; extraction needs a paid LLM key, AM-19), 6,042 units
+- Store: hosted Mem0, `infer=False` (raw adds, not its best; its extraction was piloted and not built, AM-19), 6,042 units
   of 6,042 added, 14,991 memories (9 records repeat another's text), user `r2-10x-3e811c73-raw`.
 - Sessions as in FULL-31 at 10x: Hermes on gpt-5.6-terra, prompt r2-1, Europe/Moscow, closed network, stop at 10
   memory calls. Canary and a 2-session pilot (k02, k08), then an independent review (`reviews/stage-1-rivals-mem0.md`,
