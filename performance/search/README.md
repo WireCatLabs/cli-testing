@@ -63,6 +63,11 @@ for 422 instead of 415 of 593 queries at 1x, and 270 instead of 263 of 482 at 10
 instead of 181. No question got worse. A short message that Mem0 ranks #1 and wcat #12 is a list of key words no record
 holds all of; an any-word fallback fixed it but lowered the #1 count, and was dropped.
 
+[Merging the sources](merge-sources/README.md) (3 December) tries 20 ways to merge `search all`'s per-source lists on
+the same queries, replayed once and merged offline. Keeping each source's best hit first and giving a hit that holds
+every query word 0.05 over its cosine raised all totals at both sizes with no question lost; every variant that
+weakened the head rule lost questions, and the any-word retry lost questions under every merge.
+
 [Experiment B, rounds 12–14](experiment-b-rounds-12-14/README.md) (19–24 November) tuned `tg search conversations`
 on a copy of one person's Telegram store, totals only. Ranking words by rarity inside each chat gave more than every
 meaning tweak together: shown answers went from 19 to 24 of 30. A fresh set and a held-out set from a separate writer
@@ -152,6 +157,7 @@ archive copy, and released `memo search all` 6.6 s → 1.4 s with identical resu
 | [stemming/](stemming/README.md) | Do Russian and Spanish word forms get found: Snowball stems against trigrams on UD treebanks, with the cost and the gate of the stem index (2026-10-05) |
 | [context-fields/](context-fields/README.md) | Recall@5 when a message is also matched by its chat title, sender and date: 1x 162 → 179, 10x 149 → 200 of the replayed queries (2026-12-02) |
 | [ranking-faults/](ranking-faults/README.md) | A month in the question as a weak hint, mail found by its recipient's name: key in the top 5 for 1x 415 → 422, 10x 263 → 270 replayed queries, none worse; a short message ranked #12 has its cause found, fix rejected (2026-12-03) |
+| [merge-sources/](merge-sources/README.md) | How `search all` merges its sources: 20 variants simulated on dumped lists; shipped a 0.05 gain for hits that hold every query word, key at #1 for 1x 259 → 273, 10x 190 → 196 replayed queries, no question lost (2026-12-03) |
 | [everywhere/](everywhere/README.md) | Latency of a bare word that also looks in transcripts, file names and file text (2026-10-13) |
 | [envelope-s4/](envelope-s4/README.md) | Ranking before and after search moved onto the list envelope: identical (2026-10-14) |
 | [vector-index/](vector-index/README.md) | Storage and index options for search by meaning, 100k and 1M chunks: packed blocks recommended; then Core's `vec0` index measured at 100k and 600k (2026-10-25) |
