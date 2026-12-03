@@ -505,3 +505,14 @@ it) and matches a name word against a mail's recipients as it does against the s
 key record in the top 5 1x 415 → 422, 10x 263 → 270; at #1 245 → 259 and 181 → 190; no question worse, the date
 questions included. An any-word fallback for a list of key words no record holds all of was measured and dropped: it
 lowered the #1 count by 16 at each size ([ranking-faults](ranking-faults/README.md), 2026-12-03).
+
+## Merging the sources
+
+`search all` puts each source's best hit first, then the rest by cosine. One replay dumped every query's per-source
+lists; 20 merges were then scored offline, checked against the CLI's own pages (all 1,186 matched). Weakening the head
+rule (cosine alone, a minimum strength, rank fusion, per-source calibration) lost questions: cosines of mail threads
+and messages are not on one scale, and the head keeps all-word hits that meaning scores low. A gain of 0.05 over the
+cosine for hits that hold every query word raised the totals at both sizes with no question lost (1x top 5 422 → 435,
+#1 259 → 273; 10x 270 → 273, 190 → 196). The any-word retry lost questions under every merge. The 10x u01 message is
+not fixed: all its hits are meaning-only, and it loses to other short messages, not to long mails
+([merge-sources](merge-sources/README.md), 2026-12-03).

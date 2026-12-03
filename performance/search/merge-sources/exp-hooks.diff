@@ -1,0 +1,67 @@
+diff --git a/src/services/search-all.ts b/src/services/search-all.ts
+index 6e7782b02..107d31b25 100644
+--- a/src/services/search-all.ts
++++ b/src/services/search-all.ts
+@@ -928,12 +928,61 @@ export const searchAll = async (
+         command: [command, "store migrate"].filter(Boolean).join(" "),
+       }
+     : undefined
+-  const merged = oneList(await withMeetingDocuments(store, lists, meetingAccountsRead), cosines)
++  const withDocs = await withMeetingDocuments(store, lists, meetingAccountsRead)
++  if (process.env.WCAT_EXP_DUMP) {
++    const fs = await import("node:fs")
++    const crypto = await import("node:crypto")
++    fs.mkdirSync(process.env.WCAT_EXP_DUMP, { recursive: true })
++    const dumpKey = (asked as { dumpKey?: string }).dumpKey ?? asked.text
++    const file = `${process.env.WCAT_EXP_DUMP}/${crypto.createHash("sha1").update(dumpKey).digest("hex")}.json`
++    fs.writeFileSync(
++      file,
++      JSON.stringify({
++        text: asked.text,
++        discover,
++        fallback: (asked as { dumpKey?: string }).dumpKey !== undefined,
++        period: period ?? null,
++        person: personHits.map(({ ref }) => ref),
++        lists: withDocs.map((list) =>
++          list.map((item) => ({
++            ref: item.ref,
++            key: item.kind === "meeting" ? `${item.ref}\u0000${item.scope}\u0000${item.id}` : item.ref,
++            kind: item.kind,
++            by: item.foundBy ?? null,
++            len: item.text?.length ?? 0,
++            at: item.timestamp,
++          })),
++        ),
++        cosines: Object.fromEntries(cosines),
++      }),
++    )
++  }
++  const merged = oneList(withDocs, cosines)
+   const found = new Map(merged.map((item) => [item.ref, item]))
+   const top = personHits.map((item) => found.get(item.ref) ?? item)
+   const refs = new Set(top.map(({ ref }) => ref))
+   // The person's hits go first; a named period moves a hit past only the one right above it.
+   let ordered = insidePeriodFirst([...top, ...merged.filter(({ ref }) => !refs.has(ref))], period)
++  if (
++    process.env.WCAT_EXP_ANY &&
++    !discover &&
++    !request.exact &&
++    !request.quick &&
++    !offset &&
++    ordered.length &&
++    withDocs.every((list) => list.every((item) => item.foundBy?.every((by) => by === "meaning") ?? false))
++  ) {
++    const words = strictWords(request.text)
++    if (words.length > 1)
++      return searchAll(
++        store,
++        account,
++        { ...asked, text: words.join(" OR "), dumpKey: (asked as { dumpKey?: string }).dumpKey ?? asked.text } as SearchAllRequest,
++        messenger,
++        searchMessages,
++        meaning,
++      )
++  }
+   let harder: HarderResult | undefined
+   if (request.harder) {
+     const asking = {
