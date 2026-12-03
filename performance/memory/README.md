@@ -17,5 +17,6 @@ Measurements of what WireCat hands an agent about facts that change over time.
   about 170 to 290 more SQL statements and up to 160 ms per named person (2026-11-30). Follow-ups cut a search all
   from about 1,000 statements to 360 to 550 with the same answers (cli-core 3.8.4 and 3.8.6, 2026-12-01).
 - [people-across-sources](people-across-sources/README.md): one person in Telegram and in mail was two people. The
-  new people-scan rule proposes all 52 (1x) and 132 (10x) of them, merges none by name, and joins none wrongly
-  once confirmed. The world has no namesakes, so namesake safety comes from cli-core's tests (#3656, 2026-12-03).
+  people scan now joins one first and last name without asking (the owner's ruling): all 52 (1x) and 132 (10x)
+  merged on the first scan, none wrongly, each undoable. The world has no namesakes; cli-core's tests cover how
+  namesakes join and undo (2026-12-03).
