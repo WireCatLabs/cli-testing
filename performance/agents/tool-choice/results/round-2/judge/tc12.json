@@ -1,0 +1,34 @@
+{
+  "question": "tc12",
+  "verdicts": [
+    {
+      "letter": "A759",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "Says no deadline was found and mentions the backup-gateway task only as a related side note, without asserting a deadline."
+    },
+    {
+      "letter": "A625",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "Reports no deadline found and correctly describes the lure task as a different backup payment gateway with no completion date."
+    }
+  ],
+  "_usage": {
+    "input": 2,
+    "cached": 1605,
+    "output": 207,
+    "seconds": 4.9,
+    "model": "opus"
+  },
+  "map": {
+    "A759": "tc12-r1",
+    "A625": "tc12-r2"
+  }
+}

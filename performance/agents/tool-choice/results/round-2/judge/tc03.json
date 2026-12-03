@@ -1,0 +1,34 @@
+{
+  "question": "tc03",
+  "verdicts": [
+    {
+      "letter": "A671",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States that certificates are verified by a unique code, citing Vadim Lukin in EdTech дайджест on 2026-04-16."
+    },
+    {
+      "letter": "A388",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States verification by code, with the correct source, Vadim Lukin in EdTech дайджест on 2026-04-16."
+    }
+  ],
+  "_usage": {
+    "input": 2,
+    "cached": 1605,
+    "output": 258,
+    "seconds": 6.0,
+    "model": "opus"
+  },
+  "map": {
+    "A388": "tc03-r1",
+    "A671": "tc03-r2"
+  }
+}

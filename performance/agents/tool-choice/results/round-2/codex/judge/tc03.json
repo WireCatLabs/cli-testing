@@ -1,0 +1,34 @@
+{
+  "question": "tc03",
+  "verdicts": [
+    {
+      "letter": "A681",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States verification by code, sourced to Vadim Lukin in EdTech digest on 2026-04-16."
+    },
+    {
+      "letter": "A449",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States verification by code with the correct source person, channel and date."
+    }
+  ],
+  "_usage": {
+    "input": 2,
+    "cached": 1605,
+    "output": 188,
+    "seconds": 3.7,
+    "model": "opus"
+  },
+  "map": {
+    "A449": "tc03-r1",
+    "A681": "tc03-r2"
+  }
+}

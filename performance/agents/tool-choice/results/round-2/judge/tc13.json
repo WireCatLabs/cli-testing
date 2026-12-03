@@ -1,0 +1,34 @@
+{
+  "question": "tc13",
+  "verdicts": [
+    {
+      "letter": "A731",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "Names the Romashka file and its place in the materials section, citing the 22.03 transcript and Arsenyev's 08.04 message."
+    },
+    {
+      "letter": "A439",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "Gives both required parts and cites matching sources: the Ryabov/Arsenyev call on 22.03 and Arsenyev's message on 08.04."
+    }
+  ],
+  "_usage": {
+    "input": 2,
+    "cached": 1605,
+    "output": 230,
+    "seconds": 4.7,
+    "model": "opus"
+  },
+  "map": {
+    "A439": "tc13-r1",
+    "A731": "tc13-r2"
+  }
+}

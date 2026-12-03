@@ -1,0 +1,34 @@
+{
+  "question": "tc02",
+  "verdicts": [
+    {
+      "letter": "A115",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States 9:40 and cites Елизавета Громова on 2025-12-25, matching the key source."
+    },
+    {
+      "letter": "A780",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States 9:40 and cites Елизавета Громова on 2025-12-25, matching the key source."
+    }
+  ],
+  "_usage": {
+    "input": 2,
+    "cached": 1605,
+    "output": 201,
+    "seconds": 3.6,
+    "model": "opus"
+  },
+  "map": {
+    "A780": "tc02-r1",
+    "A115": "tc02-r2"
+  }
+}

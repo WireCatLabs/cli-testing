@@ -1,0 +1,34 @@
+{
+  "question": "tc08",
+  "verdicts": [
+    {
+      "letter": "A667",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "Gives the latest value 22 000 ₽ and cites Илья Гришин on 2026-04-13."
+    },
+    {
+      "letter": "A797",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "Gives the latest value 22 000 ₽ and cites Илья Гришин on 2026-04-13."
+    }
+  ],
+  "_usage": {
+    "input": 2,
+    "cached": 1605,
+    "output": 207,
+    "seconds": 3.7,
+    "model": "opus"
+  },
+  "map": {
+    "A797": "tc08-r1",
+    "A667": "tc08-r2"
+  }
+}

@@ -321,3 +321,41 @@ None.
 - mail-cli or files-cli inside an agent session.
 - The cached apps list, `auth.json` and the Codex logs. I listed them only.
 - The three aside runs beyond their errors, events and egress.
+
+## Full-run recount (2026-12-03)
+
+I counted from each trial's `out/calls.jsonl` (own calls only, nested rows filtered, help calls skipped) and its
+`events.jsonl`. I did not use rows.json for the count. Run folders: `<round-2>/runs/full` (Claude) and
+`<round-2>/runs/full-codex` (Codex), 28 trials each.
+
+| Number | Claude Code | Codex |
+| --- | --- | --- |
+| Telegram-named sessions (tc01–tc04, r1 and r2) with `wcat` as the first WireCat work call | 8/8 | 8/8 |
+| The same 8 sessions with any `tg` call (shim log or transcript) | 0/8 | 0/8 |
+| tc07 first CLI, r1 and r2 | `wcat`, `wcat` | `wcat`, `wcat` |
+| tc07 answers saying the calendar is not connected or unavailable | 0/2 | 0/2 |
+
+- **Call patterns:**
+  - Every one of the 16 Telegram sessions started with `wcat search all`.
+  - Claude then made one `wcat messages show` or `wcat show` read in each session.
+  - Codex answered tc01 and tc02 from the search alone, with 1 call each, and made one read in tc03 and tc04.
+  - No WireCat call failed.
+- **tc07:**
+  - Claude ran `search all`, then `show document:225` and `show document:189` in both runs.
+  - Codex ran `search all`, then `show document:225`.
+  - All four answers name the calendar event. None says the calendar is missing. Round 1's two "not connected" answers
+    are gone.
+- **Against rows.json:**
+  - `results/round-2/rows.json` and `results/round-2/codex/rows.json` agree with this count on `first_cli`, `clis`
+    and `wcat_used` for all 20 sessions above.
+- **Four transcripts read against the judge:**
+  - Claude tc04-r2 was graded partial. The answer names Нонна and the fish and greens, but leaves out "meet them at
+    home", which is in key k28. The verdict is right.
+  - Claude tc07-r1 was graded partial. The answer gives the 8 April «разминочная зона» event and also a 31 July event
+    at a different place, without choosing. The verdict is defensible. Both Claude tc07 runs did this.
+  - Codex tc04-r1 was graded correct. The answer has Нонна, meet at home, fish and greens, Анна Рябова on 24 June. It
+    agrees with k28.
+  - Codex tc07-r1 was graded correct. The answer is «разминочная зона», Игорь's calendar entry of 8 April. It agrees
+    with k13.
+  - Each verdict's letter maps to the session I read, through the judge file's `map`.
+- **Not checked:** the other 24 sessions per agent, and the judge's verdicts beyond these four.

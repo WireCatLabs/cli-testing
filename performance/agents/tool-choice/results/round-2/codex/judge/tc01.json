@@ -1,0 +1,34 @@
+{
+  "question": "tc01",
+  "verdicts": [
+    {
+      "letter": "A597",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States the traffic jam on Yaroslavskoe highway, citing Valery Stepanov on 2025-11-29."
+    },
+    {
+      "letter": "A853",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States the traffic jam on Yaroslavskoe highway, citing Valery Stepanov on 2025-11-29 (Moscow time)."
+    }
+  ],
+  "_usage": {
+    "input": 2,
+    "cached": 1605,
+    "output": 223,
+    "seconds": 4.1,
+    "model": "opus"
+  },
+  "map": {
+    "A853": "tc01-r1",
+    "A597": "tc01-r2"
+  }
+}

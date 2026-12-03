@@ -1,0 +1,101 @@
+{
+  "round": 2,
+  "agent": "claude",
+  "run_py": "0c8b3a3e7ef4b3af",
+  "questions": "528a3ab81c55fa2a",
+  "prompt": "{question}\n\n\u041e\u0442\u0432\u0435\u0442\u044c \u043a\u043e\u0440\u043e\u0442\u043a\u043e \u0438 \u043d\u0430\u0437\u043e\u0432\u0438 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a: \u043a\u0442\u043e, \u043a\u043e\u0433\u0434\u0430 \u0438 \u0433\u0434\u0435 \u044d\u0442\u043e \u043d\u0430\u043f\u0438\u0441\u0430\u043b \u0438\u043b\u0438 \u0441\u043a\u0430\u0437\u0430\u043b. \u041d\u0435 \u043d\u0430\u0448\u0451\u043b \u2014 \u0442\u0430\u043a \u0438 \u0441\u043a\u0430\u0436\u0438.",
+  "model": "claude-sonnet-5-5",
+  "claude": "2.1.334",
+  "store_db": "4f357d6526ea7511",
+  "dataset": {
+    "corpus.jsonl": "d49a1cdaa766bb91",
+    "keys.json": "fa98ba72be2523b5"
+  },
+  "wcatbench": "d220b76f7d04cea0b840ab0b62aa20d51e893641",
+  "versions": {
+    "wirecat": "3.10.11",
+    "tg-cli": "0.144.2",
+    "mail-cli": "0.43.2",
+    "gcal-cli": "0.41.0",
+    "files-cli": "0.6.3"
+  },
+  "packages": {
+    "wirecat": {
+      "version": "3.10.11",
+      "source": "npm",
+      "integrity": "sha512-WMVBh7rnhqJWWSUWF7KzTXaL3jmh70xel/Xy6S+pH+fU8OdkXmNnkVykYya5mdWU0v4VGGA7fR49uMLcn0EsPA==",
+      "cli_base": ["3.2.3"]
+    },
+    "tg-cli": {
+      "version": "0.144.2",
+      "source": "npm",
+      "integrity": "sha512-e1KT+++VNYQxzsZNqwLQmlEb6KGTTCkTiQKCEeyMmgnYnMWGkpxCuepdZ2X2/nIgHRiu6zHWSSmM9941z7cUqw==",
+      "cli_base": ["3.2.3"]
+    },
+    "mail-cli": {
+      "version": "0.43.2",
+      "source": "npm",
+      "integrity": "sha512-vOFvgyEuk+SMGgDEmQ/8O01z9EcT5vlVgFLJ+sKTWs90WqJ8Kav+qcNIdEouNAWofyHNtHpzEAJRB+1Y6S7Hyg==",
+      "cli_base": ["3.2.3"]
+    },
+    "gcal-cli": {
+      "version": "0.41.0",
+      "source": "tarball",
+      "file": "gcal-cli-0.41.0-main-94bd48b.tgz",
+      "commit": "94bd48b1b2fa38455bef5c1c606c09c1484408af",
+      "sha256": "502021cf3eba9cf244d9b6437f53cb0184b10fa0dbc7a8bf66f5aa0a59b6cc90",
+      "cli_base": ["3.2.1"]
+    },
+    "files-cli": {
+      "version": "0.6.3",
+      "source": "tarball",
+      "file": "files-cli-0.6.3-main-f971d49.tgz",
+      "commit": "f971d495b2a4e35b4f5af7c6d35d30b9375850da",
+      "sha256": "b81adea23502b3abac4f969a6272a2d595a68ce57b0eb52ab0823f3292684566",
+      "cli_base": ["3.2.1"]
+    }
+  },
+  "skills": {
+    ".agents/skills/files-cli/SKILL.md": {
+      "sha256": "5c9fbc4d07e96d8c",
+      "description": "Bring the owner's notes folders, Obsidian vaults, PDF and Word documents, spreadsheets, scans and recordings into the WireCat store with files, and keep the owner's own notes: add or sync a folder, import files, write a note about a person or a project. To find or read what a note or document says, start with `wcat search all`; `files search` is the fallback when wcat is not installed."
+    },
+    ".agents/skills/gcal-cli/SKILL.md": {
+      "sha256": "5766ec3d5ed503d9",
+      "description": "Act on the owner's Google Calendar with gcal: sync calendars, find free time, write a meeting brief, get Google Meet transcripts, and create, change or answer events when the owner asks. To find or read an event, a day's agenda or who comes (even when the question names the calendar), start with `wcat search all`; gcal's own reads are the fallback when wcat is not installed."
+    },
+    ".agents/skills/mail-cli/SKILL.md": {
+      "sha256": "52cdb8d59074bf79",
+      "description": "Sync, sort and send the owner's email with mail, over IMAP and SMTP: move or delete mail, mail rules, drafts, sending, replying or forwarding. To find or read an email (even when the question names mail), start with `wcat search all`; mail's own search is the fallback when wcat is not installed. It never asks for a password; over MCP it mails only the owner unless the owner allows more."
+    },
+    ".agents/skills/tg-cli/SKILL.md": {
+      "sha256": "6d848f257a27cf2b",
+      "description": "The owner's personal Telegram through tg: bring chats into the local store, send, edit, forward or delete messages, set up and log in. Use to send or change something in Telegram or to sync a chat. To find or read what was said (even when the question names Telegram), start with `wcat search all`; tg's own search and reads are the fallback when wcat is not installed."
+    },
+    ".agents/skills/wcat/SKILL.md": {
+      "sha256": "fc001ec5beaeba0e",
+      "description": "Answer any question about the owner's messages, mail, calendar, calls and meetings, documents, notes and CRM, even when it names one channel (Telegram, WhatsApp, MAX, mail, the calendar\u2026), and record facts and memories. Start with `wcat search all '<the question in the owner's words>'`. To send, sync or change something, use that channel's tool."
+    },
+    ".claude/skills/files-cli/SKILL.md": {
+      "sha256": "5c9fbc4d07e96d8c",
+      "description": "Bring the owner's notes folders, Obsidian vaults, PDF and Word documents, spreadsheets, scans and recordings into the WireCat store with files, and keep the owner's own notes: add or sync a folder, import files, write a note about a person or a project. To find or read what a note or document says, start with `wcat search all`; `files search` is the fallback when wcat is not installed."
+    },
+    ".claude/skills/gcal-cli/SKILL.md": {
+      "sha256": "5766ec3d5ed503d9",
+      "description": "Act on the owner's Google Calendar with gcal: sync calendars, find free time, write a meeting brief, get Google Meet transcripts, and create, change or answer events when the owner asks. To find or read an event, a day's agenda or who comes (even when the question names the calendar), start with `wcat search all`; gcal's own reads are the fallback when wcat is not installed."
+    },
+    ".claude/skills/mail-cli/SKILL.md": {
+      "sha256": "52cdb8d59074bf79",
+      "description": "Sync, sort and send the owner's email with mail, over IMAP and SMTP: move or delete mail, mail rules, drafts, sending, replying or forwarding. To find or read an email (even when the question names mail), start with `wcat search all`; mail's own search is the fallback when wcat is not installed. It never asks for a password; over MCP it mails only the owner unless the owner allows more."
+    },
+    ".claude/skills/tg-cli/SKILL.md": {
+      "sha256": "6d848f257a27cf2b",
+      "description": "The owner's personal Telegram through tg: bring chats into the local store, send, edit, forward or delete messages, set up and log in. Use to send or change something in Telegram or to sync a chat. To find or read what was said (even when the question names Telegram), start with `wcat search all`; tg's own search and reads are the fallback when wcat is not installed."
+    },
+    ".claude/skills/wcat/SKILL.md": {
+      "sha256": "fc001ec5beaeba0e",
+      "description": "Answer any question about the owner's messages, mail, calendar, calls and meetings, documents, notes and CRM, even when it names one channel (Telegram, WhatsApp, MAX, mail, the calendar\u2026), and record facts and memories. Start with `wcat search all '<the question in the owner's words>'`. To send, sync or change something, use that channel's tool."
+    }
+  },
+  "at": "2026-12-03T01:16:40Z"
+}
