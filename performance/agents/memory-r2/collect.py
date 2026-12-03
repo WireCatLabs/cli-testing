@@ -3,6 +3,10 @@ all 31 questions, the tables over the 3 runs, the 31 questions and one row per s
 the counted calls. The pilot stages before it: the three stage reports and score tables, the 15 questions of stage 3,
 one row per session of stage 3, the run-to-run noise tables and the report of the joint run with the rivals.
 
+The 2026-12-03 update (wcat 3.10.11 and every rival on joint sheets) is copied on its own with
+`WCATBENCH_R2_ROOT=<round folder> WCATBENCH_R2_JOINT_TABLES=<folder of joint-table-1x.md and -10x.md> python3 collect.py
+joint`: the two joint tables, the 3.10.11 report and the rivals' summaries.
+
 Run as `WCATBENCH_R2_ROOT=<round folder> WCATBENCH_R2_FULL_TABLES=<full31-tables.md> python3 collect.py`, then `pnpm exec biome format --write
 performance/agents/memory-r2/results` from the repository root. Synthetic data only. Not copied: the keys, the judge
 sheets and verdict notes (the same question types run again at 10x and 100x), the transcripts, and anything from the
@@ -12,6 +16,7 @@ round folder's private/ subfolder.
 import csv
 import json
 import os
+import sys
 from pathlib import Path
 
 ROOT = Path(os.environ["WCATBENCH_R2_ROOT"])
@@ -25,7 +30,15 @@ STAGE_DIRS = {
 QUESTIONS = ROOT / "data" / "1x-before-2026-12-01-key-fix" / "questions.json"
 EXTRA = {"noise-1x.md": RUN / "NOISE.md", "stage-3-joint-report.md": RUN / "stage-3-joint" / "REPORT.md"}
 FULL_RUNS = {f"full31-run-{n}": RUN / f"full31-run-{n}" for n in (1, 2, 3)}
-FULL_TABLES = Path(os.environ["WCATBENCH_R2_FULL_TABLES"])
+FULL_TABLES = Path(os.environ.get("WCATBENCH_R2_FULL_TABLES", ""))
+JOINT_TABLES = Path(os.environ.get("WCATBENCH_R2_JOINT_TABLES", ""))
+JOINT = {
+    "joint-3111-1x-tables.md": JOINT_TABLES / "joint-table-1x.md",
+    "joint-3111-10x-tables.md": JOINT_TABLES / "joint-table-10x.md",
+    "wcat-3111-report.md": ROOT / "runs" / "FULL-31-wcat-3.10.11.md",
+    "rivals-1x-report.md": RUN / "RIVALS-2.md",
+    "rivals-mem0-10x-report.md": ROOT / "runs" / "10x" / "RIVALS-MEM0.md",
+}
 FULL_QUESTIONS = ROOT / "data" / "1x" / "questions.json"
 OUT = Path(__file__).resolve().parent / "results"
 ROWS = ("wcat-a", "wcat-b", "ceiling", "gate-key", "gate-none")
@@ -39,7 +52,13 @@ JUDGES = ("claude", "gpt")
 
 
 def scrub(text: str) -> str:
-    return text.replace(str(RUN), "<run>").replace(str(ROOT), "<round>")
+    text = text.replace(str(RUN), "<run>").replace(str(ROOT), "<round>")
+    return text.replace(str(JOINT_TABLES), "<tables>") if str(JOINT_TABLES) != "." else text
+
+
+def collect_joint() -> None:
+    for name, source in JOINT.items():
+        (OUT / name).write_text(scrub(source.read_text()))
 
 
 def session_row(s: dict, category: str, judged: dict[str, tuple[str, bool]]) -> list:
@@ -119,4 +138,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    collect_joint() if sys.argv[1:] == ["joint"] else main()

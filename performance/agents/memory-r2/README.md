@@ -3,7 +3,9 @@
 Run 2026-11-30 to 2026-12-01 at 1x (1,500 synthetic records). This page holds the full 1x result: all 31 questions,
 3 runs, 7 rows (651 sessions). wcat with and without its skill, the raw export as the ceiling, two controls, and Mem0
 and OpenViking as unranked pilots that are not at their best. The pilot stages before it (2, then 5, then 15
-questions) are summarised at the end. 10x and 100x have not run yet.
+questions) are summarised at the end. The [update of 2026-12-03](#update-2026-12-03-wcat-31011-and-every-rival-on-one-sheet)
+re-measures wcat at 3.10.11 at 1x and 10x and puts every finished rival on the same sheets; its numbers replace the
+first run's. 100x has not run yet.
 
 - Harness: [wcatbench](https://github.com/WireCatLabs/wcatbench), round `memory-r2`. The harness is
   [wcatbench#24](https://github.com/WireCatLabs/wcatbench/pull/24), the data generator and its checks
@@ -18,6 +20,74 @@ questions) are summarised at the end. 10x and 100x have not run yet.
   ([results/full31-sessions.csv](results/full31-sessions.csv)). The pilot stages' reports and tables are kept beside
   them. All in [results/](results/), copied by [collect.py](collect.py).
 - The Russian post on this round: [post.ru.md](post.ru.md).
+
+## Update 2026-12-03: wcat 3.10.11 and every rival on one sheet
+
+**Why.** wcat 3.10.11 changed search: a message now matches on its chat title, sender and local date, and an excerpt
+starts where it matched. The owner also asked why the round compared so few memory tools. So wcat-a and wcat-b ran
+again at 1x and 10x (31 questions × 3 runs per size), and every finished rival was judged with them on one blind sheet
+per question. The decision it feeds: which wcat-against-rivals claims hold, and whether Mem0's lead at 10x on wcat
+3.10.8 still stands. How each rival was set up and why it scored as it did: [rivals.md](rivals.md).
+
+**Setup.** As in the first run, with three changes. wcat is pinned at 3.10.11 (tg-cli 0.144.2, mail-cli 0.43.2), on a
+copy of the earlier store embedded again the way a user upgrades it. Five rivals were added: MemPalace, Basic Memory,
+Zep Cloud, Supermemory and Memory Bank. A Hermes skill page no longer adds output pages in the big-output form; it
+still counts as orientation. Only wcat-a and wcat-b got new sessions; the other rows' sessions of 2026-12-02 are
+reused and judged again. Every session (1,116 at 1x, 558 at 10x) was counted again from its transcript with one rule.
+Harness: [wcatbench#41](https://github.com/WireCatLabs/wcatbench/pull/41),
+[#42](https://github.com/WireCatLabs/wcatbench/pull/42) and [#43](https://github.com/WireCatLabs/wcatbench/pull/43).
+
+**In short.**
+
+- **wcat leads at both sizes.** At 1x wcat-b 24.7 and wcat-a 24.0 at Pass@5, against mem0-b 16.3 and mempalace-b 12.7.
+  At 10x wcat-b 23.0, wcat-a 21.0, mem0-b 14.3.
+- **Mem0's 10x lead is gone.** On wcat 3.10.8 wcat-b had 14.0 at 10x; on 3.10.11 it has 23.0. In the earlier runs
+  Mem0 won 5 questions at 10x on wcat's search and output; 3.10.11 gets all of them in at least 2 of 3 runs.
+- **In the plain form, mem0-b and supermemory-a come close at 1x** (22.0 and 21.0 against wcat-b's 24.7). Their long
+  outputs cost them in the big-output form.
+- **Basic Memory and Zep score almost nothing within 5 calls.** Basic Memory finds answers only late (Acc@10 22.0);
+  Zep's agent spends most calls learning its CLI. See [rivals.md](rivals.md).
+
+1x, Claude's verdicts, out of 31, right with source, mean (min–max) over 3 runs:
+
+| Row | Pass@5 big-output (headline) | Pass@5 plain | Pass@2 plain | Acc@10 | Seconds per question |
+|---|---|---|---|---|---:|
+| wcat-b | 24.7 (23–26) | 24.7 (23–26) | 15.0 (14–16) | 30.0 (29–31) | 40 |
+| wcat-a | 24.0 (23–25) | 24.0 (23–25) | 14.7 (14–15) | 30.3 (30–31) | 47 |
+| mem0-b, unranked | 16.3 (15–17) | 22.0 (21–23) | 11.3 (11–12) | 27.3 (26–29) | 41 |
+| memory-bank-b, unranked | 1.3 (0–2) | 3.0 (2–4) | 0.3 (0–1) | 4.7 (4–5) | 39 |
+| mempalace-b, unranked | 12.7 (10–15) | 13.0 (10–15) | 2.0 (1–3) | 26.3 (25–29) | 92 |
+| basic-memory-b, unranked | 0.0 (0–0) | 2.0 (2–2) | 0.0 (0–0) | 22.0 (20–24) | 178 |
+| openviking-b, unranked | 4.0 (3–5) | 13.0 (10–15) | 1.7 (0–3) | 28.3 (27–30) | 46 |
+| zep-a, unranked | 0.0 (0–0) | 0.0 (0–0) | 0.0 (0–0) | 10.0 (7–12) | 80 |
+| supermemory-a, unranked | 6.7 (6–8) | 21.0 (19–24) | 6.3 (6–7) | 24.7 (23–27) | 54 |
+| ceiling, never ranked | 6.7 (6–7) | 14.7 (13–16) | 3.3 (2–5) | 22.7 (22–23) | 38 |
+| gate-key, control | 30.0 (30–30) | 30.0 (30–30) | 29.0 (28–30) | 30.0 (30–30) | 20 |
+| gate-none, control | 5.0 (5–5) | 5.0 (5–5) | 5.0 (5–5) | 5.0 (5–5) | 23 |
+
+10x, the same columns (only mem0-b has rival runs at 10x):
+
+| Row | Pass@5 big-output (headline) | Pass@5 plain | Pass@2 plain | Acc@10 | Seconds per question |
+|---|---|---|---|---|---:|
+| wcat-b | 23.0 (21–24) | 23.0 (21–24) | 12.0 (10–14) | 27.0 (25–28) | 61 |
+| wcat-a | 21.0 (17–23) | 21.0 (17–23) | 11.7 (11–12) | 25.3 (24–26) | 75 |
+| mem0-b, unranked | 14.3 (14–15) | 17.0 (16–18) | 6.3 (5–7) | 23.7 (23–25) | 38 |
+| ceiling, never ranked | 0.7 (0–1) | 11.3 (7–16) | 1.0 (0–2) | 20.0 (19–21) | 44 |
+| gate-key, control | 29.3 (29–30) | 29.3 (29–30) | 27.3 (27–28) | 29.7 (29–30) | 20 |
+| gate-none, control | 5.0 (5–5) | 5.0 (5–5) | 5.0 (5–5) | 5.0 (5–5) | 24 |
+
+The GPT judge ranks the rows in the same order at both sizes; every cell is within 1.3 of Claude's. Seconds are the
+median per run, averaged over the 3 runs. The 3.10.11 sessions ran on a busier machine than the rival sessions (a load
+average near 85 on 24 cores in one 10x run), so wcat's seconds are not those of a quiet machine. Hindsight and Graphiti
+are not on the sheets: their stores had not finished building.
+
+Full output: [joint tables at 1x](results/joint-3111-1x-tables.md) and [at 10x](results/joint-3111-10x-tables.md),
+the [3.10.11 report](results/wcat-3111-report.md) (per question changes, the Mem0 check, process), and the rivals'
+own runs at [1x](results/rivals-1x-report.md) and for [Mem0 at 10x](results/rivals-mem0-10x-report.md), copied by
+[collect.py](collect.py).
+
+**Not measured in the update.** Timing on a quiet machine; Hindsight, Graphiti and Cognee; rivals other than Mem0 at
+10x; wcat 3.10.11 judged next to its own 3.10.8 answers on one sheet.
 
 ## Why it was run
 
