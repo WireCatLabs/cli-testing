@@ -54,7 +54,12 @@ QUESTIONS = HERE / "questions.json"
 # `npm pack` build of an unreleased commit.
 ROUNDS: dict[int, dict[str, Any]] = {
     1: {"wirecat": "3.10.8", "tg-cli": "0.144.1", "mail-cli": "0.43.1", "gcal-cli": "0.41.0", "files-cli": "0.6.3"},
-    2: {},
+    # gcal-cli and files-cli: unreleased builds of main (`pnpm pack`), their releases waiting on the owner's live check.
+    2: {"wirecat": "3.10.11", "tg-cli": "0.144.2", "mail-cli": "0.43.2",
+        "gcal-cli": {"tarball": "gcal-cli-0.41.0-main-94bd48b.tgz",
+                     "commit": "94bd48b1b2fa38455bef5c1c606c09c1484408af"},
+        "files-cli": {"tarball": "files-cli-0.6.3-main-f971d49.tgz",
+                      "commit": "f971d495b2a4e35b4f5af7c6d35d30b9375850da"}},
 }
 
 ROUND = 1
@@ -273,8 +278,29 @@ def install_tools() -> None:
     print(json.dumps(record_packages(), indent=1))
 
 
+def long_embeds() -> None:
+    """In round 2 the builder's `tg conversations embed` and `wcat sync` stopped at the 30 s command limit ("did not
+    finish within 30000ms"). The builder's embed, rebuild and sync runs get an hour. `wcat sync` starts `wcat-files
+    sync` without passing its own limit on, and one files run embeds for about a minute, so files is synced to the
+    end first. Sessions keep the default limit."""
+    plain = archive.JailedWcat.wcat
+
+    def wcat(self: Any, *args: str, check: bool = True, timeout: int = 7200) -> dict[str, Any]:
+        if args[:1] == ("sync",):
+            for _ in range(500):
+                item = plain(self, "files", "sync", "--timeout", "60m", check=check, timeout=timeout).get("item", {})
+                if not (item.get("notes_embedded") or {}).get("left"):
+                    break
+        if args[:1] == ("sync",) or ("conversations" in args and ("embed" in args or "rebuild" in args)):
+            args = (*args, "--timeout", "60m")
+        return plain(self, *args, check=check, timeout=timeout)
+
+    archive.JailedWcat.wcat = wcat  # type: ignore[method-assign]
+
+
 def build(_: argparse.Namespace) -> None:
     install_tools()
+    long_embeds()
     wcat_store.PROFILE = archive.PROFILE = PROFILE
     records = archive.load(DATASET)
     owner, address = archive.owner_of(DATASET, records)
@@ -301,9 +327,9 @@ def build(_: argparse.Namespace) -> None:
     skills = {}
     for path in sorted(TEMPLATE.rglob("SKILL.md")):
         print("skill:", path.relative_to(TEMPLATE))
-        text = path.read_text()
-        description = next((line.removeprefix("description:").strip() for line in text.splitlines()
-                            if line.startswith("description:")), "")
+        found = re.search(r"^description:\s*(?:>-?|\|-?)?\s*\n?((?:.+\n)*?)(?=^\S|^---)", path.read_text(),
+                          re.MULTILINE)
+        description = " ".join(found.group(1).split()) if found else ""
         skills[str(path.relative_to(TEMPLATE))] = {"sha256": sha(path), "description": description}
     (ROOT / "skills.json").write_text(json.dumps(skills, ensure_ascii=False, indent=1))
     for path in sorted((TEMPLATE / ".local/bin").glob("*")) if (TEMPLATE / ".local/bin").exists() else []:
@@ -325,7 +351,8 @@ def finish_store() -> None:
 
     def tg(*args: str) -> dict[str, Any]:
         done = subprocess.run(  # noqa: S603  # nosec B603
-            jail.command([f"{BIN}/tg", PROFILE, *args, "--json"]), capture_output=True, text=True, errors="replace",
+            jail.command([f"{BIN}/tg", PROFILE, *args, "--json", "--timeout", "60m"]), capture_output=True, text=True,
+            errors="replace",
             timeout=3600, check=False, stdin=subprocess.DEVNULL,
         )
         if done.returncode != 0:
@@ -427,7 +454,7 @@ def codex_skills(home: Path, folder: Path) -> list[str]:
                 read_only_at=(*base.read_only_at, (CODEX, CODEX_INSIDE)), overlays=base.overlays, workdir="/probe",
                 env={**base.env, "CODEX_HOME": "/probe"}, network=False)
     done = subprocess.run(  # noqa: S603  # nosec B603
-        jail.command([CODEX_INSIDE, "debug", "prompt-input", "--ignore-user-config", "x"]), capture_output=True,
+        jail.command([CODEX_INSIDE, "debug", "prompt-input", "x"]), capture_output=True,
         text=True, timeout=60, check=False, stdin=subprocess.DEVNULL)
     shutil.rmtree(scratch, ignore_errors=True)
     return sorted(set(re.findall(r"\(file: [^)]*?/skills/([\w.-]+)/SKILL\.md\)", done.stdout)))
