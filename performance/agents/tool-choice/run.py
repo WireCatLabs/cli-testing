@@ -460,15 +460,16 @@ SKILL_FILE = re.compile(r"[\w./~-]*/skills/([\w.-]+)/SKILL\.md")
 
 
 def codex_skills(home: Path, folder: Path, prompt: str) -> list[str]:
-    """The skills in Codex's prompt, from `codex debug prompt-input` in the session's own jail, CODEX_HOME (read-only)
-    and flags, with no network: no model call. The prompt input's hash goes to codex-prompt.sha256."""
+    """The skills in Codex's prompt, from `codex debug prompt-input` in the session's own jail, CODEX_HOME and flags,
+    with no network: no model call. CODEX_HOME is an overlay, so the probe's writes vanish. The prompt input's hash
+    goes to codex-prompt.sha256."""
     scratch = folder / "codex-probe"
     scratch.mkdir(parents=True, exist_ok=True)
     base = mounts(home)
     jail = Jail(writable=(*base.writable, (scratch, "/work")),
-                read_only_at=(*base.read_only_at, (CODEX_PREFIX, CODEX_PREFIX_INSIDE), (CODEX_HOME, str(CODEX_HOME))),
-                overlays=base.overlays, workdir="/work", env={**base.env, "CODEX_HOME": str(CODEX_HOME)},
-                network=False)
+                read_only_at=(*base.read_only_at, (CODEX_PREFIX, CODEX_PREFIX_INSIDE)),
+                overlays=(*base.overlays, (CODEX_HOME, str(CODEX_HOME))), workdir="/work",
+                env={**base.env, "CODEX_HOME": str(CODEX_HOME)}, network=False)
     done = subprocess.run(  # noqa: S603  # nosec B603
         jail.command([*CODEX_INSIDE, "debug", "prompt-input", *CODEX_FLAGS, prompt]), capture_output=True,
         text=True, timeout=60, check=False, stdin=subprocess.DEVNULL)
