@@ -103,3 +103,5 @@ A test on the owner's real data follows [Testing agents on real data](../../docs
   OpenViking with Agent Evolution 54, files with every rule 78). When the agent searches memory itself every engine
   reaches 77 or 78 of 78, and they differ in tokens. Corrections gate (no agent): memo, Hindsight and OpenViking 44
   of 44, Mem0 and AgentMemory 22. Rules learned from conversation: memo 48 of 48 (2026-11-27).
+- [linear-cold-start](linear-cold-start/README.md) — two fresh agents answer five Linear requests from a cold
+  start over a synthetic Linear (2026-12-03).
