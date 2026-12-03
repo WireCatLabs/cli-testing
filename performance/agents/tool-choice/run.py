@@ -96,7 +96,7 @@ MODEL = "claude-sonnet-5-5"
 CODEX_PREFIX = Path(os.environ.get("TOOL_CHOICE_CODEX_PREFIX", str(BASE / "codex-0.173.0")))
 CODEX = CODEX_PREFIX / "node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex"
 CODEX_HOME = Path(os.environ.get("TOOL_CHOICE_CODEX_HOME", str(Path.home() / ".cache/codex-bench")))
-# Codex 0.173.0's default: the first model of its catalog (`codex debug models --bundled`) at that model's default effort.
+# Codex 0.173.0's default: the first model of its catalog (`codex debug models --bundled`), at its default effort.
 CODEX_MODEL = os.environ.get("TOOL_CHOICE_CODEX_MODEL", "gpt-6.2-sol")
 CODEX_EFFORT = os.environ.get("TOOL_CHOICE_CODEX_EFFORT", "low")
 AGENTS = ("claude", "codex")
@@ -461,7 +461,8 @@ def codex_skills(home: Path, folder: Path) -> list[str]:
     scratch.mkdir(parents=True, exist_ok=True)
     base = mounts(home)
     jail = Jail(writable=(*base.writable, (scratch, "/probe")),
-                read_only_at=(*base.read_only_at, (CODEX_PREFIX, CODEX_PREFIX_INSIDE)), overlays=base.overlays, workdir="/probe",
+                read_only_at=(*base.read_only_at, (CODEX_PREFIX, CODEX_PREFIX_INSIDE)), overlays=base.overlays,
+                workdir="/probe",
                 env={**base.env, "CODEX_HOME": "/probe"}, network=False)
     done = subprocess.run(  # noqa: S603  # nosec B603
         jail.command([*CODEX_INSIDE, "debug", "prompt-input", "x"]), capture_output=True,
@@ -496,8 +497,8 @@ def codex_events(raw: str, skills: list[str]) -> str:
         elif kind == "item.completed" and item.get("type") == "agent_message":
             answer = str(item.get("text", ""))
         elif kind == "item.completed" and item.get("type") not in ("reasoning", "todo_list", "error"):
-            rows.append({"type": "assistant", "message": {"content": [{"type": "tool_use", "name": f"Codex:{item.get('type')}",
-                                                                         "input": {}}]}})
+            use = {"type": "tool_use", "name": f"Codex:{item.get('type')}", "input": {}}
+            rows.append({"type": "assistant", "message": {"content": [use]}})
         elif kind == "turn.completed":
             turns += 1
             got = event.get("usage") or {}
@@ -555,7 +556,8 @@ def session(qid: str, run: int, folder: Path, agent: str = "claude") -> dict[str
         secret, skills = "", codex_skills(home, trial)
         hosts = EGRESS_CODEX_HOSTS
         extra = {"read_only": (), "writable": ((CODEX_HOME, str(CODEX_HOME)),),
-                 "read_only_at": ((CODEX_PREFIX, CODEX_PREFIX_INSIDE),), "env": {"CODEX_HOME": str(CODEX_HOME)}, "secret_env": {}}
+                 "read_only_at": ((CODEX_PREFIX, CODEX_PREFIX_INSIDE),), "env": {"CODEX_HOME": str(CODEX_HOME)},
+                 "secret_env": {}}
         agent_argv = codex_argv(prompt)
     egress = Egress(hosts)
     egress.start()
