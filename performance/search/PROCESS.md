@@ -516,3 +516,17 @@ cosine for hits that hold every query word raised the totals at both sizes with 
 #1 259 → 273; 10x 270 → 273, 190 → 196). The any-word retry lost questions under every merge. The 10x u01 message is
 not fixed: all its hits are meaning-only, and it loses to other short messages, not to long mails
 ([merge-sources](merge-sources/README.md), 2026-12-03).
+
+## The remaining dev losses
+
+On the dev set at 10x, wcat 3.10.17 loses u01, u03 and u06. Here is the cause of each:
+
+- **u03 is the skill.** It allowed a second search only when no hit was about the question, so the agent answered
+  half of a two-part question. wirecat's skill now searches again for the missing part.
+- **u06 is reasoning.** The agent took a lure as the answer.
+- **u01 is ranking plus wording.** On Mem0's query the cancel is #12. Without the person's surname it is #1: a full
+  name pulls up that person's own messages by meaning. The agent's own queries used words from the stale answer.
+
+No search change was built. The probes were the any-word OR (already rejected), two-word groups (worse) and leaving
+out the surname (one query, and a risk to questions about what a person said)
+([remaining-dev-losses](remaining-dev-losses/README.md), 2026-12-03).
