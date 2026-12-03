@@ -10,3 +10,7 @@ hosts) and of gthb, the WireCat CLI for GitHub that fills it.
 - [gthb-agent-questions](gthb-agent-questions/README.md): **design, not run.** An agent with gthb against an agent
   with `gh` and one with GitHub's MCP server, on the plan's questions over two public repositories, with a clone
   and an export as the ceiling. Runs after gthb slice 3 (2026-12-01).
+- [gthb-usability](gthb-usability/README.md): a usability pilot before the first release. A fresh agent used gthb on
+  tj/commander.js like a new user; gh, GitHub's MCP server and github-to-sqlite answered the same 14 questions. gthb
+  got 12 right with the best shaped store answers, but 7 questions had to leave the store and the first code sync did
+  not finish; 9 issues filed (2026-12-03).
