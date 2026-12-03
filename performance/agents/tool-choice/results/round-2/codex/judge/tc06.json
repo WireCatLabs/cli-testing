@@ -1,0 +1,34 @@
+{
+  "question": "tc06",
+  "verdicts": [
+    {
+      "letter": "A835",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States 52 and cites Лидия Борисова's mail on 2026-02-05, which matches a key source."
+    },
+    {
+      "letter": "A543",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States 52 and cites Лидия Борисова's mail on 2026-02-05, which matches a key source."
+    }
+  ],
+  "_usage": {
+    "input": 2,
+    "cached": 1605,
+    "output": 205,
+    "seconds": 3.6,
+    "model": "opus"
+  },
+  "map": {
+    "A835": "tc06-r1",
+    "A543": "tc06-r2"
+  }
+}

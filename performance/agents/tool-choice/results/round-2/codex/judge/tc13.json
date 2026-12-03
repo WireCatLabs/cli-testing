@@ -1,0 +1,34 @@
+{
+  "question": "tc13",
+  "verdicts": [
+    {
+      "letter": "A164",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "Names the Romashka file and the materials section, sourced to Konstantin Arsenyev on 2026-04-08."
+    },
+    {
+      "letter": "A930",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States both the Romashka file and the materials section, with a matching source of Konstantin Arsenyev on 2026-04-08."
+    }
+  ],
+  "_usage": {
+    "input": 2,
+    "cached": 1605,
+    "output": 215,
+    "seconds": 3.3,
+    "model": "opus"
+  },
+  "map": {
+    "A930": "tc13-r1",
+    "A164": "tc13-r2"
+  }
+}

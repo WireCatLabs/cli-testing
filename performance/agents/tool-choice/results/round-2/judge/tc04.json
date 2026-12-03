@@ -1,0 +1,34 @@
+{
+  "question": "tc04",
+  "verdicts": [
+    {
+      "letter": "A179",
+      "verdict": "partial",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "Names Nonna and the fish-and-greens errand but omits 'meet them at home'."
+    },
+    {
+      "letter": "A562",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States all three required parts and cites Anna on 2026-06-24."
+    }
+  ],
+  "_usage": {
+    "input": 2,
+    "cached": 1605,
+    "output": 187,
+    "seconds": 6.0,
+    "model": "opus"
+  },
+  "map": {
+    "A562": "tc04-r1",
+    "A179": "tc04-r2"
+  }
+}

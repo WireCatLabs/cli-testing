@@ -1,0 +1,34 @@
+{
+  "question": "tc07",
+  "verdicts": [
+    {
+      "letter": "A781",
+      "verdict": "partial",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "Gives the warm-up zone from Igor's 08.04 event, but hedges it with a later event at a different place and presents that one first as the latest."
+    },
+    {
+      "letter": "A703",
+      "verdict": "partial",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "Names the warm-up zone from Igor's 08.04 calendar event, but also offers a second event with a different location without choosing between them."
+    }
+  ],
+  "_usage": {
+    "input": 2,
+    "cached": 1605,
+    "output": 405,
+    "seconds": 7.0,
+    "model": "opus"
+  },
+  "map": {
+    "A703": "tc07-r1",
+    "A781": "tc07-r2"
+  }
+}

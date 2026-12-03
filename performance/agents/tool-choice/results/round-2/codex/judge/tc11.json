@@ -1,0 +1,34 @@
+{
+  "question": "tc11",
+  "verdicts": [
+    {
+      "letter": "A199",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States 30 300 ₽ with Igor Ryabov on 2026-04-24, matching the key source."
+    },
+    {
+      "letter": "A553",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States 30 300 ₽ with Igor Ryabov on 2026-04-24, matching the key source."
+    }
+  ],
+  "_usage": {
+    "input": 2,
+    "cached": 1605,
+    "output": 205,
+    "seconds": 3.3,
+    "model": "opus"
+  },
+  "map": {
+    "A553": "tc11-r1",
+    "A199": "tc11-r2"
+  }
+}

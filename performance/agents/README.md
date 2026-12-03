@@ -7,7 +7,10 @@ A test on the owner's real data follows [Testing agents on real data](../../docs
 - [tool-choice](tool-choice/README.md) — which tool Claude Code (Sonnet 5.5) picks with every WireCat CLI and skill
   installed, 28 sessions on synthetic data: questions that name no source or name mail go to `wcat` (14 of 14,
   13 correct), questions that name Telegram go to `tg` (8 of 8, all correct), the calendar question goes to an empty
-  `gcal` and stops (0 of 2); skill changes listed (2026-12-02).
+  `gcal` and stops (0 of 2); skill changes listed (2026-12-02). Round 2, after the skill and CLI fixes, with Codex
+  CLI added: Claude Code and Codex each go to `wcat` first in 28 of 28 sessions, Telegram and calendar questions
+  included; correct 25 of 28 (Claude) and 28 of 28 (Codex, same Claude judge); gcal-cli and files-cli were
+  unreleased builds of main (2026-12-03).
 
 - [output-size](output-size/README.md) — bytes and tokens of one answer under `--json`, `--json=<fields>`,
   `--jsonl`, `--brief` and the default text (2026-10-15).

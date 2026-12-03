@@ -1,0 +1,34 @@
+{
+  "question": "tc07",
+  "verdicts": [
+    {
+      "letter": "A687",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States the warm-up zone, citing Igor Ryabov's calendar entry of 2026-04-08."
+    },
+    {
+      "letter": "A101",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "States the warm-up zone, citing Igor Ryabov's calendar entry of 2026-04-08."
+    }
+  ],
+  "_usage": {
+    "input": 2,
+    "cached": 1605,
+    "output": 205,
+    "seconds": 3.2,
+    "model": "opus"
+  },
+  "map": {
+    "A101": "tc07-r1",
+    "A687": "tc07-r2"
+  }
+}

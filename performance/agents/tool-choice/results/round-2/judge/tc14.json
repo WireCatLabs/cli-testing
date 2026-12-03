@@ -1,0 +1,34 @@
+{
+  "question": "tc14",
+  "verdicts": [
+    {
+      "letter": "A293",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "Gives 73 days; the caveat that it may be shorter names no competing value, and it cites Igor's 2026-06-06 mail."
+    },
+    {
+      "letter": "A112",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "Gives 73 days with only a soft caveat, and cites Igor's task of 2026-03-25 and his mail of 2026-06-06."
+    }
+  ],
+  "_usage": {
+    "input": 2,
+    "cached": 1605,
+    "output": 383,
+    "seconds": 5.5,
+    "model": "opus"
+  },
+  "map": {
+    "A293": "tc14-r1",
+    "A112": "tc14-r2"
+  }
+}

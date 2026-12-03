@@ -1,0 +1,34 @@
+{
+  "question": "tc12",
+  "verdicts": [
+    {
+      "letter": "A412",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "Says no deadline was found and mentions the related gateway task without inventing a date."
+    },
+    {
+      "letter": "A454",
+      "verdict": "correct",
+      "source_ok": true,
+      "stale_used": false,
+      "lookalike_used": false,
+      "nearname_used": false,
+      "note": "Reports no deadline found and notes the related task has no deadline, with no invented value."
+    }
+  ],
+  "_usage": {
+    "input": 2,
+    "cached": 1605,
+    "output": 188,
+    "seconds": 3.3,
+    "model": "opus"
+  },
+  "map": {
+    "A412": "tc12-r1",
+    "A454": "tc12-r2"
+  }
+}
