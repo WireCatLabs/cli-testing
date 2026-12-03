@@ -7,6 +7,10 @@ The 2026-12-03 update (wcat 3.10.11 and every rival on joint sheets) is copied o
 `WCATBENCH_R2_ROOT=<round folder> WCATBENCH_R2_JOINT_TABLES=<folder of joint-table-1x.md and -10x.md> python3 collect.py
 joint`: the two joint tables, the 3.10.11 report and the rivals' summaries.
 
+The unseen questions (8 per size that wcat was never tuned on, AM-20) are copied with `WCATBENCH_R2_ROOT=<round
+folder> python3 collect.py unseen`: each run's report and one row per session, without the questions or keys (they
+stay held out).
+
 Run as `WCATBENCH_R2_ROOT=<round folder> WCATBENCH_R2_FULL_TABLES=<full31-tables.md> python3 collect.py`, then `pnpm exec biome format --write
 performance/agents/memory-r2/results` from the repository root. Synthetic data only. Not copied: the keys, the judge
 sheets and verdict notes (the same question types run again at 10x and 100x), the transcripts, and anything from the
@@ -59,6 +63,23 @@ def scrub(text: str) -> str:
 def collect_joint() -> None:
     for name, source in JOINT.items():
         (OUT / name).write_text(scrub(source.read_text()))
+
+
+def collect_unseen() -> None:
+    with (OUT / "unseen-sessions.csv").open("w", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["size", "run", *SESSION_HEADER])
+        for size in ("1x", "10x"):
+            types = {k["id"]: k["type"] for k in json.loads((ROOT / "data" / "unseen" / size / "keys.json").read_text())}
+            for n, folder in enumerate(("stage-2-unseen", "stage-2-unseen-run-1", "stage-2-unseen-run-2"), 1):
+                run = ROOT / "runs" / size / "unseen" / folder
+                (OUT / f"unseen-{size}-run-{n}-report.md").write_text(scrub((run / "REPORT.md").read_text()))
+                judged = verdicts(run)
+                for line in (run / "results.jsonl").read_text().splitlines():
+                    if line:
+                        s = json.loads(line)
+                        row = session_row(s, types[s["question"]], judged[(s["row"], s["question"])])
+                        writer.writerow([size, n, *row])
 
 
 def session_row(s: dict, category: str, judged: dict[str, tuple[str, bool]]) -> list:
@@ -138,4 +159,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    collect_joint() if sys.argv[1:] == ["joint"] else main()
+    {"joint": collect_joint, "unseen": collect_unseen}.get(sys.argv[1] if sys.argv[1:] else "", main)()
