@@ -1,9 +1,17 @@
 # Memory round 2: an agent with wcat in a normal setup, 31 questions at 1x
 
+**Headline, 2026-12-03.** On the round's own 31 questions wcat leads every rival at both sizes, but its search and
+skill were fixed during the round on misses from those same questions. On 8 questions per size that wcat was never
+tuned on, Mem0 is ahead by about one question per run: 5.3 against 4.3 of 8 at 1x, 5.3 against 4.0 at 10x (Claude's
+verdicts, 3 runs). That difference is not significant (5 questions to 1, sign test p ≈ 0.22). Details:
+[Unseen questions](#unseen-questions-2026-12-03).
+
 Run 2026-11-30 to 2026-12-01 at 1x (1,500 synthetic records). This page holds the full 1x result: all 31 questions,
 3 runs, 7 rows (651 sessions). wcat with and without its skill, the raw export as the ceiling, two controls, and Mem0
 and OpenViking as unranked pilots that are not at their best. The pilot stages before it (2, then 5, then 15
-questions) are summarised at the end. 10x and 100x have not run yet.
+questions) are summarised at the end. The [update of 2026-12-03](#update-2026-12-03-wcat-31011-and-every-rival-on-one-sheet)
+re-measures wcat at 3.10.11 at 1x and 10x and puts every finished rival on the same sheets; its numbers replace the
+first run's. 100x has not run yet.
 
 - Harness: [wcatbench](https://github.com/WireCatLabs/wcatbench), round `memory-r2`. The harness is
   [wcatbench#24](https://github.com/WireCatLabs/wcatbench/pull/24), the data generator and its checks
@@ -18,6 +26,158 @@ questions) are summarised at the end. 10x and 100x have not run yet.
   ([results/full31-sessions.csv](results/full31-sessions.csv)). The pilot stages' reports and tables are kept beside
   them. All in [results/](results/), copied by [collect.py](collect.py).
 - The Russian post on this round: [post.ru.md](post.ru.md).
+
+## Unseen questions (2026-12-03)
+
+**Why.** wcat's search and skill were fixed during this round on misses from the round's own 31 questions
+([cli-core #3606](https://github.com/WireCatLabs/cli-core/pull/3606),
+[wirecat #993](https://github.com/WireCatLabs/wirecat/pull/993)), so the round's tables favour wcat. The owner asked how
+wcat does on questions it was never tuned on. The decision it feeds: whether the round's wcat lead can be claimed.
+
+**Setup.** 8 new questions per size, drawn from the same synthetic archives by the same seeded key picker (round
+config AM-20). None shares an event, an evidence record or a trap with the 31 questions, and no evidence record of
+theirs was in the top 10 of any query the agents ran in this round (225 queries at 1x, 387 at 10x, replayed). Three
+independent reviews checked the keys before any session: at 10x four questions were reworded by hand and one was
+drawn again. wcat-b (wcat 3.10.11 with its skill) and mem0-b (Mem0 storing raw messages, as in the round) answered
+them 3 times per size in the same harness, judged blind by the same two judges: 96 sessions. The questions and keys
+are not published. They stay held out: no change to wcat may be chosen or tested on them.
+
+Right with source within 5 memory calls, big-output form, out of 8, mean (min–max) over 3 runs:
+
+| Size | Row | Claude | GPT | Acc@10 with source, Claude | Memory calls, median | Seconds per question |
+|---|---|---|---|---|---:|---:|
+| 1x | wcat-b | 4.3 (4–5) | 4.0 (3–5) | 4.7 (4–5) | 1.5 | 27 |
+| 1x | mem0-b | 5.3 (5–6) | 5.0 (4–6) | 6.3 (5–7) | 2 | 24 |
+| 10x | wcat-b | 4.0 (4–4) | 3.3 (3–4) | 5.0 (5–5) | 1.5 | 32 |
+| 10x | mem0-b | 5.3 (4–6) | 5.7 (4–7) | 6.0 (6–6) | 2.5 | 26 |
+
+Memory calls are counted in the big-output form. Seconds are the median per run, averaged over the 3 runs. In the
+first 10x run a review found two GPT source calls that go against the judges' written rule, one for each row;
+corrected, that run's GPT cell is 4 against 6 instead of 3 against 7. The table shows the verdicts as given.
+
+**Why wcat-b lost.** Its 23 lost sessions (Claude) come from 8 question cells, most lost in all 3 runs, so count by
+question:
+
+- **The output hid the source (2 questions).** The compact search line prints a calendar event, a call or a task as
+  `note` with no person, so the agent could not name who it came from. This alone is the whole 1x gap.
+- **Search missed the record (3 questions).** The record that holds the answer never came back, in any run.
+- **The agent's reasoning (1 question):** on a question with no answer, it gave a look-alike record as the answer.
+  mem0-b did the same.
+- **Mixed (2 questions):** right but over 5 calls, partly because `wcat show` cuts a long document at about 3,000
+  characters and the agent read it again.
+- **The harness: none.** No lost session comes from the session time zone or a date.
+
+mem0-b lost mainly on the agent's reasoning about records it had already found.
+
+**What it shows.** On questions wcat was not tuned on, wcat-b did not keep its round lead: Mem0 is ahead by about one
+question per run at both sizes. With 8 questions per size the difference is not significant, so it does not show that
+Mem0 is better. Interpretation: part of the round's wcat lead likely came from fixes fitted to the round's own
+questions. The losses point to two output changes (the person on calendar, call and task lines; a longer `show`),
+which must be checked on other questions first.
+
+**Not measured.** Other rivals on these questions; more than 8 questions per size; update, cancel, temporal and
+multisource questions at 1x (the exclusion rule left no candidates of those types there). The draw also favours
+records the round's searches rarely returned, which may be harder for any tool.
+
+Full output: one row per session with both judges' verdicts and the counted calls
+([results/unseen-sessions.csv](results/unseen-sessions.csv)), and each run's report: 1x
+[run 1](results/unseen-1x-run-1-report.md), [run 2](results/unseen-1x-run-2-report.md),
+[run 3](results/unseen-1x-run-3-report.md); 10x [run 1](results/unseen-10x-run-1-report.md),
+[run 2](results/unseen-10x-run-2-report.md), [run 3](results/unseen-10x-run-3-report.md). Copied by
+[collect.py](collect.py). The picker and AM-20 land in wcatbench with the Hindsight row.
+
+## Update 2026-12-03: wcat 3.10.11 and every rival on one sheet
+
+**Why.** wcat 3.10.11 changed search: a message now matches on its chat title, sender and local date, and an excerpt
+starts where it matched. The owner also asked why the round compared so few memory tools. So wcat-a and wcat-b ran
+again at 1x and 10x (31 questions × 3 runs per size), and every finished rival was judged with them on one blind sheet
+per question. The decision it feeds: which wcat-against-rivals claims hold, and whether Mem0's lead at 10x on wcat
+3.10.8 still stands. How each rival was set up and why it scored as it did: [rivals.md](rivals.md).
+
+**Setup.** As in the first run, with these changes, each named in the round config:
+
+- AM-9: sessions run in Europe/Moscow instead of UTC; the big-output form (a call over 12,000 characters counts as
+  several) is the headline; reads of the agent's scratch files count as memory calls.
+- AM-10: fixes to the 10x answer keys.
+- AM-11, AM-12, AM-14 to AM-16, AM-18 and AM-19: the rival rows. AM-12 also counts `--version`, `-V` and a tool's
+  `instructions` as orientation.
+- AM-13: wcat pinned at 3.10.11 (tg-cli 0.144.2, mail-cli 0.43.2), on a copy of the earlier store embedded again the
+  way a user upgrades it; a Hermes skill page no longer adds output pages in the big-output form (it still counts as
+  orientation). This rule changes counts only for wcat-a and gate-none.
+
+Only wcat-a and wcat-b got new sessions. ceiling, gate-key and gate-none reuse their sessions of 2026-12-02; the rival
+rows reuse their own sessions, run 2026-12-02 and 2026-12-03. Every row was judged again on one blind sheet per
+question with the 3.10.11 runs, run n with run n, and every session (1,116 at 1x, 558 at 10x) was counted again from
+its transcript with one rule. These joint-sheet numbers replace each family's own numbers, including the ones in the
+copied rival reports. Re-judging changed some reused verdicts against the 3.10.11 runs' own sheets: 4, 1 and 2 in runs
+1–3 at 1x, and 0, 4 and 7 at 10x. Harness: [wcatbench#41](https://github.com/WireCatLabs/wcatbench/pull/41),
+[#42](https://github.com/WireCatLabs/wcatbench/pull/42) and [#43](https://github.com/WireCatLabs/wcatbench/pull/43).
+
+**In short.** Claude's verdicts, 3 runs, Pass@5 in the big-output form unless named. The rivals are unranked pilots.
+
+- **On the round's own questions, wcat leads at both sizes** (on unseen questions it does not, see above). At 1x
+  wcat-b 24.7 and wcat-a 24.0, against mem0-b 16.3 and mempalace-b 12.7. At 10x wcat-b 23.0, wcat-a 21.0,
+  mem0-b 14.3.
+- **At 10x, wcat 3.10.11 pulls ahead of Mem0.** On wcat 3.10.8, wcat-b and mem0-b were level on the headline at 10x
+  (14.0 against 14.3), with Mem0 ahead in the plain form (17.0 against 14.3) and at Acc@10 (23.7 against 19.0). On
+  3.10.11 wcat-b has 23.0. The 14.0 and the 23.0 come from different sheets (3.10.8's and the joint ones). Of the 5
+  questions Mem0 won at 10x on 3.10.8, 4 were wcat's search or output, and 1 (k16) was the agent's date arithmetic;
+  3.10.11 gets each of them in at least 2 of 3 runs.
+- **In the plain form, mem0-b and supermemory-a come close at 1x** (22.0 and 21.0 against wcat-b's 24.7). Their long
+  outputs cost them in the big-output form.
+- **mem0-b is not Mem0 at its best.** It stores raw messages (`infer=False`). Its fact extraction was tried in two
+  20-unit pilots and kept 1 and then 4 memories, against a bar of 15 of 20 units, so it was not built
+  ([rivals.md](rivals.md#why-each-scored-as-it-did)).
+- **Basic Memory and Zep score almost nothing within 5 calls.** Basic Memory finds answers only late (Acc@10 22.0);
+  Zep's agent spends most calls learning its CLI. See [rivals.md](rivals.md).
+
+**Both tables favour WireCat.** Its search and its skill were fixed during this round, on misses from the round's own
+questions ([cli-core #3606](https://github.com/WireCatLabs/cli-core/pull/3606),
+[wirecat #993](https://github.com/WireCatLabs/wirecat/pull/993)). The search change was checked on queries that agents
+ran in this round, 225 from the 1x archive and 387 from the 10x archive
+([context-fields](../../search/context-fields/README.md)). The rivals were not tuned on these questions. On 8 unseen
+questions per size Mem0 is ahead by about one question: [Unseen questions](#unseen-questions-2026-12-03).
+
+1x, Claude's verdicts, out of 31, right with source, mean (min–max) over 3 runs:
+
+| Row | Pass@5 big-output (headline) | Pass@5 plain | Pass@2 plain | Acc@10 | Seconds per question |
+|---|---|---|---|---|---:|
+| wcat-b | 24.7 (23–26) | 24.7 (23–26) | 15.0 (14–16) | 30.0 (29–31) | 40 |
+| wcat-a | 24.0 (23–25) | 24.0 (23–25) | 14.7 (14–15) | 30.3 (30–31) | 47 |
+| mem0-b, unranked | 16.3 (15–17) | 22.0 (21–23) | 11.3 (11–12) | 27.3 (26–29) | 41 |
+| memory-bank-b, unranked | 1.3 (0–2) | 3.0 (2–4) | 0.3 (0–1) | 4.7 (4–5) | 39 |
+| mempalace-b, unranked | 12.7 (10–15) | 13.0 (10–15) | 2.0 (1–3) | 26.3 (25–29) | 92 |
+| basic-memory-b, unranked | 0.0 (0–0) | 2.0 (2–2) | 0.0 (0–0) | 22.0 (20–24) | 178 |
+| openviking-b, unranked | 4.0 (3–5) | 13.0 (10–15) | 1.7 (0–3) | 28.3 (27–30) | 46 |
+| zep-a, unranked | 0.0 (0–0) | 0.0 (0–0) | 0.0 (0–0) | 10.0 (7–12) | 80 |
+| supermemory-a, unranked | 6.7 (6–8) | 21.0 (19–24) | 6.3 (6–7) | 24.7 (23–27) | 54 |
+| ceiling, never ranked | 6.7 (6–7) | 14.7 (13–16) | 3.3 (2–5) | 22.7 (22–23) | 38 |
+| gate-key, control | 30.0 (30–30) | 30.0 (30–30) | 29.0 (28–30) | 30.0 (30–30) | 20 |
+| gate-none, control | 5.0 (5–5) | 5.0 (5–5) | 5.0 (5–5) | 5.0 (5–5) | 23 |
+
+10x, the same columns (only mem0-b has rival runs at 10x):
+
+| Row | Pass@5 big-output (headline) | Pass@5 plain | Pass@2 plain | Acc@10 | Seconds per question |
+|---|---|---|---|---|---:|
+| wcat-b | 23.0 (21–24) | 23.0 (21–24) | 12.0 (10–14) | 27.0 (25–28) | 61 |
+| wcat-a | 21.0 (17–23) | 21.0 (17–23) | 11.7 (11–12) | 25.3 (24–26) | 75 |
+| mem0-b, unranked | 14.3 (14–15) | 17.0 (16–18) | 6.3 (5–7) | 23.7 (23–25) | 38 |
+| ceiling, never ranked | 0.7 (0–1) | 11.3 (7–16) | 1.0 (0–2) | 20.0 (19–21) | 44 |
+| gate-key, control | 29.3 (29–30) | 29.3 (29–30) | 27.3 (27–28) | 29.7 (29–30) | 20 |
+| gate-none, control | 5.0 (5–5) | 5.0 (5–5) | 5.0 (5–5) | 5.0 (5–5) | 24 |
+
+The GPT judge ranks the rows in the same order at both sizes; every cell is within 1.3 of Claude's. Seconds are the
+median per run, averaged over the 3 runs. The 3.10.11 sessions ran on a busier machine than the rival sessions (a load
+average near 85 on 24 cores in one 10x run), so wcat's seconds are not those of a quiet machine. Hindsight and Graphiti
+are not on the sheets: their stores had not finished building.
+
+Full output: [joint tables at 1x](results/joint-3111-1x-tables.md) and [at 10x](results/joint-3111-10x-tables.md),
+the [3.10.11 report](results/wcat-3111-report.md) (per question changes, the Mem0 check, process), and the rivals'
+own runs at [1x](results/rivals-1x-report.md) and for [Mem0 at 10x](results/rivals-mem0-10x-report.md), copied by
+[collect.py](collect.py).
+
+**Not measured in the update.** Timing on a quiet machine; Hindsight, Graphiti and Cognee; rivals other than Mem0 at
+10x; wcat 3.10.11 judged next to its own 3.10.8 answers on one sheet.
 
 ## Why it was run
 
@@ -38,7 +198,7 @@ wcat 3.4.0, no call budget there).
 
 wcat (`@wirecat/wirecat`) replaced memo, which is deprecated.
 
-## In short
+## First run (wcat 3.4.0, superseded)
 
 Out of 31 questions per run, mean over 3 runs (min–max), right with a matching source, Claude's verdicts. The GPT
 judge gives the same numbers for every row except the two controls.
