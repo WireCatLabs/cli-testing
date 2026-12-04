@@ -146,13 +146,89 @@ Full output: each version's table of totals, as the harness wrote it:
 
 **Not measured.**
 
-- Hindsight and Graphiti: their rows are still pending, so Mem0 is the only rival on set 2.
+- Hindsight and Graphiti on set 2, so Mem0 is the only rival there. Hindsight ran on the round's 31 questions only
+  ([Hindsight](#hindsight-on-the-rounds-31-questions-2026-12-04)), Graphiti's store is still building.
 - wcat before the fixes (3.10.11) on set 2. So set 2 cannot show how much of the lead the fixes made. wcat may have
   led there before them too.
 - The dev set with more than 1 run per version for wcat.
 - Real data. Only the synthetic archive was used.
 - Another agent model. Hermes with gpt-5.6-terra only.
 - Both rows on one joint sheet. wcat-b and mem0-b were judged on their own sheets.
+
+## Hindsight on the round's 31 questions (2026-12-04)
+
+**Why.** The owner asked why the round compared so few memory tools. Hindsight is one of the tools people use for agent
+memory, and its store was still building when the other rivals were judged, so it was missing from the
+[joint table](#update-2026-12-03-wcat-31011-and-every-rival-on-one-sheet). The question: where does Hindsight, set up
+as its own docs say, land next to wcat and Mem0 on the same questions and the same sheets? The decision it feeds is
+which rivals the public comparison names, and which claims hold for them.
+
+**Setup.**
+
+- **Tool.** Hindsight 1.3.0, self-hosted on this machine, one memory bank, the archive retained as the same
+  conversation units the other rivals got. Following its multilingual docs: embeddings BAAI/bge-m3, reranker
+  BAAI/bge-reranker-v2-m3 (local, on CPU, bucket batching on), the keyword index in PostgreSQL's Russian dictionary,
+  and its LLM through its own `openai-codex` provider (gpt-5.6-luna) on the Codex subscription. Extraction and
+  observations stay at their defaults. Row `hindsight-b`: the agent gets Hindsight's own skill and its CLI through
+  the read-only relay.
+- **Agent and judges.** As in the rest of the round: Hermes with gpt-5.6-terra, the 3-line prompt, Europe/Moscow, a
+  closed network, the stop at 10 memory calls. Claude and GPT judges, blind.
+- **Runs.** 3 runs of the 31 questions at 1x, one session at a time, 2026-12-03 13:41 to 2026-12-04 05:49 UTC.
+- **Judging.** Every 1x row on one blind sheet per question with the wcat 3.10.11 runs, run n with run n, with the
+  mask that hides every rival's name (tag `mask2h`). The judge, its prompt and the scoring code are the ones the
+  published joint table used. The table above that one is on sheets `joint-all2`, which had no Hindsight row. On the
+  new sheets every other row's cell moved by at most 0.4 (Claude) and 1.3 (GPT, one Acc@10 cell), and by at most 0.7
+  on Pass@5. The rows above keep their `joint-all2` numbers.
+- **Recall time.** On this CPU one recall took 50 to 116 s in run 0 (median 60 s) and 35 to 72 s in runs 1 and 2
+  (median 44 to 45 s). The Hindsight CLI gives up after 120 s. Hermes gives a terminal command 60 s unless the agent
+  asks for more, so in run 0 it cut 10 recalls, one in each of 10 sessions, and the agent saw no result for them. That
+  costs Hindsight calls and time, so run 0 likely understates it.
+- **Set aside.** An earlier run 2 ran while another heavy job used the CPU. 8 of its 31 sessions had a recall cut by
+  the CLI's 120 s timeout. It measured the machine, not Hindsight, so it was run again from scratch and is not in
+  these numbers.
+- **Two sessions from the pilot.** Run 0's k02 and k08 are the pilot's sessions of 2026-12-03, made before the relay
+  refused Hindsight's `reflect --schema` path and short flag clusters
+  ([wcatbench#44](https://github.com/WireCatLabs/wcatbench/pull/44)). Their relay logs and transcripts were checked
+  against the current relay rules: no `reflect`, no refused flag, no host path. They were kept.
+- **Harness.** [wcatbench#39](https://github.com/WireCatLabs/wcatbench/pull/39) (the row, AM-11),
+  [#44](https://github.com/WireCatLabs/wcatbench/pull/44) (relay and mask) and
+  [#49](https://github.com/WireCatLabs/wcatbench/pull/49) (a session killed by a pause runs again).
+
+**Results.** Out of 31, right with source, mean (min–max) over 3 runs, all on the `mask2h` sheets. Pass@5 is the
+big-output form, the round's headline.
+
+| Row | Pass@5, Claude | Pass@5, GPT | Acc@10, Claude | Acc@10, GPT | Seconds per question |
+|---|---|---|---|---|---:|
+| wcat-b (3.10.11) | 24.7 (23–26) | 24.7 (23–26) | 30.0 (29–31) | 29.7 (29–31) | 40 |
+| mem0-b, unranked | 16.3 (15–17) | 16.3 (15–17) | 27.7 (26–29) | 27.7 (26–29) | 41 |
+| hindsight-b, unranked | 12.7 (11–15) | 12.7 (11–15) | 23.0 (21–24) | 23.3 (21–25) | 136 |
+
+**What it shows.**
+
+- **Hindsight is behind wcat and Mem0 on the headline** by about 12 and 4 questions of 31. Both judges agree.
+- **Its long outputs cost it most.** In the plain form, where a long output counts as one call, Hindsight has 20.3
+  (Claude) and 20.7 (GPT), close to Mem0's 22.0. Half or more of its calls in each run printed over 12,000 characters.
+  Within 2 calls (plain form) it gets 13.7, above Mem0's 11.3. Interpretation: its first recall often finds the
+  answer, but in an output too long to count as one call.
+- **It finds less in the end.** Acc@10 is 23.0 against Mem0's 27.7 and wcat's 30.0.
+- **It is slow on a CPU.** 136 s per question against about 40 s for wcat and Mem0, most of it waiting for recall.
+
+The run gates flag two things, named here: in each run some sessions' relay logs do not match their counted calls
+(G1, mostly sessions with a cut recall), and the agent printed many long outputs and once used 5 or 6 orientation
+calls (G4). Interpretation: both come from the slow recall and Hindsight's long recall output, not from the harness.
+
+**Not measured.**
+
+- Hindsight at 10x and on held-out set 2. Only the 31 questions at 1x ran.
+- Hindsight on a GPU, or with its reranker off. Recall time and the cut recalls depend on this machine.
+- Hermes with a longer terminal timeout. The agent chose the timeout itself in each call.
+- Hindsight's own agent integration (its MCP server or Hermes plugin) instead of its CLI.
+- Real data. Only the synthetic archive was used.
+
+Full output: the joint table of every 1x row on the `mask2h` sheets
+([results/joint-3111-1x-mask2h-tables.md](results/joint-3111-1x-mask2h-tables.md)) and each Hindsight run's report
+([run 1](results/rivals-hindsight-1x-run-1-report.md), [run 2](results/rivals-hindsight-1x-run-2-report.md),
+[run 3](results/rivals-hindsight-1x-run-3-report.md)). Copied by [collect.py](collect.py) (`collect.py hindsight`).
 
 ## Unseen questions (2026-12-03)
 
@@ -283,6 +359,7 @@ and about 1 of 8 at 1x: [Held-out set 2](#held-out-set-2-2026-12-04).
 | mempalace-b, unranked | 12.7 (10–15) | 13.0 (10–15) | 2.0 (1–3) | 26.3 (25–29) | 92 |
 | basic-memory-b, unranked | 0.0 (0–0) | 2.0 (2–2) | 0.0 (0–0) | 22.0 (20–24) | 178 |
 | openviking-b, unranked | 4.0 (3–5) | 13.0 (10–15) | 1.7 (0–3) | 28.3 (27–30) | 46 |
+| hindsight-b, unranked, `mask2h` sheets | 12.7 (11–15) | 20.3 (19–22) | 13.7 (10–18) | 23.0 (21–24) | 136 |
 | zep-a, unranked | 0.0 (0–0) | 0.0 (0–0) | 0.0 (0–0) | 10.0 (7–12) | 80 |
 | supermemory-a, unranked | 6.7 (6–8) | 21.0 (19–24) | 6.3 (6–7) | 24.7 (23–27) | 54 |
 | ceiling, never ranked | 6.7 (6–7) | 14.7 (13–16) | 3.3 (2–5) | 22.7 (22–23) | 38 |
@@ -303,7 +380,9 @@ and about 1 of 8 at 1x: [Held-out set 2](#held-out-set-2-2026-12-04).
 The GPT judge ranks the rows in the same order at both sizes; every cell is within 1.3 of Claude's. Seconds are the
 median per run, averaged over the 3 runs. The 3.10.11 sessions ran on a busier machine than the rival sessions (a load
 average near 85 on 24 cores in one 10x run), so wcat's seconds are not those of a quiet machine. Hindsight and Graphiti
-are not on the sheets: their stores had not finished building.
+are not on the sheets: their stores had not finished building. Update 2026-12-04: Hindsight's row comes from a later
+judging of every 1x row on the same kind of sheets (tag `mask2h`), where no other row's cell moved by more than 1.3.
+See [Hindsight](#hindsight-on-the-rounds-31-questions-2026-12-04). Graphiti is still building.
 
 Full output: [joint tables at 1x](results/joint-3111-1x-tables.md) and [at 10x](results/joint-3111-10x-tables.md),
 the [3.10.11 report](results/wcat-3111-report.md) (per question changes, the Mem0 check, process), and the rivals'
@@ -311,7 +390,8 @@ own runs at [1x](results/rivals-1x-report.md) and for [Mem0 at 10x](results/riva
 [collect.py](collect.py).
 
 **Not measured in the update.** Timing on a quiet machine; Hindsight, Graphiti and Cognee; rivals other than Mem0 at
-10x; wcat 3.10.11 judged next to its own 3.10.8 answers on one sheet.
+10x; wcat 3.10.11 judged next to its own 3.10.8 answers on one sheet. (Hindsight was measured later, at 1x only:
+[Hindsight](#hindsight-on-the-rounds-31-questions-2026-12-04).)
 
 ## Why it was run
 
