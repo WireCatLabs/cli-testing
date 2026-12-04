@@ -1,0 +1,103 @@
+diff --git a/src/services/messages-meaning.ts b/src/services/messages-meaning.ts
+index 9971bd1ed..989eb4873 100644
+--- a/src/services/messages-meaning.ts
++++ b/src/services/messages-meaning.ts
+@@ -5,7 +5,8 @@ import { meaningWords } from "../search/lucene/meaning-parts.js"
+ import { validateFields } from "../search/lucene/registry.js"
+ import { SEARCH_QUERY } from "../search/lucene/types.js"
+ import { questionLookup, questionText } from "../search/question-plan.js"
+-import type { AccountKey } from "../store/store.js"
++import { normalize } from "../store/normalize.js"
++import type { AccountKey, MessageStore } from "../store/store.js"
+ import type { ServiceDeps } from "./deps.js"
+ import { embeddingTarget, type ModelDeps, withEmbedder } from "./embeddings-maintenance.js"
+ import { meaningModel } from "./meaning-model.js"
+@@ -25,6 +26,44 @@ const meaningText = (question: string): string => {
+   }
+ }
+ 
++const wordsOf = (text: string): string[] => normalize(text).match(/[\p{L}\p{N}]+/gu) ?? []
++/** A longer name is a shop, a group or a channel's title, not a person. */
++const NAME_PARTS = 3
++
++/** The meaning text without the full names of known people it holds, or undefined when it holds none. */
++const withoutFullNames = async (store: MessageStore, accounts: AccountKey[], text: string) => {
++  const asked = new Set(wordsOf(text))
++  const drop = new Set<string>()
++  for (const account of accounts) {
++    const people = await store.people.people(account.provider, { account: account.account })
++    for (const { name } of people.all()) {
++      const own = wordsOf(name ?? "")
++      if (own.length >= 2 && own.length <= NAME_PARTS && own.every((part) => asked.has(part)))
++        for (const part of own) drop.add(part)
++    }
++  }
++  if (drop.size === 0) return undefined
++  const rest = text
++    .split(/\s+/u)
++    .filter((token) => {
++      const words = wordsOf(token)
++      return words.length === 0 || !words.every((word) => drop.has(word))
++    })
++    .join(" ")
++  return wordsOf(rest).length > 0 ? rest : undefined
++}
++
++/** Each record once, at its best score, best first. */
++const best = (ranked: MeaningRanked): MeaningRanked => {
++  const kept = new Map<string, MeaningRanked[number]>()
++  for (const hit of ranked) {
++    const key = JSON.stringify([hit.provider, hit.account, hit.chatId, hit.id])
++    const seen = kept.get(key)
++    if (!seen || hit.score > seen.score) kept.set(key, hit)
++  }
++  return [...kept.values()].sort((a, b) => b.score - a.score)
++}
++
+ /**
+  * Discovery's meaning half: the default local model over each message's own vector. It runs only when the model is
+  * on disk and vectors exist — never a download, never a remote model — and any failure leaves the words alone.
+@@ -57,8 +96,16 @@ export const meaningLane =
+       const ranked: MeaningRanked = []
+       if (words) {
+         const pks = await within?.()
++        // Each message is embedded under its sender's name, so a full name in the query pulls up that person's own
++        // messages and buries one that only mentions them: each record keeps its better score of the two texts.
++        const unnamed =
++          process.env.WCAT_EXP_DUAL === "on" ? await withoutFullNames(store, accounts, words) : undefined
+         const lookUp = async (embedder: Embedder) => {
+-          const [query] = await embedder.embed([words], "query")
++          for (const query of await embedder.embed(unnamed ? [words, unnamed] : [words], "query")) {
++            await lookUpOne(query as Float32Array)
++          }
++        }
++        const lookUpOne = async (query: Float32Array) => {
+           for (const one of ready) {
+             const near = pks
+               ? await store.vectors.scoreMessages(one, { model: target.key, query: query as Float32Array, pks })
+@@ -67,14 +114,13 @@ export const meaningLane =
+                   limit: MEANING_DEPTH,
+                   query: query as Float32Array,
+                 })
+-            for (const { chatId, messageId, score } of near) ranked.push({ ...one, chatId, id: messageId, score })
+-          }
++            for (const { chatId, messageId, score } of near) ranked.push({ ...one, chatId, id: messageId, score })          }
+           for (const [one, accountId] of mail) {
+             const near = await store.mail.nearest(target.key, query as Float32Array, {
+               accountId,
+               limit: MEANING_DEPTH,
+             })
+-            if (near.length === 0) without.push(one)
++            if (near.length === 0 && !without.includes(one)) without.push(one)
+             for (const { threadExternalId, externalId, score } of near)
+               ranked.push({ ...one, chatId: threadExternalId, id: externalId, score })
+           }
+@@ -86,7 +132,7 @@ export const meaningLane =
+         return skipped("no message has a vector yet", "conversations.rebuild")
+       return {
+         model: target.id,
+-        ranked: ranked.sort((a, b) => b.score - a.score).slice(0, MEANING_DEPTH),
++        ranked: best(ranked).slice(0, MEANING_DEPTH),
+         ...(without.length
+           ? {
+               partly: skipped(
