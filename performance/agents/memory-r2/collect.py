@@ -14,6 +14,10 @@ stay held out).
 The retests of wcat 3.10.15 to 3.10.18 on the dev set and on held-out set 2 (AM-21) are copied with
 `WCATBENCH_R2_ROOT=<round folder> python3 collect.py retest`: one table of totals per version, no questions or keys.
 
+The Hindsight row (2026-12-04) is copied with `WCATBENCH_R2_ROOT=<round folder> WCATBENCH_R2_JOINT_TABLES=<folder of
+joint-table-1x-mask2h.md> python3 collect.py hindsight`: the joint table of every 1x row with Hindsight's 3 runs
+(tag mask2h) and the report of each Hindsight run.
+
 Run as `WCATBENCH_R2_ROOT=<round folder> WCATBENCH_R2_FULL_TABLES=<full31-tables.md> python3 collect.py`, then `pnpm exec biome format --write
 performance/agents/memory-r2/results` from the repository root. Synthetic data only. Not copied: the keys, the judge
 sheets and verdict notes (the same question types run again at 10x and 100x), the transcripts, and anything from the
@@ -46,6 +50,14 @@ JOINT = {
     "rivals-1x-report.md": RUN / "RIVALS-2.md",
     "rivals-mem0-10x-report.md": ROOT / "runs" / "10x" / "RIVALS-MEM0.md",
 }
+HINDSIGHT_RUNS = RUN / "rivals-hindsight"
+HINDSIGHT = {
+    "joint-3111-1x-mask2h-tables.md": JOINT_TABLES / "joint-table-1x-mask2h.md",
+    **{
+        f"rivals-hindsight-1x-run-{n + 1}-report.md": HINDSIGHT_RUNS / f"stage-2-hindsight-b-run-{n}" / "REPORT.md"
+        for n in (0, 1, 2)
+    },
+}
 RETESTS = ("3.10.15", "3.10.16", "3.10.17", "3.10.18")
 FULL_QUESTIONS = ROOT / "data" / "1x" / "questions.json"
 OUT = Path(__file__).resolve().parent / "results"
@@ -66,6 +78,11 @@ def scrub(text: str) -> str:
 
 def collect_joint() -> None:
     for name, source in JOINT.items():
+        (OUT / name).write_text(scrub(source.read_text()))
+
+
+def collect_hindsight() -> None:
+    for name, source in HINDSIGHT.items():
         (OUT / name).write_text(scrub(source.read_text()))
 
 
@@ -168,4 +185,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    {"joint": collect_joint, "unseen": collect_unseen, "retest": collect_retest}.get(sys.argv[1] if sys.argv[1:] else "", main)()
+    {"joint": collect_joint, "unseen": collect_unseen, "retest": collect_retest, "hindsight": collect_hindsight}.get(sys.argv[1] if sys.argv[1:] else "", main)()

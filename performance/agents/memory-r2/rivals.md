@@ -28,7 +28,7 @@ their free plans.
 | Basic Memory 1.0 | Run | Markdown and SQLite, no LLM; a multilingual MiniLM embedder. |
 | Zep Cloud | Run | Free plan, through its own CLI `zepctl`. |
 | Supermemory (hosted) | Run | Free plan, through its own CLI `supermemory`, telemetry off. Its self-hosted engine is closed. |
-| Hindsight 1.3 | Not finished | Local, with a native Codex provider. Its store was still consolidating when this page was written. |
+| Hindsight 1.3 | Run, 1x (2026-12-04) | Local, with a native Codex provider. Scores and setup: [round page](README.md#hindsight-on-the-rounds-31-questions-2026-12-04). |
 | Graphiti 0.32 | Not finished | Through the Codex subscription and a local proxy. The proxy answered "overloaded" for most of the build. |
 | Cognee | Not started | Its default graph extraction needs an LLM API. |
 | Letta / MemGPT | Out | An agent harness that would replace the agent under test. |
@@ -111,7 +111,8 @@ ran after the fix.
 
 ## Not measured
 
-- Hindsight and Graphiti, whose stores had not finished building.
+- Graphiti, whose store had not finished building. Hindsight ran later, at 1x only: see the
+  [round page](README.md#hindsight-on-the-rounds-31-questions-2026-12-04).
 - Cognee, and any rival through its MCP server or Hermes plugin instead of its CLI.
 - The rivals at 10x, except mem0-b (on the round page).
 - Timing on a quiet machine.

@@ -26,7 +26,7 @@ Note, added before any replay: `queries_unseen.py` now finds 71 and 64 dev queri
 more dev sessions ran since. The sets are those it gives today. The subset sizes in clause 4 are last round's, and
 gate.py reports today's.
 
-A full name is a `persons.name` of 2 or 3 words, every word of which is in the query (ё read as е).
+A full name is a `persons.name` of 2 or 3 words, every word of which is in the query (the Cyrillic letter yo read as е).
 
 One variant, fixed before any replay:
 
