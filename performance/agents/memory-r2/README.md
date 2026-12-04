@@ -1,6 +1,12 @@
 # Memory round 2: an agent with wcat in a normal setup, 31 questions at 1x
 
-**Headline, 2026-12-03.** On the round's own 31 questions wcat leads every rival at both sizes, but its search and
+**Headline, 2026-12-04.** On held-out set 2, written apart and frozen before any fix, wcat 3.10.18 leads Mem0 at 10x
+by about 3 questions of 16: Pass@5 with source 13.0 against 9.7 (Claude) and 12.7 against 10.0 (GPT), and its worst
+run is above Mem0's best. Acc@10 is level. At 1x wcat is ahead by about 1 question of 8, with overlapping ranges.
+Details: [Held-out set 2](#held-out-set-2-2026-12-04). This replaces the 2026-12-03 headline below, which was measured
+on wcat 3.10.11 and on questions that later became the open dev set.
+
+**Headline, 2026-12-03 (superseded, see above).** On the round's own 31 questions wcat leads every rival at both sizes, but its search and
 skill were fixed during the round on misses from those same questions. On 8 questions per size that wcat was never
 tuned on, Mem0 is ahead by about one question per run: 5.3 against 4.3 of 8 at 1x, 5.3 against 4.0 at 10x (Claude's
 verdicts, 3 runs). That difference is not significant (5 questions to 1, sign test p ≈ 0.22). Details:
@@ -27,7 +33,132 @@ first run's. 100x has not run yet.
   them. All in [results/](results/), copied by [collect.py](collect.py).
 - The Russian post on this round: [post.ru.md](post.ru.md).
 
+## Held-out set 2 (2026-12-04)
+
+**Why.** The first unseen questions (the section below) showed Mem0 ahead of wcat 3.10.11 by about one question. wcat's
+search was then fixed on their misses, so those questions can no longer test wcat fairly. They became the dev set,
+open to whoever fixes wcat. The owner asked whether the fixes help on questions nobody fixed against. The decision it
+feeds: whether wcat's lead over Mem0 can be claimed on questions wcat was not tuned on.
+
+**Setup.**
+
+- **Held-out set 2.** 8 questions at 1x and 16 at 10x, from the same synthetic Russian archives. Written apart and
+  frozen before any fix. The people who fixed wcat never read it. The questions and keys are not published.
+- **Dev set.** The 8 questions per size of the first unseen draw, 16 in all. They are open to fixers, so its numbers
+  favour wcat.
+- **Rows.** wcat-b (wcat with its skill) at 3.10.15, 3.10.16, 3.10.17 and 3.10.18, against mem0-b (Mem0 storing raw
+  messages, not its best). Agent: Hermes with gpt-5.6-terra on the Codex subscription, as in the rest of the round.
+  Judges: Claude and GPT, blind, as in the rest of the round.
+- **Runs.** On set 2, 3 runs per version and size for wcat-b, and 3 runs for mem0-b. On the dev set, 1 run per version
+  and size for wcat-b, against mem0-b's 3. mem0-b's numbers are the same runs in every table. Each row was judged on
+  its own sheets, not on one joint sheet with the other row.
+- **Harness.** Round config AM-21 in wcatbench.
+  [wcatbench#47](https://github.com/WireCatLabs/wcatbench/pull/47) points set 2 at the final reviewed set. An earlier
+  draw ran once at 1x and is superseded: none of its results are used here.
+  [wcatbench#48](https://github.com/WireCatLabs/wcatbench/pull/48) gives mem0-b 3 runs on set 2. It also makes the
+  drift check on the agent's mix of commands (G10) a note in the report instead of a stop, because a new wcat version is
+  meant to change that mix. Tool errors (G9) still stop a run.
+- **The fixes between versions.** Each is measured on its own page:
+  [ranking-faults](../../search/ranking-faults/README.md) (three ranking faults in `search all`),
+  [merge-sources](../../search/merge-sources/README.md) (how `search all` merges its sources),
+  [people-across-sources](../../memory/people-across-sources/README.md) (one person in Telegram and in mail),
+  [remaining-dev-losses](../../search/remaining-dev-losses/README.md) (the dev questions 3.10.17 still lost at 10x)
+  and [full-name-query](../../search/full-name-query/README.md) (a full name in the query, on 3.10.18).
+
+Right with source within 5 memory calls (Pass@5, big-output form) and right with source within the stop (Acc@10).
+Set 2 is out of 8 at 1x and out of 16 at 10x. The dev set is out of 8 at each size. Mean (min–max) over 3 runs, a
+single number for 1 run.
+
+wcat 3.10.15 (2026-12-03):
+
+| Set | Size | Judge | Pass@5 wcat-b | Pass@5 mem0-b | Acc@10 wcat-b | Acc@10 mem0-b |
+|---|---|---|---|---|---|---|
+| set 2 | 1x (8) | Claude | 6.0 (6–6) | 6.0 (5–7) | 6.3 (6–7) | 7.0 (7–7) |
+| set 2 | 1x (8) | GPT | 6.0 (6–6) | 5.7 (5–6) | 6.3 (6–7) | 6.7 (6–7) |
+| set 2 | 10x (16) | Claude | 12.0 (11–13) | 9.7 (9–10) | 13.3 (13–14) | 13.3 (13–14) |
+| set 2 | 10x (16) | GPT | 12.3 (12–13) | 10.0 (9–11) | 13.7 (13–14) | 14.0 (14–14) |
+| dev | 1x (8) | Claude | 5 | 5.3 (5–6) | 6 | 6.3 (5–7) |
+| dev | 1x (8) | GPT | 5 | 5.0 (4–6) | 6 | 6.0 (5–7) |
+| dev | 10x (8) | Claude | 5 | 5.3 (4–6) | 5 | 6.0 (6–6) |
+| dev | 10x (8) | GPT | 5 | 5.7 (4–7) | 5 | 6.3 (6–7) |
+
+wcat 3.10.16 (2026-12-03):
+
+| Set | Size | Judge | Pass@5 wcat-b | Pass@5 mem0-b | Acc@10 wcat-b | Acc@10 mem0-b |
+|---|---|---|---|---|---|---|
+| set 2 | 1x (8) | Claude | 6.3 (5–7) | 6.0 (5–7) | 6.3 (5–7) | 7.0 (7–7) |
+| set 2 | 1x (8) | GPT | 6.3 (5–7) | 5.7 (5–6) | 6.3 (5–7) | 6.7 (6–7) |
+| set 2 | 10x (16) | Claude | 11.7 (10–13) | 9.7 (9–10) | 13.7 (13–14) | 13.3 (13–14) |
+| set 2 | 10x (16) | GPT | 11.3 (10–13) | 10.0 (9–11) | 13.3 (13–14) | 14.0 (14–14) |
+| dev | 1x (8) | Claude | 6 | 5.3 (5–6) | 6 | 6.3 (5–7) |
+| dev | 1x (8) | GPT | 6 | 5.0 (4–6) | 6 | 6.0 (5–7) |
+| dev | 10x (8) | Claude | 5 | 5.3 (4–6) | 5 | 6.0 (6–6) |
+| dev | 10x (8) | GPT | 5 | 5.7 (4–7) | 5 | 6.3 (6–7) |
+
+wcat 3.10.17 (2026-12-03):
+
+| Set | Size | Judge | Pass@5 wcat-b | Pass@5 mem0-b | Acc@10 wcat-b | Acc@10 mem0-b |
+|---|---|---|---|---|---|---|
+| set 2 | 1x (8) | Claude | 7.0 (6–8) | 6.0 (5–7) | 7.0 (6–8) | 7.0 (7–7) |
+| set 2 | 1x (8) | GPT | 7.0 (6–8) | 5.7 (5–6) | 7.0 (6–8) | 6.7 (6–7) |
+| set 2 | 10x (16) | Claude | 12.0 (11–13) | 9.7 (9–10) | 12.7 (12–13) | 13.3 (13–14) |
+| set 2 | 10x (16) | GPT | 12.0 (11–13) | 10.0 (9–11) | 12.7 (12–13) | 14.0 (14–14) |
+| dev | 1x (8) | Claude | 8 | 5.3 (5–6) | 8 | 6.3 (5–7) |
+| dev | 1x (8) | GPT | 8 | 5.0 (4–6) | 8 | 6.0 (5–7) |
+| dev | 10x (8) | Claude | 5 | 5.3 (4–6) | 5 | 6.0 (6–6) |
+| dev | 10x (8) | GPT | 5 | 5.7 (4–7) | 5 | 6.3 (6–7) |
+
+wcat 3.10.18 (2026-12-04):
+
+| Set | Size | Judge | Pass@5 wcat-b | Pass@5 mem0-b | Acc@10 wcat-b | Acc@10 mem0-b |
+|---|---|---|---|---|---|---|
+| set 2 | 1x (8) | Claude | 7.0 (6–8) | 6.0 (5–7) | 7.0 (6–8) | 7.0 (7–7) |
+| set 2 | 1x (8) | GPT | 6.7 (6–8) | 5.7 (5–6) | 6.7 (6–8) | 6.7 (6–7) |
+| set 2 | 10x (16) | Claude | 13.0 (13–13) | 9.7 (9–10) | 13.7 (13–14) | 13.3 (13–14) |
+| set 2 | 10x (16) | GPT | 12.7 (12–13) | 10.0 (9–11) | 13.3 (13–14) | 14.0 (14–14) |
+| dev | 1x (8) | Claude | 7 | 5.3 (5–6) | 7 | 6.3 (5–7) |
+| dev | 1x (8) | GPT | 8 | 5.0 (4–6) | 8 | 6.0 (5–7) |
+| dev | 10x (8) | Claude | 7 | 5.3 (4–6) | 7 | 6.0 (6–6) |
+| dev | 10x (8) | GPT | 7 | 5.7 (4–7) | 7 | 6.3 (6–7) |
+
+For reference, wcat 3.10.11 on the dev set had Pass@5 4.3 and 4.0 at 1x, 4.0 and 3.3 at 10x (Claude and GPT, 3 runs,
+[Unseen questions](#unseen-questions-2026-12-03)).
+
+**What it shows.**
+
+- **At 10x wcat 3.10.18 leads Mem0 by about 3 questions of 16 on Pass@5.** 13.0 against 9.7 (Claude) and 12.7
+  against 10.0 (GPT). wcat's worst run is above Mem0's best run for both judges. 3.10.15 had a similar lead. 3.10.16's
+  ranges overlap with Mem0's.
+- **Acc@10 is now level at 10x.** 13.7 against 13.3 (Claude) and 13.3 against 14.0 (GPT). In 3.10.17 Mem0 was ahead
+  here (12.7 against 13.3 and 14.0). So wcat's lead is in answering within fewer calls, not in finding more answers in
+  the end.
+- **At 1x wcat is ahead by about 1 question of 8 on Pass@5,** 7.0 against 6.0 (Claude) and 6.7 against 5.7 (GPT). The
+  ranges overlap, so this is not a clear lead. Acc@10 is level.
+- **The dev set moved more,** from about 4 of 8 on 3.10.11 to 7 or 8 on 3.10.18. Those questions were open to the
+  fixers and ran once per size, so this partly measures fitting, not general gain.
+- **This replaces the 2026-12-03 reading** that Mem0 is ahead on unseen questions. That reading was on wcat 3.10.11,
+  before the fixes, and on questions that are now the dev set.
+
+Full output: each version's table of totals, as the harness wrote it:
+[3.10.15](results/retest-3.10.15-report.md), [3.10.16](results/retest-3.10.16-report.md),
+[3.10.17](results/retest-3.10.17-report.md), [3.10.18](results/retest-3.10.18-report.md). Copied by
+[collect.py](collect.py) (`collect.py retest`).
+
+**Not measured.**
+
+- Hindsight and Graphiti: their rows are still pending, so Mem0 is the only rival on set 2.
+- wcat before the fixes (3.10.11) on set 2. So set 2 cannot show how much of the lead the fixes made. wcat may have
+  led there before them too.
+- The dev set with more than 1 run per version for wcat.
+- Real data. Only the synthetic archive was used.
+- Another agent model. Hermes with gpt-5.6-terra only.
+- Both rows on one joint sheet. wcat-b and mem0-b were judged on their own sheets.
+
 ## Unseen questions (2026-12-03)
+
+**Correction, 2026-12-04.** These questions are now the dev set: wcat's later fixes were tested on them, so the line
+below that says they stay held out no longer holds. Held-out set 2 replaced them as the unseen test, see
+[Held-out set 2](#held-out-set-2-2026-12-04). Their result below is kept as measured on wcat 3.10.11.
 
 **Why.** wcat's search and skill were fixed during this round on misses from the round's own 31 questions
 ([cli-core #3606](https://github.com/WireCatLabs/cli-core/pull/3606),
@@ -117,7 +248,8 @@ copied rival reports. Re-judging changed some reused verdicts against the 3.10.1
 
 - **On the round's own questions, wcat leads at both sizes** (on unseen questions it does not, see above). At 1x
   wcat-b 24.7 and wcat-a 24.0, against mem0-b 16.3 and mempalace-b 12.7. At 10x wcat-b 23.0, wcat-a 21.0,
-  mem0-b 14.3.
+  mem0-b 14.3. (Correction, 2026-12-04: on held-out set 2 wcat 3.10.18 does lead Mem0, see
+  [Held-out set 2](#held-out-set-2-2026-12-04).)
 - **At 10x, wcat 3.10.11 pulls ahead of Mem0.** On wcat 3.10.8, wcat-b and mem0-b were level on the headline at 10x
   (14.0 against 14.3), with Mem0 ahead in the plain form (17.0 against 14.3) and at Acc@10 (23.7 against 19.0). On
   3.10.11 wcat-b has 23.0. The 14.0 and the 23.0 come from different sheets (3.10.8's and the joint ones). Of the 5
@@ -137,6 +269,8 @@ questions ([cli-core #3606](https://github.com/WireCatLabs/cli-core/pull/3606),
 ran in this round, 225 from the 1x archive and 387 from the 10x archive
 ([context-fields](../../search/context-fields/README.md)). The rivals were not tuned on these questions. On 8 unseen
 questions per size Mem0 is ahead by about one question: [Unseen questions](#unseen-questions-2026-12-03).
+Correction, 2026-12-04: that was wcat 3.10.11. On held-out set 2, wcat 3.10.18 leads Mem0 by about 3 of 16 at 10x
+and about 1 of 8 at 1x: [Held-out set 2](#held-out-set-2-2026-12-04).
 
 1x, Claude's verdicts, out of 31, right with source, mean (min–max) over 3 runs:
 

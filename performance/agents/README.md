@@ -97,7 +97,10 @@ A test on the owner's real data follows [Testing agents on real data](../../docs
   rivals Mem0 16.3 (raw messages, not its best), MemPalace 12.7, Supermemory 6.7, OpenViking 4.0, Memory Bank 1.3,
   Basic Memory and Zep 0. At 10x wcat-b 23.0, Mem0 14.3. Both sizes favour WireCat: its search and skill were
   fixed on misses from this round's questions, the rivals were not tuned. On 8 unseen questions per size Mem0 is
-  ahead by about one question (1x 5.3 against 4.3 of 8, 10x 5.3 against 4.0), not significant. Setup and causes per
+  ahead by about one question (1x 5.3 against 4.3 of 8, 10x 5.3 against 4.0), not significant. Superseded on
+  2026-12-04: on held-out set 2, frozen before any fix, wcat 3.10.18 leads Mem0 at 10x by about 3 of 16 (Pass@5 13.0
+  against 9.7, Claude, 3 runs), worst wcat run above best Mem0 run, Acc@10 level, and at 1x by about 1 of 8 with
+  overlapping ranges ([Held-out set 2](memory-r2/README.md#held-out-set-2-2026-12-04)). Setup and causes per
   rival: [memory-r2/rivals.md](memory-r2/rivals.md). The first run (wcat 3.4.0, 2026-12-01, superseded) is kept on the same
   page.
 
