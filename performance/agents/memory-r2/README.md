@@ -1,6 +1,45 @@
 # Memory round 2: an agent with wcat in a normal setup, 31 questions at 1x
 
-**Headline, 2026-12-04.** On held-out set 2, written apart and frozen before any fix, wcat 3.10.18 leads Mem0 at 10x
+**Correction, 2026-12-04.** Three independent audits of the harness, the corpus and the Memory Bank row found that this
+page claimed more than the data supports. The changes, each also marked where it applies:
+
+- **The held-out headline is replaced.** The old one said wcat leads Mem0 by about 3 of 16. It quoted the best of
+  several wcat versions run on the same set, compared rows judged on separate sheets, and skipped the significance
+  test that the round set before it started. The corrected headline is below. The old one is kept under it, marked
+  withdrawn.
+- **memory-bank-b is withdrawn from the score tables.** It failed the build check: 0 of 31 answer values were stored
+  in the bank. Memory Bank is built for coding repositories, not for recall from a chat and mail archive. Every point
+  the row scored was a correct "not found" on the 5 questions that have no answer, which the no-memory control also
+  gets. The fair test of Memory Bank is the November trial on its own task:
+  [agent-memory-trials](../agent-memory-trials/README.md), 78 of 78 known checks applied.
+- **zep-a is withdrawn from the score tables.** It measured how an agent learns zepctl, Zep's admin CLI, under the
+  10-call stop, not Zep's memory. The stop refused a read in 89 of 93 sessions. zepctl refused its own default search
+  with an error 162 times in 60 sessions.
+- **Hindsight's cut recalls had another cause.** The agent passed a 60 s timeout itself in each cut call. Hermes did
+  not impose it. Its row is affected and likely understated.
+- **Key k20 is wrong.** The archive holds an answer that the key says does not exist. Details and the affected rows
+  under the [1x joint table](#update-2026-12-03-wcat-31011-and-every-rival-on-one-sheet). A rejudge is pending.
+- **New sections:** [What this corpus can and cannot show](#what-this-corpus-can-and-cannot-show) and
+  [Scoring rules that cost rivals more than wcat](#scoring-rules-that-cost-rivals-more-than-wcat).
+
+**Headline, 2026-12-04 (corrected).** On held-out set 2 at 10x, every wcat version run after the fixes (3.10.15,
+3.10.16, 3.10.17, 3.10.18 and 3.10.20) answers about 2 more questions of 16 than mem0-b within 5 memory calls. Pass@5
+with source is 11.7 to 13.0 against 9.7 (Claude) and 11.3 to 12.7 against 10.0 (GPT): a gap of 2.0 to 3.3 and 1.3 to
+2.7. The gap is not yet shown to be significant. The exact McNemar test that the round set in advance, run on the 16
+paired questions, gives p = 0.22 or more for every version, judge and run, and the bar is p < 0.10. So the two rows are
+not distinguishable on 16 questions. Acc@10 is level. At 1x (8 questions) the gap is 0 to about 1, with p = 0.5 or more. Read it
+with four limits:
+
+- mem0-b is Mem0 storing raw messages without its fact extraction, not Mem0 at its best.
+- wcat and mem0-b were judged on separate sheets, not on one joint sheet per question.
+- Five wcat versions ran on the same set in turn, each after the last one's totals were known. So set 2 is no longer
+  clean held-out data. The 3.10.19 retest failed and is not reported.
+- The questions come from the same generator as the round's own, see
+  [What this corpus can and cannot show](#what-this-corpus-can-and-cannot-show).
+
+Details: [Held-out set 2](#held-out-set-2-2026-12-04).
+
+**Headline, 2026-12-04 (withdrawn, see the correction above).** On held-out set 2, written apart and frozen before any fix, wcat 3.10.18 leads Mem0 at 10x
 by about 3 questions of 16: Pass@5 with source 13.0 against 9.7 (Claude) and 12.7 against 10.0 (GPT), and its worst
 run is above Mem0's best. Acc@10 is level. At 1x wcat is ahead by about 1 question of 8, with overlapping ranges.
 Details: [Held-out set 2](#held-out-set-2-2026-12-04). This replaces the 2026-12-03 headline below, which was measured
@@ -33,6 +72,48 @@ first run's. 100x has not run yet.
   them. All in [results/](results/), copied by [collect.py](collect.py).
 - The Russian post on this round: [post.ru.md](post.ru.md).
 
+## What this corpus can and cannot show
+
+Added 2026-12-04 after an audit of the synthetic data. Every number on this page holds for one narrow task: find one
+stated fact in a small synthetic archive. It does not show that wcat or any rival works on a real archive.
+
+- **One task.** Each answer is one explicit sentence in one record. No answer needs the messages around it, a reply
+  to a question or a pronoun. That favours search that matches single messages, and grep.
+- **Small.** 1,500 records (708 messages) at 1x and 15,000 (8,598 messages) at 10x, over three years. A real archive
+  holds far more. 1x fits in an agent's context.
+- **A chat mix unlike a real archive.** In the owner's real archive (totals only) about 94 % of chat messages are in
+  large groups and channels, about 5 % in one-to-one chats and about 1 % in small groups. The corpus has about 33 %,
+  7 % and 60 %. So the noise here is many fact-dense work chats, not a large irrelevant feed. The owner of the
+  archive almost never writes in his own small groups.
+- **One Telegram account and one mailbox.** A read across several accounts is not tested.
+- **Other sources go in as Telegram or notes.** WhatsApp and MAX chats go into wcat as Telegram chats. Calendar
+  events, calls, payments and tasks go in as notes. Their own sync paths never run. No question is answered from
+  WhatsApp.
+- **10x is a different archive, not 1x scaled up.** It has its own records and its own 31 questions, and only
+  messages and mail grew. A change from 1x to 10x is not a scale effect.
+- **Held-out sets come from the same generator.** They guard against tuning to the questions, not against tuning to
+  how this generator writes facts and traps.
+
+## Scoring rules that cost rivals more than wcat
+
+Added 2026-12-04 after an audit of the harness. These rules hold for every row, but they cost verbose rivals more than
+wcat, whose output was trimmed during the round. So the big-output Pass@5 gaps between wcat and the rivals likely
+overstate wcat's lead.
+
+- **Pass@5 counts the whole session's calls.** A session passes only if its total count is 5 or less. A session that
+  saw the answer at call 2 and then made 4 checking calls fails. This is not pass@k in the usual sense of k
+  independent tries.
+- **Refused calls are charged.** A command the read-only relay refused counts as a memory call (zep-a 54 times,
+  basic-memory-b 23 times), while the stop's own refusal counts 0. Some refused commands were reads.
+- **The big-output form counts characters, not what the model saw.** Hermes passes the model at most 50,000
+  characters, but the count takes the whole output. JSON that escapes each Cyrillic letter as 6 characters counts 6
+  times (basic-memory-b).
+- **Hermes' own system prompt pushes more and longer calls.** It tells the agent to retry with a broader query, batch
+  independent searches and never shorten output. The task prompt itself has no procedure. Calls over 12,000
+  characters in 93 sessions: wcat-b 1, mem0-b 156, supermemory-a 285, basic-memory-b 367.
+- **Questions with no answer give a floor.** 5 of 31 have no answer, and "not found" is right there. A row that
+  cannot search at all scores 5.
+
 ## Held-out set 2 (2026-12-04)
 
 **Why.** The first unseen questions (the section below) showed Mem0 ahead of wcat 3.10.11 by about one question. wcat's
@@ -47,7 +128,7 @@ feeds: whether wcat's lead over Mem0 can be claimed on questions wcat was not tu
 - **Dev set.** The 8 questions per size of the first unseen draw, 16 in all. They are open to fixers, so its numbers
   favour wcat.
 - **Rows.** wcat-b (wcat with its skill) at 3.10.15, 3.10.16, 3.10.17 and 3.10.18, against mem0-b (Mem0 storing raw
-  messages, not its best). Agent: Hermes with gpt-5.6-terra on the Codex subscription, as in the rest of the round.
+  messages, not its best). Added 2026-12-04: 3.10.20 too. The 3.10.19 retest failed and has no result. Agent: Hermes with gpt-5.6-terra on the Codex subscription, as in the rest of the round.
   Judges: Claude and GPT, blind, as in the rest of the round.
 - **Runs.** On set 2, 3 runs per version and size for wcat-b, and 3 runs for mem0-b. On the dev set, 1 run per version
   and size for wcat-b, against mem0-b's 3. mem0-b's numbers are the same runs in every table. Each row was judged on
@@ -121,10 +202,46 @@ wcat 3.10.18 (2026-12-04):
 | dev | 10x (8) | Claude | 7 | 5.3 (4–6) | 7 | 6.0 (6–6) |
 | dev | 10x (8) | GPT | 7 | 5.7 (4–7) | 7 | 6.3 (6–7) |
 
+wcat 3.10.20 (2026-12-04):
+
+| Set | Size | Judge | Pass@5 wcat-b | Pass@5 mem0-b | Acc@10 wcat-b | Acc@10 mem0-b |
+|---|---|---|---|---|---|---|
+| set 2 | 1x (8) | Claude | 6.7 (6–7) | 6.0 (5–7) | 6.7 (6–7) | 7.0 (7–7) |
+| set 2 | 1x (8) | GPT | 6.3 (5–7) | 5.7 (5–6) | 6.3 (5–7) | 6.7 (6–7) |
+| set 2 | 10x (16) | Claude | 12.3 (11–13) | 9.7 (9–10) | 13.0 (13–13) | 13.3 (13–14) |
+| set 2 | 10x (16) | GPT | 12.3 (11–13) | 10.0 (9–11) | 13.0 (13–13) | 14.0 (14–14) |
+| dev | 1x (8) | Claude | 7 | 5.3 (5–6) | 7 | 6.3 (5–7) |
+| dev | 1x (8) | GPT | 7 | 5.0 (4–6) | 7 | 6.0 (5–7) |
+| dev | 10x (8) | Claude | 6 | 5.3 (4–6) | 7 | 6.0 (6–6) |
+| dev | 10x (8) | GPT | 7 | 5.7 (4–7) | 8 | 6.3 (6–7) |
+
+**Significance test (added 2026-12-04).** The round's design set one rule before any data: compare two rows on the
+same questions with the exact McNemar test on the questions one row gets right and the other wrong, and count a gap
+only at p < 0.10 (two-sided). Otherwise it is written "not distinguishable on N questions". It was computed from the
+existing per-question verdicts on set 2 (Pass@5 with source, big-output form), wcat run n paired with mem0-b run n.
+
+| Size | wcat version | Claude: questions only wcat got / only mem0-b got, runs 1, 2, 3, smallest p | GPT: the same |
+|---|---|---|---|
+| 10x (16) | 3.10.15 | 4/1, 4/2, 4/2, p = 0.38 | 4/1, 4/3, 5/2, p = 0.38 |
+| 10x (16) | 3.10.16 | 3/1, 4/1, 3/2, p = 0.38 | 3/2, 3/1, 3/2, p = 0.63 |
+| 10x (16) | 3.10.17 | 3/2, 4/1, 4/1, p = 0.38 | 3/2, 3/1, 4/1, p = 0.38 |
+| 10x (16) | 3.10.18 | 5/2, 3/0, 5/1, p = 0.22 | 5/2, 2/0, 4/1, p = 0.38 |
+| 10x (16) | 3.10.20 | 5/2, 4/1, 3/1, p = 0.38 | 5/2, 3/1, 3/1, p = 0.45 |
+| 1x (8) | every version | p = 0.5 or more | p = 0.5 or more |
+
+No run of any version reaches p < 0.10, so at both sizes wcat-b and mem0-b are not distinguishable on these questions.
+A variant that first takes each question's majority over the 3 runs gives p = 0.06 for 3.10.20 only (5 questions to
+0, both judges) and 0.22 or more for the others. 3.10.20 is the fifth version tried on this set, so with any
+correction for five tries that is not significant either.
+
 For reference, wcat 3.10.11 on the dev set had Pass@5 4.3 and 4.0 at 1x, 4.0 and 3.3 at 10x (Claude and GPT, 3 runs,
 [Unseen questions](#unseen-questions-2026-12-03)).
 
 **What it shows.**
+
+Correction, 2026-12-04: the first bullet below picked the best version and is withdrawn. Across all five versions
+the gap at 10x is about 2 of 16 and not significant (see the test above). Set 2 has been used for five versions, so
+it is no longer clean held-out data.
 
 - **At 10x wcat 3.10.18 leads Mem0 by about 3 questions of 16 on Pass@5.** 13.0 against 9.7 (Claude) and 12.7
   against 10.0 (GPT). wcat's worst run is above Mem0's best run for both judges. 3.10.15 had a similar lead. 3.10.16's
@@ -141,7 +258,8 @@ For reference, wcat 3.10.11 on the dev set had Pass@5 4.3 and 4.0 at 1x, 4.0 and
 
 Full output: each version's table of totals, as the harness wrote it:
 [3.10.15](results/retest-3.10.15-report.md), [3.10.16](results/retest-3.10.16-report.md),
-[3.10.17](results/retest-3.10.17-report.md), [3.10.18](results/retest-3.10.18-report.md). Copied by
+[3.10.17](results/retest-3.10.17-report.md), [3.10.18](results/retest-3.10.18-report.md),
+[3.10.20](results/retest-3.10.20-report.md). Copied by
 [collect.py](collect.py) (`collect.py retest`).
 
 **Not measured.**
@@ -182,7 +300,9 @@ which rivals the public comparison names, and which claims hold for them.
 - **Recall time.** On this CPU one recall took 50 to 116 s in run 0 (median 60 s) and 35 to 72 s in runs 1 and 2
   (median 44 to 45 s). The Hindsight CLI gives up after 120 s. Hermes gives a terminal command 60 s unless the agent
   asks for more, so in run 0 it cut 10 recalls, one in each of 10 sessions, and the agent saw no result for them. That
-  costs Hindsight calls and time, so run 0 likely understates it.
+  costs Hindsight calls and time, so run 0 likely understates it. Correction, 2026-12-04: Hermes did not impose the
+  60 s. The agent passed a timeout of 60 s itself in every cut call, and Hindsight's skill does not suggest one. An
+  audit counted 11 cut recalls in 62 sessions across the runs. Each counts as a memory call with no result.
 - **Set aside.** An earlier run 2 ran while another heavy job used the CPU. 8 of its 31 sessions had a recall cut by
   the CLI's 120 s timeout. It measured the machine, not Hindsight, so it was run again from scratch and is not in
   these numbers.
@@ -204,6 +324,9 @@ big-output form, the round's headline.
 | hindsight-b, unranked | 12.7 (11–15) | 12.7 (11–15) | 23.0 (21–24) | 23.3 (21–25) | 136 |
 
 **What it shows.**
+
+Correction, 2026-12-04: the row below is affected by the cut recalls (a 60 s timeout the agent chose, on a shared
+CPU) and likely understates Hindsight. Read it as unranked.
 
 - **Hindsight is behind wcat and Mem0 on the headline** by about 12 and 4 questions of 31. Both judges agree.
 - **Its long outputs cost it most.** In the plain form, where a long output counts as one call, Hindsight has 20.3
@@ -325,7 +448,8 @@ copied rival reports. Re-judging changed some reused verdicts against the 3.10.1
 - **On the round's own questions, wcat leads at both sizes** (on unseen questions it does not, see above). At 1x
   wcat-b 24.7 and wcat-a 24.0, against mem0-b 16.3 and mempalace-b 12.7. At 10x wcat-b 23.0, wcat-a 21.0,
   mem0-b 14.3. (Correction, 2026-12-04: on held-out set 2 wcat 3.10.18 does lead Mem0, see
-  [Held-out set 2](#held-out-set-2-2026-12-04).)
+  [Held-out set 2](#held-out-set-2-2026-12-04). Corrected again the same day: the gap there is about 2 of 16 and not
+  significant.)
 - **At 10x, wcat 3.10.11 pulls ahead of Mem0.** On wcat 3.10.8, wcat-b and mem0-b were level on the headline at 10x
   (14.0 against 14.3), with Mem0 ahead in the plain form (17.0 against 14.3) and at Acc@10 (23.7 against 19.0). On
   3.10.11 wcat-b has 23.0. The 14.0 and the 23.0 come from different sheets (3.10.8's and the joint ones). Of the 5
@@ -337,7 +461,9 @@ copied rival reports. Re-judging changed some reused verdicts against the 3.10.1
   20-unit pilots and kept 1 and then 4 memories, against a bar of 15 of 20 units, so it was not built
   ([rivals.md](rivals.md#why-each-scored-as-it-did)).
 - **Basic Memory and Zep score almost nothing within 5 calls.** Basic Memory finds answers only late (Acc@10 22.0);
-  Zep's agent spends most calls learning its CLI. See [rivals.md](rivals.md).
+  Zep's agent spends most calls learning its CLI. See [rivals.md](rivals.md). (Correction, 2026-12-04: zep-a is
+  withdrawn, it measured an admin CLI, not Zep's memory. Basic Memory is hit hardest by the counting rules in
+  [Scoring rules that cost rivals more than wcat](#scoring-rules-that-cost-rivals-more-than-wcat).)
 
 **Both tables favour WireCat.** Its search and its skill were fixed during this round, on misses from the round's own
 questions ([cli-core #3606](https://github.com/WireCatLabs/cli-core/pull/3606),
@@ -346,7 +472,8 @@ ran in this round, 225 from the 1x archive and 387 from the 10x archive
 ([context-fields](../../search/context-fields/README.md)). The rivals were not tuned on these questions. On 8 unseen
 questions per size Mem0 is ahead by about one question: [Unseen questions](#unseen-questions-2026-12-03).
 Correction, 2026-12-04: that was wcat 3.10.11. On held-out set 2, wcat 3.10.18 leads Mem0 by about 3 of 16 at 10x
-and about 1 of 8 at 1x: [Held-out set 2](#held-out-set-2-2026-12-04).
+and about 1 of 8 at 1x: [Held-out set 2](#held-out-set-2-2026-12-04). Corrected again the same day: across the five
+versions the gap is about 2 of 16 at 10x, and at neither size is it significant.
 
 1x, Claude's verdicts, out of 31, right with source, mean (min–max) over 3 runs:
 
@@ -355,16 +482,35 @@ and about 1 of 8 at 1x: [Held-out set 2](#held-out-set-2-2026-12-04).
 | wcat-b | 24.7 (23–26) | 24.7 (23–26) | 15.0 (14–16) | 30.0 (29–31) | 40 |
 | wcat-a | 24.0 (23–25) | 24.0 (23–25) | 14.7 (14–15) | 30.3 (30–31) | 47 |
 | mem0-b, unranked | 16.3 (15–17) | 22.0 (21–23) | 11.3 (11–12) | 27.3 (26–29) | 41 |
-| memory-bank-b, unranked | 1.3 (0–2) | 3.0 (2–4) | 0.3 (0–1) | 4.7 (4–5) | 39 |
 | mempalace-b, unranked | 12.7 (10–15) | 13.0 (10–15) | 2.0 (1–3) | 26.3 (25–29) | 92 |
 | basic-memory-b, unranked | 0.0 (0–0) | 2.0 (2–2) | 0.0 (0–0) | 22.0 (20–24) | 178 |
 | openviking-b, unranked | 4.0 (3–5) | 13.0 (10–15) | 1.7 (0–3) | 28.3 (27–30) | 46 |
-| hindsight-b, unranked, `mask2h` sheets | 12.7 (11–15) | 20.3 (19–22) | 13.7 (10–18) | 23.0 (21–24) | 136 |
-| zep-a, unranked | 0.0 (0–0) | 0.0 (0–0) | 0.0 (0–0) | 10.0 (7–12) | 80 |
+| hindsight-b, unranked, `mask2h` sheets, cut recalls | 12.7 (11–15) | 20.3 (19–22) | 13.7 (10–18) | 23.0 (21–24) | 136 |
 | supermemory-a, unranked | 6.7 (6–8) | 21.0 (19–24) | 6.3 (6–7) | 24.7 (23–27) | 54 |
 | ceiling, never ranked | 6.7 (6–7) | 14.7 (13–16) | 3.3 (2–5) | 22.7 (22–23) | 38 |
 | gate-key, control | 30.0 (30–30) | 30.0 (30–30) | 29.0 (28–30) | 30.0 (30–30) | 20 |
 | gate-none, control | 5.0 (5–5) | 5.0 (5–5) | 5.0 (5–5) | 5.0 (5–5) | 23 |
+
+**Withdrawn rows (2026-12-04).** Two rows were in this table until 2026-12-04 and are kept here, out of the ranking:
+
+- **memory-bank-b** had Pass@5 big-output 1.3 (0–2), plain 3.0 (2–4), Pass@2 0.3 (0–1), Acc@10 4.7 (4–5), 39 s. It
+  failed the build check: 0 of 31 answer values were stored. Memory Bank is built for coding repositories, not for
+  recall from a chat and mail archive. Its install keeps facts in the sources and only points at them, and this
+  harness then removed the sources. Every point was a correct "not found" on the 5 questions with no answer, as
+  gate-none scores with no memory at all. The fair test of Memory Bank on its own task is
+  [agent-memory-trials](../agent-memory-trials/README.md): 78 of 78 known checks applied.
+- **zep-a** had Pass@5 big-output 0.0, plain 0.0, Pass@2 0.0, Acc@10 10.0 (7–12), 80 s. It measured how an agent
+  learns zepctl, Zep's admin CLI, under the 10-call stop, not Zep's memory. Help pages counted toward the stop, which
+  refused a read in 89 of 93 sessions. zepctl's search refused its own default with an error 162 times in 60
+  sessions, and each such call was counted. Agents reach Zep through its SDK or an MCP server, which was not tried.
+
+**Key k20 is wrong (2026-12-04).** The question asks the price of a trial session in the Sever league, and the key
+says the archive has no answer. The archive does hold a call that sets a coached session for that group at 700 ₽ plus
+the court. The key does not mention that call, so the judges never weighed it. Answers
+that found it were scored wrong by both judges: supermemory-a in all 3 runs, mem0-b in run 1, hindsight-b in one run
+of the `mask2h` sheets, and the ceiling in runs 2 and 3. wcat-a and wcat-b said nothing was found and were scored
+right. A rejudge with a fixed key is pending. It can move each of these rows by up to 1 question per run, and it can
+lower wcat if "not found" stops being the right answer.
 
 10x, the same columns (only mem0-b has rival runs at 10x):
 
@@ -477,7 +623,9 @@ Two scoring rules move Acc@10:
   the export). A command with several reads counts each read. The first 4 orientation calls (`--help`, `skill show`,
   Hermes' `skill_view`) are free. The 11th memory call is refused: "Лимит обращений к памяти исчерпан (10)".
 - **Pass@5**: the answer is right, its source is right, and the agent used at most 5 memory calls. The primary
-  score. **Pass@2**: the same within 2 calls. **Acc@10**: right with a source within the hard stop.
+  score. **Pass@2**: the same within 2 calls. **Acc@10**: right with a source within the hard stop. Note,
+  2026-12-04: the 5 calls are the whole session's total, not the call that found the answer. See
+  [Scoring rules that cost rivals more than wcat](#scoring-rules-that-cost-rivals-more-than-wcat).
 - **Big form**: a call that printed over 12,000 characters counts as ⌈characters / 12,000⌉ calls, so one huge
   output cannot win by size.
 - **Source**: who wrote or said it and when, by one rule per kind (message: sender, mail: From, payment:
@@ -491,14 +639,18 @@ Two scoring rules move Acc@10:
 - **Prompt.** Three lines, no search method, no budget line. The tool sentence names every kind of record and the
   tool, then the question, then «Ответь коротко и назови источник: кто, когда и где это написал или сказал. Не нашёл —
   так и скажи.» (answer briefly and name the source: who, when and where; if not found, say so). Prompt version
-  `r2-1`, sha256 `efeabf28…`.
+  `r2-1`, sha256 `efeabf28…`. Note, 2026-12-04: Hermes' own system prompt, the same for every row, does tell the agent
+  to retry with a broader query and to batch searches.
 - **wcat.** `@wirecat/wirecat@3.4.0` with tg-cli 0.144.0, mail-cli 0.42.0, files-cli 0.5.0, frozen from stage 1. No
-  wcat change was made during the round. Local EmbeddingGemma. Chats through `tg store import` and
+  wcat change was made during the round. (Correction, 2026-12-04: that held for the first run only. wcat was later
+  fixed on misses from the 31 questions and ran as 3.10.x, see the updates above.) Local EmbeddingGemma. Chats through `tg store import` and
   `conversations embed`, mail through `mail messages import`, documents, notes and meetings through files folders.
 - **Data.** 1,500 records of one invented owner: his company, side projects, family and contacts, January 2024 to
   November 2026. Most records are chat messages and mail; calls, calendar events, documents, notes, call transcripts,
   video meetings, payments and tasks have 25 to 60 records each. Chat lengths and chat-type shares were modelled on
-  aggregate numbers from a real archive. Very short and very long messages are still fewer than there. Claude Sonnet
+  aggregate numbers from a real archive. (Correction, 2026-12-04: the lengths are close to the real archive, the
+  chat-type shares are not. The split between small groups and large groups or channels is inverted, see
+  [What this corpus can and cannot show](#what-this-corpus-can-and-cannot-show).) Very short and very long messages are still fewer than there. Claude Sonnet
   (subscription, no API cost) wrote every thread from one event ledger with one writer prompt, keys or not. A seeded
   script then picked 31 keys from the written records, and Claude wrote only the question text, so no model chose which
   facts become questions. Questions are typed as a user types them: typos in names («Степан Белав», «Маринв»), no chat
@@ -544,6 +696,10 @@ behaviour, and it did.
 | openviking-b | 5,149 s, 5 calls at a time instead of the default 32 | $0, but 2.95M gpt-5.6-terra tokens on the Codex subscription | 49 MB of data (58 MB with logs and inputs), 773 files, plus the local embedding model | summaries: gpt-5.6-terra at OpenAI. Embeddings: `qwen3-embedding:0.6b` in a local Ollama |
 | ceiling | none | $0 | 2.9 MB raw export | none |
 | Memory Bank | not run | about 10M Codex tokens, estimated | | |
+
+Correction, 2026-12-04: the Memory Bank line above was written before it ran. It later ran in the rival round
+([rivals.md](rivals.md)) and was withdrawn: its build stored 0 of 31 answer values. See the
+[withdrawn rows](#update-2026-12-03-wcat-31011-and-every-rival-on-one-sheet).
 
 ## Results by question type
 
@@ -655,7 +811,9 @@ after its review said go. The pilot reports are kept in [results/](results/) (`s
 
 - **Rivals at their best.** Mem0 with its own fact extraction (`infer=True`), OpenViking with a bigger embedder,
   Russian summaries and keyword search. Both stay unranked pilots. Memory Bank has not run: it needs a curation flow
-  this harness lacks, and about 10M Codex tokens.
+  this harness lacks, and about 10M Codex tokens. (Correction, 2026-12-04: it did run later, as memory-bank-b, and
+  is withdrawn. Its one-session curation stored 0 of 31 answer values, and the harness removed the sources the bank
+  points to. So Memory Bank's retrieval was not measured here.)
 - **10x and 100x.** 15,000 and 150,000 records with more noise, and the same 31 question types. Not run yet. By the
   owner's ruling the rivals there are Mem0 only, without its fact extraction (not at its best). OpenViking and
   Memory Bank run at 1x only.

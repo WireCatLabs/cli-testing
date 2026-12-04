@@ -1,5 +1,15 @@
 # Memory round 2: the rivals at 1x, how each was set up and why it scored as it did
 
+**Correction, 2026-12-04.** Independent audits found that two rows did not measure the tool:
+
+- **memory-bank-b is withdrawn.** It failed the build check: 0 of 31 answer values were stored. Memory Bank is built
+  for coding repositories, not for recall from a chat and mail archive. The fair test of it is
+  [agent-memory-trials](../agent-memory-trials/README.md), 78 of 78 known checks applied.
+- **zep-a is withdrawn.** It measured learning zepctl, Zep's admin CLI, under the 10-call stop, not Zep's memory.
+- The 31 questions are wcat's dev set: wcat was fixed on their misses during the round and the rivals were not. So
+  the joint table cannot show a wcat lead on its own. Some counting rules also cost verbose rivals more than wcat:
+  [round page](README.md#scoring-rules-that-cost-rivals-more-than-wcat).
+
 Run 2026-12-02 to 2026-12-03 on the round's synthetic 1x set (1,500 records, 773 conversation units). The scores are
 on the [round page](README.md#update-2026-12-03-wcat-31011-and-every-rival-on-one-sheet), on one blind sheet per
 question with wcat 3.10.11. This page holds the setup of each rival, how its agent behaved, and what explains its
@@ -23,10 +33,10 @@ their free plans.
 |---|---|---|
 | Mem0 (hosted) | Run, 1x and 10x | Raw adds (`infer=False`). Its extraction (`infer=True`) was tried in two paid pilots and not built (below). |
 | OpenViking | Run | Local, Codex for summaries. |
-| Memory Bank | Run | Asked for by the owner. |
+| Memory Bank | Run, then withdrawn (2026-12-04) | Asked for by the owner. Failed the build check: 0 of 31 answer values stored. Built for coding repositories, not archive recall. |
 | MemPalace 3.12 | Run | No LLM; a multilingual embedder (embeddinggemma). |
 | Basic Memory 1.0 | Run | Markdown and SQLite, no LLM; a multilingual MiniLM embedder. |
-| Zep Cloud | Run | Free plan, through its own CLI `zepctl`. |
+| Zep Cloud | Run, then withdrawn (2026-12-04) | Free plan, through its own CLI `zepctl`. zepctl is an admin CLI, so the row measured learning it, not Zep's memory. |
 | Supermemory (hosted) | Run | Free plan, through its own CLI `supermemory`, telemetry off. Its self-hosted engine is closed. |
 | Hindsight 1.3 | Run, 1x (2026-12-04) | Local, with a native Codex provider. Scores and setup: [round page](README.md#hindsight-on-the-rounds-31-questions-2026-12-04). |
 | Graphiti 0.32 | Not finished | Through the Codex subscription and a local proxy. The proxy answered "overloaded" for most of the build. |
@@ -89,12 +99,22 @@ an answer that is right with its source within 5 memory calls; in the big-output
   nearly equal. It needs a median 6–7 calls, so many right answers land after the fifth call.
 - **supermemory-a: 6.7 (6–8) in the big-output form, 21.0 (19–24) in the plain form.** In the plain form it is close
   to mem0-b (22.0). More than half of its calls print over 12,000 characters, and the big-output form charges for that.
+  Note, 2026-12-04: key k20 is wrong, and supermemory-a was scored wrong on it in all 3 runs for an answer the archive holds
+  ([round page](README.md#update-2026-12-03-wcat-31011-and-every-rival-on-one-sheet)).
 - **basic-memory-b: 0.0 at Pass@5, 22.0 (20–24) at Acc@10.** It finds answers, but late: its median session uses all
   10 memory calls. Its `--json` output escapes Cyrillic (`\u0441…` for `с`), which makes every result longer, and it reads
   about 250K input tokens per session, 5 times mempalace-b.
 - **zep-a: 0.0 at Pass@5, 10.0 (7–12) at Acc@10.** Most sessions spend 9–10 calls learning the CLI (help pages; Zep's
   agent skill covers its SDK, not zepctl), and zepctl's default search fails with "--limit is not supported with
-  scope auto". This is how the tool ships; the prompt was not tuned for it.
+  scope auto". This is how the tool ships; the prompt was not tuned for it. Correction, 2026-12-04: withdrawn.
+  zepctl describes itself as a CLI for administering Zep projects. It is not how agents reach Zep's memory (its SDK or
+  an MCP server). The stop refused a read in 89 of 93 sessions, zepctl rejected its own default search 162 times in
+  60 sessions, and each failed or refused call was counted. So 0.0 is a score for the admin CLI under this harness, not
+  for Zep.
+- **memory-bank-b (withdrawn 2026-12-04): 1.3 (0–2) at Pass@5, 4.7 (4–5) at Acc@10.** Its curated bank held 0 of the
+  31 answer values. Following its own install rules, it pointed to the archive instead of copying facts, and the
+  harness then removed the archive. Every point was a correct "not found" on a question with no answer, which the
+  no-memory control also scores. This says Memory Bank does not fit this task. It says nothing about its retrieval.
 - **Mem0 at its best was not built.** Two pilots of 20 units with its fact extraction (`infer=True`), on the model
   `deepseek/deepseek-v4.1-flash` through OpenRouter with synthetic data only. That model is an exception to the
   round's no-Chinese-servers rule, approved by the owner for synthetic data in this round. The first kept 1 memory from 20 units, the second, with Mem0's documented `custom_instructions` asking for

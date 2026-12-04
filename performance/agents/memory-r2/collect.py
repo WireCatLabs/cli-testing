@@ -58,7 +58,7 @@ HINDSIGHT = {
         for n in (0, 1, 2)
     },
 }
-RETESTS = ("3.10.15", "3.10.16", "3.10.17", "3.10.18")
+RETESTS = ("3.10.15", "3.10.16", "3.10.17", "3.10.18", "3.10.20")
 FULL_QUESTIONS = ROOT / "data" / "1x" / "questions.json"
 OUT = Path(__file__).resolve().parent / "results"
 ROWS = ("wcat-a", "wcat-b", "ceiling", "gate-key", "gate-none")
