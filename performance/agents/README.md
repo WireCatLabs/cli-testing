@@ -104,6 +104,12 @@ A test on the owner's real data follows [Testing agents on real data](../../docs
   rival: [memory-r2/rivals.md](memory-r2/rivals.md). The first run (wcat 3.4.0, 2026-12-01, superseded) is kept on the same
   page.
 
+- [memory-r3](memory-r3/README.md): draft, no results yet. Round 3 on a synthetic English archive of one UK persona
+  (corpus v3, planned about 5,600 records and at least 1.0M tokens at 1x), every kind through its own import. wcat
+  3.10.24 against Mem0 with extraction on (model to be named), Memory Bank beside its sources and OpenViking, Hermes with
+  gpt-5.6-terra, 40 sealed held-out questions as the primary test. The page lists the setup, every data gate amended on
+  2026-12-04 with its reason, and the WireCat bugs found while building (2026-12-04).
+
 - [agent-memory-trials](agent-memory-trials/README.md): Danil Pismenny's agent memory design on synthetic Russian
   rules, Hermes with gpt-5.6-terra: with one frozen top-5 search memo applies 30 of 78 known rules (Mem0 and
   OpenViking with Agent Evolution 54, files with every rule 78). When the agent searches memory itself every engine
