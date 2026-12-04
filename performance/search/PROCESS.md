@@ -534,3 +534,7 @@ out the surname (one query, and a risk to questions about what a person said)
 The surname idea was then replayed on every agent query. Taking the surname, or the whole name, out of the meaning
 query fixes u01 but loses questions whose answer is the named person's own messages. Both variants failed the rule
 written before the replay, so nothing was built ([full-name-query](full-name-query/README.md), 2026-12-04).
+
+Scoring each hit against both texts, with the name and without it, and keeping the higher cosine changes almost
+nothing. The named person's own messages keep their higher scores from the text with the name, so u01 stays #12. It
+failed its rule too, and nothing was built ([full-name-dual-score](full-name-dual-score/README.md), 2026-12-04).
