@@ -1,0 +1,66 @@
+# Final v2 comparison: pre-registration (AM-24 draft)
+
+Written 2026-12-04 11:30 CET and revised 11:40 CET, before set 3 existed and before any joint sheet of set 2 was
+judged. Revised again 11:50 CET, after set 2's joint sheets were judged and read but before set 3 was frozen or run:
+that revision changes only the harness commit and the amendment id (section "Rows, version, harness"), not the sets,
+metrics, test or bar. Its sha256 is recorded in `PREREG.sha256` beside it at each revision.
+
+## Rows, version, harness
+
+- wcat-b at @wirecat/wirecat **3.10.20** (npm latest at 11:30 CET 2026-12-04). A later release during this round is
+  ignored. 3.10.20 is chosen because it is the version on npm now, not for its set-2 numbers.
+- mem0-b: Mem0 storing raw messages (`infer=False`), as in the rest of the round.
+- Harness: wcatbench at 6cc255d (2dd92ef plus the setup gates of #50, which add checks before sessions and change no
+  session) for every set 3 session, plus final_v2.py and the k20 key fix. Revised 11:50 CET: #50 merged before set 3
+  was frozen or run, so set 3 runs with its G11 store gates; families retest-3.10.20 and heldout-3 are waived from the
+  pilot gate (G12) by the setup-gates config (AM-21: a pilot would spend held-out questions). Later merges do not
+  change set 3. The amendment for this comparison is AM-24 (AM-22 is #50's, AM-23 is the Zep row's).
+
+## Sets
+
+- **Set 3** (new, 10x only, folder data/heldout-3/10x, ids w01..): from the existing 10x archive with the existing
+  picker (pick_unseen.py, seed 20261204) and question writer, excluding every event and record of the 31 keys, the dev
+  set (data/unseen/10x) and set 2 (data/heldout-2/10x), and evidence that the AM-20 replayed queries returned.
+  - Over-draw: 24 single facts and 2 unanswerable keys; questions written for all.
+  - Keyword gate, mechanical: tokens are lowercase `\w+` runs (Unicode), `ё` read as `е`, tokens under 4 characters
+    dropped, each token cut to its first 5 characters. A document is one corpus.jsonl record (its `text`). BM25 with
+    k1 = 1.2, b = 0.75 over all records, query = the question's tokens. A single-fact question is dropped when any
+    evidence record of its key has the top score (ties count as top). Unanswerable questions skip the gate.
+  - Kept: the first 16 single facts that pass the gate and the key review, and the first 2 unanswerable that pass the
+    review, all in seeded draw order. Nobody chooses. A key the review rejects is skipped the same way.
+  - Picked and written by an agent that never saw the fixers' work or any earlier result. A second fresh agent reviews
+    the keys against the corpus (later records that contradict the answer, near values). Frozen with FROZEN.sha256
+    before any session.
+- **Set 2** (existing, 10x, 16 questions): reused. It is not clean held-out data (five wcat versions ran on it in
+  turn).
+
+## Runs and judging
+
+- Set 3: wcat-b 3.10.20 (family retest-3.10.20, reports set3-run-1..3) and mem0-b (family heldout-3), 3 runs each,
+  fresh sessions.
+- Set 2: the existing 3 runs of wcat-b 3.10.20 (retest-3.10.20 set2-run-1..3) and of mem0-b (heldout-2
+  stage-2-heldout-2, -run-1, -run-2). No new sessions.
+- Run n of wcat-b is paired with run n of mem0-b and judged on ONE joint blind sheet per question, both judges (Claude,
+  GPT), with joint.py, fresh verdicts for both rows.
+
+## Metrics
+
+- Pass@5 with source (big-output form) and Acc@10 with source, per judge, mean (min-max) over the 3 runs.
+- Unanswerable questions are reported apart (right "not found" and confidently wrong answers), never in the tests.
+
+## Test (fixed here, before any result)
+
+- Exact McNemar test (two-sided binomial on discordant pairs), wcat-b vs mem0-b, answerable questions only.
+- **Primary:** set 3 alone, Pass@5 with source, per-question majority over the 3 runs (passed when 2 or 3 runs pass),
+  each judge. **Bar: p < 0.10 two-sided, both judges.** Below the bar: "wcat-b leads (or trails) mem0-b on N held-out
+  questions". Otherwise: "not distinguishable on N questions".
+- **Secondary, reported, no claim from them alone:** each run separately; set 2 + set 3 pooled (set 2 was retested by
+  five versions); Acc@10 with the same test.
+- No Holm correction: one rival.
+
+## Key k20 (1x, HAR-10)
+
+- Amended: the record 71dae6a21c (2025-12-27 call with Рустам Гаджиев) has Rustam run a separate serve session for
+  group «Север» at 700 ₽ per person, the court split as usual. k20 becomes answerable: correct = 700 ₽ per person
+  (court extra), source = that call. "Not found" is scored as on any answerable question (no_data). A different price
+  is wrong. k20 is not in set 2 or set 3. The 1x joint sheets of k20 are rejudged under this key and reported.

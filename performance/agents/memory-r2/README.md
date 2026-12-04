@@ -1,5 +1,126 @@
 # Memory round 2: an agent with wcat in a normal setup, 31 questions at 1x
 
+## Final v2 comparison (2026-12-04)
+
+**Why.** The audits of 2026-12-04 found that the set-2 headline reused its held-out set across five tuned wcat
+versions, judged wcat and Mem0 on separate sheets and skipped the significance test the round had set. The owner asked
+for one clean, honest comparison. The question: does wcat find stated facts in a 10x archive better than Mem0 on
+questions nobody tuned wcat on? The decision it feeds: whether a lead over Mem0 can be claimed.
+
+**Result.** On held-out set 3 (13 questions, the pre-set primary test) wcat-b answers about 3.7 more questions within
+5 memory calls than mem0-b: 10.3 against 6.7 of 13, with both judges. The difference is **not distinguishable on 13
+questions**: the exact McNemar test on the per-question majority gives 5 questions to 1, p = 0.22, and the bar set
+before the runs was p < 0.10. Pooled with set 2 (27 questions, a secondary test, because set 2 is no longer clean)
+the same test gives 9 to 1, p = 0.02 with both judges. Acc@10 (right within the 10-call stop) is close and not
+distinguishable on either set. This section replaces the headlines below as the page's main result.
+
+**Setup.**
+
+- **What was fixed before the runs.** Rows, version, sets, metrics, test and bar were written down and hashed before
+  set 3 existed ([final-v2-prereg.txt](results/final-v2-prereg.txt), hashes and times in
+  [final-v2-prereg.sha256.txt](results/final-v2-prereg.sha256.txt)). One later revision changed only the harness
+  commit and the amendment id, after the setup gates of
+  [wcatbench#50](https://github.com/WireCatLabs/wcatbench/pull/50) merged. It came after set 2's joint sheets were
+  read and before set 3 was frozen or run.
+- **Rows.** wcat-b (wcat with its skill) at 3.10.20, the npm version at the start, chosen before any set-3 result.
+  mem0-b: Mem0 storing raw messages without its fact extraction, not Mem0 at its best. Agent Hermes with gpt-5.6-terra
+  on the Codex subscription, as in the rest of the round.
+- **Set 3.** 13 single-fact questions at 10x, from the same synthetic Russian archive, sharing no event or record
+  with the round's 31 keys, the dev set or set 2. A keyword gate dropped every question whose answer record is the top
+  BM25 hit for the question's own words (45 of 96 drawn). The writer's check and an independent reviewer dropped keys
+  that other records contradict or make ambiguous. All of it went in seeded draw order, so nobody chose questions. The
+  plan was 16 questions plus up to 2 with no answer. Only 13 keys passed, and no key without an answer did. Picked and
+  written by agents that never saw the fixes to wcat or any earlier result. Frozen before the first session. The
+  questions are not published.
+- **Set 2.** The existing 16 questions (14 with an answer) and the existing sessions of 3.10.20 and mem0-b. No new
+  sessions.
+- **Judging.** Run n of wcat-b and run n of mem0-b on one blind sheet per question, both judges (Claude, GPT), fresh
+  verdicts for both rows.
+- **Harness.** Round config AM-24 in [wcatbench#52](https://github.com/WireCatLabs/wcatbench/pull/52):
+  `pick_unseen.py`, `keyword_gate.py` and `final_v2.py`, which computes the tables and tests below. Setup gates G11
+  passed for both rows (every set-3 answer value is in each store). 78 sessions on set 3, all valid, none over the
+  stop.
+
+Right with source within 5 memory calls (Pass@5, big-output form) and right with source within the stop (Acc@10).
+Questions with an answer only. Mean (min-max) over 3 runs.
+
+| Set | Judge | Pass@5 wcat-b | Pass@5 mem0-b | Acc@10 wcat-b | Acc@10 mem0-b |
+|---|---|---|---|---|---|
+| set 3 (13) | Claude | 10.3 (10-11) | 6.7 (6-7) | 11.0 (11-11) | 9.7 (9-10) |
+| set 3 (13) | GPT | 10.3 (10-11) | 6.7 (6-7) | 11.0 (11-11) | 9.3 (8-10) |
+| set 2 (14) | Claude | 10.7 (10-11) | 8.7 (8-9) | 11.0 (11-11) | 11.3 (11-12) |
+| set 2 (14) | GPT | 10.7 (10-11) | 8.3 (8-9) | 11.0 (11-11) | 11.0 (10-12) |
+
+On set 2's 2 questions with no answer, a right "not found" within 5 calls: wcat-b 1.7, mem0-b 1.0. Within the stop
+both get 2 of 2.
+
+Exact McNemar test, wcat-b against mem0-b, Pass@5 with source. "5 to 1" means 5 questions only wcat-b passed and 1
+only mem0-b passed. Majority: a question counts as passed when 2 or 3 runs pass it.
+
+| Test | Questions | Claude | GPT | Verdict at p < 0.10 |
+|---|---|---|---|---|
+| set 3, majority (primary) | 13 | 5 to 1, p = 0.22 | 5 to 1, p = 0.22 | not distinguishable |
+| set 3, run 1 / 2 / 3 | 13 | p = 0.38 / 0.13 / 0.13 | p = 0.38 / 0.13 / 0.13 | not distinguishable |
+| set 2, majority | 14 | 4 to 0, p = 0.13 | 4 to 0, p = 0.13 | not distinguishable |
+| set 2 + 3, majority | 27 | 9 to 1, p = 0.02 | 9 to 1, p = 0.02 | wcat-b ahead (secondary) |
+| set 2 + 3, run 1 / 2 / 3 | 27 | p = 0.23 / 0.07 / 0.07 | p = 0.23 / 0.04 / 0.07 | mixed |
+| Acc@10, set 3 majority | 13 | 2 to 1, p = 1.0 | 2 to 1, p = 1.0 | not distinguishable |
+| Acc@10, set 2 + 3 majority | 27 | 4 to 2, p = 0.69 | 4 to 2, p = 0.69 | not distinguishable |
+
+Every number, per run and judge: [final-v2-tables.json](results/final-v2-tables.json).
+
+**What it shows.** wcat-b is ahead in every Pass@5 run of both sets, with both judges. The clean set alone is too small to call the gap: with 13 questions a 5 to 1 split is not enough. The pooled test
+passes the bar, but set 2 was seen by five wcat versions, so it cannot carry a claim alone. The gap is about the
+number of calls, not about finding the answer at all: within the stop the two rows are close.
+
+**Limits.**
+
+- mem0-b is Mem0 storing raw messages, not Mem0 with its fact extraction.
+- Synthetic Russian archive, one task: find one stated fact. See
+  [What this corpus can and cannot show](#what-this-corpus-can-and-cannot-show).
+- wcat's search and skill were tuned during the round on the 31 questions and the dev set from this generator. Set 3
+  guards against tuning to its questions, not against tuning to how this generator writes facts.
+- 13 questions, not the planned 16, and none without an answer. Many drawn facts failed because recurring notices in
+  the archive repeat with other values.
+- The scoring rules in [Scoring rules that cost rivals more than wcat](#scoring-rules-that-cost-rivals-more-than-wcat)
+  still apply. Pass@5 counts the whole session's calls and charges characters, which costs mem0-b's long outputs more.
+- The keyword gate is a BM25 check on the question's own words. Questions that share rarer words with their answer
+  can still pass it.
+
+**Key k20 rejudged.** k20 is now answerable: the archive holds a separate serve session for group Sever at 700 ₽ per
+person (record 71dae6a21c). The three 1x joint runs were judged again on k20 under the new key. Rows that found it
+(mem0-b in run 1, supermemory-a in all 3, the ceiling in 2, hindsight-b in 1 without a source) are now right. Rows that said "not
+found" (wcat-a, wcat-b, the controls and the rest) are now scored no data. Most finders used more than 5 calls, so
+at Pass@5 only supermemory-a gains, in run 3. wcat-b loses its k20 pass in 2 of 3 runs and wcat-a in 3 of 3. The 1x
+tables below are not recomputed: each row moves by at most 1 per run. Per row and run:
+[final-v2-k20.json](results/final-v2-k20.json). Mem0's 1x store misses 2 of 1,498 records (the evidence of k27 and
+k29), found by the new store gate. This does not touch 10x.
+
+**Zep, wired the way Zep tells agents to read memory (pilot only).** zep-a, which gave the agent Zep's admin CLI, stays
+withdrawn. zep-b gives the agent the five read tools of Zep's Context MCP server (`search_graph`, `get_user_summary`,
+`get_node_neighbors`, `get_subgraph`, `list_episodes`) and Zep's own zep-context skill. The server itself signs a
+person in through an identity provider, so a thin read-only CLI calls the same API with the zep-cloud SDK
+([wcatbench#51](https://github.com/WireCatLabs/wcatbench/pull/51), AM-23). It reads the 1x store built on 2026-12-03:
+a 10x store needs about 67,000 credits and the free plan has 10,000 a month. Pilot at 1x, 2 sessions (k02, k08), after
+three earlier pilots that found wrapper faults (a tool the agent could not use, a `--query` flag the CLI refused):
+
+| Session | Claude | GPT | Memory calls |
+|---|---|---|---|
+| k02 | right with source | right with source | 2 |
+| k08 | right with source | right with source | 3 |
+
+Store gate G11: 26 of 26 answer values stored. Pilot checks G12: passed, and an independent reviewer said GO. The
+behaviour check G4 fails on output size: a third of the calls printed over 12,000 characters, because Zep's episode
+search returns each episode's full text. This is the tool as it ships, so it is reported, not fixed. Two sessions say
+the row now works. They do not say how well Zep does. No full run was made.
+
+<!-- numbers: runs/10x/final-v2/set3-joint-run-1 sha256:5f48ce20eca5 -->
+<!-- numbers: runs/10x/final-v2/set3-joint-run-2 sha256:5a7570c31777 -->
+<!-- numbers: runs/10x/final-v2/set3-joint-run-3 sha256:9c03be6510b2 -->
+<!-- numbers: runs/10x/final-v2/set2-joint-run-1 sha256:c1f75df9e761 -->
+<!-- numbers: runs/10x/final-v2/set2-joint-run-2 sha256:8a7234518b3e -->
+<!-- numbers: runs/10x/final-v2/set2-joint-run-3 sha256:00a8f5bb1f07 -->
+
 **Correction, 2026-12-04.** Three independent audits of the harness, the corpus and the Memory Bank row found that this
 page claimed more than the data supports. The changes, each also marked where it applies:
 

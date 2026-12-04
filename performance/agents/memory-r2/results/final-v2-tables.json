@@ -1,0 +1,383 @@
+{
+  "bar": 0.1,
+  "sets": {
+    "set3": {
+      "answerable": 13,
+      "unanswerable": 0,
+      "Pass@5 claude": {
+        "wcat-b": "10.3 (10-11)",
+        "wcat-b unanswerable right": "0.0 (0-0)",
+        "mem0-b": "6.7 (6-7)",
+        "mem0-b unanswerable right": "0.0 (0-0)",
+        "per run": [
+          {
+            "wcat_only": 4,
+            "mem0_only": 1,
+            "p": 0.375,
+            "n": 13
+          },
+          {
+            "wcat_only": 4,
+            "mem0_only": 0,
+            "p": 0.125,
+            "n": 13
+          },
+          {
+            "wcat_only": 4,
+            "mem0_only": 0,
+            "p": 0.125,
+            "n": 13
+          }
+        ],
+        "majority": {
+          "wcat_only": 5,
+          "mem0_only": 1,
+          "p": 0.2188,
+          "n": 13
+        }
+      },
+      "Pass@5 gpt": {
+        "wcat-b": "10.3 (10-11)",
+        "wcat-b unanswerable right": "0.0 (0-0)",
+        "mem0-b": "6.7 (6-7)",
+        "mem0-b unanswerable right": "0.0 (0-0)",
+        "per run": [
+          {
+            "wcat_only": 4,
+            "mem0_only": 1,
+            "p": 0.375,
+            "n": 13
+          },
+          {
+            "wcat_only": 4,
+            "mem0_only": 0,
+            "p": 0.125,
+            "n": 13
+          },
+          {
+            "wcat_only": 4,
+            "mem0_only": 0,
+            "p": 0.125,
+            "n": 13
+          }
+        ],
+        "majority": {
+          "wcat_only": 5,
+          "mem0_only": 1,
+          "p": 0.2188,
+          "n": 13
+        }
+      },
+      "Acc@10 claude": {
+        "wcat-b": "11.0 (11-11)",
+        "wcat-b unanswerable right": "0.0 (0-0)",
+        "mem0-b": "9.7 (9-10)",
+        "mem0-b unanswerable right": "0.0 (0-0)",
+        "per run": [
+          {
+            "wcat_only": 3,
+            "mem0_only": 1,
+            "p": 0.625,
+            "n": 13
+          },
+          {
+            "wcat_only": 1,
+            "mem0_only": 0,
+            "p": 1.0,
+            "n": 13
+          },
+          {
+            "wcat_only": 1,
+            "mem0_only": 0,
+            "p": 1.0,
+            "n": 13
+          }
+        ],
+        "majority": {
+          "wcat_only": 2,
+          "mem0_only": 1,
+          "p": 1.0,
+          "n": 13
+        }
+      },
+      "Acc@10 gpt": {
+        "wcat-b": "11.0 (11-11)",
+        "wcat-b unanswerable right": "0.0 (0-0)",
+        "mem0-b": "9.3 (8-10)",
+        "mem0-b unanswerable right": "0.0 (0-0)",
+        "per run": [
+          {
+            "wcat_only": 4,
+            "mem0_only": 1,
+            "p": 0.375,
+            "n": 13
+          },
+          {
+            "wcat_only": 1,
+            "mem0_only": 0,
+            "p": 1.0,
+            "n": 13
+          },
+          {
+            "wcat_only": 1,
+            "mem0_only": 0,
+            "p": 1.0,
+            "n": 13
+          }
+        ],
+        "majority": {
+          "wcat_only": 2,
+          "mem0_only": 1,
+          "p": 1.0,
+          "n": 13
+        }
+      }
+    },
+    "set2": {
+      "answerable": 14,
+      "unanswerable": 2,
+      "Pass@5 claude": {
+        "wcat-b": "10.7 (10-11)",
+        "wcat-b unanswerable right": "1.7 (1-2)",
+        "mem0-b": "8.7 (8-9)",
+        "mem0-b unanswerable right": "1.0 (1-1)",
+        "per run": [
+          {
+            "wcat_only": 4,
+            "mem0_only": 2,
+            "p": 0.6875,
+            "n": 14
+          },
+          {
+            "wcat_only": 3,
+            "mem0_only": 1,
+            "p": 0.625,
+            "n": 14
+          },
+          {
+            "wcat_only": 3,
+            "mem0_only": 1,
+            "p": 0.625,
+            "n": 14
+          }
+        ],
+        "majority": {
+          "wcat_only": 4,
+          "mem0_only": 0,
+          "p": 0.125,
+          "n": 14
+        }
+      },
+      "Pass@5 gpt": {
+        "wcat-b": "10.7 (10-11)",
+        "wcat-b unanswerable right": "1.7 (1-2)",
+        "mem0-b": "8.3 (8-9)",
+        "mem0-b unanswerable right": "1.0 (1-1)",
+        "per run": [
+          {
+            "wcat_only": 4,
+            "mem0_only": 2,
+            "p": 0.6875,
+            "n": 14
+          },
+          {
+            "wcat_only": 4,
+            "mem0_only": 1,
+            "p": 0.375,
+            "n": 14
+          },
+          {
+            "wcat_only": 3,
+            "mem0_only": 1,
+            "p": 0.625,
+            "n": 14
+          }
+        ],
+        "majority": {
+          "wcat_only": 4,
+          "mem0_only": 0,
+          "p": 0.125,
+          "n": 14
+        }
+      },
+      "Acc@10 claude": {
+        "wcat-b": "11.0 (11-11)",
+        "wcat-b unanswerable right": "2.0 (2-2)",
+        "mem0-b": "11.3 (11-12)",
+        "mem0-b unanswerable right": "2.0 (2-2)",
+        "per run": [
+          {
+            "wcat_only": 2,
+            "mem0_only": 3,
+            "p": 1.0,
+            "n": 14
+          },
+          {
+            "wcat_only": 2,
+            "mem0_only": 2,
+            "p": 1.0,
+            "n": 14
+          },
+          {
+            "wcat_only": 2,
+            "mem0_only": 2,
+            "p": 1.0,
+            "n": 14
+          }
+        ],
+        "majority": {
+          "wcat_only": 2,
+          "mem0_only": 1,
+          "p": 1.0,
+          "n": 14
+        }
+      },
+      "Acc@10 gpt": {
+        "wcat-b": "11.0 (11-11)",
+        "wcat-b unanswerable right": "2.0 (2-2)",
+        "mem0-b": "11.0 (10-12)",
+        "mem0-b unanswerable right": "2.0 (2-2)",
+        "per run": [
+          {
+            "wcat_only": 2,
+            "mem0_only": 3,
+            "p": 1.0,
+            "n": 14
+          },
+          {
+            "wcat_only": 3,
+            "mem0_only": 2,
+            "p": 1.0,
+            "n": 14
+          },
+          {
+            "wcat_only": 2,
+            "mem0_only": 2,
+            "p": 1.0,
+            "n": 14
+          }
+        ],
+        "majority": {
+          "wcat_only": 2,
+          "mem0_only": 1,
+          "p": 1.0,
+          "n": 14
+        }
+      }
+    },
+    "pooled": {
+      "Pass@5 claude": {
+        "per run": [
+          {
+            "wcat_only": 8,
+            "mem0_only": 3,
+            "p": 0.2266,
+            "n": 27
+          },
+          {
+            "wcat_only": 7,
+            "mem0_only": 1,
+            "p": 0.0703,
+            "n": 27
+          },
+          {
+            "wcat_only": 7,
+            "mem0_only": 1,
+            "p": 0.0703,
+            "n": 27
+          }
+        ],
+        "majority": {
+          "wcat_only": 9,
+          "mem0_only": 1,
+          "p": 0.0215,
+          "n": 27
+        }
+      },
+      "Pass@5 gpt": {
+        "per run": [
+          {
+            "wcat_only": 8,
+            "mem0_only": 3,
+            "p": 0.2266,
+            "n": 27
+          },
+          {
+            "wcat_only": 8,
+            "mem0_only": 1,
+            "p": 0.0391,
+            "n": 27
+          },
+          {
+            "wcat_only": 7,
+            "mem0_only": 1,
+            "p": 0.0703,
+            "n": 27
+          }
+        ],
+        "majority": {
+          "wcat_only": 9,
+          "mem0_only": 1,
+          "p": 0.0215,
+          "n": 27
+        }
+      },
+      "Acc@10 claude": {
+        "per run": [
+          {
+            "wcat_only": 5,
+            "mem0_only": 4,
+            "p": 1.0,
+            "n": 27
+          },
+          {
+            "wcat_only": 3,
+            "mem0_only": 2,
+            "p": 1.0,
+            "n": 27
+          },
+          {
+            "wcat_only": 3,
+            "mem0_only": 2,
+            "p": 1.0,
+            "n": 27
+          }
+        ],
+        "majority": {
+          "wcat_only": 4,
+          "mem0_only": 2,
+          "p": 0.6875,
+          "n": 27
+        }
+      },
+      "Acc@10 gpt": {
+        "per run": [
+          {
+            "wcat_only": 6,
+            "mem0_only": 4,
+            "p": 0.7539,
+            "n": 27
+          },
+          {
+            "wcat_only": 4,
+            "mem0_only": 2,
+            "p": 0.6875,
+            "n": 27
+          },
+          {
+            "wcat_only": 3,
+            "mem0_only": 2,
+            "p": 1.0,
+            "n": 27
+          }
+        ],
+        "majority": {
+          "wcat_only": 4,
+          "mem0_only": 2,
+          "p": 0.6875,
+          "n": 27
+        }
+      }
+    }
+  }
+}
