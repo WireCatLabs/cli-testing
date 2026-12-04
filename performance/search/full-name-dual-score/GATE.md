@@ -22,6 +22,10 @@ A variant merges only if all five hold. Clauses 1 to 4 are those of
 5. **The named-sender subset does not fall.** On each of the four sets, the queries of clause 4's last subset (a key
    record sent by the named person) keep their top 5, #1 and recall@5: none of the three falls.
 
+Note, added before any replay: `queries_unseen.py` now finds 71 and 64 dev queries (69 and 60 last round), because
+more dev sessions ran since. The sets are those it gives today. The subset sizes in clause 4 are last round's, and
+gate.py reports today's.
+
 A full name is a `persons.name` of 2 or 3 words, every word of which is in the query (ё read as е).
 
 One variant, fixed before any replay:
