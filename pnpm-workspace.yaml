@@ -9,3 +9,5 @@ minimumReleaseAgeExclude:
 
 overrides:
   micromark-extension-math>katex: 0.19.1
+  # cli-base 0.75.2 (dev) pins cross-spawn 7.0.6 exactly (GHSA-ghv9-86vm-4v8m, Windows only).
+  "cross-spawn@<7.1.0": 7.1.2
