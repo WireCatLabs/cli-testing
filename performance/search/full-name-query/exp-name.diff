@@ -1,0 +1,69 @@
+diff --git a/src/services/messages-meaning.ts b/src/services/messages-meaning.ts
+index 9971bd1ed..ed0679cfe 100644
+--- a/src/services/messages-meaning.ts
++++ b/src/services/messages-meaning.ts
+@@ -5,7 +5,8 @@ import { meaningWords } from "../search/lucene/meaning-parts.js"
+ import { validateFields } from "../search/lucene/registry.js"
+ import { SEARCH_QUERY } from "../search/lucene/types.js"
+ import { questionLookup, questionText } from "../search/question-plan.js"
+-import type { AccountKey } from "../store/store.js"
++import { normalize } from "../store/normalize.js"
++import type { AccountKey, MessageStore } from "../store/store.js"
+ import type { ServiceDeps } from "./deps.js"
+ import { embeddingTarget, type ModelDeps, withEmbedder } from "./embeddings-maintenance.js"
+ import { meaningModel } from "./meaning-model.js"
+@@ -25,6 +26,34 @@ const meaningText = (question: string): string => {
+   }
+ }
+ 
++// EXPERIMENT (WCAT_EXP_NAME=v1|v2): never shipped as is.
++const wordsOf = (text: string): string[] => normalize(text).match(/[\p{L}\p{N}]+/gu) ?? []
++
++const fullNamesIn = async (store: MessageStore, accounts: AccountKey[], text: string): Promise<string[][]> => {
++  const words = new Set(wordsOf(text))
++  const names = new Map<string, string[]>()
++  for (const account of accounts) {
++    const seen = await store.people.people(account.provider, { account: account.account })
++    for (const { name } of seen.all()) {
++      const own = wordsOf(name ?? "")
++      if (own.length >= 2 && own.length <= 3 && own.every((part) => words.has(part))) names.set(own.join(" "), own)
++    }
++  }
++  return [...names.values()]
++}
++
++const withoutNames = (text: string, names: string[][], keepGiven: boolean): string => {
++  const drop = new Set(names.flatMap((own) => (keepGiven ? own.slice(1) : own)))
++  const rest = text
++    .split(/\s+/u)
++    .filter((token) => {
++      const words = wordsOf(token)
++      return words.length === 0 || !words.every((word) => drop.has(word))
++    })
++    .join(" ")
++  return wordsOf(rest).length > 0 ? rest : text
++}
++
+ /**
+  * Discovery's meaning half: the default local model over each message's own vector. It runs only when the model is
+  * on disk and vectors exist — never a download, never a remote model — and any failure leaves the words alone.
+@@ -52,7 +81,18 @@ export const meaningLane =
+       else ((await store.vectors.hasMessageVectors(one, target.key)) ? ready : without).push(one)
+     }
+     if (ready.length === 0 && mail.size === 0) return skipped("no message has a vector yet", "conversations.rebuild")
+-    const words = meaningText(question)
++    let words = meaningText(question)
++    const exp = process.env.WCAT_EXP_NAME
++    if (words && (exp === "v1" || exp === "v2")) {
++      const names = await fullNamesIn(store, accounts, words)
++      if (process.env.WCAT_EXP_NAME_LOG)
++        process.stderr.write(`exp-name: ${JSON.stringify(accounts)} ${JSON.stringify(names)}\n`)
++      if (names.length > 0) {
++        const before = words
++        words = withoutNames(words, names, exp === "v1")
++        if (process.env.WCAT_EXP_NAME_LOG) process.stderr.write(`exp-name: ${before} => ${words}\n`)
++      }
++    }
+     try {
+       const ranked: MeaningRanked = []
+       if (words) {
