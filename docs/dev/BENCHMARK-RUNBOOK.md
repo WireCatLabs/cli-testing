@@ -28,6 +28,8 @@ Tick every line before the first session. Each links to the rule and its reason.
 - [ ] Memory calls are counted from the transcript, and a canary session tried every bypass
   ([counting](AGENT-TESTS.md#scoring), [canary](#3-pilot-then-review-then-scale)).
 - [ ] The pilot transcript shows the skill reached the agent ([skill](#3-pilot-then-review-then-scale)).
+- [ ] Every contestant's store passed coverage and volume, and its pilot passed its checks and has a GO review
+  ([setup gates](#setup-gates-a-broken-setup-is-never-scored)).
 - [ ] Spend is counted from the agent's usage without counting the cache twice ([spend](#2-price-and-place-it)).
 
 ## Why this page exists
@@ -142,6 +144,28 @@ below names the mistake it prevents.
    [deviation procedure](BENCHMARK-CHECKLISTS.md#when-a-gate-or-an-expectation-trips) before anything else runs.
 10. **Fix, rerun the pilot, review the fix.** Only then run the full stage. A harness fix later means rerunning the
    contestants it touches, with both rows kept.
+
+## Setup gates: a broken setup is never scored
+
+Hard rules, enforced by the harness (wcatbench `pipeline/setup_gates.py`). A review or a person cannot wave them
+through. In memory-r2 the Memory Bank store held 0 of 31 answer values. Its go review predicted about 0, and still
+93 sessions ran and were published as 1.3 of 31.
+
+1. **Store coverage before any session.** For each answerable key, the values its evidence records hold must be in
+   what the contestant stores, read from the store itself: its database, files, memories list or graph, never what
+   the build sent. The bar is 90% of the answerable keys unless the round sets another. Below it, the stage stops.
+   The raw export must score 100% and a store known to be empty must score 0, or the check itself is broken.
+2. **Volume.** The stored text is compared with the corpus, in a range set per contestant. An empty or tiny store
+   stops the stage.
+3. **Pilot checks before the full stage.** The pilot (2 questions per contestant) must not answer every answerable
+   question "not found", must get at least one right, and must stay within bounds on refused calls, one error
+   repeated in a session, sessions with tool errors, sessions over the stop, help reads that outnumber memory calls,
+   and memory calls that print nothing.
+4. **A pilot review per contestant.** `PILOT-REVIEW.md` beside the pilot names its reviewer, cites the pilot's run id
+   and says `GO` for each contestant. A contestant whose automatic checks failed needs `GO exception: <reason>`.
+5. **Waivers are written, never implied.** A waiver names the gate and its reason in the round's gate file, and the
+   stage report repeats it. Control rows (no memory, the answer key) are waived this way.
+6. **Held-out sets show totals only.** The check runs inside the harness and prints counts, never which key missed.
 
 ## 4. Before a number leaves the run folder
 

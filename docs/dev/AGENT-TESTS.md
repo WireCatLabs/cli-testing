@@ -78,6 +78,9 @@ A result is only as wide as its questions and data. Each rule below comes from o
   with one field per line), `grep`, `jq` and Python for an agent that reads files.
 - **Read two transcripts of every contestant before you score.** Look for refused commands, permission prompts, a tool
   that returned nothing. A run that failed on the setup is reported and rerun, never scored.
+- **Check that each contestant's store holds the answers before any session.** The runbook's
+  [setup gates](BENCHMARK-RUNBOOK.md#setup-gates-a-broken-setup-is-never-scored) stop a contestant whose store holds
+  too few of the answer values or too little text, and a full run whose pilot has no GO review.
 
 ## Scoring
 
