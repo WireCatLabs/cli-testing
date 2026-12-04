@@ -530,3 +530,7 @@ On the dev set at 10x, wcat 3.10.17 loses u01, u03 and u06. Here is the cause of
 No search change was built. The probes were the any-word OR (already rejected), two-word groups (worse) and leaving
 out the surname (one query, and a risk to questions about what a person said)
 ([remaining-dev-losses](remaining-dev-losses/README.md), 2026-12-03).
+
+The surname idea was then replayed on every agent query. Taking the surname, or the whole name, out of the meaning
+query fixes u01 but loses questions whose answer is the named person's own messages. Both variants failed the rule
+written before the replay, so nothing was built ([full-name-query](full-name-query/README.md), 2026-12-04).

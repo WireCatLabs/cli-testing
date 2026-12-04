@@ -74,6 +74,12 @@ because the skill allowed a second search only when no hit was about the questio
 agent taking a lure as the answer. One is ranking plus the agent's wording: a full name pulls up the person's own
 messages, so a cancel that names him by first name ranks #12. No search change was built.
 
+[A full name in the query](full-name-query/README.md) (4 December) takes a named person's surname, or the whole
+name, out of the text the meaning search embeds. The cancel moves to #1 and dev 10x rises 29 → 31 in the top 5. But
+questions whose answer is the person's own messages lose: top 5 falls at 1x 435 → 433 and at 10x 268 → 266 with the
+surname out, and more with the whole name out. Neither variant passed the rule written before the replay, so nothing
+was built.
+
 [Experiment B, rounds 12–14](experiment-b-rounds-12-14/README.md) (19–24 November) tuned `tg search conversations`
 on a copy of one person's Telegram store, totals only. Ranking words by rarity inside each chat gave more than every
 meaning tweak together: shown answers went from 19 to 24 of 30. A fresh set and a held-out set from a separate writer
@@ -165,6 +171,7 @@ archive copy, and released `memo search all` 6.6 s → 1.4 s with identical resu
 | [ranking-faults/](ranking-faults/README.md) | A month in the question as a weak hint, mail found by its recipient's name: key in the top 5 for 1x 415 → 422, 10x 263 → 270 replayed queries, none worse; a short message ranked #12 has its cause found, fix rejected (2026-12-03) |
 | [merge-sources/](merge-sources/README.md) | How `search all` merges its sources: 20 variants simulated on dumped lists; shipped a 0.05 gain for hits that hold every query word, key at #1 for 1x 259 → 273, 10x 190 → 196 replayed queries, no question lost (2026-12-03) |
 | [remaining-dev-losses/](remaining-dev-losses/README.md) | The three dev questions wcat 3.10.17 loses at 10x, by cause: skill (fixed in wirecat), reasoning, ranking plus wording; baseline replay of every agent query, no search change (2026-12-03) |
+| [full-name-query/](full-name-query/README.md) | A full name taken out of the meaning query: u01 gains, questions about a person's own messages lose, both variants fail the rule, not built (2026-12-04) |
 | [everywhere/](everywhere/README.md) | Latency of a bare word that also looks in transcripts, file names and file text (2026-10-13) |
 | [envelope-s4/](envelope-s4/README.md) | Ranking before and after search moved onto the list envelope: identical (2026-10-14) |
 | [vector-index/](vector-index/README.md) | Storage and index options for search by meaning, 100k and 1M chunks: packed blocks recommended; then Core's `vec0` index measured at 100k and 600k (2026-10-25) |
