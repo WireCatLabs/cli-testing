@@ -1,0 +1,11 @@
+id,query,target,rank,returned,seconds,bytes,exit
+1,"varadic opton weird behaviour",2645,0,,1.5,203,0
+2,"--no prefix flag parsed wrong",1806|1918|2413,0,,1.51,203,0
+3,"pass my own enviroment object not process.env",2549,0,,1.36,203,0
+4,"async exit override",2446,0,301|1841|1777|1144,1.45,292,0
+5,"electron argv wrong",2603,1,2603|2263|912,1.52,276,0
+6,"description wrapped when stdout columns undefined",2508,1,2508,1.93,246,0
+7,"unicod placholder variadic",2614,0,,1.46,203,0
+8,"plugin api rfc",2505,1,2505|268,1.51,260,0
+9,"вариативная опция странное поведение",2645,0,,1.51,203,0
+10,"autocomplete for bash zsh",2008,0,385|716|1619,1.52,275,0

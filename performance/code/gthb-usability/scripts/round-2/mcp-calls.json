@@ -1,0 +1,150 @@
+[
+  {
+    "name": "search_pull_requests",
+    "arguments": { "query": "author:leemour created:>=2026-11-21", "perPage": 1, "fields": ["number"] }
+  },
+  {
+    "name": "search_pull_requests",
+    "arguments": { "query": "author:leemour merged:>=2026-11-21", "perPage": 1, "fields": ["number"] }
+  },
+  {
+    "name": "search_pull_requests",
+    "arguments": { "query": "reviewed-by:leemour updated:>=2026-11-21", "perPage": 1, "fields": ["number"] }
+  },
+  {
+    "name": "search_issues",
+    "arguments": { "query": "author:leemour created:>=2026-11-21", "perPage": 1, "fields": ["number"] }
+  },
+  { "name": "search_commits", "arguments": { "query": "author:leemour author-date:>=2026-11-21", "perPage": 1 } },
+  {
+    "name": "search_pull_requests",
+    "arguments": {
+      "query": "is:closed is:unmerged review:approved",
+      "owner": "tj",
+      "repo": "commander.js",
+      "perPage": 100,
+      "fields": ["number"]
+    }
+  },
+  { "name": "list_branches", "arguments": { "owner": "tj", "repo": "commander.js", "perPage": 100 } },
+  { "name": "list_branches", "arguments": { "owner": "leemour", "repo": "brazecli" } },
+  {
+    "name": "list_pull_requests",
+    "arguments": {
+      "owner": "leemour",
+      "repo": "brazecli",
+      "head": "leemour:fix/utc-time",
+      "state": "all",
+      "fields": ["number", "state", "merged_at"]
+    }
+  },
+  {
+    "name": "search_pull_requests",
+    "arguments": {
+      "query": "contract tests",
+      "owner": "leemour",
+      "repo": "brazecli",
+      "fields": ["number", "state", "title", "pull_request"]
+    }
+  },
+  {
+    "name": "search_issues",
+    "arguments": {
+      "query": "varadic opton weird behaviour",
+      "owner": "tj",
+      "repo": "commander.js",
+      "perPage": 5,
+      "fields": ["number"]
+    }
+  },
+  {
+    "name": "search_issues",
+    "arguments": {
+      "query": "--no prefix flag parsed wrong",
+      "owner": "tj",
+      "repo": "commander.js",
+      "perPage": 5,
+      "fields": ["number"]
+    }
+  },
+  {
+    "name": "search_issues",
+    "arguments": {
+      "query": "pass my own enviroment object not process.env",
+      "owner": "tj",
+      "repo": "commander.js",
+      "perPage": 5,
+      "fields": ["number"]
+    }
+  },
+  {
+    "name": "search_issues",
+    "arguments": {
+      "query": "async exit override",
+      "owner": "tj",
+      "repo": "commander.js",
+      "perPage": 5,
+      "fields": ["number"]
+    }
+  },
+  {
+    "name": "search_issues",
+    "arguments": {
+      "query": "electron argv wrong",
+      "owner": "tj",
+      "repo": "commander.js",
+      "perPage": 5,
+      "fields": ["number"]
+    }
+  },
+  {
+    "name": "search_issues",
+    "arguments": {
+      "query": "description wrapped when stdout columns undefined",
+      "owner": "tj",
+      "repo": "commander.js",
+      "perPage": 5,
+      "fields": ["number"]
+    }
+  },
+  {
+    "name": "search_issues",
+    "arguments": {
+      "query": "unicod placholder variadic",
+      "owner": "tj",
+      "repo": "commander.js",
+      "perPage": 5,
+      "fields": ["number"]
+    }
+  },
+  {
+    "name": "search_issues",
+    "arguments": {
+      "query": "plugin api rfc",
+      "owner": "tj",
+      "repo": "commander.js",
+      "perPage": 5,
+      "fields": ["number"]
+    }
+  },
+  {
+    "name": "search_issues",
+    "arguments": {
+      "query": "\u0432\u0430\u0440\u0438\u0430\u0442\u0438\u0432\u043d\u0430\u044f \u043e\u043f\u0446\u0438\u044f \u0441\u0442\u0440\u0430\u043d\u043d\u043e\u0435 \u043f\u043e\u0432\u0435\u0434\u0435\u043d\u0438\u0435",
+      "owner": "tj",
+      "repo": "commander.js",
+      "perPage": 5,
+      "fields": ["number"]
+    }
+  },
+  {
+    "name": "search_issues",
+    "arguments": {
+      "query": "autocomplete for bash zsh",
+      "owner": "tj",
+      "repo": "commander.js",
+      "perPage": 5,
+      "fields": ["number"]
+    }
+  }
+]
