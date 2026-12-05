@@ -1,0 +1,33 @@
+{
+  "open_pr_age_days": [0, 7],
+  "merged_prs_since": 57,
+  "time_to_merge": {
+    "n": 57,
+    "median_h": 11.1,
+    "p90_h": 222.6
+  },
+  "time_to_first_review": {
+    "n": 46,
+    "median_h": 3.8,
+    "p90_h": 123.0
+  },
+  "review_load": {
+    "shadowspawn": 34,
+    "abetomo": 27,
+    "otrumb": 4,
+    "copilot-pull-request-reviewer[bot]": 2
+  },
+  "issues_closed_since": 11,
+  "issue_close": {
+    "n": 11,
+    "median_h": 818.7,
+    "p90_h": 3426.2
+  },
+  "ci_runs_since": 31,
+  "ci_failures_since": 0,
+  "releases_2026": ["2026-01-31", "2026-02-21", "2026-05-29", "2026-11-07"],
+  "_calls": 62,
+  "_failed": 0,
+  "_bytes": 26830,
+  "_seconds": 60.3
+}

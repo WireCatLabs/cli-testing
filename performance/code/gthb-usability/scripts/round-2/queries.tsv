@@ -1,0 +1,10 @@
+1	varadic opton weird behaviour	2645
+2	--no prefix flag parsed wrong	2413,1806,1918
+3	pass my own enviroment object not process.env	2549
+4	async exit override	2446
+5	electron argv wrong	2603
+6	description wrapped when stdout columns undefined	2508
+7	unicod placholder variadic	2614
+8	plugin api rfc	2505
+9	вариативная опция странное поведение	2645
+10	autocomplete for bash zsh	2008

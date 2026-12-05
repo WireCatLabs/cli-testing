@@ -4,6 +4,9 @@
 [gthb-agent-questions](../gthb-agent-questions/README.md): one agent per tool, no blind scoring, one repository. It
 answers "what does a user trip over", not "which tool wins".
 
+**Round 2 (2026-12-05), on the released gthb 0.1.0:** harder tasks (user activity, lost work, repository health
+numbers), search with typos and speed, against `gh` and GitHub's MCP server: [round-2.md](round-2.md).
+
 ## Why it was run
 
 gthb was about to be published. The owner asked to use it the way a normal user or agent would, next to the tools

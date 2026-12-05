@@ -14,3 +14,7 @@ hosts) and of gthb, the WireCat CLI for GitHub that fills it.
   tj/commander.js like a new user; gh, GitHub's MCP server and github-to-sqlite answered the same 14 questions. gthb
   got 12 right with the best shaped store answers, but 7 questions had to leave the store and the first code sync did
   not finish; 9 issues filed (2026-12-03).
+  [Round 2](gthb-usability/round-2.md) on the released 0.1.0: all 8 harder tasks (user activity, lost branches and
+  force-pushed commits, repository health numbers) right, but 2 to 3 times slower than gh on most, and 10 and 62 calls
+  where gh's GraphQL needed 1 and 6; semantic search found 8 of 10 fuzzy queries against 3 for lexical, and gthb does
+  not use it by default; `--help` 494 ms and 198 MB against gh's 27 ms and 37 MB (2026-12-05).
