@@ -20,3 +20,6 @@ hosts) and of gthb, the WireCat CLI for GitHub that fills it.
   not use it by default; `--help` 494 ms and 198 MB against gh's 27 ms and 37 MB (2026-12-05).
   [First code sync over GraphQL](gthb-usability/graphql-sync.md): 25 pull requests with their parts a request
   instead of 5 REST requests each; brazecli 275 s to 32 s, commander.js complete in one run (2026-12-05).
+  [Sync with nothing new](gthb-usability/unchanged-sync.md): one read of the repository record a run, ETags on lists
+  and a one-item probe before the pull request page; two repositories on the fake from 25 counted requests to 1
+  (2026-12-05).

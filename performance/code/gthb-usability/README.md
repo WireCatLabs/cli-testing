@@ -11,6 +11,9 @@ numbers), search with typos and speed, against `gh` and GitHub's MCP server: [ro
 and 35; commander.js finishes in one run (all 1,504 pull requests) where 0.1.1 read 68:
 [graphql-sync.md](graphql-sync.md).
 
+**Sync with nothing new (2026-12-05):** two repositories on the fake from 25 counted requests to 1, 25 of 26 answered
+with a free 304: [unchanged-sync.md](unchanged-sync.md).
+
 ## Why it was run
 
 gthb was about to be published. The owner asked to use it the way a normal user or agent would, next to the tools
