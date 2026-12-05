@@ -10,6 +10,9 @@ Measurements of the SQLite store that tg-cli, max-cli, memo and drive share thro
   and how long it keeps other commands from the write lock (2026-10-19).
 - [lock-hold](lock-hold/README.md) — which writer holds the shared write lock: one mail save per transaction costs
   about 300 ms once it queues text, and slices of 50 fix the wait (2026-10-31).
+  [tracker-sync](lock-hold/tracker-sync/README.md): a synthetic 30,000-row tracker sync against the wcat timer's
+  steps. Write bodies took at most 35 ms and drained nothing, the long parts were `COMMIT` (up to 1.9 s on a loaded
+  machine), and the second process was never refused, so the fix went to the timer's side (2026-12-05).
 - [lock-gap](lock-gap/README.md) — how big a gap between a writer's transactions lets another process's write in:
   none fails even a 1 ms retry, 2 ms lets in both kinds of wait (2026-10-31).
 - [table-sizes](table-sizes/README.md) — row counts, table sizes and integrity checks for the desktop app's Storage
