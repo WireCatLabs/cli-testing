@@ -1,0 +1,5 @@
+label,repo,run,seconds,exit,complete,changes_saved,core_used,graphql_used,rest_requests,graphql_requests,time
+after,leemour/brazecli,1,31.7,0,true,707,51,17,33,2,2026-12-05T16:11:59.943Z
+before,leemour/brazecli,1,275.4,0,true,49,342,16,279,0,2026-12-05T16:16:47.426Z
+after,tj/commander.js,1,702.3,0,true,15121,-932,-96,437,61,2026-12-05T16:28:36.077Z
+before,tj/commander.js,1,617.1,0,false,1504,1034,7,611,0,2026-12-05T16:39:01.802Z
