@@ -7,7 +7,7 @@ import { benchPragmas } from "./pragmas.ts"
 
 // A large tracker sync, like a first `gthb <profile> sync` of a busy account, while a second process does what the
 // `wcat sync` timer does between: the people matcher and a notes write. Synthetic rows only, in a fresh temp store.
-// The same script as cli-core's bench/store-lock-hold, which runs it on its own checkout.
+// cli-core's bench/store-lock-hold, which runs it on its own checkout, with this repository's lint applied.
 if (!process.argv[2]) throw new Error("usage: node run.ts <cli-core checkout with dist built>")
 const dist = join(resolve(process.argv[2]), "dist")
 const { openStore } = await import(join(dist, "store/store.js"))
