@@ -18,3 +18,5 @@ hosts) and of gthb, the WireCat CLI for GitHub that fills it.
   force-pushed commits, repository health numbers) right, but 2 to 3 times slower than gh on most, and 10 and 62 calls
   where gh's GraphQL needed 1 and 6; semantic search found 8 of 10 fuzzy queries against 3 for lexical, and gthb does
   not use it by default; `--help` 494 ms and 198 MB against gh's 27 ms and 37 MB (2026-12-05).
+  [First code sync over GraphQL](gthb-usability/graphql-sync.md): 25 pull requests with their parts a request
+  instead of 5 REST requests each; brazecli 275 s to 32 s, commander.js complete in one run (2026-12-05).

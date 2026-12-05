@@ -7,6 +7,10 @@ answers "what does a user trip over", not "which tool wins".
 **Round 2 (2026-12-05), on the released gthb 0.1.0:** harder tasks (user activity, lost work, repository health
 numbers), search with typos and speed, against `gh` and GitHub's MCP server: [round-2.md](round-2.md).
 
+**First code sync, REST against GraphQL (2026-12-05):** brazecli's first sync from 275 s and 279 requests to 32 s
+and 35; commander.js finishes in one run (all 1,504 pull requests) where 0.1.1 read 68:
+[graphql-sync.md](graphql-sync.md).
+
 ## Why it was run
 
 gthb was about to be published. The owner asked to use it the way a normal user or agent would, next to the tools
