@@ -1,5 +1,8 @@
 # How long mail saves hold the store's write lock
 
+A later study of a large tracker sync against the `wcat sync` timer is in
+[tracker-sync](tracker-sync/README.md) (2026-12-05, cli-core#3742).
+
 ## Why it was run
 
 `mail sync` failed with "database is locked" while `memo sync` ran next to it. tg, max, memo and mail share one SQLite
