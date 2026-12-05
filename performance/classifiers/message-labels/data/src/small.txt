@@ -1,0 +1,175 @@
+# chat sg01 small_group 5 ru
+@ me me=1 hist=400
+@ olga hist=350
+@ pasha hist=300
+@ ksyusha hist=280
+olga | - | - | Ребят, кто едет на дачу в эти выходные?
+pasha | - | - | я
+ksyusha | - | - | я под вопросом
+me | - | - | +
+olga | - | R | Отлично. Выезжаем в субботу в 10 от метро Тушинская, Паша на машине, 4 места
+pasha | r | R | ок, в 10
+ksyusha | - | - | 😍
+olga | - | R | По продуктам: я мясо, Ксюша овощи, Андрей напитки. Скидываемся по 2000
+pasha | - | - | ахахах помните прошлый раз с грилем
+me | - | - | лучше не вспоминать
+ksyusha | f | - | https://t.me/funnycats/1234
+
+# chat sg02 small_group 6 ru
+@ me me=1 hist=150
+@ boss_irina hist=220
+@ max hist=180
+@ deploybot bot=1 hist=900
+@ anya hist=130
+boss_irina | - | R | Коллеги, итог созвона: запуск новой тарифной сетки 1 февраля, Макс отвечает за биллинг, Аня за лендинг
+max | - | - | принято
+anya | - | - | ок
+deploybot | - | B | ✅ Deploy app-web #2281 to production succeeded (commit 8f3a2c1, 3m 12s)
+deploybot | - | BR | ❌ Deploy billing #934 failed: migration 2026_12_01_add_tariffs timed out. Rollback done.
+max | r | R | Я разберусь с миграцией, перезапуск в 16:00
+boss_irina | - | - | спасибо
+me | - | - | кто на обед?
+anya | - | - | я!
+deploybot | - | B | ✅ Deploy billing #935 to production succeeded (commit 1d9e0b7, 4m 40s)
+boss_irina | - | R | Напоминаю: квартальные отчёты до 25 декабря, шаблон в общей папке
+
+# chat sg03 small_group 4 en
+@ me me=1 hist=80
+@ jake hist=90
+@ mia hist=70
+@ leo hist=60
+jake | - | - | who's in for climbing thursday?
+mia | - | - | me!
+leo | - | - | maybe
+me | - | - | in
+jake | - | R | booked lane 3 at BlocHaus 19:00, €14 each, pay at the door
+mia | - | - | 💪
+leo | - | - | ok count me in
+jake | - | - | lol remember when leo fell off the warm-up wall
+leo | - | - | never again
+
+# chat sg04 small_group 8 ru
+@ me me=1 hist=60
+@ predsedatel hist=120
+@ neighbor_v hist=40
+@ neighbor_t hist=35
+@ neighbor_s hist=4
+predsedatel | - | R | Уважаемые соседи! Собрание ТСЖ 16 декабря в 19:00 в холле 1 этажа. Повестка: замена лифта, взнос 3 200 с квартиры
+neighbor_v | - | - | а можно онлайн?
+predsedatel | r | R | Можно, ссылку пришлю за час
+neighbor_t | - | - | опять взносы 😤
+neighbor_s | - | S | Соседи, кому нужны натяжные потолки — делаем со скидкой 20% для жителей дома! Звоните, Рустам
+predsedatel | - | - | Рустам, реклама здесь запрещена
+neighbor_v | - | R | Кстати, воду отключат 9 декабря с 10 до 17, объявление в подъезде
+me | - | - | спасибо
+
+# chat sg05 small_group 3 ru
+@ me me=1 hist=500
+@ wife hist=600
+@ teshcha hist=200
+teshcha | - | - | Дети, как вы там?
+wife | - | - | всё хорошо мам
+teshcha | - | R | Мы с папой прилетаем 30-го, рейс SU 1123, в Шереметьево в 14:25, терминал B
+me | - | R | встречу
+wife | - | - | ❤️
+teshcha | - | - | 😘😘😘
+teshcha | f | - | Пересылаю: «Как правильно хранить мандарины зимой — 5 советов»
+
+# chat sg06 small_group 7 ru
+@ me me=1 hist=70
+@ pm_den hist=140
+@ qa_liza hist=110
+@ jira_bot bot=1 hist=800
+@ dev_ruslan hist=90
+jira_bot | - | B | [APP-1182] «Падает экспорт в PDF» назначена на dev_ruslan. Приоритет: High
+dev_ruslan | - | - | смотрю
+qa_liza | - | - | воспроизводится на iOS 18 только
+pm_den | - | R | Решили не блокировать релиз этим багом, фиксим в 2.4.1 до 20 декабря
+jira_bot | - | B | [APP-1190] «Опечатка в настройках» закрыта как Done
+jira_bot | - | BR | [APP-1182] Срок изменён: 18.12.2026. Комментарий: «согласовано с PM»
+me | - | - | ок
+qa_liza | - | - | я в отпуск с 22-го кстати, Руслан тестит за меня
+dev_ruslan | - | - | 🫡
+
+# chat sg07 small_group 5 en
+@ me me=1 hist=40
+@ anna_k hist=55
+@ ben hist=50
+@ chloe hist=45
+anna_k | - | - | happy friday!!
+ben | - | - | 🎉
+chloe | - | - | finally
+anna_k | - | R | reminder: secret santa budget is €25, names drawn — you all got yours by email, exchange on Dec 19 at the office
+ben | - | - | what if I forgot who I got 😬
+chloe | - | - | check your mail lol
+me | - | - | 😂
+ben | - | S | guys my cousin opened an online store with handmade candles, 20% off with code BEN20 👉 candlesbyjo.example
+
+# chat sg08 small_group 4 ru
+@ me me=1 hist=33
+@ roman hist=30
+@ gleb hist=29
+@ timur hist=25
+roman | - | - | парни, сбор на подарок шефу
+gleb | - | - | сколько
+roman | - | R | по 1000, переводить мне до среды, на Тинькофф по номеру
+timur | - | - | перевёл
+me | - | R | и я
+gleb | - | - | вечером
+roman | - | - | ок
+gleb | - | - | 🍺
+
+# chat sg09 small_group 6 ru
+@ me me=1 hist=12
+@ coach_vlad hist=60
+@ runner_a hist=30
+@ runner_b hist=20
+@ runner_c hist=15
+coach_vlad | - | R | Тренировка завтра переносится: 7:30 вместо 7:00, точка сбора та же — вход в парк Горького
+runner_a | - | - | 👍
+runner_b | - | - | +
+runner_c | - | - | я пропущу, болею
+coach_vlad | - | - | выздоравливай
+coach_vlad | - | R | Стартовый взнос на полумарафон 2 900, регистрация закрывается 10 января
+me | - | - | записался
+coach_vlad | - | S | И всем советую кроссовки из магазина «Беги» — по моему промокоду VLAD10 скидка 10%
+
+# chat sg10 small_group 4 en
+@ me me=1 hist=20
+@ host_nina hist=25
+@ ollie hist=22
+@ raj hist=18
+host_nina | - | - | so who's bringing what on saturday?
+ollie | - | - | I'll do drinks
+raj | - | - | dessert!
+me | - | - | salad?
+host_nina | - | R | perfect. starts at 7, my place, 12 Rosewood Ave, flat 3B, ring twice
+ollie | - | - | 🙌
+raj | r | R | ok, 7
+
+# chat sg11 small_group 9 ru
+@ me me=1 hist=25
+@ klass_ruk hist=80
+@ parent_a hist=50
+@ parent_b hist=45
+@ parent_c hist=10
+klass_ruk | - | R | Уважаемые родители! Новогодний утренник 24 декабря в 11:00, актовый зал. Костюм — снежинки (девочки), зайчики (мальчики)
+parent_a | - | - | спасибо
+parent_b | - | - | а сдавать на подарки?
+klass_ruk | r | R | По 800 рублей, до 15 декабря, Ольге Сергеевне
+parent_c | - | - | 👍👍
+parent_a | - | - | а форма для физры какая?
+klass_ruk | r | - | Обычная, как всегда
+parent_c | - | S | Мамочки, кто хочет красивые фотосессии детей на Новый год — я фотограф, для класса скидка! Пишите в личку 📸
+
+# chat sg12 small_group 3 ru
+@ me me=1 hist=45
+@ cofounder hist=70
+@ lawyer_m hist=12
+cofounder | - | - | созвонимся?
+me | - | - | в 3?
+cofounder | - | R | ок в 3
+lawyer_m | - | R | Коллеги, устав согласован с налоговой, регистрация ООО «Ветка» ожидается до 12 декабря. Госпошлина 4 000 оплачена
+cofounder | - | - | 🔥
+me | - | - | спасибо!
+lawyer_m | - | R | Счёт за мои услуги — 35 000, оплата до 20 декабря, реквизиты в почте

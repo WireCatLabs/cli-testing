@@ -1,0 +1,214 @@
+# chat lg01 large_group 2400 ru
+@ me me=1 hist=15
+@ dev_a hist=300
+@ dev_b hist=220
+@ dev_c hist=90
+@ dev_d hist=40
+@ spammer1 hist=1
+@ admin_l hist=500
+@ groupbot bot=1 hist=5000
+dev_a | - | -:qa | Кто-нибудь сталкивался с тем, что Rails 8 не видит credentials в docker?
+dev_b | r | -:qa | Да, нужно пробросить RAILS_MASTER_KEY в env, файл master.key в образ не попадает
+dev_a | r | -:chatter | спасибо, заработало 🙏
+spammer1 | - | S:ad | 💰 Ищу партнёров в крипто-проект, доход от 3000$ в месяц, пишите в лс
+admin_l | - | -:event | Друзья, ближайший Ruby-митап 18 декабря в 19:00, офис «Тиндер Софт», Лесная 5. Регистрация по ссылке в закрепе
+groupbot | - | B:chatter | Пользователь spammer1 заблокирован за рекламу
+dev_c | - | -:fact | Кстати, вышел Ruby 3.5-preview2, в нём YJIT по умолчанию для arm64
+dev_d | - | -:chatter | лол
+dev_b | - | -:chatter | пятница, господа 🍻
+me | - | -:qa | а запись прошлого митапа где-то есть?
+admin_l | r | -:qa | Да, на ютуб-канале сообщества, плейлист «Митапы 2026»
+dev_c | - | -:fact | По опросу в чате: 63% используют Postgres, 21% MySQL, остальные SQLite
+
+# chat lg02 large_group 800 en
+@ me me=1 hist=5
+@ expat_a hist=120
+@ expat_b hist=80
+@ expat_c hist=60
+@ expat_d hist=20
+@ promo_guy hist=35
+expat_a | - | -:qa | Does anyone know a good English-speaking dentist in Valencia?
+expat_b | r | -:qa | Clinica Dental Ruzafa, Dr. Moreno, around €50 for a check-up
+expat_c | - | -:event | Christmas market at Plaza de la Reina opens Dec 5, there's a language exchange meetup there on Dec 7 at 18:00
+promo_guy | - | S:ad | Moving? We offer cheap removals across Spain, 10% off for group members 🚚 WhatsApp +34 600 000 000
+expat_d | - | -:chatter | hi all, new here! 👋
+expat_a | - | -:chatter | welcome!
+expat_b | - | -:fact | Heads up: from January the NIE appointment system moves fully online, the old phone line closes Dec 31
+expat_c | - | -:chatter | anyone else freezing? 🥶
+promo_guy | - | S:ad | Last chance for our Black Friday removal deal, ends Sunday
+expat_d | - | -:qa | what's the best mobile provider for a foreigner?
+expat_a | r | -:qa | Digi, no contract, €10/month for 50GB
+
+# chat lg03 large_group 1500 ru
+@ me me=1 hist=3
+@ crypto_spam1 hist=1
+@ crypto_spam2 hist=2
+@ member_a hist=50
+@ member_b hist=30
+@ admin_c hist=200
+crypto_spam1 | - | S:ad | 🚀🚀🚀 Новый токен $MOON, рост х100 гарантирован! Успей купить до листинга
+crypto_spam2 | - | S:ad | Кто хочет заработать на арбитраже USDT — пишите, научу бесплатно, прибыль каждый день
+member_a | - | -:chatter | админ, опять спам
+admin_c | - | -:fact | Удалил. Напоминаю правила: реклама только через админа, за нарушение бан без предупреждения
+crypto_spam1 | - | S:ad | Привет всем! Я Алина, мне 23, ищу друзей 😊 пиши мне в лс
+member_b | - | -:qa | А биткоин сейчас по чём?
+member_a | r | -:qa | около 95к
+crypto_spam2 | - | S:ad | Даю в долг под 0% на криптокошелёк, без проверок, быстро
+admin_c | - | -:event | Созвон сообщества в воскресенье в 20:00 МСК, тема — налоги на крипту в 2027
+member_b | - | -:chatter | +
+
+# chat lg04 large_group 3200 ru
+@ me me=1 hist=10
+@ zhk_a hist=400
+@ zhk_b hist=150
+@ zhk_c hist=60
+@ zhk_d hist=12
+@ uk_rep hist=80
+@ potolki hist=30
+zhk_a | - | -:qa | Соседи, у кого-нибудь тоже нет горячей воды в 3 корпусе?
+uk_rep | r | -:qa | Авария на вводе, обещают дать к 18:00 сегодня
+zhk_b | - | -:chatter | опять 🤦
+uk_rep | - | -:fact | С 1 января тариф на содержание растёт до 42,10 ₽ за м², решение собрания от 12.11
+potolki | - | S:ad | Натяжные потолки для соседей со скидкой 25%! Замер бесплатно, Евгений
+zhk_c | - | -:event | Ёлка во дворе 27 декабря в 16:00, Дед Мороз для детей, приходите все!
+zhk_d | - | -:qa | Подскажите номер диспетчерской?
+zhk_a | r | -:qa | 8 495 111-22-33, круглосуточно
+zhk_b | f | -:fact | Пересылаю из канала управы: с 10 декабря закрывают проезд вдоль 2 корпуса на 2 недели, ремонт теплотрассы
+potolki | - | S:ad | Остеклим балкон за 1 день, рассрочка 0%, соседям подарок
+zhk_c | - | -:chatter | всем хороших выходных
+uk_rep | - | -:event | Общее собрание собственников 21 декабря в 12:00, холл корпуса 1. Вопрос: установка шлагбаума
+
+# chat lg05 large_group 600 ru
+@ me me=1 hist=20
+@ run_a hist=200
+@ run_b hist=90
+@ run_c hist=40
+@ shop_run hist=50
+run_a | - | -:event | Субботняя длинная: 20 км, старт в 8:00 от Воробьёвых гор, темп 5:30
+run_b | - | -:chatter | 🔥🔥
+run_c | - | -:qa | А на Московский марафон регистрация уже открыта?
+run_a | r | -:qa | Открыта, слоты на 42 км закончились, есть 21 и 10
+shop_run | - | S:ad | Беговые кроссовки и экипировка со скидкой до 50%, только для участников чата промокод RUN50
+run_b | - | -:fact | Итоги ноября: клуб пробежал 18 420 км, лидер — Миша, 612 км
+run_c | - | -:chatter | красавчики
+shop_run | - | S:event | 14 декабря бесплатный забег от нашего магазина, после — распродажа с выгодой до 70%! Регистрация на сайте
+run_a | - | -:fact | Важно: с понедельника стадион Лужники закрыт на реконструкцию, тренируемся в парке
+
+# chat lg06 large_group 900 en
+@ me me=1 hist=2
+@ job_a hist=40
+@ job_b hist=25
+@ recruiter_x hist=200
+@ recruiter_y hist=150
+@ job_c hist=10
+recruiter_x | - | S:ad | 🔥 HIRING: Senior Rails dev, remote EU, €90–110k. Apply via our portal, refer a friend and get €1,000!
+job_a | - | -:qa | Has anyone interviewed at Fintrex? How's the process?
+job_b | r | -:qa | 4 rounds, take-home is about 6h, they pay €300 for it
+recruiter_y | - | -:fact | FYI: Germany raised the Blue Card salary threshold to €48,300 for 2027
+job_c | - | -:chatter | good luck everyone 🍀
+recruiter_x | - | S:ad | Our bootcamp graduates get hired in 3 months — 30% off this week!
+job_a | - | -:event | Remote job fair Dec 10, 15:00 CET, free, 40 companies — link in the pinned post
+job_b | - | -:chatter | thanks!
+
+# chat lg07 large_group 400 ru
+@ me me=1 hist=30
+@ stud_a hist=80
+@ stud_b hist=70
+@ starosta hist=150
+@ stud_c hist=25
+@ bot_rasp bot=1 hist=300
+starosta | - | -:event | Экзамен по матану 26 декабря в 10:00, ауд. 305. Консультация 24-го в 14:00
+stud_a | - | -:qa | А билеты уже выложили?
+starosta | r | -:qa | Да, в общем диске, папка «Матан экзамен»
+bot_rasp | - | B:fact | Расписание на завтра: 9:00 Алгебра (ауд. 210), 10:45 Физика (ауд. 118), 12:30 Английский
+stud_b | - | -:chatter | кто в столовку?
+stud_c | - | -:chatter | я
+starosta | - | -:fact | Деканат: зачёт по физре можно закрыть до 20 декабря, иначе недопуск к сессии
+stud_a | - | -:qa | Кто-нибудь понял задачу 7 из ДЗ?
+stud_b | r | -:qa | Там надо через замену t = tg(x/2), дальше интеграл табличный
+bot_rasp | - | B:event | Изменение: лекция по физике 12 декабря перенесена на 14:00, ауд. 401
+stud_c | - | S:ad | Продаю курсовые и рефераты, недорого, пишите в лс 📚
+
+# chat lg08 large_group 1200 ru
+@ me me=1 hist=1
+@ arenda_a hist=60
+@ arenda_b hist=55
+@ agent_1 hist=300
+@ agent_2 hist=200
+@ seeker hist=4
+agent_1 | - | S:ad | Сдаётся 1-к квартира, м. Сокол, 48 000 + КУ, без комиссии! Звоните
+agent_2 | - | S:ad | Срочно! 2-к у метро, евроремонт, 65 000. Собственник. Показ сегодня
+seeker | - | -:qa | Ищу комнату до 25 тыс в районе Таганки, кто подскажет?
+arenda_a | r | -:qa | Посмотрите на Циан, там по Таганке сейчас много вариантов от 22
+arenda_b | - | -:fact | Осторожно: мошенник под ником «Собственник Олег» берёт предоплату и пропадает, уже трое пострадавших
+agent_1 | - | S:ad | Подберём квартиру за 1 день, комиссия всего 30%
+arenda_a | - | -:chatter | вот это цены конечно 😅
+seeker | - | -:chatter | спасибо всем
+
+# chat lg09 large_group 2000 en
+@ me me=1 hist=8
+@ conf_org hist=100
+@ attendee_a hist=30
+@ attendee_b hist=20
+@ attendee_c hist=15
+@ sponsor_bot bot=1 hist=40
+conf_org | - | -:event | Day 2 schedule: keynote moved to 9:30 in Hall A, lunch 12:30–13:30, workshops from 14:00
+attendee_a | - | -:qa | Are the slides from yesterday's talks online?
+conf_org | r | -:qa | Yes, at the conference site under "Talks", videos by Friday
+sponsor_bot | - | SB:ad | Visit booth 12 to win a MacBook! Scan the QR at our stand 🎁
+attendee_b | - | -:chatter | great talk by Ana!!
+attendee_c | - | -:chatter | +1
+conf_org | - | -:fact | Wi-Fi password changed: ConfGuest2026, network "Conf-Hall"
+attendee_b | - | -:event | Unofficial afterparty at Bar Central, 20:00, all welcome
+sponsor_bot | - | SB:ad | Our cloud credits offer: $5,000 free for startups attending today
+
+# chat lg10 large_group 500 ru
+@ me me=1 hist=12
+@ board_a hist=90
+@ board_b hist=70
+@ board_c hist=30
+@ board_d hist=10
+board_a | - | -:event | Игротека в среду в 19:00, антикафе «Фишка», будем играть в «Брасс» и «Крылья»
+board_b | - | -:chatter | ура!
+board_c | - | -:qa | А «Брасс» сложный для новичка?
+board_a | r | -:qa | Средне, правила минут 20, я объясню
+board_d | - | S:ad | Продаю коллекцию настолок, 30 игр, дёшево, самовывоз
+board_b | - | -:fact | Антикафе «Фишка» с января поднимает вход до 450 ₽ в час
+board_c | - | -:chatter | 😢
+board_a | - | -:event | Турнир по «Каркассону» 20 декабря, взнос 300, призы от магазина «Игроведы»
+board_d | - | -:chatter | всех с наступающим
+
+# chat lg11 large_group 700 en
+@ me me=1 hist=6
+@ oss_a hist=200
+@ oss_b hist=150
+@ oss_c hist=40
+@ oss_d hist=5
+@ ci_bot bot=1 hist=3000
+oss_a | - | -:fact | v2.3.0 is out: drops Node 18, adds streaming export, see the changelog
+ci_bot | - | B:fact | Release v2.3.0 published to npm (14 packages)
+oss_c | - | -:qa | After upgrading I get "ERR_REQUIRE_ESM", any idea?
+oss_b | r | -:qa | You need to switch to the ESM import or pin 2.2.x, it's in the migration notes
+oss_d | - | -:chatter | thanks for the awesome lib ❤️
+oss_a | - | -:event | Contributor call next Tuesday 17:00 UTC, agenda: plugin API
+oss_d | - | S:ad | Check out my SaaS built on this lib — 50% off for the community!
+oss_b | - | -:fact | We decided to deprecate the v1 config format; removal in v3.0
+ci_bot | - | B:fact | Nightly build failed: 2 tests failing in packages/export
+
+# chat lg12 large_group 1000 ru
+@ me me=1 hist=4
+@ mama_a hist=300
+@ mama_b hist=250
+@ mama_c hist=60
+@ mama_d hist=8
+@ nanny_ad hist=25
+mama_a | - | -:qa | Мамочки, какой педиатр хороший в районе Митино?
+mama_b | r | -:qa | Мы ходим к Ковалёвой в «Медси», очень внимательная, приём 3 200
+nanny_ad | - | S:ad | Няня с опытом 10 лет, рекомендации, 400 ₽/час, Митино и Строгино
+mama_c | - | -:event | В субботу 13 декабря в ТЦ «Митино» бесплатный мастер-класс по ёлочным игрушкам для детей, 12:00
+mama_d | - | -:chatter | всем привет 👋
+mama_a | - | -:fact | В поликлинике 134 с понедельника прививки только по записи через Госуслуги
+mama_b | - | -:chatter | дети болеют, ужас 🤒
+nanny_ad | - | S:ad | Ещё есть свободные часы на следующей неделе, пишите
+mama_c | - | -:qa | А где сейчас продают ёлки дешевле всего?
+mama_a | r | -:qa | Ёлочный базар у метро, от 1500

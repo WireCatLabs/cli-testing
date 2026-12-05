@@ -1,0 +1,11 @@
+{
+  "model": "potion",
+  "threads": 4,
+  "load_s": 8.048,
+  "load_includes": "first encode of 32 messages (warm-up)",
+  "n": 601,
+  "embed_s": 0.005,
+  "msgs_per_s": 120875.0,
+  "size_bytes": 530977691,
+  "dims": 256
+}

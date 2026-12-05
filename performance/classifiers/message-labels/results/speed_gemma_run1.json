@@ -1,0 +1,11 @@
+{
+  "model": "gemma",
+  "threads": 4,
+  "load_s": 5.989,
+  "load_includes": "first encode of 32 messages (warm-up)",
+  "n": 601,
+  "embed_s": 44.767,
+  "msgs_per_s": 13.4,
+  "size_bytes": 217568394,
+  "dims": 768
+}

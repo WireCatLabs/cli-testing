@@ -1,0 +1,19 @@
+{
+  "frozen_at": "2026-12-01",
+  "files": {
+    "data/synthetic.jsonl": "1851d157802818e6c29befa7f50b7420a1eafaa372294be2ad32f2780abdabc7",
+    "data/folds.json": "32bb7f8b04709449fbb7cb389f002c42c921bde1b047b34b8387cbda78d6369d",
+    "data/LABEL-GUIDE.md": "7bf610750989c65dd14c77838c15885b9049e3007c3a43372180e8f53bf5d3a7"
+  },
+  "split": "StratifiedGroupKFold(5, shuffle, seed 0), groups = chat_id, strata = spam/bot/remember combination",
+  "remember_scope": ["dm", "mail", "service", "small_group"],
+  "content_scope": ["large_group", "channel"],
+  "thresholds": {
+    "trained_models": "probability >= 0.5 (logistic regression with balanced class weights; fastText prob)",
+    "zero_shot": "cosine margin threshold picked on the training folds for max F1 (no model training)",
+    "mail_rule_spam": "reimplemented score >= 3"
+  },
+  "metrics": "macro-F1 (binary: mean of both classes; content: mean of 5 classes), PR-AUC (average precision; content: macro one-vs-rest), 95% CI by bootstrap over chats (1000 resamples)",
+  "useful_dropped": "spam threshold = lowest out-of-fold threshold with spam precision >= 0.95; report the share of remember=1 messages at or above it",
+  "decision_rule": "pick the cheapest network-silent contestant within 3 macro-F1 points of the best per task; gaps under 5 points are noise at this size"
+}

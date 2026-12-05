@@ -1,0 +1,11 @@
+{
+  "model": "e5",
+  "threads": 4,
+  "load_s": 1.486,
+  "load_includes": "first encode of 32 messages (warm-up)",
+  "n": 601,
+  "embed_s": 2.959,
+  "msgs_per_s": 203.1,
+  "size_bytes": 135390915,
+  "dims": 384
+}

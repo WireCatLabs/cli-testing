@@ -1,0 +1,22 @@
+{
+  "spam": {
+    "n": 121,
+    "agree": 1.0,
+    "kappa": 1.0
+  },
+  "bot": {
+    "n": 121,
+    "agree": 0.992,
+    "kappa": 0.973
+  },
+  "remember": {
+    "n": 80,
+    "agree": 0.975,
+    "kappa": 0.937
+  },
+  "content": {
+    "n": 41,
+    "agree": 0.927,
+    "kappa": 0.907
+  }
+}
