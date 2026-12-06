@@ -1,0 +1,3 @@
+external_id,name,kind,currency,institution,number_hint
+bank-current,Current Account,bank,GBP,,4471
+card,Credit Card,card,GBP,,9038

@@ -1,0 +1,117 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:15.721
+Jackie Drummond: Morning. I’ve got the budget sheet open, though I’d like this to stay fairly conversational.
+
+2
+00:00:15.721 --> 00:00:27.249
+Kerry Skinner: Mm, fine by me. I’ve got the customer-success notes alongside it.
+
+3
+00:00:27.249 --> 00:00:39.825
+Justin Charlton: yeah, same here. i’ve pulled up the bits prospects keep asking about
+
+4
+00:00:39.825 --> 00:04:27.249
+Jackie Drummond: Okay, so the total ask for customer operations is £1,202,000. I said the whole operations group there, sorry, I mean the customer operations ask I’m carrying. The reason I want us together is that it can’t read like a pile of separate wishes. Kerry’s team sees the customer handover and the day-to-day adoption issues. Justin sees what buyers expect before they sign. Carter can tell us where reliability work changes the customer experience, even if it doesn’t sit in this budget. Terrance, you’ve got the outside view on what people doing CX work are looking for. What I need today is pressure on the story. Are we describing work customers actually feel, are we leaving something exposed, and are we pretending a process can carry more than it can? Kestrel sells scheduling, dispatch and reporting for field engineers, so a customer usually notices us at a pretty unglamorous point. A dispatcher is trying to move an engineer, a manager wants the report out, somebody has lost confidence in the workflow. That is where customer operations earns its keep. I don’t want technical detail dressed up as a support plan, and I don’t want a sales promise treated as a delivery commitment. We can name the handoffs and the gaps, then I’ll take the actual budget wording away.
+
+5
+00:04:27.249 --> 00:04:39.825
+Carter Manning: yeah. from reliability side, handoffs matter more than a shiny feature list
+
+6
+00:04:39.825 --> 00:05:12.314
+Terrance Bond: I’m glad you said that. Candidates hear “customer experience” and sort of picture a job where they can fix the thing in front of them, not keep apologising for unclear ownership.
+
+7
+00:05:12.314 --> 00:05:29.083
+Kerry Skinner: First, the handover needs less guessing. Then the ongoing account work has somewhere solid to start.
+
+8
+00:05:29.083 --> 00:05:45.852
+Justin Charlton: buyers do ask who owns the first messy month, kind of before they ask anything clever
+
+9
+00:05:45.852 --> 00:07:57.904
+Jackie Drummond: That first month is the bit I’m worried the document flattens. A customer can understand the platform in a demo and still arrive with dispatch rules that don’t match how their field engineers work. Then somebody needs to separate training from configuration, and separate a real product problem from a question they have not been able to phrase yet. Kerry, I’m not asking your team to absorb every uncertainty from the sale. Justin, I do need the implementation expectation to be plainer. And Carter, if there’s a reliability pattern that customers experience as “the system lost my work”, I need a route for that information to reach the people dealing with them, not a technical fix described after the customer has already had a bad day.
+
+10
+00:07:57.904 --> 00:08:13.624
+Carter Manning: i can flag recurring incident themes. not individual customer cases, but the pattern and impact
+
+11
+00:08:13.624 --> 00:08:14.672
+Kerry Skinner: mhm
+
+12
+00:08:14.672 --> 00:10:09.956
+Terrance Bond: From the recruiting side, that split comes up a lot. People with CX backgrounds will ask, sometimes quite early, whether they are expected to be the human buffer between a customer and every internal team. I mean, well, broadly, they’re fine working across product, sales and support. They get wary when escalation is a foggy thing and nobody can say what happens next. For Kestrel’s kind of customer, where a field engineer’s day can be moved around by a bad setup or a service issue, candidates tend to value a clear path more than grand language about being customer-led. That’s not a staffing recommendation from me, just what I’m hearing.
+
+13
+00:10:09.956 --> 00:10:25.677
+Jackie Drummond: That helps. I can describe the operating model, not sell a role we haven’t defined.
+
+14
+00:10:25.677 --> 00:10:26.725
+Justin Charlton: yeah
+
+15
+00:10:26.725 --> 00:12:16.769
+Kerry Skinner: Mm, from my side, first we need a cleaner record of what was agreed during discovery. Not a giant form nobody reads. More like the decisions that affect scheduling, dispatch and reporting once the customer starts using the platform. Then, after that, customer success can run the adoption conversations against something real. At the moment, a customer may say their engineers cannot close work in the way they expected, and we have to work backwards through what they thought they bought, what was configured, and what they were shown. That takes time, but it also makes the customer feel passed around. Does that sound right?
+
+16
+00:12:16.769 --> 00:12:17.817
+Carter Manning: noted.
+
+17
+00:12:17.817 --> 00:13:13.362
+Jackie Drummond: Yes. Let’s park the form itself for a moment, because I don’t want us designing it in this call. The budget case can say we need a consistent handover record and an escalation route. Kerry, could you give me examples of the decisions that need to survive the handover, in plain customer language?
+
+18
+00:13:13.362 --> 00:14:44.541
+Justin Charlton: i can add the prospect-side version. like, if dispatch rules were discussed as flexible, that needs context before anybody configures it. otherwise the customer hears one thing and the delivery conversation starts somewhere else. and, um, reporting is similar. buyers often say they need reporting, but they mean very different things by it. some mean a manager’s weekly view, some mean proof an engineer attended and completed a job. if that’s the one then… Kerry’s team should not have to discover it from an unhappy email later.
+
+19
+00:14:44.541 --> 00:14:45.590
+Terrance Bond: right.
+
+20
+00:14:45.590 --> 00:18:12.052
+Jackie Drummond: The wording needs to be careful there. We are not claiming customer operations can prevent every mismatch. We are saying it gives the customer a named, usable route from sale through adoption, and gives Kestrel better signals when the route is breaking. That includes the reliability signal Carter mentioned, but I’m not putting engineering work into a customer-success cost line. It also includes what Justin sees in solutions conversations, but I’m not asking solutions to police every sales call. The point is, um, people can see the same customer story before it becomes an argument about whose queue it belongs in. Kerry, bring me the handover examples and the adoption points where customers get stuck. Justin, give me a compact set of the expectations buyers express around dispatch flexibility and reporting outcomes. Carter, a description of the incident themes you can safely share would be useful, plus what customers tend to notice first. Terrance, if you can send a short note on the expectations you hear from CX candidates, I’ll use it to test whether the operating model sounds credible. I’ll draft the budget narrative after that. I’m not assigning anybody’s work for them beyond those inputs.
+
+21
+00:18:12.052 --> 00:18:14.148
+Carter Manning: i agree
+
+22
+00:18:14.148 --> 00:18:36.157
+Justin Charlton: one thing. i’d avoid saying buyers always know the detail. they often know the outcome, then we help uncover the detail
+
+23
+00:18:36.157 --> 00:18:55.022
+Kerry Skinner: Yep, I’d phrase it as expected outcomes and recorded decisions. That leaves room for discovery after the sale.
+
+24
+00:18:55.022 --> 00:19:21.223
+Terrance Bond: And it sounds more believable to candidates too. They do not expect a tidy day, lol, they expect to know where a difficult conversation goes.
+
+25
+00:19:21.223 --> 00:19:22.271
+Jackie Drummond: yep
+
+26
+00:19:22.271 --> 00:19:33.799
+Carter Manning: fyi, i’ll keep the reliability note customer-facing, not a technical postmortem
+
+27
+00:19:33.799 --> 00:19:46.376
+Kerry Skinner: Ta. I’ll send the handover examples after I’ve checked they read cleanly.
+
+28
+00:19:46.376 --> 00:19:58.952
+Justin Charlton: i’ll send mine too. short list, with the wording customers actually use
+
+29
+00:19:58.952 --> 00:20:00.000
+Jackie Drummond: good.

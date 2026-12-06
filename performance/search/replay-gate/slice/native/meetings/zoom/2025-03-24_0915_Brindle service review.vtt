@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:24.231
+Jackie Drummond: Right, I think we're all here. Just to keep us moving, Brindle first, then anything else after. Dylan, you've been closest to their tickets.
+
+2
+00:00:24.231 --> 00:00:38.365
+Dylan Cook: Yeah. So they want a credit and I think they've got a case, tbh.
+
+3
+00:00:38.365 --> 00:00:40.385
+Kerry Skinner: yeah yeah
+
+4
+00:00:40.385 --> 00:02:17.308
+Dylan Cook: So, um, the numbers. February they raised 17 tickets, no, 18, sorry, 18. Seven of those blew the four hour response target. Worst one sat for two days, that was the Tuesday export failure, and their ops manager Priya Venn had to ring us herself. Then the March ones, we've had 9 so far and three are still open. They're asking for 2,400 off the next invoice. Which, if you take the SLA clause, is roughly what the breach credit works out at anyway. So I wouldn't fight the number, I'd fight how we word it.
+
+5
+00:02:17.308 --> 00:02:30.433
+Jackie Drummond: Okay, that's useful. Did Priya actually say 2,400 or is that your sum?
+
+6
+00:02:30.433 --> 00:02:40.529
+Kerry Skinner: she said it in the email i think... lemme look
+
+7
+00:02:40.529 --> 00:02:41.538
+Dylan Cook: Right.
+
+8
+00:02:41.538 --> 00:03:01.731
+Jackie Drummond: Mm. Kerry, once you find it, pls drop it in the channel so we're all looking at the same line.
+
+9
+00:03:01.731 --> 00:03:09.808
+Kerry Skinner: found it, 2,400 yeah. she wrote it twice
+
+10
+00:03:09.808 --> 00:03:25.962
+Dylan Cook: Jackie, what did we put down on the Brindle health review? The open items, I mean.
+
+11
+00:03:25.962 --> 00:04:51.779
+Jackie Drummond: Um, yes, I've got it here. So the Brindle health review, open pain points are, let me get the order right, slow dispatch sync, mobile app logouts, report export timeouts, engineer calendar mismatch, and slow reply times. Five. I wrote five last week and then I thought it was six, but no, it's five, the sixth was a duplicate of the calendar one. Priya's team care most about the dispatch sync and the exports, FYI, so I'd lead with those when we reply to her.
+
+12
+00:04:51.779 --> 00:04:57.837
+Kerry Skinner: the logouts are mostly android tbh
+
+13
+00:04:57.837 --> 00:06:36.779
+Dylan Cook: That's right, and um, so I looked at the logs on Friday. The logouts look like the token expiring after about 20 mins, not the 12 hours it should be. Dev reckons it's one setting on the Brindle tenant. The export timeouts are a different thing, that's the big report they run on Mondays, it pulls the whole quarter. We can probably split it by month as a stopgap. I'd say the sync one is the hard one though, nobody has a clean answer yet, and I don't want to promise a fix date for it on Thursday.
+
+14
+00:06:36.779 --> 00:06:54.952
+Jackie Drummond: No, agreed. I'd rather promise the two we can actually do. Kerry, can you check the tenant setting?
+
+15
+00:06:54.952 --> 00:06:55.962
+Kerry Skinner: mhm
+
+16
+00:06:55.962 --> 00:07:11.106
+Dylan Cook: I can sit with Kerry on it after this if that helps. Won't take long.
+
+17
+00:07:11.106 --> 00:07:13.125
+Jackie Drummond: Go on.
+
+18
+00:07:13.125 --> 00:07:23.221
+Kerry Skinner: nah i'll do it, ill have it by tomorrow lunchtime...
+
+19
+00:07:23.221 --> 00:07:37.356
+Dylan Cook: Okay. And the call with Priya is Thursday, the 27th, half 10, I think?
+
+20
+00:07:37.356 --> 00:07:56.538
+Jackie Drummond: Thursday the 27th yes, but I thought half 10, no, 10.30 is what you said, same thing, sorry. Yes.
+
+21
+00:07:56.538 --> 00:07:57.548
+Kerry Skinner: uh-huh
+
+22
+00:07:57.548 --> 00:08:11.683
+Dylan Cook: So who's on the call from our side? Just Jackie, or me as well?
+
+23
+00:08:11.683 --> 00:09:46.587
+Jackie Drummond: I want you both on it, honestly more for the detail than anything. Well, let me put it better. I'll do the opening and the credit conversation, because that's mine to agree. Dylan, you take the ticket history and the plan for the exports. Kerry, you cover the logouts and say it's being fixed. I don't want us talking over each other, and I don't want to read out the full list of five again, she's seen it. We offer the 2,400 credit up front, and we say the next review is in April.
+
+24
+00:09:46.587 --> 00:09:48.606
+Dylan Cook: Fair enough.
+
+25
+00:09:48.606 --> 00:10:49.183
+Kerry Skinner: one thing, the slow reply times, thats partly us being short on the support rota. two people were off the week of the 10th and nobody covered the queue properly. so if she asks i dont wanna say its all the system. its kind of us too, and she'll know it from the timestamps anyway... better we say it first
+
+26
+00:10:49.183 --> 00:11:03.317
+Dylan Cook: Agreed. I'd put it in as a rota thing and say what we've changed.
+
+27
+00:11:03.317 --> 00:12:34.183
+Jackie Drummond: Good, then let's do that. Um, what we've changed, as far as I know, is that from this week there's always one named person on the queue between 8 and 6, and Kerry has the Friday cover until Dylan's back from leave on the 7th. If either of you reckon that won't hold, say so now, because I'd rather not tell her something and then walk it back on the 4th. It's easy to promise a four hour response and harder to meet it when two of three are out.
+
+28
+00:12:34.183 --> 00:13:44.856
+Dylan Cook: So it holds as long as nobody else goes off sick, and I'd say that out loud to her. I'll write the ticket history up tomorrow and send it round Wednesday, so you can both look it over before Thursday. If I'm adding the March open ones, I'll flag the three still open with who's got them, so there are no surprises when she asks why they're still sitting there.
+
+29
+00:13:44.856 --> 00:13:45.865
+Kerry Skinner: ta
+
+30
+00:13:45.865 --> 00:14:00.000
+Jackie Drummond: Okay, that's Brindle. Next item, the onboarding checklist, if we can keep that quick.

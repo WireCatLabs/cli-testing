@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:26.427
+Jackie Drummond: Morning. The new survey is at pilot sent now, so replies can start coming in.
+
+2
+00:00:26.427 --> 00:01:03.426
+Alfred Davison: I think that is useful. Are the pilot links all pointing at the redesigned first page, not the older feedback form?
+
+3
+00:01:03.426 --> 00:01:05.188
+Allan Bennett: Yeah.
+
+4
+00:01:05.188 --> 00:01:36.900
+Connie Hughes: they are, i clicked through them yesterday, though the mobile intro looked a bit cramped on my screen
+
+5
+00:01:36.900 --> 00:01:38.662
+Louise Metcalfe: Mhm.
+
+6
+00:01:38.662 --> 00:04:10.179
+Alfred Davison: I think the mobile issue is mostly the first paragraph. It says why we are asking, then repeats the privacy line underneath, so on a phone the first question sits below the fold. I would cut the repeated sentence and leave the privacy link. Also, the progress marker reads one of six before anyone has answered anything. That may be fine, but it feels a little abrupt. I tested it on desktop as well and the route itself held up. No broken links that I saw.
+
+7
+00:04:10.179 --> 00:04:11.941
+Anita Moss: right
+
+8
+00:04:11.941 --> 00:04:22.512
+Allan Bennett: Cut the repeat. Keep the link.
+
+9
+00:04:22.512 --> 00:05:06.558
+Jackie Drummond: Shall we put that in the change list? The working group sync is Wednesday 11:45, and we can look at the revised mobile view there.
+
+10
+00:05:06.558 --> 00:05:41.794
+Connie Hughes: yeah, i can do the screenshot bit too, because seeing it side by side will stop us talking round it
+
+11
+00:05:41.794 --> 00:07:59.217
+Louise Metcalfe: The question order needs a look as well. I filled it in as if I were a renewal customer and got the service-rating question before the one asking whether I had actually used support. Perhaps that is intentional, but it made me pause. If someone has not contacted support, a rating can feel like a forced answer. The skip option is there, I found it after a moment, though it is pale enough that I nearly missed it.
+
+12
+00:07:59.217 --> 00:08:00.979
+Allan Bennett: Fine.
+
+13
+00:08:00.979 --> 00:08:41.501
+Jackie Drummond: That is a fair catch. Louise, could you mark the route you took? Alfred can check whether the skip wording is visible enough.
+
+14
+00:08:41.501 --> 00:11:14.780
+Connie Hughes: i did a pass on the free-text boxes too, and this is slightly fiddly, sorry. the one after “what could we improve” lets people type loads, then the next one asks for a contact email with no explanation of who sees it. i mean, i know why it is there, for follow-up, but respondents will read it as us collecting their details after asking for anonymous feedback. could we put a tiny line above it saying it is optional and only used if they want a reply?
+
+15
+00:11:14.780 --> 00:13:51.582
+Alfred Davison: That sounds sensible, honestly, with one caveat. If the email field is optional, the validation cannot flag it as an error when somebody leaves it empty. At present, it does, on the second attempt at least. I entered a comment, left the field blank, and it returned me to the page with a red outline. At first, I assumed I had mistyped something else, then noticed the email label. We should fix the label and the rule together, otherwise the wording promises one thing and the form does another.
+
+16
+00:13:51.582 --> 00:14:12.724
+Anita Moss: yeah, that would annoy me tbh. can i take the wording change?
+
+17
+00:14:12.724 --> 00:14:21.533
+Allan Bennett: Take it. Alfred owns validation.
+
+18
+00:14:21.533 --> 00:14:49.723
+Jackie Drummond: Good. Connie, keep the free-text note with Anita so the two changes do not drift apart.
+
+19
+00:14:49.723 --> 00:14:51.485
+Louise Metcalfe: Uh-huh.
+
+20
+00:14:51.485 --> 00:17:35.334
+Connie Hughes: on the actual questions, can we talk about the “recommend us” one for a sec? it is sitting right after the overall satisfaction score, so it kind of feels like we ask the same thing twice, except the second one has a bigger emotional ask. i mean, maybe that is deliberate for comparison, but people in the pilot could read it as us fishing. could the first be “how did this interaction go” and the later one stay about recommending the company? then they are doing different jobs, not just echoing each other.
+
+21
+00:17:35.334 --> 00:18:26.427
+Alfred Davison: I agree with the distinction. The interaction score could also be hidden when the respondent selects “I did not contact support.” That would remove the odd route Louise found.
+
+22
+00:18:26.427 --> 00:18:44.046
+Anita Moss: yep. and pls keep the language plain, no “advocacy” stuff
+
+23
+00:18:44.046 --> 00:18:49.331
+Allan Bennett: Plain language. Approved.
+
+24
+00:18:49.331 --> 00:25:41.599
+Louise Metcalfe: There is one concern from the account teams that I do not want us to lose. They use the old survey comments when a customer says they are unhappy, but they do not have time to read a stream of neutral comments before their calls. The redesigned form asks whether someone wants contact, and that helps, yet the notification needs to include enough context. Perhaps the alert could show the customer name, their selected reason, the score, and the comment if they gave one. At the moment the sample email only says a response has arrived. That sends somebody hunting through the dashboard while the customer may be expecting a call. I am not asking for a new reporting project here. It is the basic handoff. If the response says “billing problem” and gives a low score, the person receiving it needs to see that in the first email. For a request for contact, I would also put the email address in that alert, provided the respondent has supplied it. The team should not need to copy it out of the survey page. There is a privacy point, of course, but those are the same staff who already handle the customer account. We ought to agree who receives the alerts as well. A broad mailbox can turn into nobody owning it, and then the useful part of the survey is lost in the queue.
+
+25
+00:25:41.599 --> 00:26:27.406
+Jackie Drummond: Yes. That needs an owner, not a general inbox. Louise, can you draft the alert fields and name the account-team recipients you expect to use them?
+
+26
+00:26:27.406 --> 00:27:18.499
+Alfred Davison: I can check what the survey tool exposes in its notification template. The sample may be limited, but we can see whether the score and chosen reason are available.
+
+27
+00:27:18.499 --> 00:29:41.207
+Connie Hughes: and if the tool only gives us a basic email, could the dashboard link open the actual response instead of the big generic landing page? because that is where people lose time. you know, the pilot team will forgive a clunky route once, but when someone has three calls lined up they will stop opening it. a link straight to the response, plus a clear subject line, would get most of the benefit even if the template is a bit dull.
+
+28
+00:29:41.207 --> 00:30:07.635
+Anita Moss: i'll test that route on phone too, since the account leads use them between visits
+
+29
+00:30:07.635 --> 00:30:11.158
+Allan Bennett: Good point.
+
+30
+00:30:11.158 --> 00:32:16.248
+Jackie Drummond: We have changes on the opening copy, optional email, question routing, and the alert handoff. Please put comments in the pilot sheet before Wednesday. Anita has the email wording, Alfred the validation and template check, Connie the mobile screenshots, and Louise the alert fields. I will look at the recommendation wording with the supplier. If anything blocks the pilot, flag it in the sheet so we can decide before the sync.
+
+31
+00:32:16.248 --> 00:34:30.147
+Alfred Davison: Well, the pilot can continue while those are being changed, provided we do not treat early completions as final evidence. We have only a small group using it, and a route correction may alter where people drop out. I will note the version change against each response. Sorry, not each response, against the date we publish the revision. That should be enough to separate the first set from the amended one when we review it later.
+
+32
+00:34:30.147 --> 00:34:31.909
+Connie Hughes: yep
+
+33
+00:34:31.909 --> 00:35:37.096
+Louise Metcalfe: Perhaps add a small note for the pilot group too, saying that they may see a change during the week. Otherwise someone who completed it twice may think they have been sent two different surveys by mistake.
+
+34
+00:35:37.096 --> 00:35:51.191
+Anita Moss: i can write that note, tiny and friendly
+
+35
+00:35:51.191 --> 00:35:58.238
+Allan Bennett: Okay. Send it today.
+
+36
+00:35:58.238 --> 00:36:00.000
+Jackie Drummond: Done.

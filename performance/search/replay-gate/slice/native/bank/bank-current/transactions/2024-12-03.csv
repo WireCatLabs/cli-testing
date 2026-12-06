@@ -1,0 +1,3 @@
+external_id,direction,amount,currency,date,description,counterparty_name,reference,wallet
+J8E3PH330ZMZ9WFU1P,out,32.00,GBP,2024-12-03,DIRECT DEBIT KELDER WATER,Kelder Water,,bank-current
+U2CK8C4KRSXCHC90NF,out,24.00,GBP,2024-12-03,DIRECT DEBIT PEBBLE MOBILE,Pebble Mobile,,bank-current

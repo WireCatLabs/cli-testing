@@ -1,0 +1,3 @@
+external_id,direction,amount,currency,date,description,counterparty_name,reference,wallet
+8AJD3A2SBD3AVQU76M,out,66.67,GBP,2026-09-11,CARD PAYMENT TO DUNMORE PLUMBING & HEATING,Dunmore Plumbing & Heating,DUNMORE PLUM X35EVD,card
+18YVLC4NXE590Q9QNA,out,234.00,GBP,2026-09-11,CARD PAYMENT TO DANNY LITTLE,Danny Little,DANNY LITTLE 25U3C6,card

@@ -1,0 +1,2 @@
+external_id,direction,amount,currency,date,description,counterparty_name,reference,wallet
+700Q581246R5SAB8PF,out,8.56,GBP,2024-12-12,CARD PAYMENT TO BRAMBLE FITNESS,Bramble Fitness,,card

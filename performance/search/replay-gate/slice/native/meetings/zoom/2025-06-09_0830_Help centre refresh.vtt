@@ -1,0 +1,201 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:34.930
+Jackie Drummond: Okay, let's get going. Help centre refresh, and Stefan's here from the client side so we can ask him things as we go. Allan, can you start with where the audit is?
+
+2
+00:00:34.930 --> 00:00:56.761
+Allan Evans: So um, the audit sheet is done for the main folders. Billing and Getting Started are the messy ones, tbh.
+
+3
+00:00:56.761 --> 00:00:57.852
+Daniel Noble: mm
+
+4
+00:00:57.852 --> 00:01:21.866
+Stefan Hartley: From my side, billing is what our support people complain about most, I suppose. Customers keep landing on the old invoice page.
+
+5
+00:01:21.866 --> 00:01:43.697
+Jackie Drummond: Okay, that's useful. Stefan, can you say a bit more about what the support team actually sees day to day?
+
+6
+00:01:43.697 --> 00:03:23.028
+Stefan Hartley: Well, so, mostly it's the same three questions, e.g. how to download an invoice, how to change the card, and how to add a second user. And the articles for those exist, but there are two or three versions of each, and the search puts the oldest one first. Our agents end up pasting links by hand, which is, I suppose, fine, but it eats time. Oh, and the screenshots show the old logo, so people think they're on the wrong site. That one comes up a lot, approx. every day.
+
+7
+00:03:23.028 --> 00:03:40.493
+Allan Evans: Right. Jackie, how many are we retiring again? I've got a different number in my notes.
+
+8
+00:03:40.493 --> 00:05:26.373
+Jackie Drummond: Yes, so the retire list is 80 articles. That's after we merged the duplicates last week, so it's not the number from the first pass. Daniel has them in the sheet, on the tab called Retire. Most are old release notes, a few are pages for features that no longer exist, and the rest are the duplicate billing ones Stefan just described. Anything on that tab gets a redirect to the closest live article, so nobody hits a dead link. If anyone thinks something on there should stay, say so today, please, and we'll pull it off.
+
+9
+00:05:26.373 --> 00:06:58.063
+Allan Evans: Okay, so that fits. I think my notes were from before the merge. So the redirects, who's building those? Because if we retire in one go, the redirect map has to be ready first, otherwise we get a pile of broken links on day one. And um, we'll need three people to check it, two, sorry, three, one each for billing, getting started and the API pages. FYI the API ones are the fiddly bit, tbh, a lot of them link to each other.
+
+10
+00:06:58.063 --> 00:08:15.563
+Daniel Noble: yeah no i can do redirect file. already started, got maybe half in. billing ones easy cos they all go to one new page. api ones need checking by hand, idk how long. ticket is 5521, no, 5512. i put the csv in there so anyone can look. one thing tho, the old release notes have inbound links from the blog, so those i want to keep redirecting to the changelog
+
+11
+00:08:15.563 --> 00:08:17.746
+Stefan Hartley: That's sensible.
+
+12
+00:08:17.746 --> 00:09:28.697
+Jackie Drummond: Okay, good. Changelog it is for the release notes. Stefan, from your side, is there anything on the retire tab your support team still links to? I'd rather find out now than after we publish. If you can, send the list to your team lead this afternoon and ask them to flag anything they use, then we can fix it before the redirects go live.
+
+13
+00:09:28.697 --> 00:11:03.662
+Allan Evans: So one more thing re the old logo screenshots. There are a lot of them. I went through the Getting Started folder and nearly every article has at least one, and some have six or seven. Retiring helps a bit, but the ones we keep still need new images. I can retake them myself if someone gives me a test account with the new branding switched on. It's about a day of work, maybe a bit more if the interface changes again halfway, which, well, it might.
+
+14
+00:11:03.662 --> 00:11:14.577
+Daniel Noble: i can set test acct up today pls remind me
+
+15
+00:11:14.577 --> 00:13:33.204
+Stefan Hartley: If I may, from my side the interface will most likely change a little on the 23rd. Not the layout, just the left menu, where Reports moves under Insights. Our product team told me that last week and then, well, it moved again, so I'd say treat it as not final until they confirm. I'd hate for you to retake everything and then find the menu is different. What I can do is ask them for a frozen build, e.g. a staging link, by Wednesday. They've done that before for training videos, so it shouldn't be a problem, although I can't promise the exact day, approx. mid week. And one more detail, the staging link needs a VPN, so Daniel would need a login from us, etc.
+
+16
+00:13:33.204 --> 00:13:34.296
+Jackie Drummond: Okay.
+
+17
+00:13:34.296 --> 00:15:24.542
+Daniel Noble: so vpn login is the blocker then. i have done this for another client before and it took like two days to get access, because their it person was off. if we ask today we should be fine for the screenshots. i would say lets not retake anything until we have the frozen build, otherwise we do it twice. in the meantime i can do the text rewrites, those dont depend on the menu at all. and the search stuff, i want to check how the tags work cos right now the old articles rank first because they have more views
+
+18
+00:15:24.542 --> 00:15:45.282
+Allan Evans: So we do text first, screenshots after the build. Fine with me. Just the, um, the schedule gets tight.
+
+19
+00:15:45.282 --> 00:15:46.373
+Daniel Noble: yeah
+
+20
+00:15:46.373 --> 00:16:11.479
+Jackie Drummond: Just to keep us moving, let's put dates on it. Stefan, will you ask for the VPN login and the staging link today?
+
+21
+00:16:11.479 --> 00:16:14.754
+Stefan Hartley: Yes, will do.
+
+22
+00:16:14.754 --> 00:16:28.944
+Allan Evans: And the launch date, still the 27th? I thought someone said the 30th.
+
+23
+00:16:28.944 --> 00:16:51.866
+Jackie Drummond: The 27th for now. If the build slips we'll look again on Friday, and I'd move it, not squeeze the review.
+
+24
+00:16:51.866 --> 00:19:34.507
+Allan Evans: Okay, so let me think about the review, because that's where it usually goes wrong. Last time we had everything written and then the checking took twice as long as we planned, since nobody had a checklist. This time I'd like a short one. Does it answer the question in the first two lines, does it have a current screenshot, are the links live, is the title what a customer would type into search. Four things, no more. Then each reviewer ticks them in the sheet, next to the article, and we can see at a glance what's left. I did a draft of the checklist yesterday, it's in the folder. And FYI I'd like to keep the old reviewer pairs, so Daniel's stuff gets checked by me and mine by Daniel, tbh that worked fine before, and Jackie does the final read on billing since it touches money.
+
+25
+00:19:34.507 --> 00:19:55.246
+Daniel Noble: checklist looks fine, ive seen it. maybe add one for tone, the old ones sound like a legal letter
+
+26
+00:19:55.246 --> 00:19:57.430
+Jackie Drummond: Go on.
+
+27
+00:19:57.430 --> 00:20:29.085
+Stefan Hartley: On tone, I guess our customers are mostly office managers, not technical people, so plain wording is best. Short sentences. No jargon like provisioning, e.g. just say setting up.
+
+28
+00:20:29.085 --> 00:20:50.915
+Daniel Noble: yeah no that works. i will put a plain words list in the doc, 10, no 12 words to avoid
+
+29
+00:20:50.915 --> 00:20:53.099
+Allan Evans: Tuesday, yeah.
+
+30
+00:20:53.099 --> 00:21:14.930
+Jackie Drummond: Okay, Tuesday for the first batch of rewrites then. Allan, you'll send Daniel the batch list by end of today.
+
+31
+00:21:14.930 --> 00:21:17.113
+Daniel Noble: lol same
+
+32
+00:21:17.113 --> 00:21:49.859
+Stefan Hartley: Could I ask about the category names? Our team calls them one thing and the site says another, so a customer searching for Account might not see Users and Access.
+
+33
+00:21:49.859 --> 00:24:28.134
+Jackie Drummond: Good question, and I think we should settle it now. I looked at the analytics last week and the word Account gets more searches than Users and Access by a wide margin, and people also type Login and Password a lot, and those currently sit in three different folders. So my suggestion is to make Account the top category, put Login and Password inside it, keep Billing separate because it's already well known, and have Getting Started stay as is. API goes under a Developers heading so office managers don't wander into it by mistake. Allan, you'd rename the folders in the tool, Daniel handles the redirects for the moved pages, and Stefan, if your team can look at those four names and say yes or no by Thursday, we can lock them. Does anyone object to that, or want a different name for something?
+
+34
+00:24:28.134 --> 00:25:36.901
+Daniel Noble: no objection from me. only thing, moving login pages means more redirects, so my file grows. maybe 20 more lines, no, 25. fine tho, its a script anyway. i would just do category rename after the retire so the two dont clash, one change at a time. if both go the same day and something breaks we wont know which one did it
+
+35
+00:25:36.901 --> 00:25:46.725
+Allan Evans: So retire first, rename after. Makes sense to me.
+
+36
+00:25:46.725 --> 00:25:48.908
+Stefan Hartley: Sounds right.
+
+37
+00:25:48.908 --> 00:27:41.338
+Jackie Drummond: Okay, here's where we are, then, and please say if I've got any of it wrong. The retire list is agreed and Daniel builds the redirects. Stefan sends the list to his support lead today and asks for the VPN login and the staging link. Allan sends the first batch of articles to rewrite, and the text work starts without screenshots. Category names go to Stefan's team for an answer by Thursday. Screenshots wait for the frozen build, and the rename waits until after the retire. The launch stays on the 27th unless the build slips, and we look at that on Friday.
+
+38
+00:27:41.338 --> 00:27:43.521
+Allan Evans: Fair enough.
+
+39
+00:27:43.521 --> 00:28:00.986
+Daniel Noble: yeah thats it. only add the changelog redirect for the blog links, i said that earlier
+
+40
+00:28:00.986 --> 00:28:04.261
+Stefan Hartley: Yes, that's fine.
+
+41
+00:28:04.261 --> 00:28:23.908
+Jackie Drummond: Noted, the changelog redirect goes in. Daniel, please add it to the ticket so it doesn't get lost.
+
+42
+00:28:23.908 --> 00:28:58.838
+Allan Evans: One small thing, can we do a quick call on Wednesday morning, 15 minutes, to see if the VPN thing has moved? Only if Stefan has news by then, otherwise skip it.
+
+43
+00:28:58.838 --> 00:29:14.120
+Daniel Noble: wed works for me, anytime before lunch pls. i have dentist at half 2
+
+44
+00:29:14.120 --> 00:29:16.303
+Jackie Drummond: Okay, good.
+
+45
+00:29:16.303 --> 00:29:49.049
+Stefan Hartley: Wednesday is fine for me too, I guess around 10 would be best, though I may need to move it by half an hour if our product meeting runs over.
+
+46
+00:29:49.049 --> 00:30:04.331
+Allan Evans: So 10, and if it moves we'll just ping each other in the chat.
+
+47
+00:30:04.331 --> 00:30:18.521
+Daniel Noble: ok i will put it in calendar. who sends invite, me or jackie
+
+48
+00:30:18.521 --> 00:30:33.803
+Jackie Drummond: I'll send it, Daniel. Stefan, I'll copy you in so you have the link.
+
+49
+00:30:33.803 --> 00:30:50.176
+Allan Evans: Great. I'll get the batch list over now, then, so it's not hanging over me.
+
+50
+00:30:50.176 --> 00:31:00.000
+Jackie Drummond: Okay, that's everything on my side. We'll stop there.

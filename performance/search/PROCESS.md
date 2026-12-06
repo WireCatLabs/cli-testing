@@ -538,3 +538,14 @@ written before the replay, so nothing was built ([full-name-query](full-name-que
 Scoring each hit against both texts, with the name and without it, and keeping the higher cosine changes almost
 nothing. The named person's own messages keep their higher scores from the text with the name, so u01 stays #12. It
 failed its rule too, and nothing was built ([full-name-dual-score](full-name-dual-score/README.md), 2026-12-04).
+
+## A replay gate before each release
+
+cli-core 3.14.6 put person cards on page 1 of `search all` that the query never named, and no check saw it before
+the release. The gate replays the benchmark agents' saved search calls on a 2,000-record slice of the synthetic
+corpus, with no model call, the last wcat on npm against the candidate. It fails on unnamed person cards over 5% of
+pages, on fewer answer records reached, and on a lost newest record in the first three calls. The pass rule was
+written before the first run. The broken build fails it (person cards on 3 → 144 of 293 pages). The fixed build
+fails it too, for two real losses (cli-core 3.15.1-dev, the same fix as the released 3.15.1), one of them cli-core
+#3779
+([replay-gate](replay-gate/README.md), 2026-12-06).

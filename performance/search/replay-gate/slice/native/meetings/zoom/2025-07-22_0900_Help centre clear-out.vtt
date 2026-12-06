@@ -1,0 +1,117 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.123
+Jackie Drummond: Right, 2025-07-22. Help centre clear-out, and we can keep it fairly loose.
+
+2
+00:00:09.123 --> 00:00:18.246
+Allan Evans: I have the old-page sheet open. It is a bit messy, tbh.
+
+3
+00:00:18.246 --> 00:00:22.047
+Leon Moore: yeah got it open rn
+
+4
+00:00:22.047 --> 00:01:32.749
+Jackie Drummond: Before we start moving pages, the style guide still applies to every help-centre edit. Keep the title plain, lead with the task, use the screenshot only where the screen has actually changed, and leave a note when an article is retired. For sign-off, the reviewers are Sarah Turnbull, Alfred Davison, Stephanie Hargreaves, Alejandro Newman, and Ricardo Bates. I do not need all five on each page, but one of that group needs to look at anything we rewrite substantially. Leon, if a client-facing phrase feels off, say so while we are in it.
+
+5
+00:01:32.749 --> 00:01:49.474
+Pamela Dobson: I was just thinking, the password-reset ones are the awkward bit. There are three versions and they all point at one another.
+
+6
+00:01:49.474 --> 00:02:57.895
+Allan Evans: So I went through those this morning. One says reset from the profile menu, one says account settings, and the third has a screenshot with the old blue button. The actual route now is profile, then security, then reset password. I can leave the useful troubleshooting copy in one page and put redirects on the other two. The snag is the old screenshot has been copied into the mobile article too, so I would take that out at the same time. That is probably half an hour, maybe 40 minutes.
+
+7
+00:02:57.895 --> 00:02:58.655
+Leon Moore: Yep.
+
+8
+00:02:58.655 --> 00:03:11.579
+Jackie Drummond: Good. Allan, take those, pls. Leon, can you look at the wording once he has a draft?
+
+9
+00:03:11.579 --> 00:03:28.304
+Pamela Dobson: The billing article has a similar problem, though it is less obvious. The heading says invoices and the body mostly says receipts.
+
+10
+00:03:28.304 --> 00:03:32.865
+Leon Moore: yeah customers call them invoices mostly
+
+11
+00:03:32.865 --> 00:04:47.368
+Allan Evans: So for that one, I would keep invoices in the heading because that is what people search. Then, early in the copy, say the downloaded PDF is the receipt for their invoice payment. There is also a line about monthly billing that no longer applies to annual plans. I found two support cases where people thought the PDF meant they had been charged twice. If we clean that sentence up, the article can answer the question before they open a ticket. I can draft it, but I need Leon to tell me if the payment-screen labels changed again.
+
+12
+00:04:47.368 --> 00:04:48.129
+Jackie Drummond: Mm.
+
+13
+00:04:48.129 --> 00:07:39.181
+Pamela Dobson: I was just thinking about the archive folder as well, because it is not only old articles sitting there. There are drafts that were never published, duplicate exports, and a set of pages from the migration where the links go back into the old help domain. I opened the device setup section first, then got pulled into printer setup, and then the scanner page, because the scanner page tells people to download a driver we stopped offering. That page has comments from support saying it gets sent to people every week, so I would not delete it cold. We could put a short notice at the top and point them to the current compatibility page. The old setup wizard article is different. It talks about a screen no one can reach now, and all the links on it are dead. I think that can go, after we check whether the search team has it pinned anywhere. There is also a page called Getting Started Quickly that has good copy but a very old logo. I do not want us treating archive as bin, because some of it is still doing work in odd corners. I have marked the ones I am unsure about in yellow, although, well, the colour does not come through in the exported sheet, so the notes column is the useful bit.
+
+14
+00:07:39.181 --> 00:07:47.544
+Leon Moore: can check payment labels after this. mobile screen changed last week.
+
+15
+00:07:47.544 --> 00:08:54.444
+Jackie Drummond: That helps. Pamela, keep the scanner article live with the notice, and hold the setup-wizard deletion until search have answered. For Getting Started Quickly, please pull the copy into a new draft and leave the old page unpublished for now. I would like the archive choices noted in the sheet so nobody comes back next month wondering why a page vanished. Allan, your redirects can sit in the same tab. Leon, send the current payment labels when you have them, even if it is only a phone screenshot.
+
+16
+00:08:54.444 --> 00:08:55.965
+Allan Evans: Got it.
+
+17
+00:08:55.965 --> 00:10:03.626
+Pamela Dobson: The other thing is article ownership. A few pages say product team, but there is no named person, and the escalation article says support operations, full stop. I can add a named owner field while I am reviewing them. It will not solve the stale copy today, but when somebody changes a screen, there is somewhere to send the update. I have seen the same FAQ linger for months because each team assumed another team had it. The notes can be brief. It need not become a form-filling exercise.
+
+18
+00:10:03.626 --> 00:10:04.386
+Leon Moore: yeah.
+
+19
+00:10:04.386 --> 00:10:53.801
+Allan Evans: One practical thing. The links in the contact-us article still open the old request form in a new tab. I tested it on desktop and phone. The new form works, but the old one is still live, so users can submit both. I can swap the links today. Do we want the old form closed straight away, or leave it while the new article settles?
+
+20
+00:10:53.801 --> 00:10:54.561
+Jackie Drummond: Right.
+
+21
+00:10:54.561 --> 00:11:02.164
+Leon Moore: leave old one for a bit. support still checks it
+
+22
+00:11:02.164 --> 00:11:24.211
+Allan Evans: I can add a small notice on it, then. Something like use the current request form for new queries, while support keep an eye on anything that lands there.
+
+23
+00:11:24.211 --> 00:11:37.135
+Jackie Drummond: Yes, do that. Keep it plain, Allan. Pamela, can you flag that link change in your notes?
+
+24
+00:11:37.135 --> 00:11:59.181
+Pamela Dobson: I can. I will also separate pages that need a rewrite from pages needing only a link change. Otherwise the list looks much worse than the work actually is.
+
+25
+00:11:59.181 --> 00:12:02.982
+Leon Moore: and tag mobile ones pls
+
+26
+00:12:02.982 --> 00:12:03.743
+Allan Evans: Fine.
+
+27
+00:12:03.743 --> 00:12:25.029
+Pamela Dobson: I will put mobile in the notes column, not a separate tab. There are only a handful at present, and the screenshot issue is the main thing there.
+
+28
+00:12:25.029 --> 00:12:25.789
+Leon Moore: uh-huh.
+
+29
+00:12:25.789 --> 00:13:00.000
+Jackie Drummond: All right. Allan starts password reset and the contact links. Pamela carries on with archive decisions and ownership notes. Leon checks the payment wording and mobile labels. Put drafts in the sheet as they are ready, and I will pick up review requests from there.

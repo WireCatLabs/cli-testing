@@ -1,0 +1,201 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:36.565
+Jackie Drummond: Okay, so, I want the customer side first, then the support queue, then anything that needs Daniel or Martin.
+
+2
+00:00:36.565 --> 00:00:38.489
+Martin Armstrong: Yep.
+
+3
+00:00:38.489 --> 00:01:20.827
+Clarence Stephens: yeah, so the calls have been fairly calm, though people are still asking why their engineer view looks different on a tablet
+
+4
+00:01:20.827 --> 00:01:40.071
+Jackie Drummond: Is that confusion, or are they blocked from doing something?
+
+5
+00:01:40.071 --> 00:01:41.996
+Wendy Akhtar: Mhm.
+
+6
+00:01:41.996 --> 00:02:22.409
+Clarence Stephens: mostly confusion. they can still dispatch and close work, it is more the buttons moving about after the last screen update
+
+7
+00:02:22.409 --> 00:02:28.182
+Daniel Noble: No, go on.
+
+8
+00:02:28.182 --> 00:03:06.671
+Wendy Akhtar: i had a few tickets on that too. people think the job notes vanished, then they find them lower down
+
+9
+00:03:06.671 --> 00:03:31.689
+Jackie Drummond: Could we give support a plain explanation for that, not a technical one?
+
+10
+00:03:31.689 --> 00:03:33.614
+Martin Armstrong: Right.
+
+11
+00:03:33.614 --> 00:04:29.423
+Daniel Noble: i can look at whether the order is different on narrower screens. hang on, I do not want to call it a defect until I check the layout rules
+
+12
+00:04:29.423 --> 00:04:52.516
+Jackie Drummond: Good. Wendy, are people annoyed when they find it, or mainly relieved?
+
+13
+00:04:52.516 --> 00:05:21.383
+Wendy Akhtar: mostly relieved lol. one or two are a bit like, why did it move though
+
+14
+00:05:21.383 --> 00:05:25.232
+Daniel Noble: I can.
+
+15
+00:05:25.232 --> 00:08:41.525
+Clarence Stephens: yeah, and on the customer calls it is not landing as a big product complaint, if that makes sense. it is more that a supervisor shows somebody the old route, then the engineer has the newer mobile view and they both assume one of them has lost access. i have been saying the information is still there, then walking through one job with them. that settles it, but it takes a while and it makes the release feel less settled than it probably is. a short support note would help, and maybe a screenshot if Wendy thinks that would actually get used.
+
+16
+00:08:41.525 --> 00:09:21.939
+Wendy Akhtar: so um a screenshot would help loads. i can, i can put it in the reply we use for those tickets
+
+17
+00:09:21.939 --> 00:09:29.636
+Jackie Drummond: Who’s got that, then?
+
+18
+00:09:29.636 --> 00:09:52.730
+Wendy Akhtar: me, once Daniel says where the notes bit is meant to sit
+
+19
+00:09:52.730 --> 00:10:21.597
+Daniel Noble: i will send the wording after I check it. wip, but it should be straightforward
+
+20
+00:10:21.597 --> 00:10:23.521
+Joy Hammond: Mm.
+
+21
+00:10:23.521 --> 00:10:58.161
+Jackie Drummond: Joy, you were listening in on the service access discussion. Anything from the wider group we should hear?
+
+22
+00:10:58.161 --> 00:14:56.793
+Joy Hammond: People are not all saying the same thing, so I would not flatten it into one view. A few neighbours who use field teams at their workplaces said the useful bit is knowing whether somebody is actually on the way, not merely seeing a job marked assigned. They were talking about the waiting around, especially when the person at the site is not the person who raised the request. One neighbour said the notes need to be readable on a phone with dirty hands, then laughed at that, but the point stayed with me. If your screens ask people to hunt, they will ring somebody. We could just think about the person standing by a boiler or a gate, not sat at a desk.
+
+23
+00:14:56.793 --> 00:15:17.962
+Jackie Drummond: That is useful. Clarence, does that match what customers ask for?
+
+24
+00:15:17.962 --> 00:18:47.726
+Clarence Stephens: yeah, it does, though they say it in their own language. they ask for a clearer handoff between the office dispatcher and the engineer, then the engineer and the person waiting on site. nobody has asked me for a giant new feature. they want fewer little moments where somebody says, um, where am I meant to look now. the status updates are part of that too. if a dispatch changes, the office can see it, but the customer contact may not understand whether that means delayed, reassigned, or simply travelling. i think there is room for clearer labels, with a bit of care around what we can actually promise.
+
+25
+00:18:47.726 --> 00:18:51.575
+Martin Armstrong: Yeah, noted.
+
+26
+00:18:51.575 --> 00:19:10.820
+Jackie Drummond: Martin, anything operational behind those screens? Permissions, devices, login trouble?
+
+27
+00:19:10.820 --> 00:19:37.762
+Martin Armstrong: No widespread login issue. The tablet browser cache is a constraint on older devices.
+
+28
+00:19:37.762 --> 00:20:04.704
+Jackie Drummond: Is that something customers can deal with themselves, or does it come through us?
+
+29
+00:20:04.704 --> 00:20:23.949
+Martin Armstrong: Usually support guidance. Some managed devices restrict clearing stored data.
+
+30
+00:20:23.949 --> 00:20:27.798
+Wendy Akhtar: Not yet.
+
+31
+00:20:27.798 --> 00:20:43.193
+Jackie Drummond: Wendy, have those cache instructions been causing trouble?
+
+32
+00:20:43.193 --> 00:21:33.229
+Wendy Akhtar: i mean, people can follow them mostly, but some dont know if they are in the app or their browser. then it gets a bit messy
+
+33
+00:21:33.229 --> 00:21:39.002
+Clarence Stephens: Fine by me.
+
+34
+00:21:39.002 --> 00:22:32.887
+Daniel Noble: the distinction is worth spelling out. hang on, I can give Wendy a first line for that, then Martin can say if it is safe for managed devices
+
+35
+00:22:32.887 --> 00:22:48.282
+Martin Armstrong: Send it. I will check the managed-device wording.
+
+36
+00:22:48.282 --> 00:23:32.545
+Jackie Drummond: Okay, so that stays with Daniel and Martin, with Wendy using it when it is ready. What else is sitting in tier one?
+
+37
+00:23:32.545 --> 00:24:34.127
+Wendy Akhtar: the other thing is reports. some people save one, then cant find it again and think it did not save. i dont know if its a bug or just the folder bit
+
+38
+00:24:34.127 --> 00:27:42.723
+Daniel Noble: I would need an example before saying. The report may save, then the page can keep showing an older list until it refreshes. Rather, the other way round, the saved list can refresh while the report editor still looks unchanged. I need to check that against a real account and device, because those are different problems. If Wendy can collect what they clicked, what they expected to see, and whether they came back through reports or through the job page, that gives me something I can reproduce. No need for a giant ticket. The small sequence matters more.
+
+39
+00:27:42.723 --> 00:28:07.741
+Wendy Akhtar: yeah i can ask that. people do send screenshots sometimes, so that helps
+
+40
+00:28:07.741 --> 00:32:19.843
+Clarence Stephens: On reports, I have heard a related thing from customers, though I would not tie it to Wendy’s tickets yet. They use the report as proof that work happened, then somebody in their office wants it formatted the same way each time. When a saved version looks missing, the worry is not only where did it go. It becomes, did we send the wrong thing out, did the engineer close the job too early, have we lost the record. So um, when support replies, it might help to say whether the data itself is present before asking them to try another screen. That reassurance seems to take the heat out of it. I can also listen for the wording they use on calls and pass that over, if that makes sense.
+
+41
+00:32:19.843 --> 00:36:31.946
+Joy Hammond: From outside the company, that sounds familiar. People often do not know the names of the parts they are looking at. They describe the fear first. The document has gone, the visit has disappeared, somebody will say I have not done the thing. In the wider group, people are much more patient when the person helping them says what they can see and what they cannot see yet. Not a promise, just a human bit of orientation. If somebody says we can see the job record but we are checking the saved report view, that gives them somewhere to stand. And if it is actually gone, people would still prefer hearing that plainly over being sent through a trail of browser steps. We could just keep the language close to that.
+
+42
+00:36:31.946 --> 00:36:33.870
+Jackie Drummond: Okay.
+
+43
+00:36:33.870 --> 00:37:14.284
+Jackie Drummond: That helps. Wendy, can your first reply separate the job record from the saved report, even before we know the cause?
+
+44
+00:37:14.284 --> 00:37:16.208
+Wendy Akhtar: Sure.
+
+45
+00:37:16.208 --> 00:37:56.622
+Wendy Akhtar: well uh yeah. i can say what we can see, then ask for the screenshot and what page they were on
+
+46
+00:37:56.622 --> 00:38:21.639
+Martin Armstrong: Do not request device-management screens. Customers may not be permitted to share them.
+
+47
+00:38:21.639 --> 00:38:44.733
+Jackie Drummond: Good catch. Keep it to the product screen and browser name, pls.
+
+48
+00:38:44.733 --> 00:39:17.448
+Daniel Noble: I will write the report triage prompts too. I can keep them short enough for tier one.
+
+49
+00:39:17.448 --> 00:42:49.138
+Clarence Stephens: yeah, one other customer-facing thing before we move on. Some teams are asking their engineers to add more detail in the closing note because they want fewer disputes later. That is sensible, but the engineers are then putting the same sentence in the note, the report, and sometimes the status update. It feels like they are working around uncertainty about where the durable record lives. I am not saying we redesign it in this call. But if Daniel finds the report save issue is real, that may be part of why people duplicate things. I will ask about that carefully on the next calls, not lead them toward an answer.
+
+50
+00:42:49.138 --> 00:45:00.000
+Jackie Drummond: Right, please keep those examples coming through, Clarence, and let’s not jump to the cause. Daniel checks the report path. Martin reviews the device wording. Wendy builds the two support replies once they send their bits. Joy, if neighbours raise the waiting-on-site point again, bring the exact language back here. We can use that when we look at labels, because the office view is not the whole story.

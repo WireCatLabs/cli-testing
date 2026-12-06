@@ -1,0 +1,197 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:13.297
+Jackie Drummond: Brindle service review and credit request. Jean, Gilbert, Emily, thanks for joining.
+
+2
+00:00:13.297 --> 00:00:15.513
+Kayla Wheeler: hi Jackie
+
+3
+00:00:15.513 --> 00:00:25.486
+Jackie Drummond: Kayla, I think this may be the wrong link.
+
+4
+00:00:25.486 --> 00:00:42.108
+Kayla Wheeler: oh god yeah, sorry. thnk i tapped it from a school message. i'll drop off
+
+5
+00:00:42.108 --> 00:00:54.297
+Jean Chan: i've got the Brindle notes open, so um, whenever you're ready
+
+6
+00:00:54.297 --> 00:02:31.809
+Jackie Drummond: Right, the Brindle health review needs to stay close to what they have actually felt, not our internal wording. The open pain points are slow dispatch sync, mobile app logouts, report export timeouts, engineer calendar mismatch, and slow reply times. I do not want us folding those into one broad service issue, because they have been raised at different moments and Brindle will pull them apart if we do. Jean, talk through the customer-facing trail. Gilbert, I need the evidence underneath it before we discuss any credit request.
+
+7
+00:02:31.809 --> 00:02:34.025
+Gilbert Cunningham: Got it.
+
+8
+00:02:34.025 --> 00:02:43.998
+Jackie Drummond: Jean, start with what they were told during onboarding.
+
+9
+00:02:43.998 --> 00:04:20.402
+Jean Chan: so um, the first part was fairly normal. They had their engineers and the jobs in, then dispatch started lagging behind changes made in the office. I spent time with them on the setup because at first it looked like a permissions thing, but it didn't stay there. They could change an assignment, see it on the web, and then the engineer's phone would be behind. They were pretty patient at that point, tbh, but after the repeat logouts it became harder to keep the calls focused.
+
+10
+00:04:20.402 --> 00:04:22.618
+Gilbert Cunningham: Mm, yes.
+
+11
+00:04:22.618 --> 00:05:56.806
+Jackie Drummond: For the review itself, Elijah Sims is the presenter. I have put his name there because Brindle asked who would walk them through the service position, and I do not want that passed around between teams. He can present the review, but we need to give him a clean account of what happened, what we can evidence, and where we still need to say we are checking. Emily, I also need your view on how we describe the response cover without putting individuals into it.
+
+12
+00:05:56.806 --> 00:06:25.617
+Emily McCarthy: From my side, we can describe coverage and handover arrangements in general terms. Um, I would keep it away from names, absence, or any personal explanation.
+
+13
+00:06:25.617 --> 00:06:27.833
+Gilbert Cunningham: No blocker.
+
+14
+00:06:27.833 --> 00:06:42.238
+Jackie Drummond: That is useful. The customer only needs a credible explanation of the gaps.
+
+15
+00:06:42.238 --> 00:07:16.589
+Jean Chan: they kept asking why the answer changed depending on who picked up the case. i can pull the threads into date order, but some of my notes are a bit messy
+
+16
+00:07:16.589 --> 00:07:17.697
+Emily McCarthy: Yep.
+
+17
+00:07:17.697 --> 00:07:38.751
+Jackie Drummond: Please do that, Jean. Keep the original wording where you have it, then flag anything you are unsure of.
+
+18
+00:07:38.751 --> 00:09:19.587
+Gilbert Cunningham: I checked the technical case notes and the monitoring entries. There are enough separate events to support a review, though they do not all point to one fault. The dispatch delay appears in the queue records after assignment changes. The app sessions show repeated expiry behaviour for a subset of devices. Export failures have timeout signatures, but not on every request. Calendar differences are harder because some records settle after a refresh. I can give Elijah a timeline with references, but I will mark the parts where correlation is not proof.
+
+19
+00:09:19.587 --> 00:09:42.857
+Emily McCarthy: That distinction matters. From my side, it keeps the discussion factual and avoids us implying a cause we have not established.
+
+20
+00:09:42.857 --> 00:09:58.370
+Jackie Drummond: Did you see anything that would explain the slow replies as a system issue?
+
+21
+00:09:58.370 --> 00:10:32.721
+Jean Chan: not a system issue, i don't think. Some replies were useful but came after the customer had already chased again, and then the next person had to read back through it
+
+22
+00:10:32.721 --> 00:10:34.938
+Gilbert Cunningham: That helps.
+
+23
+00:10:34.938 --> 00:10:47.127
+Jackie Drummond: Emily, is there any concern with saying our handovers were inconsistent?
+
+24
+00:10:47.127 --> 00:11:13.721
+Emily McCarthy: I would say the case handling was not consistent across contacts. It describes the experience without turning it into a statement about a person.
+
+25
+00:11:13.721 --> 00:13:25.584
+Jean Chan: right. And on the credit bit, they haven't asked for a figure in the calls i've had. They said they wanted us to acknowledge the disruption first. I think that gives us room to put the review in front of them before anyone starts talking about money, but it also means the wording has to be careful. If Elijah says we accept every impact they mention, they may hear that as an agreement already. If he sounds too guarded, it will land badly because they've had to repeat the same history a few times. Well, I would give him the notes in customer language, then a separate internal page for the evidence and the points we still need checked.
+
+26
+00:13:25.584 --> 00:17:03.878
+Jackie Drummond: I agree. I am not approving anything in this call, and I do not want the review framed as a promise. What I need is a request that lets the credit decision be considered with the service record attached. The request should say what Brindle experienced, what we can support from the cases and logs, and what we did after each issue was raised. It should not become a catalogue of explanations from us. If an export timed out, the customer saw an export time out. If an engineer could not see the amended work in the app, that is the operational impact they had. We can describe the investigation separately. Jean, your chronology needs the customer messages, our replies, and any point where they had to ask again. Gilbert, use only findings you can trace. Emily, please read the wording around response cover once I have a draft. I am trying to keep the request balanced, because there is a customer impact here, but we should not settle the result before the review has happened. Elijah will need enough detail to answer questions live, and enough restraint to say when he needs to take something away.
+
+27
+00:17:03.878 --> 00:18:49.147
+Gilbert Cunningham: I can prepare that evidence pack. It will separate observed behaviour, log evidence, and conclusions. For dispatch, I have queue timestamps and assignment records. For app sessions, I have the device-session entries. For exports, I have request traces. The calendar point needs a narrower statement because refresh timing affects what we see. I will not label it a defect until I can reproduce it cleanly. On response handling, the case timestamps show elapsed time, but they do not explain every delay. That can sit alongside Jean's chronology, not be used as a replacement for it.
+
+28
+00:18:49.147 --> 00:19:16.850
+Emily McCarthy: That sounds right to me. The narrative can say what the customer encountered, while the supporting material remains specific about the limits of the evidence.
+
+29
+00:19:16.850 --> 00:19:31.255
+Jackie Drummond: Jean, can you have the chronology ready for my first pass this afternoon?
+
+30
+00:19:31.255 --> 00:19:33.471
+Jean Chan: I can.
+
+31
+00:19:33.471 --> 00:19:52.309
+Gilbert Cunningham: My trace extract needs a little longer. I will send the first version when it is checked.
+
+32
+00:19:52.309 --> 00:20:12.254
+Jackie Drummond: Fine. Send what is solid first. We can add the calendar section once you are satisfied with it.
+
+33
+00:20:12.254 --> 00:20:32.200
+Emily McCarthy: Do you want me to look only at the customer wording, or the internal credit request as well?
+
+34
+00:20:32.200 --> 00:20:53.254
+Jean Chan: could you do both pls? The two documents need to say the same thing, just one has more detail
+
+35
+00:20:53.254 --> 00:23:30.603
+Jackie Drummond: Yes, both. The internal request will probably need a short opening that explains why we are taking it forward now. I will draft that part. I do not want to rely on the review alone, because the customer has had disruption before the meeting and the case history already shows that. We need to be able to say: this is what happened, this is where our response added friction, and this is why a credit request is being assessed. Then the decision can be taken on the record, not on whoever tells the story most forcefully in the room. Jean, do not spend time polishing every note. Put the uncertain pieces in a separate block so we can ask about them. Gilbert, if a trace cannot support a statement, leave it out. A smaller pack we can stand behind is more useful.
+
+36
+00:23:30.603 --> 00:23:31.711
+Gilbert Cunningham: Logged.
+
+37
+00:23:31.711 --> 00:24:02.738
+Emily McCarthy: I will read for tone as well as accuracy. Um, I may suggest changing any sentence that sounds like a commitment before the decision route has seen it.
+
+38
+00:24:02.738 --> 00:26:13.493
+Jean Chan: Well, uh, one thing I kept hearing from the calls this week. They use the word “unreliable” a lot, and that is really about the day-to-day planning feeling shaky for them and their teams. It's not only one screen or one error. When a job moves, they need the office and the engineer to be looking at the same thing, then they need the report out at the end. If someone gets logged out in the middle, they lose confidence pretty fast. I don't think we should repeat their word all over the review, but Elijah should hear it because that is really the feeling behind the questions. I'll add it as customer language, not as a finding.
+
+39
+00:26:13.493 --> 00:28:12.059
+Jackie Drummond: Yes, put it in that way. It gives him context without asking him to endorse the label. And Jean, add the points where they asked for an update after waiting, because that is where the service experience and the case handling met. I do not need a dramatic account. I need something he can use when they say, “why did nobody tell us what was happening?” If we can show the timing, acknowledge the gaps, and explain what was investigated, the conversation has somewhere to go. If we cannot answer a detail, he should say so and take it away, not fill the silence with a guess.
+
+40
+00:28:12.059 --> 00:28:15.383
+Gilbert Cunningham: Yeah. Evidence first.
+
+41
+00:28:15.383 --> 00:28:49.734
+Emily McCarthy: One small point. Avoid saying the team was understaffed or overloaded. We can discuss process coverage, but we should not attach a cause unless it is supported and appropriate to share.
+
+42
+00:28:49.734 --> 00:31:08.246
+Jackie Drummond: Agreed. I will keep it to the customer record and the actions we took. For the credit request, I will state that we are seeking assessment after the review materials have been checked, not that Brindle has been offered a credit. That matters, because they may ask Elijah directly and he needs a consistent answer. He can say the request is being considered through the normal route, while staying with the service issues in the meeting. Jean, if there are any messages where we used loose wording about goodwill, flag them to me. Gilbert, include the dates and references in your pack but no commentary beyond what the records show. Emily, once you see the draft, tell me if any sentence drifts into a commitment.
+
+43
+00:31:08.246 --> 00:31:32.624
+Jean Chan: yeah, i remember one call where I said we'd look at a gesture. i'll find the exact note before it goes anywhere
+
+44
+00:31:32.624 --> 00:31:40.380
+Gilbert Cunningham: Send the reference. I will link it.
+
+45
+00:31:40.380 --> 00:33:23.433
+Emily McCarthy: I can review the draft once it is ready. I think the safest wording is direct: we recognise the disruption described, we have reviewed the available record, and the credit request is under assessment. Then keep the presenter away from discussing internal approval steps. If Brindle presses for a result during the review, Elijah can say he will take that question back through the request. That is clear, and it does not put him in a position where he has to explain people or process details that are not relevant to the customer.
+
+46
+00:33:23.433 --> 00:33:46.703
+Jackie Drummond: Good. I will put a draft together after Jean's chronology arrives. Gilbert, send the evidence pack when you have checked it.
+
+47
+00:33:46.703 --> 00:33:48.919
+Jean Chan: Okay, ta.
+
+48
+00:33:48.919 --> 00:33:57.784
+Gilbert Cunningham: FYI, I will keep the calendar item separate.
+
+49
+00:33:57.784 --> 00:34:00.000
+Emily McCarthy: I'll wait.

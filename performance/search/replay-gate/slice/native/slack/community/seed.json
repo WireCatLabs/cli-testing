@@ -1,0 +1,614 @@
+{
+ "synthetic": true,
+ "account": {
+  "id": "U7UJKZ85KWW",
+  "name": "Jackie Drummond",
+  "username": null
+ },
+ "people": [
+  {
+   "id": "U0E8ZNBRGTN",
+   "name": "Joy Hammond",
+   "username": null
+  },
+  {
+   "id": "U4K3HM0CCJK",
+   "name": "Beatrice Swift",
+   "username": null
+  },
+  {
+   "id": "UBTS2A2PBP4",
+   "name": "Emma Andrews",
+   "username": null
+  },
+  {
+   "id": "UCDNWRZPN4U",
+   "name": "Riley Glover",
+   "username": null
+  },
+  {
+   "id": "UD58T8PJ19Z",
+   "name": "Nicole Hunt",
+   "username": null
+  },
+  {
+   "id": "UJBYDC0DSK1",
+   "name": "Elijah Sims",
+   "username": null
+  },
+  {
+   "id": "UP5DC8G17W4",
+   "name": "Stacy Finch",
+   "username": null
+  },
+  {
+   "id": "UP8S8CW6PKW",
+   "name": "Jessie Price",
+   "username": null
+  },
+  {
+   "id": "UQWW49C3NAZ",
+   "name": "Kyle Burgess",
+   "username": null
+  },
+  {
+   "id": "UW57NR6T537",
+   "name": "Dominic Pollard",
+   "username": null
+  },
+  {
+   "id": "UWCNV8XJ8C4",
+   "name": "Terrance Bond",
+   "username": null
+  },
+  {
+   "id": "UWUQ1UMM15K",
+   "name": "Michelle Whitehouse",
+   "username": null
+  }
+ ],
+ "chats": [
+  {
+   "id": "C7WK72KV58P",
+   "title": "metrics-and-reporting",
+   "kind": "group"
+  },
+  {
+   "id": "C9DE91W1AFM",
+   "title": "tooling-chat",
+   "kind": "group"
+  },
+  {
+   "id": "CDB57ST45Z7",
+   "title": "general",
+   "kind": "group"
+  },
+  {
+   "id": "CRR8HXMKMW3",
+   "title": "intros",
+   "kind": "group"
+  },
+  {
+   "id": "D3VDCQB3UT1",
+   "title": "Joy Hammond",
+   "kind": "dialog"
+  }
+ ],
+ "members": {
+  "CDB57ST45Z7": [
+   {
+    "id": "UWCNV8XJ8C4",
+    "name": "Terrance Bond",
+    "username": null
+   },
+   {
+    "id": "U4K3HM0CCJK",
+    "name": "Beatrice Swift",
+    "username": null
+   },
+   {
+    "id": "UP8S8CW6PKW",
+    "name": "Jessie Price",
+    "username": null
+   },
+   {
+    "id": "UBTS2A2PBP4",
+    "name": "Emma Andrews",
+    "username": null
+   },
+   {
+    "id": "UW57NR6T537",
+    "name": "Dominic Pollard",
+    "username": null
+   },
+   {
+    "id": "U0E8ZNBRGTN",
+    "name": "Joy Hammond",
+    "username": null
+   },
+   {
+    "id": "UQWW49C3NAZ",
+    "name": "Kyle Burgess",
+    "username": null
+   },
+   {
+    "id": "UP5DC8G17W4",
+    "name": "Stacy Finch",
+    "username": null
+   }
+  ],
+  "D3VDCQB3UT1": [
+   {
+    "id": "U7UJKZ85KWW",
+    "name": "Jackie Drummond",
+    "username": null
+   },
+   {
+    "id": "U0E8ZNBRGTN",
+    "name": "Joy Hammond",
+    "username": null
+   }
+  ],
+  "C7WK72KV58P": [
+   {
+    "id": "UBTS2A2PBP4",
+    "name": "Emma Andrews",
+    "username": null
+   },
+   {
+    "id": "UW57NR6T537",
+    "name": "Dominic Pollard",
+    "username": null
+   },
+   {
+    "id": "UD58T8PJ19Z",
+    "name": "Nicole Hunt",
+    "username": null
+   },
+   {
+    "id": "UP5DC8G17W4",
+    "name": "Stacy Finch",
+    "username": null
+   },
+   {
+    "id": "UJBYDC0DSK1",
+    "name": "Elijah Sims",
+    "username": null
+   },
+   {
+    "id": "UCDNWRZPN4U",
+    "name": "Riley Glover",
+    "username": null
+   }
+  ],
+  "C9DE91W1AFM": [
+   {
+    "id": "UQWW49C3NAZ",
+    "name": "Kyle Burgess",
+    "username": null
+   },
+   {
+    "id": "UCDNWRZPN4U",
+    "name": "Riley Glover",
+    "username": null
+   }
+  ],
+  "CRR8HXMKMW3": [
+   {
+    "id": "UBTS2A2PBP4",
+    "name": "Emma Andrews",
+    "username": null
+   },
+   {
+    "id": "U0E8ZNBRGTN",
+    "name": "Joy Hammond",
+    "username": null
+   },
+   {
+    "id": "UP5DC8G17W4",
+    "name": "Stacy Finch",
+    "username": null
+   },
+   {
+    "id": "UWUQ1UMM15K",
+    "name": "Michelle Whitehouse",
+    "username": null
+   }
+  ]
+ },
+ "messages": [
+  {
+   "id": "1733849729.129548",
+   "chatId": "CDB57ST45Z7",
+   "senderId": "UWCNV8XJ8C4",
+   "senderName": "Terrance Bond",
+   "timestamp": "2024-12-10T16:55:29+00:00",
+   "text": "fair but phone selfies look rough",
+   "replyToId": "1733839560.137549"
+  },
+  {
+   "id": "1733850661.769635",
+   "chatId": "CDB57ST45Z7",
+   "senderId": "U4K3HM0CCJK",
+   "senderName": "Beatrice Swift",
+   "timestamp": "2024-12-10T17:11:01+00:00",
+   "text": "FYI, the lanyards come in 7 colours lol",
+   "replyToId": "1733839560.137549"
+  },
+  {
+   "id": "1733865374.358080",
+   "chatId": "CDB57ST45Z7",
+   "senderId": "UP8S8CW6PKW",
+   "senderName": "Jessie Price",
+   "timestamp": "2024-12-10T21:16:14+00:00",
+   "text": "discount codes never work for me",
+   "replyToId": "1733839560.137549"
+  },
+  {
+   "id": "1733865546.927428",
+   "chatId": "CDB57ST45Z7",
+   "senderId": "UP8S8CW6PKW",
+   "senderName": "Jessie Price",
+   "timestamp": "2024-12-10T21:19:06+00:00",
+   "text": "yh",
+   "replyToId": "1733839560.137549"
+  },
+  {
+   "id": "1758551817.426131",
+   "chatId": "D3VDCQB3UT1",
+   "senderId": "U7UJKZ85KWW",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-09-22T15:36:57+01:00",
+   "text": "not with that lot lol"
+  },
+  {
+   "id": "1758552500.747212",
+   "chatId": "D3VDCQB3UT1",
+   "senderId": "U0E8ZNBRGTN",
+   "senderName": "Joy Hammond",
+   "timestamp": "2025-09-22T15:48:20+01:00",
+   "text": "what are your 2 stories?"
+  },
+  {
+   "id": "1760458275.368529",
+   "chatId": "C7WK72KV58P",
+   "senderId": "UBTS2A2PBP4",
+   "senderName": "Emma Andrews",
+   "timestamp": "2025-10-14T17:11:15+01:00",
+   "text": "lol what are they made of",
+   "replyToId": "1760457360.203659"
+  },
+  {
+   "id": "1760458863.783491",
+   "chatId": "C7WK72KV58P",
+   "senderId": "UW57NR6T537",
+   "senderName": "Dominic Pollard",
+   "timestamp": "2025-10-14T17:21:03+01:00",
+   "text": "The CX Leaders talk has 13 slides, apparently",
+   "replyToId": "1760457360.203659"
+  },
+  {
+   "id": "1760459657.825957",
+   "chatId": "C7WK72KV58P",
+   "senderId": "UD58T8PJ19Z",
+   "senderName": "Nicole Hunt",
+   "timestamp": "2025-10-14T17:34:17+01:00",
+   "text": "Does it show 1-week retention?",
+   "replyToId": "1760457360.203659"
+  },
+  {
+   "id": "1760460470.647134",
+   "chatId": "C7WK72KV58P",
+   "senderId": "UBTS2A2PBP4",
+   "senderName": "Emma Andrews",
+   "timestamp": "2025-10-14T17:47:50+01:00",
+   "text": "i’ve got 4 notes already",
+   "replyToId": "1760457360.203659"
+  },
+  {
+   "id": "1760460792.879867",
+   "chatId": "C7WK72KV58P",
+   "senderId": "UP5DC8G17W4",
+   "senderName": "Stacy Finch",
+   "timestamp": "2025-10-14T17:53:12+01:00",
+   "text": "good mix for the discussion 😊",
+   "replyToId": "1760457360.203659"
+  },
+  {
+   "id": "1760460924.650990",
+   "chatId": "C7WK72KV58P",
+   "senderId": "UW57NR6T537",
+   "senderName": "Dominic Pollard",
+   "timestamp": "2025-10-14T17:55:24+01:00",
+   "text": "For the CX Leaders talk, it is £43,725 now. Nicole can proofread before it becomes gold-plated.",
+   "replyToId": "1760457360.203659"
+  },
+  {
+   "id": "1760461720.580833",
+   "chatId": "C7WK72KV58P",
+   "senderId": "UJBYDC0DSK1",
+   "senderName": "Elijah Sims",
+   "timestamp": "2025-10-14T18:08:40+01:00",
+   "text": "Those are different versions, I think",
+   "replyToId": "1760457360.203659"
+  },
+  {
+   "id": "1760464225.297796",
+   "chatId": "C7WK72KV58P",
+   "senderId": "UBTS2A2PBP4",
+   "senderName": "Emma Andrews",
+   "timestamp": "2025-10-14T18:50:25+01:00",
+   "text": "what’s actually in each version?",
+   "replyToId": "1760457360.203659"
+  },
+  {
+   "id": "1760466814.649817",
+   "chatId": "C7WK72KV58P",
+   "senderId": "UCDNWRZPN4U",
+   "senderName": "Riley Glover",
+   "timestamp": "2025-10-14T19:33:34+01:00",
+   "text": "haha",
+   "replyToId": "1760457360.203659"
+  },
+  {
+   "id": "1760466818.948654",
+   "chatId": "C7WK72KV58P",
+   "senderId": "UD58T8PJ19Z",
+   "senderName": "Nicole Hunt",
+   "timestamp": "2025-10-14T19:33:38+01:00",
+   "text": "One source version then",
+   "replyToId": "1760457360.203659"
+  },
+  {
+   "id": "1785842841.728436",
+   "chatId": "C9DE91W1AFM",
+   "senderId": "UQWW49C3NAZ",
+   "senderName": "Kyle Burgess",
+   "timestamp": "2026-08-04T12:27:21+01:00",
+   "text": "yeah but retraining costs extra",
+   "replyToId": "1785840600.067783"
+  },
+  {
+   "id": "1785843088.278453",
+   "chatId": "C9DE91W1AFM",
+   "senderId": "UCDNWRZPN4U",
+   "senderName": "Riley Glover",
+   "timestamp": "2026-08-04T12:31:28+01:00",
+   "text": "extra like how much tho",
+   "replyToId": "1785840600.067783"
+  },
+  {
+   "id": "1791359760.555689",
+   "chatId": "CRR8HXMKMW3",
+   "senderId": "UBTS2A2PBP4",
+   "senderName": "Emma Andrews",
+   "timestamp": "2026-10-07T08:56:00+01:00",
+   "text": "Hi everyone, I’m Emma 👋 just joined today"
+  },
+  {
+   "id": "1791360062.506160",
+   "chatId": "CRR8HXMKMW3",
+   "senderId": "U0E8ZNBRGTN",
+   "senderName": "Joy Hammond",
+   "timestamp": "2026-10-07T09:01:02+01:00",
+   "text": "hey emma welcome ✨ wait is it really just today? thought i saw you here last week lol",
+   "replyToId": "1791359760.555689"
+  },
+  {
+   "id": "1791360577.699371",
+   "chatId": "CRR8HXMKMW3",
+   "senderId": "UBTS2A2PBP4",
+   "senderName": "Emma Andrews",
+   "timestamp": "2026-10-07T09:09:37+01:00",
+   "text": "Ha, maybe you saw me lurking 😊 I looked around before posting",
+   "replyToId": "1791359760.555689"
+  },
+  {
+   "id": "1791361567.767715",
+   "chatId": "CRR8HXMKMW3",
+   "senderId": "UP5DC8G17W4",
+   "senderName": "Stacy Finch",
+   "timestamp": "2026-10-07T09:26:07+01:00",
+   "text": "haha",
+   "replyToId": "1791359760.555689"
+  },
+  {
+   "id": "1791361907.166946",
+   "chatId": "CRR8HXMKMW3",
+   "senderId": "UWUQ1UMM15K",
+   "senderName": "Michelle Whitehouse",
+   "timestamp": "2026-10-07T09:31:47+01:00",
+   "text": "Lovely to meet you Emma 🙂",
+   "replyToId": "1791359760.555689"
+  },
+  {
+   "id": "1791362221.622430",
+   "chatId": "CRR8HXMKMW3",
+   "senderId": "U0E8ZNBRGTN",
+   "senderName": "Joy Hammond",
+   "timestamp": "2026-10-07T09:37:01+01:00",
+   "text": "lol yh",
+   "replyToId": "1791359760.555689"
+  },
+  {
+   "id": "1791362317.781037",
+   "chatId": "CRR8HXMKMW3",
+   "senderId": "UWUQ1UMM15K",
+   "senderName": "Michelle Whitehouse",
+   "timestamp": "2026-10-07T09:38:37+01:00",
+   "text": "Emma, what kind of community work?",
+   "replyToId": "1791359760.555689"
+  },
+  {
+   "id": "1791363055.510740",
+   "chatId": "CRR8HXMKMW3",
+   "senderId": "U0E8ZNBRGTN",
+   "senderName": "Joy Hammond",
+   "timestamp": "2026-10-07T09:50:55+01:00",
+   "text": "emma the secret lurker 👀",
+   "replyToId": "1791359760.555689"
+  },
+  {
+   "id": "1793212265.912141",
+   "chatId": "CDB57ST45Z7",
+   "senderId": "UBTS2A2PBP4",
+   "senderName": "Emma Andrews",
+   "timestamp": "2026-10-28T18:31:05+00:00",
+   "text": "mine are nearly done (just the last few slides left lol)",
+   "replyToId": "1793211900.272331"
+  },
+  {
+   "id": "1793212729.099983",
+   "chatId": "CDB57ST45Z7",
+   "senderId": "UW57NR6T537",
+   "senderName": "Dominic Pollard",
+   "timestamp": "2026-10-28T18:38:49+00:00",
+   "text": "Template stays though. CX Leaders talk slides lock at 08:15 on the day",
+   "replyToId": "1793211900.272331"
+  },
+  {
+   "id": "1793212748.482051",
+   "chatId": "CDB57ST45Z7",
+   "senderId": "U0E8ZNBRGTN",
+   "senderName": "Joy Hammond",
+   "timestamp": "2026-10-28T18:39:08+00:00",
+   "text": "Fine by me, templates are easier",
+   "replyToId": "1793211900.272331"
+  },
+  {
+   "id": "1793212766.506543",
+   "chatId": "CDB57ST45Z7",
+   "senderId": "UQWW49C3NAZ",
+   "senderName": "Kyle Burgess",
+   "timestamp": "2026-10-28T18:39:26+00:00",
+   "text": "fair. cx leaders talk sponsor total is £165,250 tbh",
+   "replyToId": "1793211900.272331"
+  },
+  {
+   "id": "1793212795.247274",
+   "chatId": "CDB57ST45Z7",
+   "senderId": "UP5DC8G17W4",
+   "senderName": "Stacy Finch",
+   "timestamp": "2026-10-28T18:39:55+00:00",
+   "text": "👍",
+   "replyToId": "1793211900.272331"
+  },
+  {
+   "id": "1793212855.946710",
+   "chatId": "CDB57ST45Z7",
+   "senderId": "UW57NR6T537",
+   "senderName": "Dominic Pollard",
+   "timestamp": "2026-10-28T18:40:55+00:00",
+   "text": "Good post on retention metrics. FYI the CX Leaders talk has 42 signed up so far",
+   "replyToId": "1793211900.272331"
+  },
+  {
+   "id": "1793216479.777829",
+   "chatId": "CDB57ST45Z7",
+   "senderId": "U0E8ZNBRGTN",
+   "senderName": "Joy Hammond",
+   "timestamp": "2026-10-28T19:41:19+00:00",
+   "text": "Lovely, who is sending the headshots?",
+   "replyToId": "1793211900.272331"
+  },
+  {
+   "id": "1793219031.997473",
+   "chatId": "CDB57ST45Z7",
+   "senderId": "U0E8ZNBRGTN",
+   "senderName": "Joy Hammond",
+   "timestamp": "2026-10-28T20:23:51+00:00",
+   "text": "I can send mine now. Photographer wants headshots for the CX Leaders talk by 09:00 pls",
+   "replyToId": "1793211900.272331"
+  },
+  {
+   "id": "1793220543.418530",
+   "chatId": "CDB57ST45Z7",
+   "senderId": "UQWW49C3NAZ",
+   "senderName": "Kyle Burgess",
+   "timestamp": "2026-10-28T20:49:03+00:00",
+   "text": "yh",
+   "replyToId": "1793211900.272331"
+  },
+  {
+   "id": "1793221230.742767",
+   "chatId": "CDB57ST45Z7",
+   "senderId": "UP5DC8G17W4",
+   "senderName": "Stacy Finch",
+   "timestamp": "2026-10-28T21:00:30+00:00",
+   "text": "Tbh 09:00 is too late for the CX Leaders talk. The photographer is in at 07:00",
+   "replyToId": "1793211900.272331"
+  },
+  {
+   "id": "1793221249.568944",
+   "chatId": "CDB57ST45Z7",
+   "senderId": "UP5DC8G17W4",
+   "senderName": "Stacy Finch",
+   "timestamp": "2026-10-28T21:00:49+00:00",
+   "text": "Photographer's booking page is here pls",
+   "replyToId": "1793211900.272331"
+  },
+  {
+   "id": "1793221308.328860",
+   "chatId": "CDB57ST45Z7",
+   "senderId": "U0E8ZNBRGTN",
+   "senderName": "Joy Hammond",
+   "timestamp": "2026-10-28T21:01:48+00:00",
+   "text": "FYI 50% of the CX Leaders talk signups are first timers",
+   "replyToId": "1793211900.272331"
+  },
+  {
+   "id": "1793222481.005472",
+   "chatId": "CDB57ST45Z7",
+   "senderId": "UBTS2A2PBP4",
+   "senderName": "Emma Andrews",
+   "timestamp": "2026-10-28T21:21:21+00:00",
+   "text": "first timers, bless them lol",
+   "replyToId": "1793211900.272331"
+  },
+  {
+   "id": "1793230173.409532",
+   "chatId": "CDB57ST45Z7",
+   "senderId": "UBTS2A2PBP4",
+   "senderName": "Emma Andrews",
+   "timestamp": "2026-10-28T23:29:33+00:00",
+   "text": "just pinned the code of conduct reminder for the cx leaders talk (new folks might not have seen it)",
+   "replyToId": "1793211900.272331"
+  },
+  {
+   "id": "1793230174.460014",
+   "chatId": "CDB57ST45Z7",
+   "senderId": "UW57NR6T537",
+   "senderName": "Dominic Pollard",
+   "timestamp": "2026-10-28T23:29:34+00:00",
+   "text": "👍",
+   "replyToId": "1793211900.272331"
+  },
+  {
+   "id": "1793230175.964205",
+   "chatId": "CDB57ST45Z7",
+   "senderId": "UQWW49C3NAZ",
+   "senderName": "Kyle Burgess",
+   "timestamp": "2026-10-28T23:29:35+00:00",
+   "text": "do first timers get name badges?",
+   "replyToId": "1793211900.272331"
+  },
+  {
+   "id": "1793230176.788488",
+   "chatId": "CDB57ST45Z7",
+   "senderId": "UBTS2A2PBP4",
+   "senderName": "Emma Andrews",
+   "timestamp": "2026-10-28T23:29:36+00:00",
+   "text": "yes, sparkly ones for newbies lol",
+   "replyToId": "1793211900.272331"
+  },
+  {
+   "id": "1793230179.016517",
+   "chatId": "CDB57ST45Z7",
+   "senderId": "UW57NR6T537",
+   "senderName": "Dominic Pollard",
+   "timestamp": "2026-10-28T23:29:39+00:00",
+   "text": "Yes speakers get lunch too 👍",
+   "replyToId": "1793211900.272331"
+  }
+ ]
+}

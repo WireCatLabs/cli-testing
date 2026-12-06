@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.849
+Jackie Drummond: Hi Emma, Jackie from Kestrel Works. Have you got two minutes?
+
+2
+00:00:07.849 --> 00:00:09.989
+Emma Chamberlain: yeah, go on
+
+3
+00:00:09.989 --> 00:00:28.541
+Jackie Drummond: I saw the surgery had opened the dispatch screen a few times this morning. I wanted to check it was behaving, not chase you for anything.
+
+4
+00:00:28.541 --> 00:00:29.254
+Emma Chamberlain: uh-huh
+
+5
+00:00:29.254 --> 00:00:38.530
+Jackie Drummond: Are you using it from reception today, or are people logging in separately?
+
+6
+00:00:38.530 --> 00:00:45.665
+Emma Chamberlain: mostly me. phone is ringing off the hook a bit
+
+7
+00:00:45.665 --> 00:00:56.368
+Jackie Drummond: Fair enough. I can keep this brief. Was there a particular bit that felt awkward?
+
+8
+00:00:56.368 --> 00:01:04.930
+Emma Chamberlain: the map thing, i think. it kept moving when i tapped it
+
+9
+00:01:04.930 --> 00:01:09.211
+Jackie Drummond: Was that on your phone, Emma?
+
+10
+00:01:09.211 --> 00:01:56.303
+Emma Chamberlain: yeah, on my phone. so um, i was trying to see who had the visit notes because somebody rang asking whether an engineer was still coming. i did not give them anything, obviously, i only wanted to see if there was a status. then the map jumped and i lost the row. i got back in but it felt like i had pressed the wrong bit.
+
+11
+00:01:56.303 --> 00:03:00.519
+Jackie Drummond: No, that sounds like the mobile view being fiddly, not you. The map is useful when somebody is dispatching, but reception probably needs the job list first. I can change the landing view for your login so it opens on the list, then you only go into the map if you need it. You would still see the status and the notes that have been put there, but you would not be dragged around the screen every time your thumb catches it. Does that sound closer to what you need?
+
+12
+00:03:00.519 --> 00:03:01.946
+Emma Chamberlain: yeah, please
+
+13
+00:03:01.946 --> 00:03:16.216
+Jackie Drummond: Right, I’ll do that after this call. Do you get the alerts as well, or are those going somewhere else?
+
+14
+00:03:16.216 --> 00:04:11.157
+Emma Chamberlain: they come to the front desk inbox, i think, but not always to me. if i am covering the desk it is fine, but if i step away then the little alert sits there and somebody else assumes i saw it. i do not need loads of notifications. it is more the ones where a visit changes, because then a caller can be told we are checking, instead of us looking like we have lost the booking.
+
+15
+00:04:11.157 --> 00:05:06.097
+Jackie Drummond: That makes sense. The platform can send every movement, but that would be noisy for you. I can leave the standard alerts going to the shared inbox and set your own view to show changed visits at the top. You would not need to act on them, it would simply be the first thing you see when you open it. If an engineer updates a job, the office can decide what to tell the caller from there.
+
+16
+00:05:06.097 --> 00:05:07.524
+Emma Chamberlain: mm, okay
+
+17
+00:05:07.524 --> 00:05:23.222
+Jackie Drummond: One thing I should ask. When someone calls, do you create the service request in Kestrel, or does it arrive there already?
+
+18
+00:05:23.222 --> 00:05:36.778
+Emma Chamberlain: usually it arrives. sometimes i put it in if it is a simple call and nobody else is free
+
+19
+00:05:36.778 --> 00:05:51.762
+Jackie Drummond: And when you do put one in, is it the address part that slows you down, or choosing the visit type?
+
+20
+00:05:51.762 --> 00:08:12.324
+Emma Chamberlain: bit of both, if im honest. sorry, not honest, i mean it depends. the hard bit is that calls do not arrive in a neat order. somebody says there is a problem with the heating, then they are talking about a room, then they say they already called yesterday, then the phone cuts out and another call comes in. i am not deciding what work should be done, and i cannot tell anybody what is urgent from a clinical point of view. i am trying to get the details to the right place and keep the desk moving. On the screen, the visit type feels like a decision even when it is only a label. I worry I will pick something that sends it down the wrong route. If I can put the caller’s words in, select something broad, and let the office side sort it, that is easier. Also, um, a saved address does help, but when it starts suggesting things while I am still typing, I slow down because I do not want to attach a request to the wrong place. Then I get flustered and it takes longer than writing it on paper first.
+
+21
+00:08:12.324 --> 00:08:13.038
+Jackie Drummond: Right.
+
+22
+00:08:13.038 --> 00:08:18.032
+Emma Chamberlain: so um, can it be less choosy?
+
+23
+00:08:18.032 --> 00:09:36.519
+Jackie Drummond: Yes. We can set a default request type for reception, something broad enough that it does not imply you have assessed the work. Then the dispatch side can refine it before anyone is sent out. For addresses, I can turn off the automatic selection, so suggestions appear but nothing gets chosen until you tap it. That should stop it jumping ahead of you. I would not change the wider workflow while you are on the phone, but I can alter your reception form and send you a screenshot of the new fields. If it looks wrong, you can tell me in plain terms what is missing and I’ll adjust it.
+
+24
+00:09:36.519 --> 00:09:42.227
+Jackie Drummond: Do callers ever give you a job reference?
+
+25
+00:09:42.227 --> 00:09:47.222
+Emma Chamberlain: sometimes, but they read it really fast
+
+26
+00:09:47.222 --> 00:10:01.492
+Jackie Drummond: Would a single search box help, where you can put a name, an address, or the reference without choosing first?
+
+27
+00:10:01.492 --> 00:10:05.059
+Emma Chamberlain: yeah. that would be better
+
+28
+00:10:05.059 --> 00:10:20.757
+Jackie Drummond: Good. I’ll put that at the top of your page too. I said I’d keep it brief and I have not, sorry.
+
+29
+00:10:20.757 --> 00:10:22.184
+Jackie Drummond: Thanks, Emma.
+
+30
+00:10:22.184 --> 00:10:25.751
+Emma Chamberlain: no, its fine. useful actually
+
+31
+00:10:25.751 --> 00:10:27.178
+Jackie Drummond: All set.
+
+32
+00:10:27.178 --> 00:11:00.000
+Emma Chamberlain: okay. if it opens on the list and the search works, i think that takes the panic out of it. i can try it between calls, then if i get stuck i will use the help bit instead of poking at the map again. ta, Jackie

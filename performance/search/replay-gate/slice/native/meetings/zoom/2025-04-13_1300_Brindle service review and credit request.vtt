@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:23.288
+Isabel Gibbons: Right, I think we're all here. Jackie, can you hear us okay? We've got the Brindle review and the credit request to get through today.
+
+2
+00:00:23.288 --> 00:00:33.534
+Rhonda Ball: yeah i can hear you both, jackie's just frozen a sec
+
+3
+00:00:33.534 --> 00:00:56.822
+Isabel Gibbons: Ah, there she is. Jackie, so can you start with where Brindle actually are on the health review? Just what you're seeing day to day.
+
+4
+00:00:56.822 --> 00:02:43.945
+Jackie Drummond: yeah sorry, phone's being slow. so um, the brindle health review, i mean i went through it with their ops lady last week and the open pain points are, let me get this right, slow dispatch sync, mobile app logouts, report export timeouts, engineer calendar mismatch, and slow reply times. that's five. and tbh the first two are the ones that really annoy them because the engineers are out in vans and the app keeps kicking them out halfway through a job, so then they ring the office, and the office can't see the dispatch update anyway. so it feeds on itself. um, they're not shouting yet but they're, you know, getting close to it
+
+5
+00:02:43.945 --> 00:02:55.123
+Rhonda Ball: is the calendar thing the same bug as before or something new
+
+6
+00:02:55.123 --> 00:04:44.110
+Isabel Gibbons: So from what I saw in the ticket history, it looks new. The old one was about time zones and that got fixed in January. This one is jobs showing on the wrong engineer's day, and it only happens when a job gets moved after it's been assigned. I did ask support to check whether it's tied to the dispatch sync delay, because if it is, that's one fix instead of two. I haven't had an answer yet. FYI I'll chase that tomorrow morning, and I'll copy you both in so nobody is guessing what's been said to Brindle. Mm, the other thing is the reply times, which is partly on us, I'll be straight about that.
+
+7
+00:04:44.110 --> 00:06:15.397
+Rhonda Ball: yeah the reply times are on us, i looked at the queue last night. brindle tickets were sitting a day or more before anyone touched them, mostly because they come in under the general inbox and not the priority one. just a bit of a routing mistake really, nobody was ignoring them. i've moved their address across now so new ones should land in priority. the export timeouts are different, that's a proper engineering thing and they've had it open a few weeks. i can pull the list of affected reports if that helps with the credit ask
+
+8
+00:06:15.397 --> 00:06:17.260
+Jackie Drummond: mm, yeah
+
+9
+00:06:17.260 --> 00:07:55.068
+Isabel Gibbons: So here's what I'd suggest for the credit. We don't just offer something vague. We write down what went wrong, say plainly that the reply times were our routing mistake, and then ask for a credit that matches the weeks they were affected. I'd keep the engineering issues separate, because we can't promise a date on those yet and I don't want to overstate certainty. If we promise a fix by a date and miss it, that's worse than the credit not being big enough. Jackie, you know the relationship best. Does that feel right to you, or would they read it as us dodging?
+
+10
+00:07:55.068 --> 00:08:29.534
+Jackie Drummond: i mean no i think that's right, they like it when you just say it straight. the ops lady is, um, quite fair actually. she'd rather hear we messed up the inbox than get a long email
+
+11
+00:08:29.534 --> 00:08:43.507
+Rhonda Ball: do we say a number in the first email or wait for them to ask
+
+12
+00:08:43.507 --> 00:08:45.370
+Isabel Gibbons: Right, okay.
+
+13
+00:08:45.370 --> 00:10:16.658
+Jackie Drummond: so i'd say wait, actually, no, hang on. if we don't say anything they'll think we're hoping they forget about it. but if we put a figure in cold it looks like we're haggling with ourselves. so what i'd do is ring her first, um, say we know it's been rough, say we'll send a written note with a credit in it, and then she's expecting it and nobody's surprised. and i can do the call, she picks up for me more than she does for the support line, which is a bit embarrassing but there you go
+
+14
+00:10:16.658 --> 00:10:31.562
+Rhonda Ball: that works. i'll draft the note while you're on the call so it goes straight after
+
+15
+00:10:31.562 --> 00:10:33.425
+Isabel Gibbons: Fair enough.
+
+16
+00:10:33.425 --> 00:10:55.781
+Jackie Drummond: ta rhonda. should i mention the logouts on the call or is that going to open a can of worms, because they'll definitely ask
+
+17
+00:10:55.781 --> 00:11:11.616
+Rhonda Ball: mention it, just say it's with engineering and we'll update them weekly. better than them finding out
+
+18
+00:11:11.616 --> 00:11:33.973
+Isabel Gibbons: Agreed. So a short weekly update, every Friday, even if the update is that nothing has moved. That's more useful to them than silence.
+
+19
+00:11:33.973 --> 00:13:34.137
+Jackie Drummond: yeah that's a good point actually, because what really got them last time wasn't the bug, it was that nobody told them anything for about three weeks. honestly, the ops lady said that to me, almost word for word. she said she can cope with things breaking, um, she can't cope with not knowing. and their MD is on a different page, he just sees the invoice and wants to know why he's paying full price for something that logs his engineers out. so the note needs to be something she can forward to him without having to explain it. no jargon, just what happened, what we've changed, what they get back. and I'd keep it to one page if we can, because he won't read two pages anyway.
+
+20
+00:13:34.137 --> 00:13:35.068
+Rhonda Ball: yeah
+
+21
+00:13:35.068 --> 00:15:07.288
+Isabel Gibbons: So that gives us a plan. Jackie rings the ops contact first, I'll chase support on the calendar and dispatch question tomorrow, Rhonda drafts the one page note with the routing explanation and the credit. Then I'll read it before it goes, mainly for tone, and we send it once Jackie has spoken to her. If the call goes badly, Jackie tells us straight away and we change the note. I'd rather we adjust it than send something that doesn't match what she's heard. I'll also ask finance what credit we're actually allowed to offer without a second sign-off.
+
+22
+00:15:07.288 --> 00:15:09.151
+Jackie Drummond: go on
+
+23
+00:15:09.151 --> 00:15:27.781
+Rhonda Ball: i'll put the export report list at the bottom as an attachment, just so they can see we actually looked
+
+24
+00:15:27.781 --> 00:15:42.685
+Isabel Gibbons: Good idea. Keep it short though, a table of reports and dates is plenty. No logs.
+
+25
+00:15:42.685 --> 00:16:03.178
+Jackie Drummond: ok i'll ring her after lunch, you know, if she's in, she's often off on a wednesday. i'll try the mobile first
+
+26
+00:16:03.178 --> 00:16:04.110
+Rhonda Ball: right
+
+27
+00:16:04.110 --> 00:16:26.466
+Isabel Gibbons: If she's off, leave her a message and say you'll try again. Don't let it drift to next week, that's how we got here.
+
+28
+00:16:26.466 --> 00:16:43.233
+Jackie Drummond: yeah fair, no drifting i'll message you both after the call so you know how she took it
+
+29
+00:16:43.233 --> 00:16:59.068
+Rhonda Ball: cool, i'll have the draft ready before then so you can look at it while you wait
+
+30
+00:16:59.068 --> 00:17:00.000
+Isabel Gibbons: Ta.

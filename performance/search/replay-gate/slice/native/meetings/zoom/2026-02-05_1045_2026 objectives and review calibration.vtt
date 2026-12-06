@@ -1,0 +1,205 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:15.414
+Jackie Drummond: Morning, Cynthia, Michelle, Connie, Dominic. Shall we start with objectives, then calibration?
+
+2
+00:00:15.414 --> 00:00:16.699
+Cynthia Turner: Morning.
+
+3
+00:00:16.699 --> 00:00:21.837
+Michelle Whitehouse: yeah, works for me
+
+4
+00:00:21.837 --> 00:00:23.122
+Connie Hughes: Yep.
+
+5
+00:00:23.122 --> 00:01:56.892
+Jackie Drummond: So, the aim today is not to write everybody's objectives live. I want us to test whether the wording gives people something they can actually act on, and whether the review language lines up across customer operations, support, engineering, and finance. We keep getting goals that sound fine in January then turn into a debate in review season. If a measure needs three caveats before it means anything, we should spot that now.
+
+6
+00:01:56.892 --> 00:03:37.086
+Connie Hughes: The thing is, engineering can support a customer outcome, but we cannot own every bit of it. A dispatch change can reduce the clicks for an engineer in the field, say, but if onboarding has not explained it or support has a backlog, the account experience is still rough. I would put shared outcomes in, then name the bit each group can control. Otherwise people hear “customer result” and assume they are being scored on somebody else's handoff.
+
+7
+00:03:37.086 --> 00:03:38.370
+Dominic Pollard: Mm.
+
+8
+00:03:38.370 --> 00:05:22.417
+Dominic Pollard: I've seen that from the support side. A target like faster resolution sounds clear until you look at the cases. Some are a customer asking how to build a report, some are an outage, some are a defect waiting on engineering. If you roll all of that into one number, people start working the easy tickets and the hard ones age badly. The observation I'd offer is, keep the outcome, but leave room for judgement on the queue people actually inherited.
+
+9
+00:05:22.417 --> 00:05:40.401
+Cynthia Turner: From a finance view, that is usable if the owner and evidence are stated.
+
+10
+00:05:40.401 --> 00:05:42.970
+Michelle Whitehouse: Go on.
+
+11
+00:05:42.970 --> 00:06:44.627
+Jackie Drummond: For customer operations, I have “improve adoption after launch” at the moment. That feels too broad. I was thinking the objective should say we help customers get their schedulers, dispatchers and field engineers using the platform in a way that sticks, then the evidence can vary by account.
+
+12
+00:06:44.627 --> 00:07:01.326
+Michelle Whitehouse: yeah, because adoption can be a customer logging in once and then disappearing
+
+13
+00:07:01.326 --> 00:07:02.610
+Connie Hughes: Right.
+
+14
+00:07:02.610 --> 00:08:28.674
+Jackie Drummond: Exactly. And I do not want a target that pushes a team to chase a log-in while the customer is still unable to dispatch work properly. Could we use completion of the agreed launch path, plus a check that the customer can schedule, dispatch and report without us doing it for them? That is more work to assess, though it sounds closer to the thing we mean.
+
+15
+00:08:28.674 --> 00:08:45.373
+Cynthia Turner: From a finance view, it needs a defined sample, or it becomes anecdotal.
+
+16
+00:08:45.373 --> 00:08:46.657
+Michelle Whitehouse: No.
+
+17
+00:08:46.657 --> 00:10:02.445
+Michelle Whitehouse: i mean no, not anecdotal. but i would be careful with a big checklist. people on support see customers who can do the basics but get stuck on one weird report, and that can still ruin their week. maybe have the launch path, then a short note from the person who spoke to them? not loads, just enough context
+
+18
+00:10:02.445 --> 00:10:21.713
+Dominic Pollard: That sounds sensible. A note can show whether the customer was blocked or merely slow.
+
+19
+00:10:21.713 --> 00:10:22.997
+Jackie Drummond: Fair.
+
+20
+00:10:22.997 --> 00:11:29.793
+Jackie Drummond: Let's hold that as a draft: observable launch progress, with context where the account has a real blocker. Connie, on the engineering objective, you had the reliability wording. I read it as “reduce avoidable disruption to field teams”. Is that too far away from what your managers can use day to day?
+
+21
+00:11:29.793 --> 00:13:11.271
+Connie Hughes: It is close, but the thing is, “avoidable” needs testing. A customer can describe any interruption as avoidable, and sometimes we are waiting on a third-party service or we have a repro that only happens on an old device. I would set the objective around finding, communicating, and reducing the repeatable causes of disruption. That lets a manager look at incidents, regressions, and the follow-up work. It also stops an engineer being judged for not predicting every edge case.
+
+22
+00:13:11.271 --> 00:13:24.116
+Cynthia Turner: Would “repeatable causes” be evidenced through incidents and release follow-up?
+
+23
+00:13:24.116 --> 00:13:42.099
+Connie Hughes: Yes, plus whether the same failure comes back after we said it was fixed.
+
+24
+00:13:42.099 --> 00:13:47.238
+Dominic Pollard: That repeat bit matters.
+
+25
+00:13:47.238 --> 00:13:48.522
+Cynthia Turner: Okay.
+
+26
+00:13:48.522 --> 00:14:07.790
+Jackie Drummond: Michelle, what would a useful support objective sound like from your end? Keep it plain.
+
+27
+00:14:07.790 --> 00:14:24.489
+Michelle Whitehouse: maybe “help customers get unstuck, and spot the stuff that keeps coming back”
+
+28
+00:14:24.489 --> 00:14:45.041
+Dominic Pollard: I like the second half. It gives people permission to raise patterns, not only close tickets.
+
+29
+00:14:45.041 --> 00:14:56.602
+Michelle Whitehouse: yeah. and it means the messy cases count too
+
+30
+00:14:56.602 --> 00:15:09.448
+Cynthia Turner: Can the evidence include resolved cases and recurring causes raised?
+
+31
+00:15:09.448 --> 00:15:10.732
+Connie Hughes: Agreed.
+
+32
+00:15:10.732 --> 00:15:46.699
+Jackie Drummond: Yes. We can avoid pretending the queue tells the whole story. Now, calibration. This is the part where I want us to be more consistent than last cycle.
+
+33
+00:15:46.699 --> 00:19:23.785
+Connie Hughes: The ambiguity I would test is the difference between a difficult result and poor performance. If an engineer takes on a gnarly piece of work, finds the actual failure mode, writes up the repro, and then the dependency shifts, they may not have a neat shipped outcome in the review window. That does not put them in the same place as somebody who repeatedly misses a handoff or leaves work unclear. I know that sounds obvious, but in a panel people often arrive with one headline and then fill in the rest from that. We need managers bringing examples of judgement, collaboration, follow-through, and the scope of the work, not a stack rank based on whose metric moved most. And, um, where there is a customer impact, I would want the timeline. Did they flag it early, did they pull the right people in, did they own the follow-up? Those details separate a hard quarter from weak practice. Otherwise the panel rewards the work that happened to be visible.
+
+34
+00:19:23.785 --> 00:20:04.890
+Jackie Drummond: That is the distinction, yes. Outcome, context, and how the person worked through it. Not a rescue narrative, not a single dashboard. Cynthia, does that leave enough for managers to calibrate against?
+
+35
+00:20:04.890 --> 00:20:25.442
+Cynthia Turner: It does, if examples are comparable. I would ask for evidence from the same review period.
+
+36
+00:20:25.442 --> 00:21:45.083
+Jackie Drummond: So, the review calibration panel chair is Emily McCarthy. I will send managers a short prompt beforehand: result, context, evidence, and the behaviour they want the panel to test. We are not asking them to write a case file. We are asking them to bring enough detail that Emily can challenge a claim fairly and the group can compare like with like.
+
+37
+00:21:45.083 --> 00:23:18.854
+Dominic Pollard: From what I've seen, that prompt helps. People come in less defensive when they know the discussion is about evidence, not a surprise argument. I would also leave a little room for a manager to say they are unsure. A forced confident rating can hide the useful bit, especially when someone has moved teams or inherited work halfway through. The panel can ask for more context then, instead of treating uncertainty as failure.
+
+38
+00:23:18.854 --> 00:23:38.122
+Michelle Whitehouse: yeah, people do get weirdly tense when it feels like they have to sell someone
+
+39
+00:23:38.122 --> 00:25:18.315
+Connie Hughes: And could the prompt ask what would change the manager's view? I mean, if someone says “strong performance” but cannot say what evidence would move that down or up, the label is doing too much. For an engineering manager, I can usually name the missing piece: impact across customers, quality of the handover, whether the fix held, or how they handled an incident. It is not about making it mechanical. It gives the panel something concrete to challenge.
+
+40
+00:25:18.315 --> 00:25:32.445
+Cynthia Turner: That is a useful control. It makes the judgement auditable enough.
+
+41
+00:25:32.445 --> 00:25:33.729
+Dominic Pollard: Fine.
+
+42
+00:25:33.729 --> 00:26:25.110
+Jackie Drummond: One concern: we have community voices in this call, but the panel itself is Kestrel's process. Dominic, Michelle, your examples are helping us test the language. I do not want either of you carrying work that belongs with our managers.
+
+43
+00:26:25.110 --> 00:26:40.525
+Michelle Whitehouse: yeah, that feels right. happy to say where the wording sounds off
+
+44
+00:26:40.525 --> 00:27:35.760
+Michelle Whitehouse: for support, i would watch for “ownership” becoming “never hand anything over”. sometimes the good move is passing a bug on with a decent note, not sitting on it until someone is annoyed. like, just say that somewhere in the manager guide pls
+
+45
+00:27:35.760 --> 00:27:46.036
+Connie Hughes: Good catch. A clear handoff is ownership too.
+
+46
+00:27:46.036 --> 00:27:48.605
+Dominic Pollard: Yep, noted.
+
+47
+00:27:48.605 --> 00:28:06.588
+Cynthia Turner: I can review the prompt for wording that implies a measure we cannot evidence.
+
+48
+00:28:06.588 --> 00:29:27.514
+Jackie Drummond: Thanks. I will take the objective drafts, add the evidence prompts, and send them to the Kestrel managers for comments. Cynthia checks the measures, Connie tests the engineering wording, and I will keep the customer operations piece tied to real launch work. Michelle and Dominic, no action from you beyond anything you want to send after this. We have enough to stop here.
+
+49
+00:29:27.514 --> 00:29:53.204
+Dominic Pollard: Sounds good. The wording is heading toward the actual work people do, tbh, not a scorecard they have to decode.
+
+50
+00:29:53.204 --> 00:30:17.610
+Connie Hughes: I will send one edge case on inherited incident work. It is the bit most likely to get misread.
+
+51
+00:30:17.610 --> 00:31:00.000
+Cynthia Turner: And I will flag any figure that needs a source before it goes into a review discussion. That should keep the evidence prompt grounded, while still leaving managers room to explain the case.

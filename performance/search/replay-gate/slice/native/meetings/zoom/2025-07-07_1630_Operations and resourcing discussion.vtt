@@ -1,0 +1,201 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:14.962
+Jackie Drummond: Hi Melanie, Anita, Jenny, Teddy. Thanks for getting on.
+
+2
+00:00:14.962 --> 00:00:28.262
+Jenny Cross: Hi. I can hear you all, I think.
+
+3
+00:00:28.262 --> 00:00:29.924
+Anita Moss: Right.
+
+4
+00:00:29.924 --> 00:00:54.861
+Jackie Drummond: So, I wanted the practical view first. Jenny, where is the service desk getting stuck?
+
+5
+00:00:54.861 --> 00:00:56.524
+Jenny Cross: Yeah.
+
+6
+00:00:56.524 --> 00:01:51.385
+Jenny Cross: Just in the handover bit, mostly. A job comes back from an engineer and the notes are there, but somebody still has to read them before we can tell the customer anything useful.
+
+7
+00:01:51.385 --> 00:02:14.660
+Teddy Morrison: is that after the sync into the platform, or before it gets that far?
+
+8
+00:02:14.660 --> 00:02:16.322
+Jenny Cross: Mm.
+
+9
+00:02:16.322 --> 00:02:59.547
+Jenny Cross: After, usually. The job record is present. It is the wording in the report and whether the visit has actually resolved the thing that takes time.
+
+10
+00:02:59.547 --> 00:05:00.907
+Teddy Morrison: so um, from the hosting side, I have not seen a delay in the job updates themselves. They arrive, then there can be a pause while attachments finish, especially photos from sites with bad signal. That does not explain someone reading the notes, obviously. I am saying it because people sometimes see the little spinner and assume the whole record is late. The record may already be there while the photos catch up.
+
+11
+00:05:00.907 --> 00:05:20.856
+Jackie Drummond: That helps. The queue is people work, then, not a missing record.
+
+12
+00:05:20.856 --> 00:08:25.390
+Jenny Cross: Just to give you the actual picture, our coordinators are opening the completed jobs, reading the engineer note, checking whether the customer has replied through the portal, then deciding if it goes back to the engineer or into a customer update. When there are a few awkward ones together, the easy jobs wait too because nobody wants to send a message that says it is fixed when the note says the engineer needs another part. We can use the status fields, but the notes still need a human read. The bit I would change is having a clearer place to flag, this needs review, before it lands in our general queue.
+
+13
+00:08:25.390 --> 00:08:30.378
+Anita Moss: No, go on.
+
+14
+00:08:30.378 --> 00:09:31.889
+Jenny Cross: If that flag existed, I could give the team a simple split. Normal completed work gets a customer update. Review work gets looked at by the person on duty. At present, we find it halfway through reading.
+
+15
+00:09:31.889 --> 00:09:56.826
+Jackie Drummond: Could you show that split through the existing workflow, Teddy, or is it development work?
+
+16
+00:09:56.826 --> 00:09:58.489
+Teddy Morrison: Agreed.
+
+17
+00:09:58.489 --> 00:12:39.748
+Teddy Morrison: i mean, actually, there are two bits there. A flag can be done with an existing field and a rule, assuming Kestrel want it set up that way. The harder part is deciding who sets it. If engineers have to choose it every time, some will and some will not, because they are trying to get to the next visit. If it can be inferred from a status or a note pattern, that gets messy very fast. So I would start with a visible review field, not clever automation, and see what Jenny's desk does with it.
+
+18
+00:12:39.748 --> 00:13:27.960
+Melanie Parker: yeah, and that sounds like a workload question as much as a setup question. if the review pile gets its own owner, someone has to have room for it
+
+19
+00:13:27.960 --> 00:14:11.184
+Jackie Drummond: We do have a gap there. Anita, I am not asking for a decision now, but I need to understand what sort of cover is realistic.
+
+20
+00:14:11.184 --> 00:14:12.846
+Anita Moss: Mhm.
+
+21
+00:14:12.846 --> 00:14:59.395
+Anita Moss: A temporary arrangement may be possible. It depends on the work definition, expected volume, and who supervises it. I will not create a role from a vague queue.
+
+22
+00:14:59.395 --> 00:16:07.557
+Melanie Parker: fair. from our side, i would need a plain brief too. not a polished one, just what they read, what they decide, who they ask when it is unclear, and whether they speak to customers or only prepare work for Kestrel
+
+23
+00:16:07.557 --> 00:16:44.131
+Jackie Drummond: They would not be speaking for Harlow & Pike. This is support around our customer operations team, with escalation back to us.
+
+24
+00:16:44.131 --> 00:17:20.705
+Jenny Cross: That would be useful from our side, as long as the handoff does not turn into another inbox for us to watch.
+
+25
+00:17:20.705 --> 00:17:42.317
+Jackie Drummond: No. Jenny should see fewer loose ends, not a new process to chase.
+
+26
+00:17:42.317 --> 00:20:18.589
+Melanie Parker: yeah, then the brief needs to say the person is triaging completed work for Kestrel, checking enough detail is present, and sending exceptions to the named Kestrel route. i mean, actually, I would avoid calling it pure admin. Someone who only copies fields will struggle once they have to tell the difference between an engineer needing a return visit and a note that simply reads badly. The candidates I would look for have used service desks or scheduling systems and can write a clear internal note. They do not need to be an engineer.
+
+27
+00:20:18.589 --> 00:20:20.252
+Anita Moss: Noted.
+
+28
+00:20:20.252 --> 00:20:56.826
+Jackie Drummond: The supervision point matters. The first pass would sit with customer operations, and I would set the escalation rules with the team.
+
+29
+00:20:56.826 --> 00:24:01.360
+Teddy Morrison: for the platform bit, I can put together a small sandbox workflow. Nothing customer-facing. It would let Jackie see whether the review field is enough, and whether the queue view is readable when there are normal completions mixed with exceptions. I do not want to promise that it will remove the reading work, because it will not. But it can stop people hunting through every finished job for the one that says, effectively, this is not done. There is also a question about mobile behaviour. If an engineer has to tap through too much, they will leave the field blank. A simple choice at completion is probably the least painful version.
+
+30
+00:24:01.360 --> 00:24:41.259
+Jenny Cross: Just, can the choice include something like customer update needed? Sometimes the work is done but the customer needs an explanation, not another visit.
+
+31
+00:24:41.259 --> 00:25:06.196
+Teddy Morrison: yeah, that is a good distinction. completed and needs follow-up are not the same thing.
+
+32
+00:25:06.196 --> 00:25:07.859
+Anita Moss: Okay.
+
+33
+00:25:07.859 --> 00:25:42.771
+Anita Moss: The proposed work has three decisions. Is the visit complete. Is customer contact needed. Is operational review needed. Keep them separate.
+
+34
+00:25:42.771 --> 00:26:02.720
+Jackie Drummond: Yes. If we blur those, the desk ends up interpreting everything again.
+
+35
+00:26:02.720 --> 00:27:07.557
+Melanie Parker: and for resourcing, that gives me something usable. i can ask about handling exceptions, writing notes, and working from a defined escalation path. i cannot screen for a role where the decision is still, um, all of the decisions.
+
+36
+00:27:07.557 --> 00:27:09.219
+Jenny Cross: No.
+
+37
+00:27:09.219 --> 00:31:21.914
+Jenny Cross: I would not put customer complaint handling into it at the start. If somebody sees an upset reply, fine, send it to the Kestrel contact. But asking a new person to calm people down and work out the technical history at the same time is where it goes wrong. The useful bit for us is quicker recognition. At the moment an engineer can leave a short line, then a coordinator has to open the job history, look at the photos, see whether the customer has already written in, and work out whether it is one thing or three. If the engineer marks review, we know to look. If they mark customer update, we know not to leave it sitting there. That is already a much better morning for the desk. And, sorry, the field has to be visible before the notes. If it sits at the bottom, people will still miss it.
+
+38
+00:31:21.914 --> 00:36:44.433
+Teddy Morrison: yeah, placement is doable. so um, on the engineer screen, the completion action can bring up those choices before the free-text note. Then the same fields can be first in the office view. There are limits. We should not force a choice that means nothing for every job, because people will pick the first option to get out of the screen. But we can have a default for normal completion and require an explanation only if they choose review or customer contact. That gives the desk something structured and retains the engineer's own words underneath. I would also keep the attachment upload separate from the completion decision. A photo taking a while should not leave the job looking unfinished. I have seen that create needless calls between teams. The office sees a partial upload, assumes the engineer has not closed it, then somebody rings them while they are driving. If the status is clear, the photo can arrive after and nobody has to guess. For Harlow & Pike, Jenny can tell us whether the customer view needs those labels at all. It may be better if they stay internal until the workflow has settled.
+
+39
+00:36:44.433 --> 00:37:04.383
+Jackie Drummond: Good point. Jenny, would internal labels be enough for the first pass?
+
+40
+00:37:04.383 --> 00:37:25.995
+Jenny Cross: Yes, please. We do not need customers seeing a label called operational review.
+
+41
+00:37:25.995 --> 00:38:14.207
+Melanie Parker: i can start sounding out people once Jackie has the scope in a few lines. i will keep it to the internal review and escalation work, not customer ownership
+
+42
+00:38:14.207 --> 00:38:15.869
+Anita Moss: Fine.
+
+43
+00:38:15.869 --> 00:39:02.418
+Jackie Drummond: I will write the scope. Teddy, send the sandbox outline to me. Jenny, if you can point out where that field needs to sit, I will use that.
+
+44
+00:39:02.418 --> 00:39:05.743
+Teddy Morrison: Carry on.
+
+45
+00:39:05.743 --> 00:42:20.252
+Teddy Morrison: small caveat from me. The sandbox will show the screens and routing, but it will not tell us whether engineers will use the options well. That needs a small trial with real completed jobs, watched closely by Kestrel. I can help with the configuration and explain what the events show. I cannot decide what counts as a good engineer note for your operation, because that is your customer process. If Jackie has a couple of examples of a clean completion, a customer update, and a review case, I can map those into the choices. No names or customer details needed in the examples. The point is to see if the labels match the language people already use.
+
+46
+00:42:20.252 --> 00:42:21.914
+Jackie Drummond: Yep.
+
+47
+00:42:21.914 --> 00:42:38.539
+Anita Moss: Send the role scope to HR before recruitment activity begins.
+
+48
+00:42:38.539 --> 00:42:55.164
+Melanie Parker: ta, that works for me. I will wait for it.
+
+49
+00:42:55.164 --> 00:43:25.088
+Jenny Cross: Just send me the screen when it is ready and I will have a look with the coordinators.
+
+50
+00:43:25.088 --> 00:44:00.000
+Jackie Drummond: All right. I will pull the examples together, then we can see if the workflow actually takes pressure off the desk.

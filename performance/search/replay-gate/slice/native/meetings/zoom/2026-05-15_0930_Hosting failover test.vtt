@@ -1,0 +1,197 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:29.032
+Jackie Drummond: Morning. Shane, Jaime, Anita. Kayla, I think you may have landed in the wrong call.
+
+2
+00:00:29.032 --> 00:01:09.677
+Kayla Wheeler: oh gosh, yeah, Josephine had the link open on my phone. sorry, i’ll stay quiet and get out in a sec
+
+3
+00:01:09.677 --> 00:01:36.774
+Jackie Drummond: No problem. Before we start, what hours have we got for the test window?
+
+4
+00:01:36.774 --> 00:02:13.548
+Jaime Gibbs: I have the calendar hold open. I can talk through the operational side once Shane has his queue covered.
+
+5
+00:02:13.548 --> 00:02:25.161
+Shane Nelson: queue is quiet rn, i’m here
+
+6
+00:02:25.161 --> 00:02:58.065
+Anita Moss: I am here to watch the staffing impact, then I will step back from the technical detail.
+
+7
+00:02:58.065 --> 00:03:29.032
+Jackie Drummond: Right, so, Jaime can you take the first pass? Shane, flag anything customers are already reporting.
+
+8
+00:03:29.032 --> 00:04:07.742
+Jaime Gibbs: Yep. The aim is to observe the switch, watch the support path, and stop if customer work starts behaving oddly.
+
+9
+00:04:07.742 --> 00:06:32.903
+Shane Nelson: i’ve got the support screen up, um, no new stuff yet. i’ll keep an eye on login, jobs not loading, and engineer updates because those are usually the first things callers describe, not the hosting bit. if somebody says they can’t dispatch or a report has gone blank, i’ll take the details, check whether it’s one account or wider, then bring it here. i won’t tell them it’s the test unless Jackie wants that wording
+
+10
+00:06:32.903 --> 00:07:23.226
+Anita Moss: That sounds proportionate. From an HR view, I am looking for whether the people on the call have a clear handoff if it runs past plan.
+
+11
+00:07:23.226 --> 00:08:03.871
+Kayla Wheeler: i’m really sorry, i was packing Josephine’s snack and hit join. this is clearly not school stuff, so i’m leaving now
+
+12
+00:08:03.871 --> 00:08:17.419
+Jackie Drummond: Thanks, Kayla. No issue. We’ll carry on.
+
+13
+00:08:17.419 --> 00:11:15.484
+Jaime Gibbs: So the, um, the distinction I want us to keep is between the failover action and what we can actually observe from the platform. I can see the monitoring signals, but I do not want to call it successful from a green screen alone. We need the customer-facing paths to settle too. Shane will see the human side first if it gets noisy. Jackie can decide any customer wording. I will keep saying what I have seen, and what I think might be happening, separately, because those are not the same thing.
+
+14
+00:11:15.484 --> 00:11:42.581
+Jackie Drummond: Good. I’m noting that. Anita, are you content with the coverage as it stands?
+
+15
+00:11:42.581 --> 00:12:17.419
+Anita Moss: Yes. The people assigned are already working, and there is no HR action for me at this point.
+
+16
+00:12:17.419 --> 00:12:19.355
+Shane Nelson: mhm
+
+17
+00:12:19.355 --> 00:14:46.452
+Anita Moss: One small point. If a customer contacts support during the switch, the agent should not feel pushed to give a technical explanation. A calm acknowledgement and a route into the existing process is enough. From an HR view, that keeps the expectation sensible for Shane and for anybody who may pick up after him. I am not asking for a script. I am saying the boundary needs to be clear while people are working under pressure.
+
+18
+00:14:46.452 --> 00:15:19.355
+Jackie Drummond: Right, so, that sits with ops. Shane, use the normal incident wording and bring anything unusual here.
+
+19
+00:15:19.355 --> 00:17:58.065
+Jaime Gibbs: I have started the check. There may be a brief period where one view looks stale while another catches up, so please do not treat a single slow refresh as the event itself. I am watching whether the service remains reachable from the paths we normally use. If something changes, I will say whether I observed it directly or whether it is an inference from the signals. That sounds fussy, but it matters when Jackie is deciding whether customers need a note.
+
+20
+00:17:58.065 --> 00:18:09.677
+Shane Nelson: right, i’m seeing no contacts yet
+
+21
+00:18:09.677 --> 00:18:34.839
+Jackie Drummond: Okay. I’ll keep customer comms on hold unless we have an actual impact.
+
+22
+00:18:34.839 --> 00:21:21.290
+Jaime Gibbs: The first part has moved. I can still reach the main service path, and the background checks are returning, though one is taking longer than I expected. I do not want to over-read that. It could be ordinary timing while the systems settle. Shane, if you get a report that a customer can log in but cannot see today’s jobs, that would be particularly useful detail. And Jackie, if you are drafting anything, I would keep it conditional for now. We have movement, not a conclusion.
+
+23
+00:21:21.290 --> 00:21:52.258
+Anita Moss: That is clear. I will remain on the call while the people impact is still uncertain.
+
+24
+00:21:52.258 --> 00:21:56.129
+Shane Nelson: got it
+
+25
+00:21:56.129 --> 00:22:32.903
+Jackie Drummond: Shane, can you take the next item if anything arrives? Jaime, what do you need from me right now?
+
+26
+00:22:32.903 --> 00:22:40.645
+Shane Nelson: yeah, i’m on it
+
+27
+00:22:40.645 --> 00:23:17.419
+Jaime Gibbs: Nothing yet. I need room to watch the next change and then I can give you a clearer status.
+
+28
+00:23:17.419 --> 00:23:29.032
+Anita Moss: um, no staffing concern at present.
+
+29
+00:23:29.032 --> 00:23:44.516
+Jackie Drummond: Fine. We’ll let it run for a moment.
+
+30
+00:23:44.516 --> 00:23:50.323
+Jaime Gibbs: no, go on
+
+31
+00:23:50.323 --> 00:24:19.355
+Shane Nelson: um, tiny thing. one person opened the help page then left, no message. prob nothing
+
+32
+00:24:19.355 --> 00:24:44.516
+Jackie Drummond: Leave that as context only. No customer action from one abandoned help page.
+
+33
+00:24:44.516 --> 00:25:00.000
+Anita Moss: Agreed. It does not change the staffing position.
+
+34
+00:25:00.000 --> 00:25:36.774
+Jaime Gibbs: The slower check has come back. I can now see the expected response across the paths I was watching.
+
+35
+00:25:36.774 --> 00:25:38.710
+Shane Nelson: nice
+
+36
+00:25:38.710 --> 00:26:07.742
+Jackie Drummond: Well, can you say whether that is observed recovery or simply the dashboard catching up?
+
+37
+00:26:07.742 --> 00:28:38.710
+Jaime Gibbs: Observed response, not just the dashboard. I retried the customer-facing path after the signal settled and it returned normally. Just to separate those, I have not tested every possible workflow, and I am not claiming the whole platform has been exhaustively checked. What I can say is the core route is responding and the checks that were delayed are no longer delayed. The next useful thing is a short watch period, with Shane keeping the queue in view.
+
+38
+00:28:38.710 --> 00:28:56.129
+Anita Moss: That gives me enough to stay in observation mode.
+
+39
+00:28:56.129 --> 00:29:00.000
+Shane Nelson: all good
+
+40
+00:29:00.000 --> 00:29:36.774
+Jackie Drummond: I’m not sending anything to customers at this stage. Jaime, carry on with your watch. Shane, same queue cover.
+
+41
+00:29:36.774 --> 00:32:36.774
+Jaime Gibbs: While we watch, I want to put one caveat on the table. A clean result in this segment tells us the handover behaved for the routes we exercised. It does not tell us that every customer task has been performed during the change. That is not a problem in itself, it is simply the limit of what we have checked today. If Shane sees a report that points to dispatch, reporting, or engineer updates, I can take the repro and compare it with the timing here. Until then, the observed behaviour is stable.
+
+42
+00:32:36.774 --> 00:33:13.548
+Anita Moss: Anita Moss: Honestly, that boundary is useful. Nobody should be asked to state more certainty than the evidence supports.
+
+43
+00:33:13.548 --> 00:33:23.226
+Shane Nelson: still nothing in queue tbh
+
+44
+00:33:23.226 --> 00:34:00.000
+Jackie Drummond: Okay, shall we keep the call open for the remaining watch, then I’ll decide whether ops needs any follow-up.
+
+45
+00:34:00.000 --> 00:34:25.161
+Anita Moss: I can stay for that. I will leave the technical judgement with Jaime.
+
+46
+00:34:25.161 --> 00:37:07.742
+Jaime Gibbs: The watch has been quiet from my side too. The response checks remain consistent, and I have no new signal that suggests the handover caused a customer-facing interruption. I would describe this as stable within what we observed, not as a blanket statement about every use case. If Jackie wants a note for internal ops, I can provide the technical observations after the call. Shane has the support view covered, so there is no need for him to produce a technical account of it.
+
+47
+00:37:07.742 --> 00:37:38.710
+Jackie Drummond: That’s enough for me. We’ll close the active watch and keep normal support handling in place.
+
+48
+00:37:38.710 --> 00:37:40.645
+Shane Nelson: cool
+
+49
+00:37:40.645 --> 00:38:00.000
+Anita Moss: I will step away now. The staffing position is normal.

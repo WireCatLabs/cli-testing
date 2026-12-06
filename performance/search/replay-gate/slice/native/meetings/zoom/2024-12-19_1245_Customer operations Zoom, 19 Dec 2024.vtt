@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:23.909
+Jackie Drummond: Right, thanks for getting on. Can we start with the cases that are still bouncing back into tier two?
+
+2
+00:00:23.909 --> 00:02:04.581
+Brenda Stokes: um, yeah, the main one is the dispatch screen going blank after somebody changes an engineer's day and hits save. it comes back if they refresh, so they can keep working, but then they don't trust whether the job moved. i've got the screen recording and the browser details. i mean, it isn't every change, and that's made it a bit of a pain to pin down. i saw it twice this morning on the same account, then not again.
+
+3
+00:02:04.581 --> 00:02:22.198
+Allan Bennett: Do the recordings show the request failing, or only the screen after it returns?
+
+4
+00:02:22.198 --> 00:02:44.849
+Craig Hill: yeah, so one of mine had a red error in the console, then the save did go through
+
+5
+00:02:44.849 --> 00:02:46.107
+Donna Burns: Yeah.
+
+6
+00:02:46.107 --> 00:04:23.003
+Jackie Drummond: So, just keep the workaround plain for the customer. Refresh, check the job is where they put it, then carry on. Brenda, Craig, I don't want either of you guessing that a move failed when we can see it did save. Allan, can you tell us what you need from them before we start asking for more recordings? Donna, stay with us after that, please, I want to hear where Greywell is on the support coverage brief.
+
+7
+00:04:23.003 --> 00:04:46.913
+Allan Bennett: Browser version, exact time, user ID, and the network request. Need evidence before I call it a product fault.
+
+8
+00:04:46.913 --> 00:04:49.430
+Craig Hill: got it
+
+9
+00:04:49.430 --> 00:05:10.822
+Brenda Stokes: i can add that to the reply macro, pls. the old wording only asks for a screenshot
+
+10
+00:05:10.822 --> 00:05:14.597
+Donna Burns: No, go on.
+
+11
+00:05:14.597 --> 00:05:32.215
+Jackie Drummond: Good. Craig, what happened with the report export one? You said it looked separate.
+
+12
+00:05:32.215 --> 00:06:01.158
+Craig Hill: it is, i think. export finishes, but the file has the column headings and no job rows. they tried it on two reports
+
+13
+00:06:01.158 --> 00:06:08.708
+Allan Bennett: Same user permissions on both reports?
+
+14
+00:06:08.708 --> 00:06:09.966
+Brenda Stokes: Right.
+
+15
+00:06:09.966 --> 00:06:30.101
+Craig Hill: yeah. i checked that bit. the report preview has the rows, then the download is empty
+
+16
+00:06:30.101 --> 00:07:12.886
+Jackie Drummond: Can we hold the two cases apart in the notes. I don't want the export issue attached to the dispatch thread because both mention a save and somebody will join them up for us.
+
+17
+00:07:12.886 --> 00:07:31.762
+Brenda Stokes: yep, i'll split the internal notes. sorry, they were sitting under the same customer reply
+
+18
+00:07:31.762 --> 00:07:43.087
+Allan Bennett: Send me the empty export and its report configuration.
+
+19
+00:07:43.087 --> 00:08:09.513
+Donna Burns: I can hear you all right now, by the way. Phone signal was doing that little robot thing at the start.
+
+20
+00:08:09.513 --> 00:08:23.356
+Jackie Drummond: Fine. Donna, on the coverage brief, have you had anything usable?
+
+21
+00:08:23.356 --> 00:08:24.614
+Craig Hill: uh-huh
+
+22
+00:08:24.614 --> 00:10:53.104
+Donna Burns: Yes, a couple of people have asked sensible questions, mostly about how much of the day is live customer work and how much is case follow-up. I have not told anybody they are through to anything, obviously. The brief reads as tier-two support with a fair bit of judgement, and that is what I have said. One person was very focused on remote days and another wanted to know whether they would be expected to write product fixes. I said the first point needs your answer, Jackie, and the second is not how the brief is framed. If you can give me a few lines on the working pattern, I can stop people filling in the gaps themselves.
+
+23
+00:10:53.104 --> 00:12:33.775
+Allan Bennett: For the product point, state that tier two gathers reproducible evidence and escalates defects. Engineering owns fixes. They may test a fix when asked, but they do not commit it or set release timing. On remote work, I have no policy detail to add. Jackie should give you the current arrangement. Also, if candidates say they have used field-service software, ask what they actually did with it. Scheduling is not the same as handling a broken dispatch workflow under pressure.
+
+24
+00:12:33.775 --> 00:13:05.235
+Jackie Drummond: That works. Donna, send the questions over and I'll answer the working pattern in writing. No promises from our side until we've seen the people.
+
+25
+00:13:05.235 --> 00:13:30.403
+Donna Burns: Will do. And, er, I will keep the technical bit exactly as Allan put it, because that saves it drifting.
+
+26
+00:13:30.403 --> 00:13:56.829
+Brenda Stokes: can i ask about the dispatch reply. do we say we're investigating, or leave it at the refresh steps for now?
+
+27
+00:13:56.829 --> 00:13:58.087
+Allan Bennett: Yeah.
+
+28
+00:13:58.087 --> 00:14:24.513
+Jackie Drummond: Say we are investigating the behaviour they reported, and give the refresh steps. Don't suggest a fix is on its way.
+
+29
+00:14:24.513 --> 00:14:50.940
+Craig Hill: yeah, so on the export one, the customer is asking if they should rebuild the report. i haven't told them to
+
+30
+00:14:50.940 --> 00:14:53.456
+Jackie Drummond: Right then.
+
+31
+00:14:53.456 --> 00:15:12.332
+Allan Bennett: Do not ask them to rebuild it yet. We need the configuration as it stands.
+
+32
+00:15:12.332 --> 00:15:13.591
+Donna Burns: Mm.
+
+33
+00:15:13.591 --> 00:15:43.792
+Brenda Stokes: i'll send the dispatch macro update after this. and i'll ask for the network bit in a separate line so it doesnt get missed
+
+34
+00:15:43.792 --> 00:15:45.050
+Craig Hill: ta
+
+35
+00:15:45.050 --> 00:16:16.510
+Jackie Drummond: Craig, you handle the export reply and hold off on any rebuild advice. Brenda, take the dispatch wording. Allan, shout if either attachment is missing.
+
+36
+00:16:16.510 --> 00:18:33.674
+Donna Burns: Before I drop, one thing from my side. The people I have spoken with respond better when the role is described through the actual day, not a stack of labels. I can say they would be looking at customer reports, checking whether something can be reproduced, getting clean details to the technical team, and keeping the customer updated while that happens. I won't dress it up as an engineering post, because that would bring the wrong sort of conversation. If you send me the remote-working answer, I can send the brief back out this afternoon with that included. FYI, I won't imply any decision has been made about anyone.
+
+37
+00:18:33.674 --> 00:22:06.342
+Allan Bennett: On the two cases, I want to separate what the browser shows from what the service accepted. For dispatch, the useful path is the save request, its response, and then the next load of that job. If the request succeeds and the reload has the moved job, the operational effect is there even if the page failed to redraw. That still matters, because people will retry a move and may create confusion, but it gives us a narrower problem. If the request fails, we need the error body and timing. For the export, the report preview tells us the query can return rows. The download path may be applying a different filter or failing while it builds the file. I need one untouched configuration, the empty file, and the time the download was run. Please don't alter report fields, permissions, or filters until I have copied the data. I am not giving an ETA. Once I can reproduce either one, I can say what the next technical step is.
+
+38
+00:22:06.342 --> 00:23:40.721
+Brenda Stokes: um, yeah, that helps. i'll put the dispatch ask in normal words, then paste the technical detail underneath so they can send it if their admin is around. for the export case i'll tell them we're looking at the file generation and ask them not to edit the report for now. i mean, they'll probably ask why, so i'll say we need to see the current setup as it was when the empty download happened.
+
+39
+00:23:40.721 --> 00:25:00.000
+Jackie Drummond: Good. Keep the customer replies calm and specific. Donna, send me the questions from Greywell and I’ll get the working-pattern answer back to you today. Allan, take the attachments when they arrive. Brenda and Craig, put a note on each case after you send the replies, so whoever picks up later can see exactly what we asked for. We can leave it there.

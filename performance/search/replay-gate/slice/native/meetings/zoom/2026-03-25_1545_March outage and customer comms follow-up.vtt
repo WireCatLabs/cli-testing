@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:30.357
+Jackie Drummond: Hi Allan, Ella, Shane. It’s 15:45, so let’s start with the March outage and the customer follow-up.
+
+2
+00:00:30.357 --> 00:00:33.929
+Shane Nelson: yeah, here.
+
+3
+00:00:33.929 --> 00:00:48.214
+Ella Pearson: hi, yep. i’ve got the draft replies open
+
+4
+00:00:48.214 --> 00:03:00.357
+Jackie Drummond: Okay, so, the March outage is marked monitoring now. I don’t want us treating that as finished from the customer side, though. We had people trying to dispatch engineers while the screen was hanging, then they got a late update and had to ring support anyway. Shane, I want the call notes reflected in what Ella sends. Allan, you can say what engineering is watching, but keep the wording to what we know today.
+
+5
+00:03:00.357 --> 00:05:32.143
+Allan Bennett: The short version is, service recovered after the change was rolled back. I mean, technically, we are still watching the queue behaviour and the dispatch screen response under normal traffic. There was no indication that field jobs disappeared. Some updates appeared late, and that is the bit customers felt. I would not put a technical cause in a customer note yet, because the incident review has not finished testing the sequence. We can give them the practical position and an ETA for the next update.
+
+6
+00:05:32.143 --> 00:05:33.929
+Shane Nelson: mhm.
+
+7
+00:05:33.929 --> 00:07:49.643
+Ella Pearson: i think the first note needs to own the disruption in plain words. people were asking if their engineers had lost jobs, and a few were angry because they’d already told customers a visit time. i can say the dispatch page was delayed and that teams may have needed to refresh or retry. then a separate bit says we’re monitoring it. i’d leave out rollback and queues, yeah, people will read that as something still broken.
+
+8
+00:07:49.643 --> 00:08:14.643
+Jackie Drummond: Yes. Put the impact first, then what they can do if it happens again.
+
+9
+00:08:14.643 --> 00:08:34.286
+Shane Nelson: the calls were mostly, um, “can i trust today’s schedule” stuff.
+
+10
+00:08:34.286 --> 00:08:55.714
+Ella Pearson: yeah. i can use that feeling without putting it quite like that
+
+11
+00:08:55.714 --> 00:08:57.500
+Allan Bennett: Right.
+
+12
+00:08:57.500 --> 00:09:29.643
+Jackie Drummond: Shane, were there any repeat questions where the answer in the draft would send them back to support?
+
+13
+00:09:29.643 --> 00:09:35.000
+Shane Nelson: yep, got it.
+
+14
+00:09:35.000 --> 00:10:21.429
+Shane Nelson: some asked whether a refresh could create a duplicate visit. it didn’t look like it did, but i was telling them not to keep clicking it.
+
+15
+00:10:21.429 --> 00:11:54.286
+Allan Bennett: That is sensible. A refresh should not create a duplicate visit, from what we have seen, but the customer wording can say refresh once and wait for the page to return. If it does not, contact support with the job reference and the time they tried. That gives Shane’s team something usable.
+
+16
+00:11:54.286 --> 00:12:08.571
+Ella Pearson: i’ll add that. short steps, no big explainer
+
+17
+00:12:08.571 --> 00:16:20.357
+Allan Bennett: There is one point I want handled carefully. We had reports from the morning where a dispatcher saw an old assignment for a little while, then the correct assignment arrived. The records behind it were not being rewritten, as far as our checks show, but somebody looking at a tablet in a van does not care about that distinction. They care whether they send the engineer to the wrong place. So the wording should say that if the schedule looks stale, refresh once, check the job reference, then call support before moving a visit. Do not say there was no impact. There was an operational impact for people waiting on the page. Also, we should not give a time for monitoring to end. We need another period of normal load and the review team still has work on the event order.
+
+18
+00:16:20.357 --> 00:18:37.857
+Jackie Drummond: That’s helpful. The incident review is with Carter Manning, Allan Bennett, Alfred Davison, Teddy Morrison, and Connie Hughes. I need that group to settle the event order and give us the internal actions, not a customer-facing technical paper. Ella needs enough to send the next note, and Shane needs a line he can use when someone asks whether their schedule is safe to work from. Those are different things, so don’t hold one up for the other.
+
+19
+00:18:37.857 --> 00:20:25.000
+Ella Pearson: okay. i’ll keep the customer note on what they saw and what to do. for the next update, can we say we’re still watching performance, then say we’ll post again after the review group has checked the timeline? i dont want to imply the review is a fix, because it’ll sound like they need to wait before using the platform.
+
+20
+00:20:25.000 --> 00:20:33.929
+Shane Nelson: yeah, that reads less scary.
+
+21
+00:20:33.929 --> 00:20:57.143
+Jackie Drummond: Use “still watching performance”. Leave the review group out of the outward note.
+
+22
+00:20:57.143 --> 00:21:02.500
+Allan Bennett: no, go on.
+
+23
+00:21:02.500 --> 00:21:36.429
+Ella Pearson: one question. do we send it to people who didn’t contact us, or only reply to the open cases?
+
+24
+00:21:36.429 --> 00:21:40.000
+Shane Nelson: yeah, sure.
+
+25
+00:21:40.000 --> 00:22:08.571
+Jackie Drummond: Send it to affected customers, including those with no open case. We have the incident list.
+
+26
+00:22:08.571 --> 00:22:37.143
+Allan Bennett: I can give Ella a checked sentence on the current system behaviour before she sends it.
+
+27
+00:22:37.143 --> 00:22:40.714
+Ella Pearson: fair enough.
+
+28
+00:22:40.714 --> 00:24:42.143
+Jackie Drummond: Ella, draft it today and send it to Allan and me for a quick read. Shane, keep tagging calls that mention duplicate visits, stale schedules, or engineers already on the road. I want the actual wording people use, including the messy bits. If the same question keeps coming in, Ella can add it to the help line. Don’t wait for the incident review to close before flagging it.
+
+29
+00:24:42.143 --> 00:28:36.071
+Allan Bennett: I will add a small internal note for support as well, because the boundary matters. If someone sees a page that does not return after one refresh, support can collect the job reference, the approximate time, and whether they were on the dispatch screen or the mobile view. That lets engineering compare reports without asking the customer to diagnose anything. If the schedule is visible and simply looks old, they should not repeatedly retry actions. They can refresh once, verify the job reference, and call in if it is still wrong. I do not want that presented as a guarantee that every display issue is the same incident. It is a safe response while monitoring continues. The review may show separate paths, and if it does, we will change the guidance.
+
+30
+00:28:36.071 --> 00:28:39.643
+Shane Nelson: i agree.
+
+31
+00:28:39.643 --> 00:29:10.000
+Ella Pearson: i’ll send the draft once allan’s line is in. pls flag any wording that sounds too technical
+
+32
+00:29:10.000 --> 00:29:35.000
+Jackie Drummond: Good. We’ll use the next customer replies to see if the wording is landing.
+
+33
+00:29:35.000 --> 00:30:00.000
+Allan Bennett: And I will post the monitoring position internally when I have the next check.

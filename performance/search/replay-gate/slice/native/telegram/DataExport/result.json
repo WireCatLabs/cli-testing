@@ -1,0 +1,2937 @@
+{
+ "about": "Here is the data you requested. Remember: Telegram is ad free, it doesn't sell your data.",
+ "personal_information": {
+  "user_id": 6375537326,
+  "first_name": "Jackie",
+  "last_name": "Drummond",
+  "phone_number": "+44 7700 900899",
+  "username": "",
+  "bio": ""
+ },
+ "profile_pictures": [],
+ "chats": {
+  "about": "This is the list of all chats with their messages.",
+  "list": [
+   {
+    "name": "Katie Knight",
+    "type": "personal_chat",
+    "id": 5683685732,
+    "messages": [
+     {
+      "id": 3542,
+      "type": "message",
+      "date": "2025-01-13T10:31:01",
+      "date_unixtime": "1736764261",
+      "from": "Jackie Drummond",
+      "from_id": "user6375537326",
+      "text": "knee niggle still there. physio quoted £3,700 lol",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "knee niggle still there. physio quoted £3,700 lol"
+       }
+      ]
+     },
+     {
+      "id": 3572,
+      "type": "message",
+      "date": "2025-03-31T09:26:16",
+      "date_unixtime": "1743409576",
+      "from": "Katie Knight",
+      "from_id": "user5074830477",
+      "text": "yep morning! will you do the biscuits or shall i grab some",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "yep morning! will you do the biscuits or shall i grab some"
+       }
+      ]
+     },
+     {
+      "id": 3575,
+      "type": "message",
+      "date": "2025-03-31T12:54:38",
+      "date_unixtime": "1743422078",
+      "from": "Jackie Drummond",
+      "from_id": "user6375537326",
+      "text": "You grab them, AGM budget is £33",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "You grab them, AGM budget is £33"
+       }
+      ]
+     },
+     {
+      "id": 3603,
+      "type": "message",
+      "date": "2026-02-07T21:21:01",
+      "date_unixtime": "1770499261",
+      "from": "Jackie Drummond",
+      "from_id": "user6375537326",
+      "text": "yep. also the winter sale deal on the watch is £224.05",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "yep. also the winter sale deal on the watch is £224.05"
+       }
+      ]
+     },
+     {
+      "id": 3631,
+      "type": "message",
+      "date": "2026-11-08T21:23:43",
+      "date_unixtime": "1794173023",
+      "from": "Katie Knight",
+      "from_id": "user5074830477",
+      "text": "i can grab them",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "i can grab them"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Kelvin Dawson",
+    "type": "personal_chat",
+    "id": 9637538870,
+    "messages": [
+     {
+      "id": 3959,
+      "type": "message",
+      "date": "2025-02-03T19:00:01",
+      "date_unixtime": "1738609201",
+      "from": "Jackie Drummond",
+      "from_id": "user6375537326",
+      "text": "AGM’s 19:00\nsending the hall link now",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "AGM’s 19:00\nsending the hall link now"
+       }
+      ]
+     },
+     {
+      "id": 3973,
+      "type": "message",
+      "date": "2025-02-03T20:08:04",
+      "date_unixtime": "1738613284",
+      "from": "Jackie Drummond",
+      "from_id": "user6375537326",
+      "text": "👍",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "👍"
+       }
+      ]
+     },
+     {
+      "id": 3989,
+      "type": "message",
+      "date": "2025-08-15T20:13:17",
+      "date_unixtime": "1755285197",
+      "from": "Jackie Drummond",
+      "from_id": "user6375537326",
+      "text": "ta 👍",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "ta 👍"
+       }
+      ]
+     },
+     {
+      "id": 3994,
+      "type": "message",
+      "date": "2025-08-15T20:13:20",
+      "date_unixtime": "1755285200",
+      "from": "Jackie Drummond",
+      "from_id": "user6375537326",
+      "text": "good, were they all the invoices?",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "good, were they all the invoices?"
+       }
+      ]
+     },
+     {
+      "id": 3997,
+      "type": "message",
+      "date": "2026-04-06T22:31:23",
+      "date_unixtime": "1775511083",
+      "from": "Kelvin Dawson",
+      "from_id": "user4911995727",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123997,
+      "width": 1280,
+      "height": 960,
+      "text": "Do you remember the date of the spring 10k next year? I think I'm hooked now 🙂",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Do you remember the date of the spring 10k next year? I think I'm hooked now 🙂"
+       }
+      ]
+     },
+     {
+      "id": 3998,
+      "type": "message",
+      "date": "2026-04-06T22:35:00",
+      "date_unixtime": "1775511300",
+      "from": "Jackie Drummond",
+      "from_id": "user6375537326",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123998,
+      "width": 1280,
+      "height": 960,
+      "text": "lol",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "lol"
+       }
+      ]
+     },
+     {
+      "id": 4000,
+      "type": "message",
+      "date": "2026-04-06T22:37:03",
+      "date_unixtime": "1775511423",
+      "from": "Kelvin Dawson",
+      "from_id": "user4911995727",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 124000,
+      "width": 1280,
+      "height": 960,
+      "text": "Teddy wants parking near the start. I think the spring 10k lot nearby was £64 this year 😂",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Teddy wants parking near the start. I think the spring 10k lot nearby was £64 this year 😂"
+       }
+      ]
+     },
+     {
+      "id": 4003,
+      "type": "message",
+      "date": "2026-04-06T22:43:24",
+      "date_unixtime": "1775511804",
+      "from": "Jackie Drummond",
+      "from_id": "user6375537326",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 124003,
+      "width": 1280,
+      "height": 960,
+      "text": "that's steep, park further out?",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "that's steep, park further out?"
+       }
+      ]
+     },
+     {
+      "id": 4011,
+      "type": "message",
+      "date": "2026-10-17T16:54:00",
+      "date_unixtime": "1792252440",
+      "from": "Jackie Drummond",
+      "from_id": "user6375537326",
+      "text": "thinking about next year’s 10k\n\ncan you talk after 5?",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "thinking about next year’s 10k\n\ncan you talk after 5?"
+       }
+      ]
+     },
+     {
+      "id": 4012,
+      "type": "message",
+      "date": "2026-10-17T17:12:40",
+      "date_unixtime": "1792253560",
+      "from": "Kelvin Dawson",
+      "from_id": "user4911995727",
+      "text": "can do. route is 09:15",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "can do. route is 09:15"
+       }
+      ]
+     },
+     {
+      "id": 4015,
+      "type": "message",
+      "date": "2026-10-17T17:14:21",
+      "date_unixtime": "1792253661",
+      "from": "Jackie Drummond",
+      "from_id": "user6375537326",
+      "text": "great\n\ni'll look at the route notes",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "great\n\ni'll look at the route notes"
+       }
+      ]
+     },
+     {
+      "id": 4017,
+      "type": "message",
+      "date": "2026-10-17T17:17:22",
+      "date_unixtime": "1792253842",
+      "from": "Jackie Drummond",
+      "from_id": "user6375537326",
+      "text": "route looks good\n\ntuesday 09:00 recce then. mud permitting lol",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "route looks good\n\ntuesday 09:00 recce then. mud permitting lol"
+       }
+      ]
+     },
+     {
+      "id": 4018,
+      "type": "message",
+      "date": "2026-10-17T17:18:47",
+      "date_unixtime": "1792253927",
+      "from": "Kelvin Dawson",
+      "from_id": "user4911995727",
+      "text": "ta 👍",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "ta 👍"
+       }
+      ]
+     },
+     {
+      "id": 4020,
+      "type": "message",
+      "date": "2026-10-17T17:18:57",
+      "date_unixtime": "1792253937",
+      "from": "Kelvin Dawson",
+      "from_id": "user4911995727",
+      "text": "sent the route photo\nray's muddy bit is 10:45",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "sent the route photo\nray's muddy bit is 10:45"
+       }
+      ]
+     },
+     {
+      "id": 4021,
+      "type": "message",
+      "date": "2026-10-17T17:19:03",
+      "date_unixtime": "1792253943",
+      "from": "Jackie Drummond",
+      "from_id": "user6375537326",
+      "text": "i'll bring 2 pairs of shoes",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "i'll bring 2 pairs of shoes"
+       }
+      ]
+     },
+     {
+      "id": 4023,
+      "type": "message",
+      "date": "2026-10-17T17:19:47",
+      "date_unixtime": "1792253987",
+      "from": "Kelvin Dawson",
+      "from_id": "user4911995727",
+      "text": "church water station, 11:30",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "church water station, 11:30"
+       }
+      ]
+     },
+     {
+      "id": 4024,
+      "type": "message",
+      "date": "2026-10-17T17:20:43",
+      "date_unixtime": "1792254043",
+      "from": "Jackie Drummond",
+      "from_id": "user6375537326",
+      "text": "good, that should work",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "good, that should work"
+       }
+      ]
+     },
+     {
+      "id": 4043,
+      "type": "message",
+      "date": "2026-11-01T21:19:34",
+      "date_unixtime": "1793567974",
+      "from": "Kelvin Dawson",
+      "from_id": "user4911995727",
+      "text": "ta",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "ta"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Open Trail Runners UK 🥾",
+    "type": "private_supergroup",
+    "id": 9069153051,
+    "messages": [
+     {
+      "id": 3196,
+      "type": "message",
+      "date": "2024-12-15T20:00:33",
+      "date_unixtime": "1734292833",
+      "from": "Isaiah Webb",
+      "from_id": "user5559690112",
+      "reply_to_message_id": 3187,
+      "text": "First physio appointment is Tue 14th, so get the questions written down before you go.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "First physio appointment is Tue 14th, so get the questions written down before you go."
+       }
+      ]
+     },
+     {
+      "id": 3203,
+      "type": "message",
+      "date": "2025-01-12T17:00:04",
+      "date_unixtime": "1736701204",
+      "from": "Gene Davies",
+      "from_id": "user5119929024",
+      "text": "Jackie’s knee niggle has Shaun joking about running slowly together lol",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Jackie’s knee niggle has Shaun joking about running slowly together lol"
+       }
+      ]
+     },
+     {
+      "id": 3230,
+      "type": "message",
+      "date": "2025-02-14T19:19:00",
+      "date_unixtime": "1739560740",
+      "from": "Luis Morley",
+      "from_id": "user2936278530",
+      "text": "Is Catherine still offering a lift for Thursday pub night, and is she leaving at 07:15?",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Is Catherine still offering a lift for Thursday pub night, and is she leaving at 07:15?"
+       }
+      ]
+     },
+     {
+      "id": 3231,
+      "type": "message",
+      "date": "2025-02-14T19:20:32",
+      "date_unixtime": "1739560832",
+      "from": "Nelson Dyer",
+      "from_id": "user5802947632",
+      "text": "She said 7.15.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "She said 7.15."
+       }
+      ]
+     },
+     {
+      "id": 3233,
+      "type": "message",
+      "date": "2025-02-14T19:23:13",
+      "date_unixtime": "1739560993",
+      "from": "Luis Morley",
+      "from_id": "user2936278530",
+      "text": "What is everyone doing if the rain carries on through the morning? The forecast looks properly miserable, and I cannot see an outdoor run being much fun at 09:30. Is anyone swapping it for a treadmill, or are we all pretending waterproof socks solve everything?",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "What is everyone doing if the rain carries on through the morning? The forecast looks properly miserable, and I cannot see an outdoor run being much fun at 09:30. Is anyone swapping it for a treadmill, or are we all pretending waterproof socks solve everything?"
+       }
+      ]
+     },
+     {
+      "id": 3236,
+      "type": "message",
+      "date": "2025-02-14T19:42:50",
+      "date_unixtime": "1739562170",
+      "from": "Kenny Rowley",
+      "from_id": "user7132863134",
+      "text": "At half 9 it'll still be tipping down. Treadmill.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "At half 9 it'll still be tipping down. Treadmill."
+       }
+      ]
+     },
+     {
+      "id": 3237,
+      "type": "message",
+      "date": "2025-02-14T19:48:08",
+      "date_unixtime": "1739562488",
+      "from": "Kenny Rowley",
+      "from_id": "user7132863134",
+      "text": "Wednesday-no, Thursday.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Wednesday-no, Thursday."
+       }
+      ]
+     },
+     {
+      "id": 3239,
+      "type": "message",
+      "date": "2025-02-14T20:10:09",
+      "date_unixtime": "1739563809",
+      "from": "Nelson Dyer",
+      "from_id": "user5802947632",
+      "text": "For anyone easing back in, easy 20 minutes is plenty. Keep it flat, keep the effort low, and stop before the knee gets a vote. You can always add a few minutes next time if it feels completely ordinary afterwards.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "For anyone easing back in, easy 20 minutes is plenty. Keep it flat, keep the effort low, and stop before the knee gets a vote. You can always add a few minutes next time if it feels completely ordinary afterwards."
+       }
+      ]
+     },
+     {
+      "id": 3242,
+      "type": "message",
+      "date": "2025-02-14T21:06:13",
+      "date_unixtime": "1739567173",
+      "from": "Nelson Dyer",
+      "from_id": "user5802947632",
+      "text": "The paths by the canal were slick even before tea.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "The paths by the canal were slick even before tea."
+       }
+      ]
+     },
+     {
+      "id": 3244,
+      "type": "message",
+      "date": "2025-02-14T21:06:31",
+      "date_unixtime": "1739567191",
+      "from": "Kenny Rowley",
+      "from_id": "user7132863134",
+      "reply_to_message_id": 3233,
+      "text": "Shaun says he'll run slowly together at half 2, if anyone needs an excuse not to race the puddles.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Shaun says he'll run slowly together at half 2, if anyone needs an excuse not to race the puddles."
+       }
+      ]
+     },
+     {
+      "id": 3245,
+      "type": "message",
+      "date": "2025-02-14T21:08:02",
+      "date_unixtime": "1739567282",
+      "from": "Katie Knight",
+      "from_id": "user5074830477",
+      "text": "Back to club run next, Jackie 🙂",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Back to club run next, Jackie 🙂"
+       }
+      ]
+     },
+     {
+      "id": 3246,
+      "type": "message",
+      "date": "2025-02-14T21:10:41",
+      "date_unixtime": "1739567441",
+      "from": "Kirk Mistry",
+      "from_id": "user6116343046",
+      "reply_to_message_id": 3245,
+      "file": "(File not included. Change data exporting settings to download.)",
+      "file_name": "sticker.webp",
+      "file_size": 48000,
+      "media_type": "sticker",
+      "mime_type": "image/webp",
+      "text": "",
+      "text_entities": []
+     },
+     {
+      "id": 3247,
+      "type": "message",
+      "date": "2025-03-05T17:46:00",
+      "date_unixtime": "1741196760",
+      "from": "Kelvin Dawson",
+      "from_id": "user4911995727",
+      "text": "AGM bits are starting to stack up. I will put a note together for the committee.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "AGM bits are starting to stack up. I will put a note together for the committee."
+       }
+      ]
+     },
+     {
+      "id": 3261,
+      "type": "message",
+      "date": "2025-03-05T19:22:50",
+      "date_unixtime": "1741202570",
+      "from": "Whitney Fisher",
+      "from_id": "user259369346",
+      "text": "For the AGM, Ruth asked if the first-aid kit has been restocked",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "For the AGM, Ruth asked if the first-aid kit has been restocked"
+       }
+      ]
+     },
+     {
+      "id": 3282,
+      "type": "message",
+      "date": "2025-03-05T20:07:28",
+      "date_unixtime": "1741205248",
+      "from": "Andrea Marsh",
+      "from_id": "user420979489",
+      "text": "need 2 tables for tea?",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "need 2 tables for tea?"
+       }
+      ]
+     },
+     {
+      "id": 3295,
+      "type": "message",
+      "date": "2025-03-05T20:07:38",
+      "date_unixtime": "1741205258",
+      "from": "Andrea Marsh",
+      "from_id": "user420979489",
+      "text": "who's bringing biscuits then",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "who's bringing biscuits then"
+       }
+      ]
+     },
+     {
+      "id": 3302,
+      "type": "message",
+      "date": "2025-03-24T23:50:00",
+      "date_unixtime": "1742860200",
+      "from": "Hanna Patel",
+      "from_id": "user2262585338",
+      "text": "The physio has put seven sessions in the diary, so give the calf a proper chance rather than testing it every other day.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "The physio has put seven sessions in the diary, so give the calf a proper chance rather than testing it every other day."
+       }
+      ]
+     },
+     {
+      "id": 3304,
+      "type": "message",
+      "date": "2025-03-24T23:50:00",
+      "date_unixtime": "1742860200",
+      "from": "Hanna Patel",
+      "from_id": "user2262585338",
+      "reply_to_message_id": 3327,
+      "text": "Committee agenda has 21 items, so it is being pushed to next week.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Committee agenda has 21 items, so it is being pushed to next week."
+       }
+      ]
+     },
+     {
+      "id": 3306,
+      "type": "message",
+      "date": "2025-03-24T23:50:00",
+      "date_unixtime": "1742860200",
+      "from": "Faith Perkins",
+      "from_id": "user961691775",
+      "file": "(File not included. Change data exporting settings to download.)",
+      "file_name": "VID_9293.mp4",
+      "file_size": 48000,
+      "media_type": "video_file",
+      "mime_type": "video/mp4",
+      "text": "Recovery smoothie for Sun 13th",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Recovery smoothie for Sun 13th"
+       }
+      ]
+     },
+     {
+      "id": 3307,
+      "type": "message",
+      "date": "2025-03-24T23:50:00",
+      "date_unixtime": "1742860200",
+      "from": "Heather Bell",
+      "from_id": "user2309658880",
+      "reply_to_message_id": 3326,
+      "text": "No long run Sat 12th then - tea and feet up instead. 🙂",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "No long run Sat 12th then - tea and feet up instead. 🙂"
+       }
+      ]
+     },
+     {
+      "id": 3308,
+      "type": "message",
+      "date": "2025-03-24T23:50:00",
+      "date_unixtime": "1742860200",
+      "from": "Heather Bell",
+      "from_id": "user2309658880",
+      "reply_to_message_id": 3330,
+      "text": "Two degrees is hardly Arctic.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Two degrees is hardly Arctic."
+       }
+      ]
+     },
+     {
+      "id": 3309,
+      "type": "message",
+      "date": "2025-03-24T23:50:00",
+      "date_unixtime": "1742860200",
+      "from": "Jeremiah Saunders",
+      "from_id": "user4352023642",
+      "reply_to_message_id": 3326,
+      "text": "Half 5 is right; I counted 14 cars in the overflow last year.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Half 5 is right; I counted 14 cars in the overflow last year."
+       }
+      ]
+     },
+     {
+      "id": 3310,
+      "type": "message",
+      "date": "2025-03-24T23:50:00",
+      "date_unixtime": "1742860200",
+      "from": "Meredith Steele",
+      "from_id": "user6862862176",
+      "reply_to_message_id": 3328,
+      "text": "No, the cold one was Wed 16th - that was the properly bleak evening.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "No, the cold one was Wed 16th - that was the properly bleak evening."
+       }
+      ]
+     },
+     {
+      "id": 3311,
+      "type": "message",
+      "date": "2025-03-24T23:50:00",
+      "date_unixtime": "1742860200",
+      "from": "Jackie Drummond",
+      "from_id": "user6375537326",
+      "file": "(File not included. Change data exporting settings to download.)",
+      "file_name": "VID_2220.mp4",
+      "file_size": 48000,
+      "media_type": "video_file",
+      "mime_type": "video/mp4",
+      "text": "Entry fee £44 sorted",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Entry fee £44 sorted"
+       }
+      ]
+     },
+     {
+      "id": 3313,
+      "type": "message",
+      "date": "2025-03-24T23:50:00",
+      "date_unixtime": "1742860200",
+      "from": "Eileen Sutton",
+      "from_id": "user1366923493",
+      "text": "For the calf, I would keep the useful things boring: gentle mobility, sensible shoes, and no sudden urge to prove anything on a hill. A soft flask and something easy to drink afterwards will do more good than buying a cupboard full of powders. If it tightens, stop there.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "For the calf, I would keep the useful things boring: gentle mobility, sensible shoes, and no sudden urge to prove anything on a hill. A soft flask and something easy to drink afterwards will do more good than buying a cupboard full of powders. If it tightens, stop there."
+       }
+      ]
+     },
+     {
+      "id": 3316,
+      "type": "message",
+      "date": "2025-03-24T23:50:28",
+      "date_unixtime": "1742860228",
+      "from": "Jeremiah Saunders",
+      "from_id": "user4352023642",
+      "text": "It was 35, yes - the whole joke was that it felt like we had been told to run through a freezer, when the thermometer was nowhere near as dramatic as everyone made out. The wind off the open bit made it feel worse, granted, and I am not volunteering to stand about in shorts while people debate it. But it was 35, not some heroic sub-zero expedition. Bring an extra layer for before and after, keep moving when you can, and it will be fine. The sensible bit is watching the calf, not winning the argument about who suffered most in the cold.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "It was 35, yes - the whole joke was that it felt like we had been told to run through a freezer, when the thermometer was nowhere near as dramatic as everyone made out. The wind off the open bit made it feel worse, granted, and I am not volunteering to stand about in shorts while people debate it. But it was 35, not some heroic sub-zero expedition. Bring an extra layer for before and after, keep moving when you can, and it will be fine. The sensible bit is watching the calf, not winning the argument about who suffered most in the cold."
+       }
+      ]
+     },
+     {
+      "id": 3319,
+      "type": "message",
+      "date": "2025-03-24T23:50:48",
+      "date_unixtime": "1742860248",
+      "from": "Kaitlin Long",
+      "from_id": "user3287123007",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123319,
+      "width": 1280,
+      "height": 960,
+      "text": "Meet at 5pm for parking.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Meet at 5pm for parking."
+       }
+      ]
+     },
+     {
+      "id": 3321,
+      "type": "message",
+      "date": "2025-03-24T23:50:48",
+      "date_unixtime": "1742860248",
+      "from": "Heather Bell",
+      "from_id": "user2309658880",
+      "text": "The committee agenda has been pushed to next week and, honestly, that is a relief. We have a surprising amount to settle after the spring work, and trying to rush it through after training would only mean half the decisions get revisited. I have read through the papers and the attendance note says 29 per cent have replied so far, which is not enough to pretend we have a useful picture. Can people send a quick yes or no when they get a moment? It is not a lecture, just much easier to set a table and know whether we need the bigger room. I will bring the notes from the last discussion, plus the spare pens, because they vanished at an impressive rate last time. If anyone has an item that genuinely cannot wait, put it in the chat tonight and we can make sure it is not lost in the general chatter.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "The committee agenda has been pushed to next week and, honestly, that is a relief. We have a surprising amount to settle after the spring work, and trying to rush it through after training would only mean half the decisions get revisited. I have read through the papers and the attendance note says 29 per cent have replied so far, which is not enough to pretend we have a useful picture. Can people send a quick yes or no when they get a moment? It is not a lecture, just much easier to set a table and know whether we need the bigger room. I will bring the notes from the last discussion, plus the spare pens, because they vanished at an impressive rate last time. If anyone has an item that genuinely cannot wait, put it in the chat tonight and we can make sure it is not lost in the general chatter."
+       }
+      ]
+     },
+     {
+      "id": 3322,
+      "type": "message",
+      "date": "2025-03-24T23:51:29",
+      "date_unixtime": "1742860289",
+      "from": "Faith Perkins",
+      "from_id": "user961691775",
+      "text": "They've made it eight sessions, not seven, so there is room to build back properly.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "They've made it eight sessions, not seven, so there is room to build back properly."
+       }
+      ]
+     },
+     {
+      "id": 3323,
+      "type": "message",
+      "date": "2025-03-24T23:51:59",
+      "date_unixtime": "1742860319",
+      "from": "Heather Bell",
+      "from_id": "user2309658880",
+      "text": "The long run is cancelled, so please do not turn up expecting company.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "The long run is cancelled, so please do not turn up expecting company."
+       }
+      ]
+     },
+     {
+      "id": 3324,
+      "type": "message",
+      "date": "2025-03-24T23:52:21",
+      "date_unixtime": "1742860341",
+      "from": "Hanna Patel",
+      "from_id": "user2262585338",
+      "file": "(File not included. Change data exporting settings to download.)",
+      "file_name": "PTT-1802.opus",
+      "file_size": 48000,
+      "media_type": "voice_message",
+      "mime_type": "audio/ogg",
+      "text": "Calf notes",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Calf notes"
+       }
+      ]
+     },
+     {
+      "id": 3325,
+      "type": "message",
+      "date": "2025-03-24T23:52:47",
+      "date_unixtime": "1742860367",
+      "from": "Hanna Patel",
+      "from_id": "user2262585338",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123325,
+      "width": 1280,
+      "height": 960,
+      "text": "Parking at the race start shuts at half 8, so do not leave it until the last minute.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Parking at the race start shuts at half 8, so do not leave it until the last minute."
+       }
+      ]
+     },
+     {
+      "id": 3326,
+      "type": "message",
+      "date": "2025-03-24T23:54:23",
+      "date_unixtime": "1742860463",
+      "from": "Eileen Sutton",
+      "from_id": "user1366923493",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123326,
+      "width": 1280,
+      "height": 960,
+      "text": "Parking closes half 5, not 5.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Parking closes half 5, not 5."
+       }
+      ]
+     },
+     {
+      "id": 3327,
+      "type": "message",
+      "date": "2025-03-24T23:54:32",
+      "date_unixtime": "1742860472",
+      "from": "Jeremiah Saunders",
+      "from_id": "user4352023642",
+      "text": "Sounds like a calf strain to me.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Sounds like a calf strain to me."
+       }
+      ]
+     },
+     {
+      "id": 3328,
+      "type": "message",
+      "date": "2025-03-24T23:55:12",
+      "date_unixtime": "1742860512",
+      "from": "Heather Bell",
+      "from_id": "user2309658880",
+      "text": "Wasn't it 35?",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Wasn't it 35?"
+       }
+      ]
+     },
+     {
+      "id": 3329,
+      "type": "message",
+      "date": "2025-03-24T23:55:33",
+      "date_unixtime": "1742860533",
+      "from": "Arthur Hilton",
+      "from_id": "user6663599959",
+      "text": "If the calf behaves, I am aiming for 1.45. Anything steadier than that is still a decent day out.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "If the calf behaves, I am aiming for 1.45. Anything steadier than that is still a decent day out."
+       }
+      ]
+     },
+     {
+      "id": 3330,
+      "type": "message",
+      "date": "2025-03-24T23:56:43",
+      "date_unixtime": "1742860603",
+      "from": "Meredith Steele",
+      "from_id": "user6862862176",
+      "text": "Parking is £37, which is a bit cheeky for a field.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Parking is £37, which is a bit cheeky for a field."
+       }
+      ]
+     },
+     {
+      "id": 3333,
+      "type": "message",
+      "date": "2025-03-24T23:57:02",
+      "date_unixtime": "1742860622",
+      "from": "Faith Perkins",
+      "from_id": "user961691775",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123333,
+      "width": 1280,
+      "height": 960,
+      "text": "",
+      "text_entities": []
+     },
+     {
+      "id": 3334,
+      "type": "message",
+      "date": "2025-03-24T23:57:05",
+      "date_unixtime": "1742860625",
+      "from": "Jeremiah Saunders",
+      "from_id": "user4352023642",
+      "text": "The cold-weather joke started on Sun 13th, after that windy run.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "The cold-weather joke started on Sun 13th, after that windy run."
+       }
+      ]
+     },
+     {
+      "id": 3337,
+      "type": "message",
+      "date": "2025-03-24T23:57:38",
+      "date_unixtime": "1742860658",
+      "from": "Jeremiah Saunders",
+      "from_id": "user4352023642",
+      "reply_to_message_id": 3329,
+      "text": "Oof.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Oof."
+       }
+      ]
+     },
+     {
+      "id": 3346,
+      "type": "message",
+      "date": "2025-07-14T23:50:00",
+      "date_unixtime": "1752533400",
+      "from": "Tristan Baldwin",
+      "from_id": "user1287139949",
+      "reply_to_message_id": 3344,
+      "file": "(File not included. Change data exporting settings to download.)",
+      "file_name": "PTT-7294.opus",
+      "file_size": 48000,
+      "media_type": "voice_message",
+      "mime_type": "audio/ogg",
+      "text": "Splitsecond Timing gets my vote 🎙️",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Splitsecond Timing gets my vote 🎙️"
+       }
+      ]
+     },
+     {
+      "id": 3347,
+      "type": "message",
+      "date": "2025-07-14T23:50:00",
+      "date_unixtime": "1752533400",
+      "from": "Tristan Baldwin",
+      "from_id": "user1287139949",
+      "text": "Yep",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Yep"
+       }
+      ]
+     },
+     {
+      "id": 3350,
+      "type": "message",
+      "date": "2025-07-14T23:50:00",
+      "date_unixtime": "1752533400",
+      "from": "Isaiah Webb",
+      "from_id": "user5559690112",
+      "reply_to_message_id": 3367,
+      "text": "I had the planning meeting as Tue 16th in my notes - can someone check which calendar is current?",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "I had the planning meeting as Tue 16th in my notes - can someone check which calendar is current?"
+       }
+      ]
+     },
+     {
+      "id": 3351,
+      "type": "message",
+      "date": "2025-07-14T23:50:00",
+      "date_unixtime": "1752533400",
+      "from": "Isaiah Webb",
+      "from_id": "user5559690112",
+      "text": "Five complaints about the hill, not four.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Five complaints about the hill, not four."
+       }
+      ]
+     },
+     {
+      "id": 3352,
+      "type": "message",
+      "date": "2025-07-14T23:50:29",
+      "date_unixtime": "1752533429",
+      "from": "Dylan Burton",
+      "from_id": "user6542730250",
+      "text": "Hill comments close Thu 17th.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Hill comments close Thu 17th."
+       }
+      ]
+     },
+     {
+      "id": 3353,
+      "type": "message",
+      "date": "2025-07-14T23:51:17",
+      "date_unixtime": "1752533477",
+      "from": "Heidi Power",
+      "from_id": "user3410182515",
+      "text": "Planning meeting is Mon 22nd.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Planning meeting is Mon 22nd."
+       }
+      ]
+     },
+     {
+      "id": 3354,
+      "type": "message",
+      "date": "2025-07-14T23:52:07",
+      "date_unixtime": "1752533527",
+      "from": "Dylan Burton",
+      "from_id": "user6542730250",
+      "text": "Cheryl says four bibs have vanished already, somehow.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Cheryl says four bibs have vanished already, somehow."
+       }
+      ]
+     },
+     {
+      "id": 3355,
+      "type": "message",
+      "date": "2025-07-14T23:52:15",
+      "date_unixtime": "1752533535",
+      "from": "Isaac Webster",
+      "from_id": "user6037287623",
+      "text": "Leonard has shared 115 finish-line photos, just as a check before we tell people to go looking. There are some cracking muddy ones in there.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Leonard has shared 115 finish-line photos, just as a check before we tell people to go looking. There are some cracking muddy ones in there."
+       }
+      ]
+     },
+     {
+      "id": 3356,
+      "type": "message",
+      "date": "2025-07-14T23:52:45",
+      "date_unixtime": "1752533565",
+      "from": "Tristan Baldwin",
+      "from_id": "user1287139949",
+      "text": "We had 337 entries, right? Just checking before I log it.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "We had 337 entries, right? Just checking before I log it."
+       }
+      ]
+     },
+     {
+      "id": 3357,
+      "type": "message",
+      "date": "2025-07-14T23:52:51",
+      "date_unixtime": "1752533571",
+      "from": "Isaiah Webb",
+      "from_id": "user5559690112",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123357,
+      "width": 1280,
+      "height": 960,
+      "text": "Bottle label",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Bottle label"
+       }
+      ]
+     },
+     {
+      "id": 3359,
+      "type": "message",
+      "date": "2025-07-14T23:53:04",
+      "date_unixtime": "1752533584",
+      "from": "Isaiah Webb",
+      "from_id": "user5559690112",
+      "text": "Four people mentioned that hill at 7k, which is not nothing.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Four people mentioned that hill at 7k, which is not nothing."
+       }
+      ]
+     },
+     {
+      "id": 3361,
+      "type": "message",
+      "date": "2025-07-14T23:53:17",
+      "date_unixtime": "1752533597",
+      "from": "Dylan Burton",
+      "from_id": "user6542730250",
+      "edited": "2025-07-14T23:56:17",
+      "edited_unixtime": "1752533777",
+      "text": "On the bottle: it was found after the finish while the last bits were being cleared, not out on the course. It is one of those things that is easy to overlook because everybody assumes somebody else has picked it up. I have put it aside with the other lost bits rather than leaving it in the clubhouse. If the owner is in here, describe it and we can match it up; if not, we will mention it at the next run and give it a reasonable chance to find its way home. There was no name on the outside, which is why it has taken a little longer to place.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "On the bottle: it was found after the finish while the last bits were being cleared, not out on the course. It is one of those things that is easy to overlook because everybody assumes somebody else has picked it up. I have put it aside with the other lost bits rather than leaving it in the clubhouse. If the owner is in here, describe it and we can match it up; if not, we will mention it at the next run and give it a reasonable chance to find its way home. There was no name on the outside, which is why it has taken a little longer to place."
+       }
+      ]
+     },
+     {
+      "id": 3364,
+      "type": "message",
+      "date": "2025-07-14T23:53:52",
+      "date_unixtime": "1752533632",
+      "from": "Isaac Webster",
+      "from_id": "user6037287623",
+      "reply_to_message_id": 3343,
+      "text": "The timing supplier change is cancelled; leave the current set-up in place for now.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "The timing supplier change is cancelled; leave the current set-up in place for now."
+       }
+      ]
+     },
+     {
+      "id": 3366,
+      "type": "message",
+      "date": "2025-07-14T23:55:17",
+      "date_unixtime": "1752533717",
+      "from": "Tristan Baldwin",
+      "from_id": "user1287139949",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123366,
+      "width": 1280,
+      "height": 960,
+      "text": "",
+      "text_entities": []
+     },
+     {
+      "id": 3368,
+      "type": "message",
+      "date": "2025-07-14T23:56:52",
+      "date_unixtime": "1752533812",
+      "from": "Ella Wong",
+      "from_id": "user4051924644",
+      "reply_to_message_id": 3343,
+      "text": "Someone found a lost water bottle after the race, with 21 written on the side. It was sitting by the last bend when we packed down. If that is yours, say what colour the lid is and we will get it back to you; otherwise it can go in the lost-property box for the next few weeks. I have rinsed it but not tried to guess whose it is.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Someone found a lost water bottle after the race, with 21 written on the side. It was sitting by the last bend when we packed down. If that is yours, say what colour the lid is and we will get it back to you; otherwise it can go in the lost-property box for the next few weeks. I have rinsed it but not tried to guess whose it is."
+       }
+      ]
+     },
+     {
+      "id": 3369,
+      "type": "message",
+      "date": "2025-07-14T23:57:25",
+      "date_unixtime": "1752533845",
+      "from": "Tristan Baldwin",
+      "from_id": "user1287139949",
+      "text": "Leonard's put up five finish-line photos.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Leonard's put up five finish-line photos."
+       }
+      ]
+     },
+     {
+      "id": 3374,
+      "type": "message",
+      "date": "2025-10-13T07:53:01",
+      "date_unixtime": "1760338381",
+      "from": "Stefan West",
+      "from_id": "user4080244560",
+      "text": "new GPS watch 5/11\nproprietary cable lol",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "new GPS watch 5/11\nproprietary cable lol"
+       }
+      ]
+     },
+     {
+      "id": 3378,
+      "type": "message",
+      "date": "2025-10-13T07:55:31",
+      "date_unixtime": "1760338531",
+      "from": "Monty Robertson",
+      "from_id": "user2566197572",
+      "text": "The new GPS watch has 4 profiles, so the old one could be a spare.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "The new GPS watch has 4 profiles, so the old one could be a spare."
+       }
+      ]
+     },
+     {
+      "id": 3379,
+      "type": "message",
+      "date": "2025-10-13T08:04:12",
+      "date_unixtime": "1760339052",
+      "from": "Dennis Horton",
+      "from_id": "user5087876395",
+      "text": "Ta",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Ta"
+       }
+      ]
+     },
+     {
+      "id": 3381,
+      "type": "message",
+      "date": "2025-10-13T08:08:36",
+      "date_unixtime": "1760339316",
+      "from": "Monty Robertson",
+      "from_id": "user2566197572",
+      "text": "Found the Black Friday deal link. It says 15 days to return it, useful if it does not suit.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Found the Black Friday deal link. It says 15 days to return it, useful if it does not suit."
+       }
+      ]
+     },
+     {
+      "id": 3382,
+      "type": "message",
+      "date": "2025-10-13T08:39:57",
+      "date_unixtime": "1760341197",
+      "from": "Jeremiah Saunders",
+      "from_id": "user4352023642",
+      "text": "does it do trail maps though",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "does it do trail maps though"
+       }
+      ]
+     },
+     {
+      "id": 3383,
+      "type": "message",
+      "date": "2025-10-13T08:47:32",
+      "date_unixtime": "1760341652",
+      "from": "Dennis Horton",
+      "from_id": "user5087876395",
+      "text": "Eileen Sutton recommended the new GPS watch. Blame her for cable 4 lol",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Eileen Sutton recommended the new GPS watch. Blame her for cable 4 lol"
+       }
+      ]
+     },
+     {
+      "id": 3384,
+      "type": "message",
+      "date": "2025-10-13T08:47:51",
+      "date_unixtime": "1760341671",
+      "from": "Stefan West",
+      "from_id": "user4080244560",
+      "text": "haha",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "haha"
+       }
+      ]
+     },
+     {
+      "id": 3386,
+      "type": "message",
+      "date": "2025-10-13T08:55:58",
+      "date_unixtime": "1760342158",
+      "from": "Monty Robertson",
+      "from_id": "user2566197572",
+      "text": "Someone asked about strap sizes for small wrists on the new GPS watch",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Someone asked about strap sizes for small wrists on the new GPS watch"
+       }
+      ]
+     },
+     {
+      "id": 3387,
+      "type": "message",
+      "date": "2025-10-13T09:25:05",
+      "date_unixtime": "1760343905",
+      "from": "Dennis Horton",
+      "from_id": "user5087876395",
+      "text": "Try one on first, perhaps",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Try one on first, perhaps"
+       }
+      ]
+     },
+     {
+      "id": 3390,
+      "type": "message",
+      "date": "2025-10-13T09:52:06",
+      "date_unixtime": "1760345526",
+      "from": "Monty Robertson",
+      "from_id": "user2566197572",
+      "text": "The new GPS watch deal first appeared on Sun 2nd, among the usual evening deals",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "The new GPS watch deal first appeared on Sun 2nd, among the usual evening deals"
+       }
+      ]
+     },
+     {
+      "id": 3391,
+      "type": "message",
+      "date": "2025-10-13T09:52:34",
+      "date_unixtime": "1760345554",
+      "from": "Dennis Horton",
+      "from_id": "user5087876395",
+      "text": "I’ll check mine at 8",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "I’ll check mine at 8"
+       }
+      ]
+     },
+     {
+      "id": 3392,
+      "type": "message",
+      "date": "2025-10-13T09:52:36",
+      "date_unixtime": "1760345556",
+      "from": "Jeremiah Saunders",
+      "from_id": "user4352023642",
+      "text": "post a pic after",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "post a pic after"
+       }
+      ]
+     },
+     {
+      "id": 3394,
+      "type": "message",
+      "date": "2025-10-13T09:52:42",
+      "date_unixtime": "1760345562",
+      "from": "Stefan West",
+      "from_id": "user4080244560",
+      "text": "mine has maps yep",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "mine has maps yep"
+       }
+      ]
+     },
+     {
+      "id": 3433,
+      "type": "message",
+      "date": "2025-10-24T20:47:34",
+      "date_unixtime": "1761335254",
+      "from": "Katie Knight",
+      "from_id": "user5074830477",
+      "text": "Ella, can you collect the bottle?",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Ella, can you collect the bottle?"
+       }
+      ]
+     },
+     {
+      "id": 3436,
+      "type": "message",
+      "date": "2025-10-24T20:47:35",
+      "date_unixtime": "1761335255",
+      "from": "Ella Wong",
+      "from_id": "user4051924644",
+      "text": "yeah i can grab it sat",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "yeah i can grab it sat"
+       }
+      ]
+     },
+     {
+      "id": 3440,
+      "type": "message",
+      "date": "2025-10-24T20:47:38",
+      "date_unixtime": "1761335258",
+      "from": "Katie Knight",
+      "from_id": "user5074830477",
+      "text": "Riley, is it a blue one?",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Riley, is it a blue one?"
+       }
+      ]
+     },
+     {
+      "id": 3443,
+      "type": "message",
+      "date": "2025-10-24T20:47:40",
+      "date_unixtime": "1761335260",
+      "from": "Eileen Sutton",
+      "from_id": "user1366923493",
+      "text": "👍",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "👍"
+       }
+      ]
+     },
+     {
+      "id": 3452,
+      "type": "message",
+      "date": "2025-12-21T09:31:11",
+      "date_unixtime": "1766309471",
+      "from": "Kenny Rice",
+      "from_id": "user3066497500",
+      "text": "Katie, are juniors meant to be out till half 4? Bit long innit.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Katie, are juniors meant to be out till half 4? Bit long innit."
+       }
+      ]
+     },
+     {
+      "id": 3456,
+      "type": "message",
+      "date": "2025-12-21T13:08:40",
+      "date_unixtime": "1766322520",
+      "from": "Kelvin Dawson",
+      "from_id": "user4911995727",
+      "reply_to_message_id": 3448,
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123456,
+      "width": 1280,
+      "height": 960,
+      "text": "Photo from Abby's kitchen table: she reckons the useful bit is charging the watch for one hour before the first proper outing, then doing the longer overnight charge later. She also says to switch off the always-on screen if you are only using it for the challenge, and not to panic if the route line takes a minute to settle in the cold. I've added the January distance challenge to the club board, with the usual sensible reminder that people can log walks as well as runs if that suits them. We want it friendly, not a month of everyone trying to prove something. The ice on the higher paths looks nasty today, so please choose lower routes and tell someone where you've gone.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Photo from Abby's kitchen table: she reckons the useful bit is charging the watch for one hour before the first proper outing, then doing the longer overnight charge later. She also says to switch off the always-on screen if you are only using it for the challenge, and not to panic if the route line takes a minute to settle in the cold. I've added the January distance challenge to the club board, with the usual sensible reminder that people can log walks as well as runs if that suits them. We want it friendly, not a month of everyone trying to prove something. The ice on the higher paths looks nasty today, so please choose lower routes and tell someone where you've gone."
+       }
+      ]
+     },
+     {
+      "id": 3458,
+      "type": "message",
+      "date": "2025-12-21T14:13:23",
+      "date_unixtime": "1766326403",
+      "from": "Kenny Rice",
+      "from_id": "user3066497500",
+      "text": "That winter deal finishes Sat 10th, if anyone else is replacing an old unit before January.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "That winter deal finishes Sat 10th, if anyone else is replacing an old unit before January."
+       }
+      ]
+     },
+     {
+      "id": 3461,
+      "type": "message",
+      "date": "2025-12-21T14:16:10",
+      "date_unixtime": "1766326570",
+      "from": "Kenny Rice",
+      "from_id": "user3066497500",
+      "text": "Mine would last 8 mins in a puddle 😂",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Mine would last 8 mins in a puddle 😂"
+       }
+      ]
+     },
+     {
+      "id": 3463,
+      "type": "message",
+      "date": "2025-12-28T19:42:00",
+      "date_unixtime": "1766950920",
+      "from": "Josephine White",
+      "from_id": "user6228588712",
+      "text": "anyone doing the new year race",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "anyone doing the new year race"
+       }
+      ]
+     },
+     {
+      "id": 3464,
+      "type": "message",
+      "date": "2025-12-28T19:42:01",
+      "date_unixtime": "1766950921",
+      "from": "Josephine White",
+      "from_id": "user6228588712",
+      "text": "hanna’s bringing a raffle prize 🥾",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "hanna’s bringing a raffle prize 🥾"
+       }
+      ]
+     },
+     {
+      "id": 3467,
+      "type": "message",
+      "date": "2025-12-28T19:42:18",
+      "date_unixtime": "1766950938",
+      "from": "Whitney Fisher",
+      "from_id": "user259369346",
+      "text": "I found the race page, 8 photos on it 😊",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "I found the race page, 8 photos on it 😊"
+       }
+      ]
+     },
+     {
+      "id": 3468,
+      "type": "message",
+      "date": "2025-12-28T19:42:34",
+      "date_unixtime": "1766950954",
+      "from": "Nelson Dyer",
+      "from_id": "user5802947632",
+      "text": "New Year trail race is Thu 22nd",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "New Year trail race is Thu 22nd"
+       }
+      ]
+     },
+     {
+      "id": 3471,
+      "type": "message",
+      "date": "2025-12-28T21:35:47",
+      "date_unixtime": "1766957747",
+      "from": "Nelson Dyer",
+      "from_id": "user5802947632",
+      "text": "Looks a decent little event",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Looks a decent little event"
+       }
+      ]
+     },
+     {
+      "id": 3472,
+      "type": "message",
+      "date": "2025-12-28T22:03:19",
+      "date_unixtime": "1766959399",
+      "from": "Whitney Fisher",
+      "from_id": "user259369346",
+      "text": "New Year race entry’s £36 😊",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "New Year race entry’s £36 😊"
+       }
+      ]
+     },
+     {
+      "id": 3474,
+      "type": "message",
+      "date": "2025-12-28T22:04:26",
+      "date_unixtime": "1766959466",
+      "from": "Whitney Fisher",
+      "from_id": "user259369346",
+      "text": "Social afterwards at 7ish, too",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Social afterwards at 7ish, too"
+       }
+      ]
+     },
+     {
+      "id": 3475,
+      "type": "message",
+      "date": "2025-12-28T22:41:47",
+      "date_unixtime": "1766961707",
+      "from": "Jeffrey Ward",
+      "from_id": "user2832637150",
+      "text": [
+       "race page says 5 veggie options\n",
+       {
+        "type": "link",
+        "text": "https://example.com"
+       }
+      ],
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "race page says 5 veggie options\n"
+       },
+       {
+        "type": "link",
+        "text": "https://example.com"
+       }
+      ]
+     },
+     {
+      "id": 3476,
+      "type": "message",
+      "date": "2025-12-28T23:46:17",
+      "date_unixtime": "1766965577",
+      "from": "Josephine White",
+      "from_id": "user6228588712",
+      "text": "lol",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "lol"
+       }
+      ]
+     },
+     {
+      "id": 3478,
+      "type": "message",
+      "date": "2025-12-28T23:50:00",
+      "date_unixtime": "1766965800",
+      "from": "Josephine White",
+      "from_id": "user6228588712",
+      "text": "race has 13 veggie things tbh",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "race has 13 veggie things tbh"
+       }
+      ]
+     },
+     {
+      "id": 3479,
+      "type": "message",
+      "date": "2025-12-28T23:53:46",
+      "date_unixtime": "1766966026",
+      "from": "Nelson Dyer",
+      "from_id": "user5802947632",
+      "text": "haha",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "haha"
+       }
+      ]
+     },
+     {
+      "id": 3484,
+      "type": "message",
+      "date": "2025-12-28T23:58:28",
+      "date_unixtime": "1766966308",
+      "from": "Josephine White",
+      "from_id": "user6228588712",
+      "text": "yh",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "yh"
+       }
+      ]
+     },
+     {
+      "id": 3488,
+      "type": "message",
+      "date": "2025-12-28T23:58:41",
+      "date_unixtime": "1766966321",
+      "from": "Josephine White",
+      "from_id": "user6228588712",
+      "text": "free mud facial then 😂",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "free mud facial then 😂"
+       }
+      ]
+     },
+     {
+      "id": 3498,
+      "type": "message",
+      "date": "2026-05-30T10:43:01",
+      "date_unixtime": "1780134181",
+      "from": "Martha Nicholson",
+      "from_id": "user4041508847",
+      "text": "A neighbour has offered to lend us a gazebo for the water stop at the Autumn 10k. I can collect it Mon 1st if that suits 😊",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "A neighbour has offered to lend us a gazebo for the water stop at the Autumn 10k. I can collect it Mon 1st if that suits 😊"
+       }
+      ]
+     },
+     {
+      "id": 3502,
+      "type": "message",
+      "date": "2026-05-30T10:52:56",
+      "date_unixtime": "1780134776",
+      "from": "Kenny Rice",
+      "from_id": "user3066497500",
+      "text": "should fit mate, they fold down",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "should fit mate, they fold down"
+       }
+      ]
+     },
+     {
+      "id": 3505,
+      "type": "message",
+      "date": "2026-05-30T10:58:30",
+      "date_unixtime": "1780135110",
+      "from": "Martha Nicholson",
+      "from_id": "user4041508847",
+      "text": "Jackie, there are 20 children coming along with parents running the Autumn 10k. You will need to sort the handover before the early start, I think.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Jackie, there are 20 children coming along with parents running the Autumn 10k. You will need to sort the handover before the early start, I think."
+       }
+      ]
+     },
+     {
+      "id": 3507,
+      "type": "message",
+      "date": "2026-05-30T10:58:49",
+      "date_unixtime": "1780135129",
+      "from": "Kenny Rice",
+      "from_id": "user3066497500",
+      "text": "gazebo first, then the kids 😂",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "gazebo first, then the kids 😂"
+       }
+      ]
+     },
+     {
+      "id": 3522,
+      "type": "message",
+      "date": "2026-05-30T12:03:37",
+      "date_unixtime": "1780139017",
+      "from": "Heather Bell",
+      "from_id": "user2309658880",
+      "text": "I can bring the vests to the Autumn 10k meet up on Wed 17th. They may need a wash first 🙂",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "I can bring the vests to the Autumn 10k meet up on Wed 17th. They may need a wash first 🙂"
+       }
+      ]
+     },
+     {
+      "id": 3529,
+      "type": "message",
+      "date": "2026-05-30T14:53:59",
+      "date_unixtime": "1780149239",
+      "from": "Cody Lord",
+      "from_id": "user594358102",
+      "text": "gazebo for the autumn 10k is 8 foot wide tbh",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "gazebo for the autumn 10k is 8 foot wide tbh"
+       }
+      ]
+     },
+     {
+      "id": 3532,
+      "type": "message",
+      "date": "2026-05-30T14:57:36",
+      "date_unixtime": "1780149456",
+      "from": "Kenny Rice",
+      "from_id": "user3066497500",
+      "text": "luis its 21/10 mate, not the 19th. wed 21st",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "luis its 21/10 mate, not the 19th. wed 21st"
+       }
+      ]
+     },
+     {
+      "id": 3538,
+      "type": "message",
+      "date": "2026-05-30T14:57:41",
+      "date_unixtime": "1780149461",
+      "from": "Kenny Rice",
+      "from_id": "user3066497500",
+      "text": "faded vests, very retro look lol",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "faded vests, very retro look lol"
+       }
+      ]
+     },
+     {
+      "id": 3559,
+      "type": "message",
+      "date": "2026-06-13T19:28:39",
+      "date_unixtime": "1781375319",
+      "from": "Maureen Craig",
+      "from_id": "user1770711341",
+      "text": "The charity donation comes to £1,020, which is a really pleasing result after costs. I'll get the thank-you wording drafted for the club page, but first I want the accounts checked one last time. There were plenty of people who gave their time as well as their entry money, and that deserves saying properly. We can also mention the volunteers without turning the post into a roll call. It has been a tiring week, though a good one.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "The charity donation comes to £1,020, which is a really pleasing result after costs. I'll get the thank-you wording drafted for the club page, but first I want the accounts checked one last time. There were plenty of people who gave their time as well as their entry money, and that deserves saying properly. We can also mention the volunteers without turning the post into a roll call. It has been a tiring week, though a good one."
+       }
+      ]
+     },
+     {
+      "id": 3562,
+      "type": "message",
+      "date": "2026-06-13T19:30:38",
+      "date_unixtime": "1781375438",
+      "from": "Danny Shaw",
+      "from_id": "user4765405949",
+      "reply_to_message_id": 3553,
+      "text": "It's quarter past 2 for Whitney's subs reminder; she's doing it after lunch.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "It's quarter past 2 for Whitney's subs reminder; she's doing it after lunch."
+       }
+      ]
+     },
+     {
+      "id": 3567,
+      "type": "message",
+      "date": "2026-06-13T19:59:17",
+      "date_unixtime": "1781377157",
+      "from": "Hanna Patel",
+      "from_id": "user2262585338",
+      "reply_to_message_id": 3565,
+      "text": "Jackie's bringing flapjacks on Fri 3rd, so nobody needs to run on fumes.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Jackie's bringing flapjacks on Fri 3rd, so nobody needs to run on fumes."
+       }
+      ]
+     },
+     {
+      "id": 3568,
+      "type": "message",
+      "date": "2026-06-13T20:14:41",
+      "date_unixtime": "1781378081",
+      "from": "Joe Parkin",
+      "from_id": "user6596402126",
+      "text": "The spring 10k starts at 11am, so no need for anyone to arrive at dawn.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "The spring 10k starts at 11am, so no need for anyone to arrive at dawn."
+       }
+      ]
+     },
+     {
+      "id": 3569,
+      "type": "message",
+      "date": "2026-06-13T20:15:04",
+      "date_unixtime": "1781378104",
+      "from": "Joe Parkin",
+      "from_id": "user6596402126",
+      "reply_to_message_id": 3562,
+      "text": "For Teddy: parking near the start opens from half 9. Please don't park on the bend or block the farm gate; use the marked area and leave time for the short walk over. It is tempting to stop close to the start line with bags, but we need that bit kept clear for the set-up crew and runners coming through. If you can share a lift, all the better. I'll put the same note in the final race message.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "For Teddy: parking near the start opens from half 9. Please don't park on the bend or block the farm gate; use the marked area and leave time for the short walk over. It is tempting to stop close to the start line with bags, but we need that bit kept clear for the set-up crew and runners coming through. If you can share a lift, all the better. I'll put the same note in the final race message."
+       }
+      ]
+     },
+     {
+      "id": 3570,
+      "type": "message",
+      "date": "2026-06-13T20:16:21",
+      "date_unixtime": "1781378181",
+      "from": "Joe Parkin",
+      "from_id": "user6596402126",
+      "text": "Someone's asking at half 6 whether the course is still flat.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Someone's asking at half 6 whether the course is still flat."
+       }
+      ]
+     },
+     {
+      "id": 3571,
+      "type": "message",
+      "date": "2026-06-13T20:27:57",
+      "date_unixtime": "1781378877",
+      "from": "Julia Savage",
+      "from_id": "user361383115",
+      "reply_to_message_id": 3570,
+      "text": "Jackie says there will be five trays of flapjacks, which should cover the finish crew and the hungry early arrivals. I'd get there before Danny does if you want one.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Jackie says there will be five trays of flapjacks, which should cover the finish crew and the hungry early arrivals. I'd get there before Danny does if you want one."
+       }
+      ]
+     },
+     {
+      "id": 3572,
+      "type": "message",
+      "date": "2026-06-13T20:33:27",
+      "date_unixtime": "1781379207",
+      "from": "Julia Savage",
+      "from_id": "user361383115",
+      "text": "Course chat is at half 10, then.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Course chat is at half 10, then."
+       }
+      ]
+     },
+     {
+      "id": 3573,
+      "type": "message",
+      "date": "2026-06-13T20:37:23",
+      "date_unixtime": "1781379443",
+      "from": "Julia Savage",
+      "from_id": "user361383115",
+      "file": "(File not included. Change data exporting settings to download.)",
+      "file_name": "sticker.webp",
+      "file_size": 48000,
+      "media_type": "sticker",
+      "mime_type": "image/webp",
+      "text": "",
+      "text_entities": []
+     },
+     {
+      "id": 3576,
+      "type": "message",
+      "date": "2026-06-13T20:41:50",
+      "date_unixtime": "1781379710",
+      "from": "Julia Savage",
+      "from_id": "user361383115",
+      "text": "The marshal rota needs 28 people altogether; please add your name if you can spare the morning.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "The marshal rota needs 28 people altogether; please add your name if you can spare the morning."
+       }
+      ]
+     },
+     {
+      "id": 3577,
+      "type": "message",
+      "date": "2026-06-13T20:43:09",
+      "date_unixtime": "1781379789",
+      "from": "Gene Davies",
+      "from_id": "user5119929024",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123577,
+      "width": 1280,
+      "height": 960,
+      "text": "",
+      "text_entities": []
+     },
+     {
+      "id": 3578,
+      "type": "message",
+      "date": "2026-06-13T20:43:47",
+      "date_unixtime": "1781379827",
+      "from": "Joe Parkin",
+      "from_id": "user6596402126",
+      "text": "Nice one.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Nice one."
+       }
+      ]
+     },
+     {
+      "id": 3579,
+      "type": "message",
+      "date": "2026-06-13T22:28:09",
+      "date_unixtime": "1781386089",
+      "from": "Ted Waters",
+      "from_id": "user2882926105",
+      "file": "(File not included. Change data exporting settings to download.)",
+      "file_name": "sticker.webp",
+      "file_size": 48000,
+      "media_type": "sticker",
+      "mime_type": "image/webp",
+      "text": "",
+      "text_entities": []
+     },
+     {
+      "id": 3580,
+      "type": "message",
+      "date": "2026-06-13T22:29:59",
+      "date_unixtime": "1781386199",
+      "from": "Jackie Drummond",
+      "from_id": "user6375537326",
+      "text": "I've finally sat down with the race paperwork and a cup of tea. Huge thanks to everyone who covered a corner, carried kit, answered the same question repeatedly or stayed behind to tidy up; the day felt calm because people quietly got on with things. The timing team are sending their final note tomorrow, and I'll share the account summary once it has had a second pair of eyes over it. We had a few muddy shoes through the hall, one lost glove reunited with its owner, and far more smiles than complaints, which I'll take. Next year's discussion can wait until we have all slept properly. For now, please return anything borrowed to the club box, including signs and layers, and tell me if you have photos we can use in the thank-you post. I'm especially keen to include the volunteers who were out before most runners had finished breakfast. Hope everyone gets a quiet Sunday.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "I've finally sat down with the race paperwork and a cup of tea. Huge thanks to everyone who covered a corner, carried kit, answered the same question repeatedly or stayed behind to tidy up; the day felt calm because people quietly got on with things. The timing team are sending their final note tomorrow, and I'll share the account summary once it has had a second pair of eyes over it. We had a few muddy shoes through the hall, one lost glove reunited with its owner, and far more smiles than complaints, which I'll take. Next year's discussion can wait until we have all slept properly. For now, please return anything borrowed to the club box, including signs and layers, and tell me if you have photos we can use in the thank-you post. I'm especially keen to include the volunteers who were out before most runners had finished breakfast. Hope everyone gets a quiet Sunday."
+       }
+      ]
+     },
+     {
+      "id": 3582,
+      "type": "message",
+      "date": "2026-06-13T22:30:34",
+      "date_unixtime": "1781386234",
+      "from": "Zachary Hobbs",
+      "from_id": "user4947801880",
+      "reply_to_message_id": 3573,
+      "text": "It's £502 for charity.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "It's £502 for charity."
+       }
+      ]
+     },
+     {
+      "id": 3588,
+      "type": "message",
+      "date": "2026-06-26T19:11:51",
+      "date_unixtime": "1782497511",
+      "from": "Zachary Hobbs",
+      "from_id": "user4947801880",
+      "text": "tbf shaun just ordered new trail shoes last minute, they land Fri 10th i think",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "tbf shaun just ordered new trail shoes last minute, they land Fri 10th i think"
+       }
+      ]
+     },
+     {
+      "id": 3591,
+      "type": "message",
+      "date": "2026-06-26T19:19:32",
+      "date_unixtime": "1782497972",
+      "from": "Heidi Power",
+      "from_id": "user3410182515",
+      "text": "sending the link now 👍",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "sending the link now 👍"
+       }
+      ]
+     },
+     {
+      "id": 3637,
+      "type": "message",
+      "date": "2026-07-15T16:10:36",
+      "date_unixtime": "1784128236",
+      "from": "Jeremiah Saunders",
+      "from_id": "user4352023642",
+      "text": "anyone fancy car sharing pls",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "anyone fancy car sharing pls"
+       }
+      ]
+     },
+     {
+      "id": 3639,
+      "type": "message",
+      "date": "2026-07-15T16:31:27",
+      "date_unixtime": "1784129487",
+      "from": "Jeffrey Ward",
+      "from_id": "user2832637150",
+      "text": "I have booked a room near the Hollin Edge trail half start for £134, so I will be walking to the field.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "I have booked a room near the Hollin Edge trail half start for £134, so I will be walking to the field."
+       }
+      ]
+     },
+     {
+      "id": 3656,
+      "type": "message",
+      "date": "2026-07-15T17:20:06",
+      "date_unixtime": "1784132406",
+      "from": "Candice Fitzgerald",
+      "from_id": "user6927484001",
+      "text": "sending a pic of the hill 🥾",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "sending a pic of the hill 🥾"
+       }
+      ]
+     },
+     {
+      "id": 3659,
+      "type": "message",
+      "date": "2026-07-15T17:22:23",
+      "date_unixtime": "1784132543",
+      "from": "Sidney Palmer",
+      "from_id": "user7960652287",
+      "text": "jackie is still debating waterproof versus vest for the hollin edge half, i reckon vest and a light jacket in the bag 🌦️",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "jackie is still debating waterproof versus vest for the hollin edge half, i reckon vest and a light jacket in the bag 🌦️"
+       }
+      ]
+     },
+     {
+      "id": 3665,
+      "type": "message",
+      "date": "2026-07-15T19:26:48",
+      "date_unixtime": "1784140008",
+      "from": "Jeffrey Ward",
+      "from_id": "user2832637150",
+      "text": "Shaun's shoes had better turn up by Fri 31st at the latest, or he will be tackling the Hollin Edge trail half in his road trainers. The grass section would not be kind to those 🙂",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Shaun's shoes had better turn up by Fri 31st at the latest, or he will be tackling the Hollin Edge trail half in his road trainers. The grass section would not be kind to those 🙂"
+       }
+      ]
+     },
+     {
+      "id": 3671,
+      "type": "message",
+      "date": "2026-07-15T19:26:50",
+      "date_unixtime": "1784140010",
+      "from": "Candice Fitzgerald",
+      "from_id": "user6927484001",
+      "text": "my road shoes would die 🥾",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "my road shoes would die 🥾"
+       }
+      ]
+     },
+     {
+      "id": 3724,
+      "type": "message",
+      "date": "2026-08-05T23:54:44",
+      "date_unixtime": "1785970484",
+      "from": "Ted Waters",
+      "from_id": "user2882926105",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123724,
+      "width": 1280,
+      "height": 960,
+      "text": "calf’s booked Wed 12th too lol",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "calf’s booked Wed 12th too lol"
+       }
+      ]
+     },
+     {
+      "id": 3727,
+      "type": "message",
+      "date": "2026-08-05T23:54:48",
+      "date_unixtime": "1785970488",
+      "from": "Ted Waters",
+      "from_id": "user2882926105",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123727,
+      "width": 1280,
+      "height": 960,
+      "text": "i'll see if she needs one",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "i'll see if she needs one"
+       }
+      ]
+     },
+     {
+      "id": 3732,
+      "type": "message",
+      "date": "2026-08-05T23:54:56",
+      "date_unixtime": "1785970496",
+      "from": "Andrea Marsh",
+      "from_id": "user420979489",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123732,
+      "width": 1280,
+      "height": 960,
+      "text": "nice one, that helps loads x",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "nice one, that helps loads x"
+       }
+      ]
+     },
+     {
+      "id": 3752,
+      "type": "message",
+      "date": "2026-08-20T14:03:19",
+      "date_unixtime": "1787230999",
+      "from": "Joe Parkin",
+      "from_id": "user6596402126",
+      "text": "calf's booked 2 weeks off lol",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "calf's booked 2 weeks off lol"
+       }
+      ]
+     },
+     {
+      "id": 3754,
+      "type": "message",
+      "date": "2026-08-20T14:41:29",
+      "date_unixtime": "1787233289",
+      "from": "Eileen Sutton",
+      "from_id": "user1366923493",
+      "text": "calf strain update was 18:15, asking why Mum was walking funny 🩹",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "calf strain update was 18:15, asking why Mum was walking funny 🩹"
+       }
+      ]
+     },
+     {
+      "id": 3762,
+      "type": "message",
+      "date": "2026-08-20T14:56:08",
+      "date_unixtime": "1787234168",
+      "from": "Martha Nicholson",
+      "from_id": "user4041508847",
+      "text": "👍",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "👍"
+       }
+      ]
+     },
+     {
+      "id": 3770,
+      "type": "message",
+      "date": "2026-08-20T15:55:37",
+      "date_unixtime": "1787237737",
+      "from": "Dan Pugh",
+      "from_id": "user2842690795",
+      "text": "calf's booked 3 spa days",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "calf's booked 3 spa days"
+       }
+      ]
+     },
+     {
+      "id": 3773,
+      "type": "message",
+      "date": "2026-08-20T19:02:37",
+      "date_unixtime": "1787248957",
+      "from": "Martha Nicholson",
+      "from_id": "user4041508847",
+      "text": "That sounds sensible for now.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "That sounds sensible for now."
+       }
+      ]
+     },
+     {
+      "id": 3778,
+      "type": "message",
+      "date": "2026-08-20T19:02:41",
+      "date_unixtime": "1787248961",
+      "from": "Joe Parkin",
+      "from_id": "user6596402126",
+      "text": "yep 5k too soon?",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "yep 5k too soon?"
+       }
+      ]
+     },
+     {
+      "id": 3783,
+      "type": "message",
+      "date": "2026-08-20T19:02:46",
+      "date_unixtime": "1787248966",
+      "from": "Maureen Craig",
+      "from_id": "user1770711341",
+      "text": "Lovely x",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Lovely x"
+       }
+      ]
+     },
+     {
+      "id": 3794,
+      "type": "message",
+      "date": "2026-10-20T17:45:50",
+      "date_unixtime": "1792514750",
+      "from": "Julia Savage",
+      "from_id": "user361383115",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123794,
+      "width": 1280,
+      "height": 960,
+      "text": "Ray was grumbling about a muddy section on the route last time",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Ray was grumbling about a muddy section on the route last time"
+       }
+      ]
+     },
+     {
+      "id": 3805,
+      "type": "message",
+      "date": "2026-10-20T22:54:41",
+      "date_unixtime": "1792533281",
+      "from": "Julia Savage",
+      "from_id": "user361383115",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123805,
+      "width": 1280,
+      "height": 960,
+      "text": "I will send the council link 😊",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "I will send the council link 😊"
+       }
+      ]
+     },
+     {
+      "id": 3809,
+      "type": "message",
+      "date": "2026-10-20T23:53:17",
+      "date_unixtime": "1792536797",
+      "from": "Heather Bell",
+      "from_id": "user2309658880",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123809,
+      "width": 1280,
+      "height": 960,
+      "text": "Yep, £19 seems fair to me",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Yep, £19 seems fair to me"
+       }
+      ]
+     },
+     {
+      "id": 3821,
+      "type": "message",
+      "date": "2026-10-20T23:55:23",
+      "date_unixtime": "1792536923",
+      "from": "Ella Wong",
+      "from_id": "user4051924644",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123821,
+      "width": 1280,
+      "height": 960,
+      "text": "ray can sponsor the mud 😂",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "ray can sponsor the mud 😂"
+       }
+      ]
+     },
+     {
+      "id": 3826,
+      "type": "message",
+      "date": "2026-10-20T23:55:38",
+      "date_unixtime": "1792536938",
+      "from": "Jeffrey Ward",
+      "from_id": "user2832637150",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123826,
+      "width": 1280,
+      "height": 960,
+      "text": "👍",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "👍"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Gadget Deals & Chat 💡",
+    "type": "private_supergroup",
+    "id": 2072997953,
+    "messages": [
+     {
+      "id": 395,
+      "type": "message",
+      "date": "2025-10-25T17:34:28",
+      "date_unixtime": "1761410068",
+      "from": "Monty Poole",
+      "from_id": "user1089736278",
+      "text": "The leak visit is 12/11; carpet looks dry.",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "The leak visit is 12/11; carpet looks dry."
+       }
+      ]
+     },
+     {
+      "id": 403,
+      "type": "message",
+      "date": "2025-10-25T17:58:20",
+      "date_unixtime": "1761411500",
+      "from": "Alexandria Howell",
+      "from_id": "user218877471",
+      "text": "yh",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "yh"
+       }
+      ]
+     },
+     {
+      "id": 420,
+      "type": "message",
+      "date": "2025-10-25T21:35:34",
+      "date_unixtime": "1761424534",
+      "from": "Heidi Power",
+      "from_id": "user3410182515",
+      "text": "Maybe leave 2 windows open",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Maybe leave 2 windows open"
+       }
+      ]
+     },
+     {
+      "id": 431,
+      "type": "message",
+      "date": "2025-10-25T21:59:46",
+      "date_unixtime": "1761425986",
+      "from": "Heidi Power",
+      "from_id": "user3410182515",
+      "text": "Maybe air it for 2 hours",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Maybe air it for 2 hours"
+       }
+      ]
+     },
+     {
+      "id": 460,
+      "type": "message",
+      "date": "2026-02-21T21:14:38",
+      "date_unixtime": "1771708478",
+      "from": "Ted Waters",
+      "from_id": "user2882926105",
+      "text": "got the GPS watch. £336.03",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "got the GPS watch. £336.03"
+       }
+      ]
+     },
+     {
+      "id": 474,
+      "type": "message",
+      "date": "2026-02-21T23:57:00",
+      "date_unixtime": "1771718220",
+      "from": "Kenny Rowley",
+      "from_id": "user7132863134",
+      "text": "shaun's on day 12, did 18:45",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "shaun's on day 12, did 18:45"
+       }
+      ]
+     },
+     {
+      "id": 482,
+      "type": "message",
+      "date": "2026-02-21T23:57:04",
+      "date_unixtime": "1771718224",
+      "from": "Elaine Thorpe",
+      "from_id": "user3137888690",
+      "text": "eileen's asking which vest goes with the gps watch 😂",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "eileen's asking which vest goes with the gps watch 😂"
+       }
+      ]
+     },
+     {
+      "id": 486,
+      "type": "message",
+      "date": "2026-02-21T23:57:07",
+      "date_unixtime": "1771718227",
+      "from": "Heidi Power",
+      "from_id": "user3410182515",
+      "text": "that's not juniors tbh",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "that's not juniors tbh"
+       }
+      ]
+     },
+     {
+      "id": 496,
+      "type": "message",
+      "date": "2026-02-21T23:57:12",
+      "date_unixtime": "1771718232",
+      "from": "Kenny Rowley",
+      "from_id": "user7132863134",
+      "text": "this 5k loop could work [link]",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "this 5k loop could work [link]"
+       }
+      ]
+     },
+     {
+      "id": 502,
+      "type": "message",
+      "date": "2026-02-21T23:57:17",
+      "date_unixtime": "1771718237",
+      "from": "Kenny Rowley",
+      "from_id": "user7132863134",
+      "text": "yeah, probably with them",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "yeah, probably with them"
+       }
+      ]
+     },
+     {
+      "id": 505,
+      "type": "message",
+      "date": "2026-06-14T23:44:36",
+      "date_unixtime": "1781477076",
+      "from": "Monty Poole",
+      "from_id": "user1089736278",
+      "file": "(File not included. Change data exporting settings to download.)",
+      "file_name": "PTT-3793.opus",
+      "file_size": 48000,
+      "media_type": "voice_message",
+      "mime_type": "audio/ogg",
+      "text": "Fernley approves replacement of the new boiler, so only took them a week of me shivering lol",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Fernley approves replacement of the new boiler, so only took them a week of me shivering lol"
+       }
+      ]
+     },
+     {
+      "id": 510,
+      "type": "message",
+      "date": "2026-06-14T23:57:48",
+      "date_unixtime": "1781477868",
+      "from": "Monty Poole",
+      "from_id": "user1089736278",
+      "file": "(File not included. Change data exporting settings to download.)",
+      "file_name": "PTT-3793.opus",
+      "file_size": 48000,
+      "media_type": "voice_message",
+      "mime_type": "audio/ogg",
+      "text": "New boiler goes in Tuesday at 14:15, so I'll be warm by teatime. Bit late for June lol",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "New boiler goes in Tuesday at 14:15, so I'll be warm by teatime. Bit late for June lol"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hanna Patel",
+    "type": "personal_chat",
+    "id": 4477712680,
+    "messages": [
+     {
+      "id": 3650,
+      "type": "message",
+      "date": "2026-01-08T07:37:00",
+      "date_unixtime": "1767857820",
+      "from": "Jackie Drummond",
+      "from_id": "user6375537326",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123650,
+      "width": 1280,
+      "height": 960,
+      "text": "Hope your week is going well 😊 Have you got your legs back after the New Year trail race?",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Hope your week is going well 😊 Have you got your legs back after the New Year trail race?"
+       }
+      ]
+     },
+     {
+      "id": 3652,
+      "type": "message",
+      "date": "2026-01-08T07:38:17",
+      "date_unixtime": "1767857897",
+      "from": "Jackie Drummond",
+      "from_id": "user6375537326",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123652,
+      "width": 1280,
+      "height": 960,
+      "text": "Also the Sunday group run after the New Year trail race is Friday 07:00 this week, bit odd I know",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Also the Sunday group run after the New Year trail race is Friday 07:00 this week, bit odd I know"
+       }
+      ]
+     },
+     {
+      "id": 3655,
+      "type": "message",
+      "date": "2026-01-08T07:38:18",
+      "date_unixtime": "1767857898",
+      "from": "Hanna Patel",
+      "from_id": "user2262585338",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123655,
+      "width": 1280,
+      "height": 960,
+      "text": "lol",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "lol"
+       }
+      ]
+     },
+     {
+      "id": 3658,
+      "type": "message",
+      "date": "2026-01-08T07:39:17",
+      "date_unixtime": "1767857957",
+      "from": "Hanna Patel",
+      "from_id": "user2262585338",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123658,
+      "width": 1280,
+      "height": 960,
+      "text": "my legs are fine, my bank account isn't. the new year trail race was £36 🏃‍♀️",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "my legs are fine, my bank account isn't. the new year trail race was £36 🏃‍♀️"
+       }
+      ]
+     },
+     {
+      "id": 3659,
+      "type": "message",
+      "date": "2026-01-08T07:39:39",
+      "date_unixtime": "1767857979",
+      "from": "Jackie Drummond",
+      "from_id": "user6375537326",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123659,
+      "width": 1280,
+      "height": 960,
+      "text": "Ooh, was it worth the money?",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Ooh, was it worth the money?"
+       }
+      ]
+     },
+     {
+      "id": 3660,
+      "type": "message",
+      "date": "2026-01-08T07:40:03",
+      "date_unixtime": "1767858003",
+      "from": "Hanna Patel",
+      "from_id": "user2262585338",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123660,
+      "width": 1280,
+      "height": 960,
+      "text": "worth it for the mud lol. the new year trail race got moved to Tue 20th after the flooding though 😂",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "worth it for the mud lol. the new year trail race got moved to Tue 20th after the flooding though 😂"
+       }
+      ]
+     },
+     {
+      "id": 3661,
+      "type": "message",
+      "date": "2026-01-08T07:41:12",
+      "date_unixtime": "1767858072",
+      "from": "Jackie Drummond",
+      "from_id": "user6375537326",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123661,
+      "width": 1280,
+      "height": 960,
+      "text": "Was it very muddy then? 😊",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Was it very muddy then? 😊"
+       }
+      ]
+     },
+     {
+      "id": 3662,
+      "type": "message",
+      "date": "2026-01-08T07:43:34",
+      "date_unixtime": "1767858214",
+      "from": "Jackie Drummond",
+      "from_id": "user6375537326",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123662,
+      "width": 1280,
+      "height": 960,
+      "text": "Oh I need to correct myself, the Sunday group run after the New Year trail race is Saturday 07:45, not Friday. Sorry x",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "Oh I need to correct myself, the Sunday group run after the New Year trail race is Saturday 07:45, not Friday. Sorry x"
+       }
+      ]
+     },
+     {
+      "id": 3663,
+      "type": "message",
+      "date": "2026-01-08T07:45:01",
+      "date_unixtime": "1767858301",
+      "from": "Hanna Patel",
+      "from_id": "user2262585338",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123663,
+      "width": 1280,
+      "height": 960,
+      "text": "yh",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "yh"
+       }
+      ]
+     },
+     {
+      "id": 3665,
+      "type": "message",
+      "date": "2026-01-08T07:45:17",
+      "date_unixtime": "1767858317",
+      "from": "Hanna Patel",
+      "from_id": "user2262585338",
+      "photo": "(File not included. Change data exporting settings to download.)",
+      "photo_file_size": 123665,
+      "width": 1280,
+      "height": 960,
+      "text": "flooding shut the sunday route again so the trail race is now sat 31st",
+      "text_entities": [
+       {
+        "type": "plain",
+        "text": "flooding shut the sunday route again so the trail race is now sat 31st"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "left_chats": {
+  "about": "This is the list of chats you left or were removed from.",
+  "list": []
+ }
+}

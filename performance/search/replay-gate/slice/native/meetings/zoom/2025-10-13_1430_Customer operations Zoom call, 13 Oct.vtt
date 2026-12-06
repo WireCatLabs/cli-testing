@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:23.680
+Jackie Drummond: Okay, so, afternoon. I wanted this one to stay on the support queue and the bits around it.
+
+2
+00:00:23.680 --> 00:00:24.995
+Dylan Cook: yeah
+
+3
+00:00:24.995 --> 00:02:11.554
+Rhonda Ball: Before we get into the queue, I have got the office side open as well, because the same things tend to land there first. A customer rings, they cannot see an engineer on their board, then they ring again because they have not had a reply. I am not trying to take Dylan’s tickets over, not at all. I only want us to agree what I should write down when that happens, so it reaches the right place the first time...
+
+4
+00:02:11.554 --> 00:02:32.602
+Jackie Drummond: That is useful. Dylan, when one comes through that way, what do you need from Rhonda?
+
+5
+00:02:32.602 --> 00:02:36.549
+Dylan Cook: the site name
+
+6
+00:02:36.549 --> 00:03:09.438
+Rhonda Ball: Right. The site name, and I suppose the engineer name if they have it. Sometimes they only know the person has a blue van, though.
+
+7
+00:03:09.438 --> 00:03:33.117
+Jackie Drummond: Mm. Put down what they say, even if it is incomplete, then Dylan can look at the schedule.
+
+8
+00:03:33.117 --> 00:03:34.433
+Dylan Cook: yep
+
+9
+00:03:34.433 --> 00:04:07.321
+Rhonda Ball: They also get muddled between the mobile app and the customer portal. They say the report has gone, when they mean they cannot find it.
+
+10
+00:04:07.321 --> 00:04:33.632
+Jackie Drummond: That distinction matters. Ask whether they are looking at the portal or whether their engineer has submitted from the app.
+
+11
+00:04:33.632 --> 00:04:38.894
+Dylan Cook: yeah, i ask that
+
+12
+00:04:38.894 --> 00:06:38.608
+Rhonda Ball: The calls I heard this morning were not really complaints about dispatching. They were people trying to work out whether work had been completed, and then getting anxious because their own customer was waiting. If the report is still being written, that is one conversation. If it has been sent but the portal view has not refreshed, that is another. I can say that much at the front, then pass the details across. It stops me promising a fix I cannot give, and it gives Dylan something useful to start from.
+
+13
+00:06:38.608 --> 00:06:39.924
+Jackie Drummond: Good.
+
+14
+00:06:39.924 --> 00:06:54.395
+Dylan Cook: so um could rhonda add if they tried logging out too
+
+15
+00:06:54.395 --> 00:07:32.545
+Rhonda Ball: Yes, I can ask that. I will not turn it into a script, because callers do not speak in scripts, but I can keep those prompts beside the phone.
+
+16
+00:07:32.545 --> 00:07:58.856
+Jackie Drummond: Shall we keep it to site, user, portal or app, and what they expected to see? That gives us enough.
+
+17
+00:07:58.856 --> 00:08:00.172
+Dylan Cook: mm
+
+18
+00:08:00.172 --> 00:11:38.551
+Rhonda Ball: There is one other part, and it is slightly awkward because people do not always say it plainly. They may say an engineer has disappeared, but when you ask a little more, the engineer is still there. The customer has filtered the schedule, or is looking at a different day, or somebody has moved the job and not told the office. Then the caller feels as though Kestrel Works has lost the work, when it is really a visibility problem. I think I should write their exact wording first, then add what screen they are on. If they are upset, I can say we are checking the schedule, not tell them their engineer is missing. That is calmer for them and it does not send Dylan down a false route. And, um, if it looks like a dispatch change rather than a viewing problem, I will say so in the note. It sounds small, but those are the calls that tend to bounce about for ages...
+
+19
+00:11:38.551 --> 00:15:24.824
+Jackie Drummond: Yes, that is the right split. From our side, the platform can show a job as scheduled, dispatched, in progress, or completed, but the customer may be seeing only a slice of that because of where they are looking. So the first job is not to explain every status. It is to establish what they can see and what they expected. Dylan can then reproduce it, or tell them the report is still waiting on the engineer, or send it on if it is something we need to investigate. Rhonda, your note can say “customer cannot see job” if that is all they have given you. Do not spend ten minutes translating it into technical language. Dylan, when you reply, keep the first answer plain as well. If we need a screenshot, ask for it after you have said what you are checking. People are usually calling because somebody is standing next to them asking where the engineer is. They do not need a tour of the whole system in that moment.
+
+20
+00:15:24.824 --> 00:15:31.401
+Dylan Cook: yeah, screenshots help loads though
+
+21
+00:15:31.401 --> 00:15:32.717
+Rhonda Ball: Quite.
+
+22
+00:15:32.717 --> 00:17:15.329
+Jackie Drummond: On the queue itself, I noticed a few replies that ended with a question but did not say what happens next. Could you add one line about the next step, Dylan? Something like, you are checking the schedule view, or you need the portal screenshot. It does not need to be formal. The point is that the customer does not read silence into it while you are looking. If the ticket needs moving on, say that plainly too.
+
+23
+00:17:15.329 --> 00:19:07.150
+Rhonda Ball: That would help on the phone as well. When someone says they have emailed and heard nothing, they are often really asking whether anybody has picked it up. If I can see a short reply saying what is being checked, I can reassure them without guessing. And if there is no reply yet, I will add the call detail to the existing ticket instead of opening another one. I have done that a couple of times already, then realised I was creating a second trail...
+
+24
+00:19:07.150 --> 00:19:17.674
+Dylan Cook: pls do add it to the same one
+
+25
+00:19:17.674 --> 00:21:12.126
+Jackie Drummond: Yes. Duplicate tickets are where the context gets lost. Dylan, if you spot one, link the newer one to the original and work from the original thread. Rhonda, if a caller cannot find their reference, search by the site before starting a new ticket. That is enough process for now. We are not trying to turn every call into a form. We need the customer’s problem, the screen they are using, and a visible next action. The rest can follow once we know what has actually happened.
+
+26
+00:21:12.126 --> 00:21:48.961
+Rhonda Ball: I can work with that. I will keep a small note by the phone, and I will use the existing ticket where there is one. That feels manageable.
+
+27
+00:21:48.961 --> 00:21:50.276
+Dylan Cook: right
+
+28
+00:21:50.276 --> 00:22:25.796
+Jackie Drummond: Okay, so we will try that for the next batch of calls. Dylan, keep the replies plain. Rhonda, capture the caller’s wording and where they are looking.
+
+29
+00:22:25.796 --> 00:22:57.369
+Rhonda Ball: Fine by me. I will let you know if the prompts are not enough, or if callers keep getting stuck at the same point.
+
+30
+00:22:57.369 --> 00:23:00.000
+Dylan Cook: sounds good

@@ -1,0 +1,189 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:19.254
+Jackie Drummond: Okay, so, this is the customer operations budget working session. I want the gaps clear before I send the pack on.
+
+2
+00:00:19.254 --> 00:00:37.592
+Alfred Davison: I have the support side open. The queue and cover notes are separate, so we can go through them cleanly.
+
+3
+00:00:37.592 --> 00:00:38.509
+Shelby Fuller: yeah
+
+4
+00:00:38.509 --> 00:01:01.430
+Kyle Burgess: The thing is, the community view is useful here too. We can see where customers stop asking for help and start working around the product.
+
+5
+00:01:01.430 --> 00:01:02.347
+Shane Nelson: uh-huh
+
+6
+00:01:02.347 --> 00:01:22.518
+Jackie Drummond: The ops budget pack is in the review slot at 16:30. I need the open points settled enough to speak to them.
+
+7
+00:01:22.518 --> 00:01:48.191
+Alfred Davison: That gives us time. I mean, the main issue is not the normal queue, it is the work that arrives after a case has already gone round twice.
+
+8
+00:01:48.191 --> 00:01:49.108
+Shelby Fuller: right
+
+9
+00:01:49.108 --> 00:02:09.279
+Jackie Drummond: Talk me through that. Is it missing information at tier one, or are the cases coming in too tangled to begin with?
+
+10
+00:02:09.279 --> 00:02:24.866
+Shane Nelson: bit of both tbh. dispatch changes can look simple, then the report doesnt match what they saw
+
+11
+00:02:24.866 --> 00:02:49.621
+Alfred Davison: Yes. We lose time rebuilding the customer story from notes, screenshots, and the engineer activity. It is not every case, but it is the cases that sit.
+
+12
+00:02:49.621 --> 00:02:50.538
+Kyle Burgess: Mhm.
+
+13
+00:02:50.538 --> 00:03:14.377
+Jackie Drummond: And the headcount ask, are we still asking for extra heads? I need to know whether that is the position we can defend in the submission.
+
+14
+00:03:14.377 --> 00:04:44.230
+Alfred Davison: I think so, with a bit of care around how we describe it. The first, well, the main thing is that we are not asking for people to sit idle on ordinary tickets. We need capacity when a customer has a dispatch issue crossing scheduling, mobile updates, and the reporting record. At that point one tier-one agent can spend half a shift trying to get a clean account of it, and the queue behind them does not pause. Extra cover gives us room to keep the basic responses moving while someone owns the harder thread through to handoff.
+
+15
+00:04:44.230 --> 00:04:46.064
+Shane Nelson: yeah, that
+
+16
+00:04:46.064 --> 00:06:36.088
+Kyle Burgess: The thing is, I would put some weight on the follow-up work too. In the community, people often arrive after they have tried a workaround from an old discussion, then they are unsure whether the field engineer record has actually been corrected or only looks corrected on screen. That is not a complaint about tier one. It is a signal that the customer needs a person to stay with the question for a little longer. If the budget wording makes that sound like general demand, it may get pushed aside. If it says we are protecting dispatch confidence and report accuracy, that feels closer to the actual risk, although that depends on how much space Jackie has in the pack.
+
+17
+00:06:36.088 --> 00:06:55.342
+Jackie Drummond: That is useful. I can frame it around continuity on higher-effort cases, not a claim that every contact needs more handling.
+
+18
+00:06:55.342 --> 00:07:03.594
+Shelby Fuller: the handoffs are rough sometimes. not always, but yeah
+
+19
+00:07:03.594 --> 00:07:22.848
+Alfred Davison: Could you say where they feel rough? Not for blame, FYI. I need the wording to match what agents actually hit.
+
+20
+00:07:22.848 --> 00:07:43.020
+Shane Nelson: when a customer says the job moved, then says the engineer app still had old stuff. notes dont say what changed first
+
+21
+00:07:43.020 --> 00:09:11.039
+Jackie Drummond: Okay, so that sounds like a case-quality problem as well as capacity. I do not want us to put a person-shaped answer against something we could tighten in the intake. We should show both. Alfred, could the request describe the extra cover alongside a small piece of case review work? Shelby and Shane can say if the prompts we use are missing the order of events, because that seems to be what disappears. Then I can say the additional capacity protects service while we fix the repeatable bit, not that we expect the same confusion forever.
+
+22
+00:09:11.039 --> 00:10:50.061
+Kyle Burgess: I think that lands. There is a distinction customers notice, even if they do not say it neatly. They can tolerate being asked a sensible follow-up if it shows somebody has read the case. What frustrates them is retelling the same sequence after the engineer has done the work and the office team is looking at a different report. Community posts show that split quite clearly. Some people are asking how to use the platform. Others are asking whether anybody can see the same reality they can. The budget case should stay with that second group, because it is where confidence drops fastest and support effort becomes expensive.
+
+23
+00:10:50.061 --> 00:10:51.895
+Shelby Fuller: got it
+
+24
+00:10:51.895 --> 00:12:22.665
+Alfred Davison: For the operational detail, I can pull a small set of recent cases and remove anything customer-identifying. I mean, not a big spreadsheet. A few examples where the first note said one thing, the later activity said another, and the agent had to reconstruct the sequence before deciding where it belonged. That gives Jackie something concrete behind the request. I can also look at the cases that came back after an initial response. Some are normal, obviously. The ones I want are the returns where the customer had already supplied the important context but it got buried across updates.
+
+25
+00:12:22.665 --> 00:12:24.499
+Shane Nelson: sounds good
+
+26
+00:12:24.499 --> 00:12:42.836
+Jackie Drummond: Please do that. Keep it light enough that I can use it in conversation, not as an appendix nobody opens.
+
+27
+00:12:42.836 --> 00:12:52.922
+Shelby Fuller: can i put examples in a note? easier from my phone
+
+28
+00:12:52.922 --> 00:13:21.345
+Kyle Burgess: A shared note is fine from my side. Give each example the customer situation, what the agent could see, and what had to be chased down. No need to overwork it.
+
+29
+00:13:21.345 --> 00:13:41.516
+Alfred Davison: I will put a short template in there. Shelby, Shane, add what you remember and I can clean up the language later.
+
+30
+00:13:41.516 --> 00:13:54.352
+Shane Nelson: ta. ive got one where the report was right after refresh, but not before
+
+31
+00:13:54.352 --> 00:14:20.024
+Jackie Drummond: Use that if it shows the sequence clearly. We are not trying to prove a product fault from one case, we are showing what support has to untangle.
+
+32
+00:14:20.024 --> 00:14:20.941
+Shelby Fuller: yep
+
+33
+00:14:20.941 --> 00:16:09.132
+Kyle Burgess: There is another angle I would not lose. When customers have field engineers out on jobs, they are rarely sitting calmly at a desk waiting for an answer. Someone in the office may be trying to reschedule, someone in the field may have poor signal, and then the report is needed by a manager later that day. The question gets passed around internally before it reaches us. So a slower answer has a wider effect than the ticket count suggests. I am not saying we put all of that into the budget pack. But it explains why continuity matters. One person holding the thread can prevent three people at the customer having three different versions of what happened.
+
+34
+00:16:09.132 --> 00:16:10.049
+Alfred Davison: Agreed.
+
+35
+00:16:10.049 --> 00:16:29.303
+Jackie Drummond: Mm, keep that in the speaking notes. The written pack can stay focused on workload, case handling, and the service risk.
+
+36
+00:16:29.303 --> 00:16:40.306
+Shane Nelson: do we need to say training too? some newer calls go long
+
+37
+00:16:40.306 --> 00:16:59.560
+Kyle Burgess: Yes, but lightly. Training belongs in the plan if it helps agents recognise the cases that need a fuller timeline early.
+
+38
+00:16:59.560 --> 00:17:00.477
+Shelby Fuller: fair
+
+39
+00:17:00.477 --> 00:19:51.015
+Alfred Davison: On training, I would keep it practical. We do not need a big programme written into the request. What would help is a short working session using the cases Shelby and Shane are describing, then a prompt in the intake for the order of changes. The first question is not always what failed. Sometimes it is what the customer changed, what the engineer saw, and what the office saw after that. If we get those three things early, we can either resolve it faster or send a useful handoff. At the moment agents can know the product well and still lose time because the account arrives in fragments. I can own the examples and the prompt draft. Shelby and Shane should be able to say whether it sounds like something they would actually use mid-call, because if it reads like a policy document it will not survive a busy afternoon. And for the budget line, the training piece supports the extra capacity. It gives us a credible way to reduce the repeat work while the team has enough cover to handle the cases already coming in.
+
+40
+00:19:51.015 --> 00:21:29.120
+Jackie Drummond: That is the version I need. I will write the request as capacity for complex case continuity, backed by targeted intake work and agent coaching. I will not present it as a finished fix. There are still questions about where the product behaviour ends and where our notes begin, and I do not want to overstate either one. Alfred, send me the examples and draft prompt when you have them. Shelby and Shane, add the real wording you hear from customers if you can. Kyle, a short community view in plain language would help me explain the impact when someone asks why this sits in customer operations.
+
+41
+00:21:29.120 --> 00:21:31.870
+Shane Nelson: yeah, can do
+
+42
+00:21:31.870 --> 00:22:54.389
+Kyle Burgess: I can do that. I will keep it close to what customers are trying to accomplish, getting an engineer to the right job, keeping the schedule believable, and producing a report people trust afterwards. I will avoid turning it into a list of comments. What Jackie needs is the operational consequence of a broken thread, not a collection of opinions. I may include a note that community can point us toward recurring confusion, although it cannot tell us the full support workload on its own. That feels fair and useful.
+
+43
+00:22:54.389 --> 00:22:55.306
+Shelby Fuller: cool
+
+44
+00:22:55.306 --> 00:23:18.227
+Jackie Drummond: Right, we have enough to move. Alfred owns the support examples and prompt, Kyle sends the customer-impact note, and Shelby and Shane add case language.
+
+45
+00:23:18.227 --> 00:24:42.579
+Alfred Davison: I will get the draft together before the review. So, I will start with the examples first, then the prompt, because the examples may change what the prompt needs to ask. I will keep the wording grounded in what we can evidence from the cases. For the cover point, I will describe the pressure on the team when a case needs someone to stay with it, while the rest of the queue still needs answering. That should give Jackie enough to explain the request without acting like we have every answer already.
+
+46
+00:24:42.579 --> 00:24:46.247
+Shane Nelson: ill add mine soon
+
+47
+00:24:46.247 --> 00:25:00.000
+Jackie Drummond: Good. Shall we park it there and get the notes in while they are fresh?

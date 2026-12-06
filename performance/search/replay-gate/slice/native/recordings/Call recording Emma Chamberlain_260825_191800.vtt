@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.794
+Jackie Drummond: Emma, Jackie Drummond from Kestrel Works. Is now still alright?
+
+2
+00:00:02.794 --> 00:00:16.764
+Emma Chamberlain: yeah, hi. it is. i’ve got the desk phone tucked under my chin, so if i go quiet it’s not me being rude. reception has been a bit stop-start this evening, people coming up to the window while i’m trying to write things down. but go on, i can talk.
+
+3
+00:00:16.764 --> 00:00:20.675
+Jackie Drummond: No problem. I wanted to hear how reception is finding the service visit messages.
+
+4
+00:00:20.675 --> 00:00:39.395
+Emma Chamberlain: right. mostly they’re useful. the awkward bit is when somebody arrives and says they had a message, then asks us where the engineer is. i can see the name and the rough visit bit, but i’m not always sure if the person is actually on site or still driving. then i’m holding the patient up at the desk and trying not to say more than i know.
+
+5
+00:00:39.395 --> 00:00:56.717
+Jackie Drummond: That sounds fair. The reception view should help you answer the arrival question, not put you in the middle of dispatch. If the status has changed but the update has not reached the screen, that is the bit I need to look at. Can you tell me what you tend to do when someone turns up early, before the visit looks live?
+
+6
+00:00:56.717 --> 00:01:18.789
+Emma Chamberlain: i usually ask them to wait by the side chairs, then i ring through if it feels urgent. but sometimes i don’t know if ringing is useful, because the message on screen still looks like it’s pending. i can see the request, i can see there’s a visit attached, then there’s a blank where i want a plain answer. not technical, not loads of detail. just are they here, are they delayed, do we need a room kept free.
+
+7
+00:01:18.789 --> 00:01:19.069
+Jackie Drummond: Mhm.
+
+8
+00:01:19.069 --> 00:01:24.377
+Emma Chamberlain: and the room bit matters. if they need to look at something near the front desk, i need warning.
+
+9
+00:01:24.377 --> 00:01:29.127
+Jackie Drummond: So the useful wording is arrival, delayed, or needs a room. Not the engineer’s whole job trail.
+
+10
+00:01:29.127 --> 00:01:30.244
+Emma Chamberlain: yeah, that’d be easier
+
+11
+00:01:30.244 --> 00:01:34.156
+Jackie Drummond: Do you get the messages yourself, or does somebody pass them over to you?
+
+12
+00:01:34.156 --> 00:01:39.185
+Emma Chamberlain: mostly me. if i’m away from the desk, it sits there till i’m back, then i’m catching up.
+
+13
+00:01:39.185 --> 00:01:41.700
+Jackie Drummond: Would a louder alert be a nuisance at reception?
+
+14
+00:01:41.700 --> 00:01:57.625
+Emma Chamberlain: not if it was only for a change. we already have phones going, people asking things, the door. another constant noise would do my head in. but a small alert when a visit moves from on the way to here, yeah. i can look up and deal with it before somebody walks in and asks me first.
+
+15
+00:01:57.625 --> 00:02:01.257
+Jackie Drummond: I can see that. You need the change, not every movement behind it.
+
+16
+00:02:01.257 --> 00:02:14.109
+Emma Chamberlain: exactly. and if it says room needed, that needs to be very obvious. not buried under the rest. sometimes i’m reading with one eye because there’s a queue, you know. i don’t want to open three screens to find out somebody needs access somewhere that’s locked.
+
+17
+00:02:14.109 --> 00:02:30.873
+Jackie Drummond: I’ll take that back to the product team. There may be a simpler reception alert we can configure, with only those three states and a room note. I do not want to suggest it is ready before they check the current setup, but I can ask them to look at the screen you have now and see what is possible.
+
+18
+00:02:30.873 --> 00:02:31.153
+Emma Chamberlain: right
+
+19
+00:02:31.153 --> 00:02:35.623
+Jackie Drummond: One other thing, are the names in the messages enough for you to recognise the visit?
+
+20
+00:02:35.623 --> 00:02:40.931
+Emma Chamberlain: usually. if it only says engineer though, that’s not much help when two people are expected for different things.
+
+21
+00:02:40.931 --> 00:03:13.062
+Jackie Drummond: That is useful. I’ll put this plainly when I write it up. Reception is not trying to manage field work. You are trying to greet somebody, know whether they should wait, know if they need access or a room, and avoid giving a patient the wrong impression while you chase an answer. The current messages give part of that, then leave you to interpret the rest at a busy desk. I think we should look at a short arrival card, with a visible room flag and a change alert. If the detail needs to stay in the main platform, fine, but the first view has to work when you are interrupted halfway through reading it.
+
+22
+00:03:13.062 --> 00:03:14.459
+Emma Chamberlain: yes, that sounds like it
+
+23
+00:03:14.459 --> 00:03:25.355
+Jackie Drummond: Would you be comfortable if I asked someone to contact the surgery about seeing the current reception screen? They would need to arrange it through the usual route, not drop in on you while you are covering the desk.
+
+24
+00:03:25.355 --> 00:03:37.369
+Emma Chamberlain: yeah. pls tell them reception can’t always stop and talk though. if they call and i’m in the middle of people, i can take a name and pass it on. i can’t promise when somebody will be free, but that route is fine.
+
+25
+00:03:37.369 --> 00:03:41.281
+Jackie Drummond: That is sensible. I’ll say they should ask for a suitable time through reception.
+
+26
+00:03:41.281 --> 00:03:41.560
+Emma Chamberlain: ta
+
+27
+00:03:41.560 --> 00:03:47.148
+Jackie Drummond: Before I let you go, is there anything in the current message that people at the desk tend to misunderstand?
+
+28
+00:03:47.148 --> 00:03:53.295
+Emma Chamberlain: the word pending, mainly. people hear it and think nobody’s coming. sometimes it only means we haven’t had the next update yet.
+
+29
+00:03:53.295 --> 00:03:57.206
+Jackie Drummond: Good point. We need wording that does not sound like the visit has failed.
+
+30
+00:03:57.206 --> 00:03:57.485
+Emma Chamberlain: mm-hm
+
+31
+00:03:57.485 --> 00:04:00.000
+Jackie Drummond: Thanks, Emma. I’ve got enough to take this forward.

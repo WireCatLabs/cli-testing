@@ -1,0 +1,205 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:01:13.721
+Jackie Drummond: Right, shall we start. I wanted this one to stay fairly loose, but I do need us to look at what is landing in support and what the office is seeing before it becomes a bigger thing.
+
+2
+00:01:13.721 --> 00:01:15.713
+Gary Stevens: yeah
+
+3
+00:01:15.713 --> 00:01:53.570
+Rhonda Ball: Just to say, I have got the notes window open, though it has hidden itself behind the call again.
+
+4
+00:01:53.570 --> 00:02:31.426
+Jackie Drummond: Okay. Gary, talk me through the dispatch questions first. Not every ticket, just the ones that keep coming back.
+
+5
+00:02:31.426 --> 00:02:37.404
+Gary Stevens: mm, got it
+
+6
+00:02:37.404 --> 00:05:14.808
+Gary Stevens: so, um, it is mainly people setting an engineer to unavailable, then expecting the board to move the visits on its own. they see the grey block and think it has done it. i explain the visit still needs moving, but then they ask why the board didnt warn them harder. a couple of them also had filters on, so they were looking at only one engineer and thought jobs had vanished. not loads, but it keeps coming up.
+
+7
+00:05:14.808 --> 00:06:14.581
+Rhonda Ball: The thing is, the wording on that screen does look a little final, doesn’t it. Not saying it is wrong, only that I can see why somebody would stop there.
+
+8
+00:06:14.581 --> 00:07:36.272
+Jackie Drummond: Yes, and if the first explanation takes a long call, that is useful to know. We should separate a screen problem from a training problem. Gary, when they come back, are they stuck on the same step or a different one?
+
+9
+00:07:36.272 --> 00:08:04.166
+Gary Stevens: mostly same bit. they say they clicked away and then cant see the job
+
+10
+00:08:04.166 --> 00:10:27.623
+Rhonda Ball: I had a look at the little guidance panel this morning. Well, I opened it, then got pulled into something else, but the bit about moving visits is beneath the availability bit. It is there, it is just not where your eye goes first. If they have a customer waiting and an engineer ringing them, they will not sit and read down through it. They will press the obvious thing and hope.
+
+11
+00:10:27.623 --> 00:11:29.389
+Jackie Drummond: Right, that gives us something. I am not asking for a change request yet. I want a few examples in front of me first, including what the caller thought would happen.
+
+12
+00:11:29.389 --> 00:11:31.381
+Gary Stevens: yep
+
+13
+00:11:31.381 --> 00:12:51.079
+Rhonda Ball: I can keep a note of anything that comes through the office side as well. Sometimes people do not call it support, they say they are checking a booking, and then you find they are really worried about the route.
+
+14
+00:12:51.079 --> 00:13:28.936
+Jackie Drummond: That is helpful. Keep the language they use, if you can. It tells us more than our labels do.
+
+15
+00:13:28.936 --> 00:13:36.906
+Gary Stevens: i can tag those
+
+16
+00:13:36.906 --> 00:13:38.898
+Rhonda Ball: Right.
+
+17
+00:13:38.898 --> 00:14:54.611
+Jackie Drummond: On reports, I saw a few messages passed across with very little context. I do not want us bouncing people between screens because we have assumed they know what an export is doing. What did you get, Gary?
+
+18
+00:14:54.611 --> 00:17:36.000
+Gary Stevens: there was one thread where they wanted the report to show visits from the old plan and the new one together. i think they had changed the date range after exporting, then compared it with a saved file. i said that could be it, but i didnt close it because i could not see their setup. another was asking why cancelled work still appears in a report. that one might be expected behaviour, but i need to check the options first.
+
+19
+00:17:36.000 --> 00:18:31.789
+Rhonda Ball: That does sound like two separate things, though. One is what they selected, and one is what they expect a cancelled visit to mean once it has happened.
+
+20
+00:18:31.789 --> 00:19:19.608
+Jackie Drummond: Exactly. Don’t turn either into a promise while it is still unclear. Can you pull the wording from those messages into the internal notes?
+
+21
+00:19:19.608 --> 00:19:25.585
+Gary Stevens: sure, will do
+
+22
+00:19:25.585 --> 00:21:27.125
+Rhonda Ball: I suppose the cancelled visit one may come up at the office end too. People often want the record gone because they feel it looks untidy, but then later they need to know why the engineer did not attend. They do not always say that bit at the start. They say, can it disappear, and then the conversation changes halfway through.
+
+23
+00:21:27.125 --> 00:22:22.913
+Jackie Drummond: Yes. We need a plain explanation there, not a long one. Something that says what stays visible and why, in language people can repeat to their own office.
+
+24
+00:22:22.913 --> 00:22:24.906
+Gary Stevens: fair
+
+25
+00:22:24.906 --> 00:23:20.694
+Rhonda Ball: The thing is, I can draft a few plain versions if that helps. Not polished copy, just the words people actually use when they are a bit flustered.
+
+26
+00:23:20.694 --> 00:23:56.558
+Jackie Drummond: Please do. Put them in the shared notes and I will read them before we send anything wider.
+
+27
+00:23:56.558 --> 00:23:58.551
+Gary Stevens: right
+
+28
+00:23:58.551 --> 00:26:14.038
+Rhonda Ball: There was also the question about photo uploads. I heard it second-hand through the office, so I would not treat it as a clear report yet. The person said the engineer could see the photo, then the office could not. That could be timing, or it could be that they were looking at a different visit. I only mention it because it sounded quite stressful on the call.
+
+29
+00:26:14.038 --> 00:26:35.955
+Jackie Drummond: Good to flag it. Gary, have you seen that one directly?
+
+30
+00:26:35.955 --> 00:26:59.864
+Gary Stevens: not directly. ive had slow upload ones, but not that exact thing
+
+31
+00:26:59.864 --> 00:31:32.830
+Jackie Drummond: All right. I do not want to build a story from one overheard call, but we can watch for it. This is the bit I care about: if an engineer has done the work, and the office cannot see the evidence when they expect to, then the conversation with their customer gets difficult fast. We need to know whether it is upload delay, the wrong visit, access, or something else. Those are very different answers. So, Gary, when one comes in, please ask what device the engineer used, whether the photo appears on the visit itself, and what the office user can see. Rhonda, if it comes through you, you do not need to investigate it, only capture the words and pass it across. I do not want you stuck trying to troubleshoot from the front desk.
+
+32
+00:31:32.830 --> 00:32:28.619
+Rhonda Ball: Yes, that is clear. I can do the passing-on bit. I would not be comfortable telling somebody to tap through settings when I cannot see their screen anyway.
+
+33
+00:32:28.619 --> 00:32:32.604
+Gary Stevens: yeah, same
+
+34
+00:32:32.604 --> 00:33:40.347
+Jackie Drummond: One more thing. We have had a few calls where the tone changes because somebody thinks they are being blamed for a missed visit. I want us to slow that down at the start.
+
+35
+00:33:40.347 --> 00:33:42.340
+Rhonda Ball: Mhm.
+
+36
+00:33:42.340 --> 00:34:14.219
+Gary Stevens: i usually say im looking at what the system shows, not saying they did it wrong
+
+37
+00:34:14.219 --> 00:35:12.000
+Jackie Drummond: That is good. Keep it simple like that. We can ask what they saw, then look at the record with them. No need to jump straight into the explanation.
+
+38
+00:35:12.000 --> 00:35:13.992
+Rhonda Ball: okay
+
+39
+00:35:13.992 --> 00:35:41.887
+Jackie Drummond: Gary, anything else from the queue that feels like it is starting to repeat?
+
+40
+00:35:41.887 --> 00:35:43.879
+Gary Stevens: nope
+
+41
+00:35:43.879 --> 00:37:47.411
+Rhonda Ball: I have one small thing, and it may be nothing. The emails that arrive with only a screenshot are hard for the office to place. We can see there is a problem, but not what they were trying to do before the screen appeared. Perhaps a short reply asking what they clicked before that would save a bit of back and forth.
+
+42
+00:37:47.411 --> 00:38:21.283
+Jackie Drummond: Yes, that is sensible. It is not a new process, just a useful question to have ready.
+
+43
+00:38:21.283 --> 00:38:51.170
+Gary Stevens: I’ll put that in my reply thingy, erm. Not the official one, my saved text.
+
+44
+00:38:51.170 --> 00:40:28.800
+Rhonda Ball: Just to say, do not make it sound as if they have sent the wrong thing. People do send screenshots because they are trying to help. Something like asking what happened just before the picture, perhaps. Then they do not feel told off, and we get the missing bit.
+
+45
+00:40:28.800 --> 00:40:30.792
+Jackie Drummond: Agreed.
+
+46
+00:40:30.792 --> 00:40:36.770
+Gary Stevens: yeah, good point
+
+47
+00:40:36.770 --> 00:42:22.370
+Jackie Drummond: Right, brief recap. Gary will keep the examples where availability and moving a visit get mixed up, and check the report questions before closing them. Rhonda will note office-side wording and sketch some plain language for cancelled visits. We will watch the photo issue, not assume the cause. That is enough for today.
+
+48
+00:42:22.370 --> 00:43:22.143
+Rhonda Ball: I will put my notes where you can see them. There may be a typo or two, I was typing while listening, but the sense of it will be there.
+
+49
+00:43:22.143 --> 00:43:34.098
+Gary Stevens: ill sort mine after this, ta
+
+50
+00:43:34.098 --> 00:43:56.015
+Jackie Drummond: Okay, thanks. I will read the notes before the next catch-up.
+
+51
+00:43:56.015 --> 00:44:00.000
+Rhonda Ball: Bye, both.

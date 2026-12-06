@@ -1,0 +1,197 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:25.607
+Jackie Drummond: Afternoon, Michelle, Walter, Abigail. I’ve got the CX Leaders Network conference talk planning doc open.
+
+2
+00:00:25.607 --> 00:00:47.800
+Michelle Whitehouse: hi all, sorry, phone audio did the little wobble thing. i’m here now
+
+3
+00:00:47.800 --> 00:00:49.507
+Walter Walton: yeah.
+
+4
+00:00:49.507 --> 00:01:15.115
+Abigail Barnes: Hello. I have the brief beside me, and the learner notes from our last session.
+
+5
+00:01:15.115 --> 00:01:16.822
+Jackie Drummond: mhm.
+
+6
+00:01:16.822 --> 00:01:44.136
+Jackie Drummond: So, before we get into slides, do we know the CX Leaders talk slot time yet?
+
+7
+00:01:44.136 --> 00:01:45.843
+Walter Walton: right.
+
+8
+00:01:45.843 --> 00:02:21.693
+Michelle Whitehouse: i only saw the holding calendar, Jackie. it had the conference block but not our actual bit, unless i missed it
+
+9
+00:02:21.693 --> 00:02:54.129
+Abigail Barnes: The version sent to Larkspur did not include a time. It named the conference and the session title only.
+
+10
+00:02:54.129 --> 00:02:59.251
+Jackie Drummond: no, go on.
+
+11
+00:02:59.251 --> 00:05:48.258
+Michelle Whitehouse: so, um, from the community side, people will probably arrive thinking this is going to be a big polished customer-story thing. i’d rather start warmer than that. Not fluffy, just, you know, recognisable. A dispatcher has three engineers calling, a customer asking where somebody is, and support gets the message after the promise has already gone out. Then Jackie can say what Kestrel Works actually helps with, in normal words. I can bring in the questions we see from people who run service teams, but I don’t want to pretend i know the product mechanics better than Walter does.
+
+12
+00:05:48.258 --> 00:05:51.672
+Walter Walton: that works.
+
+13
+00:05:51.672 --> 00:08:15.073
+Jackie Drummond: I like that opening. We sell a cloud platform for mid-sized firms, but that phrase can sit in the background at first. The useful picture is scheduling, dispatching and reporting on field service engineers when the day stops behaving. I can take the customer-operations view, including where people get frustrated when an update is late or an appointment changes. Walter, I would like you to keep us accurate on the support side, though you do not need to turn it into a case review.
+
+14
+00:08:15.073 --> 00:08:32.144
+Walter Walton: i can give the common failure points. no customer names.
+
+15
+00:08:32.144 --> 00:10:53.838
+Abigail Barnes: That gives the audience two voices they can trust. For the training angle, I would not make it a separate section. I can ask a question from the floor perspective, then draw out the answer: what does a new dispatcher need to see, what does an engineer need on a phone, and what does a manager need after the visit. Those are familiar learning prompts. It also keeps my role clear as Larkspur Training’s supplier contribution, not as somebody speaking for Kestrel Works.
+
+16
+00:10:53.838 --> 00:11:38.223
+Michelle Whitehouse: yeah, and it feels less like a demo if Abigail does that bit. i mean, not less useful, just less like we’re reading screens at people
+
+17
+00:11:38.223 --> 00:12:14.074
+Jackie Drummond: Well, perhaps the working title stays, but the first slide is a day-in-the-life problem. Then we show how the handoffs improve.
+
+18
+00:12:14.074 --> 00:12:22.609
+Walter Walton: screen flow needs checking first.
+
+19
+00:12:22.609 --> 00:14:49.424
+Walter Walton: The support examples I can safely use are generic: appointments moved after a job runs over, engineers needing the next job details, and managers asking why a report has not appeared yet. The point is not that the platform fixes every messy day. It is that people can see the same job status and stop passing different versions around. I’ll need screenshots from a clean training account. If we use a live-looking job, I want the names and addresses blanked before anything goes into the deck.
+
+20
+00:14:49.424 --> 00:14:52.838
+Michelle Whitehouse: i can.
+
+21
+00:14:52.838 --> 00:16:21.610
+Michelle Whitehouse: i can write the audience questions around that, actually. people in the community tend to ask the human version first, like, who has to chase this and what happens when the engineer is already driving. then the system answer lands better. i’ll keep it gentle and practical, not all “pain point” language
+
+22
+00:16:21.610 --> 00:16:25.024
+Abigail Barnes: yes, please.
+
+23
+00:16:25.024 --> 00:17:04.289
+Jackie Drummond: One concern: I do not want us to suggest that every team has the same process. Mid-sized service firms vary a great deal.
+
+24
+00:17:04.289 --> 00:19:20.861
+Abigail Barnes: Quite. I would phrase it as options. A team may schedule centrally, or a manager may be close to the work, and both need a clear next step. In the talk, I can say that training works better when people practise the decisions they actually make, not a perfect sequence nobody recognises. Then Walter can add the support reality, if useful: the call normally arrives after a process has bent a little. That is more believable than a flawless workflow.
+
+25
+00:19:20.861 --> 00:19:24.275
+Walter Walton: fair point.
+
+26
+00:19:24.275 --> 00:20:00.125
+Jackie Drummond: Could we have one slide on reporting, but keep it grounded in what a manager needs after the jobs are done?
+
+27
+00:20:00.125 --> 00:20:03.539
+Walter Walton: not yet.
+
+28
+00:20:03.539 --> 00:20:30.854
+Walter Walton: Need to see the report view first. Some fields may not read well at conference size.
+
+29
+00:20:30.854 --> 00:21:32.311
+Michelle Whitehouse: could we show the question before the screen? like, “what happened today?” then Jackie talks through it, and the slide is there to support her. i think people follow that more easily on a big screen
+
+30
+00:21:32.311 --> 00:21:56.211
+Abigail Barnes: Yes. It is a learner-friendly order: question, example, then the detail people can inspect.
+
+31
+00:21:56.211 --> 00:21:57.918
+Jackie Drummond: agreed.
+
+32
+00:21:57.918 --> 00:22:45.718
+Jackie Drummond: I’ll draft the spine this afternoon: opening situation, the operational handoff, the support reality, then reporting and training. It needs to sound like one conversation, not four mini-presentations.
+
+33
+00:22:45.718 --> 00:25:51.797
+Michelle Whitehouse: For the opening, I’d give it a little room. Not loads, because conference audiences have heard every version of “things are changing”, but enough that somebody running a service desk hears their own Tuesday in it. Right, something like: a customer is waiting, an engineer is out on the road, the dispatcher has a change, and the manager wants an answer before lunch. Then Jackie can say the useful thing is not a clever dashboard on its own. It is the shared view of what was promised, what changed, and who needs to act. I’d avoid jargon around experience, tbh. People know when a customer has been left hanging.
+
+34
+00:25:51.797 --> 00:26:07.162
+Walter Walton: support can follow with the escalation path. brief version.
+
+35
+00:26:07.162 --> 00:28:22.026
+Abigail Barnes: I’d then slow the pace slightly. The audience may be thinking, “fine, but how do my people adopt it?” Maybe offer a practical example: let learners practise a changed appointment, see what the engineer sees, then look at the manager’s report after the job. No grand claims, really. Just an example of turning a system change into a repeatable habit. I’ll keep it to a few minutes, and, uh, provide speaker notes so Jackie has the transitions in advance.
+
+36
+00:28:22.026 --> 00:28:56.169
+Jackie Drummond: That helps. Abigail, could you send the notes to me once you have them, and Walter can flag anything product-specific?
+
+37
+00:28:56.169 --> 00:29:26.898
+Abigail Barnes: Certainly. I will send a first pass for review, then wait for your wording on the platform detail.
+
+38
+00:29:26.898 --> 00:31:48.591
+Walter Walton: On screenshots, I need a short checklist from Jackie: what scenario, what job stages, and whether reporting is in scope. I can build the training account sequence, test it on the conference laptop format, then give Jackie images that match her script. I do not want Michelle or Abigail having to explain an unfamiliar screen live. If a screen fails, the talk should still work from the spoken example and the backup images. That is less exciting, but it keeps the message steady.
+
+39
+00:31:48.591 --> 00:32:48.341
+Michelle Whitehouse: that sounds really sensible. i can also read the slides as someone who isn’t doing tier two support all day, because a label can feel obvious to us after we’ve stared at it for ages
+
+40
+00:32:48.341 --> 00:33:08.827
+Jackie Drummond: Good. Please do. I want plain language, especially on the reporting slide.
+
+41
+00:33:08.827 --> 00:33:41.263
+Abigail Barnes: Would you like a closing question for the audience, or does the conference format leave room for questions after?
+
+42
+00:33:41.263 --> 00:33:44.677
+Walter Walton: all good.
+
+43
+00:33:44.677 --> 00:34:34.185
+Jackie Drummond: We do not know the slot time or format yet, so I would prepare a closing question but not rely on discussion. Something people can consider as they leave.
+
+44
+00:34:34.185 --> 00:35:15.156
+Michelle Whitehouse: maybe “where does the customer wait while your team works out what changed?” bit wordy, sorry. but it puts the person back in it
+
+45
+00:35:15.156 --> 00:37:23.192
+Abigail Barnes: It is a strong thought. I would shorten it on the slide, then let Jackie say the fuller version aloud. Perhaps: “Where does the customer wait?” It invites reflection without asking anyone to reveal their internal problems in a room full of peers. Then the spoken line can connect it back to scheduling, dispatch and reporting, so it does not feel detached from the platform. I can offer two or three variants in the notes.
+
+46
+00:37:23.192 --> 00:37:45.385
+Jackie Drummond: Yes, that feels right. Michelle, keep your longer wording in the speaker notes.
+
+47
+00:37:45.385 --> 00:39:39.764
+Walter Walton: I’ll check the training account tomorrow morning and send screen options after that. If the reporting view is too dense, I’ll give Jackie one image for the talk and a fuller backup image for questions. I’ll also test the flow in the order she described, because jumping between scheduling and reports can look odd if the job status has not moved. No customer data in either version.
+
+48
+00:39:39.764 --> 00:40:24.150
+Michelle Whitehouse: nice. i’ll draft the audience questions and the opening words, then send them over. pls tell me if they get too soft, i do that sometimes
+
+49
+00:40:24.150 --> 00:41:00.000
+Jackie Drummond: I will. I’ll chase the conference contact for the slot time and format, then send the first running order. Thank you.

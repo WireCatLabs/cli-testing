@@ -1,0 +1,3 @@
+external_id,direction,amount,currency,date,description,counterparty_name,reference,wallet
+XHC71KRKDWQJKLCTJN,out,42.00,GBP,2025-08-15,FASTER PAYMENT TO SUNNYSIDE HOLIDAY CAMPS SUNNYSIDE HO S67UL9,Sunnyside Holiday Camps,SUNNYSIDE HO S67UL9,bank-current
+X4UKQYYSL6JU2KB7CH,out,688.03,GBP,2025-08-15,DIRECT DEBIT CARD REPAYMENT,Card repayment,,bank-current

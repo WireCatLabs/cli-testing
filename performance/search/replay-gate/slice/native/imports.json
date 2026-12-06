@@ -1,0 +1,6504 @@
+[
+  {
+    "kind": "setup",
+    "account": "telegram",
+    "profile": "tg",
+    "path": null,
+    "records": [],
+    "command": [
+      "tg",
+      "{profile}",
+      "config",
+      "set",
+      "limit",
+      "20"
+    ]
+  },
+  {
+    "kind": "setup",
+    "account": "telegram",
+    "profile": "tg",
+    "path": "setup/telegram-account.json",
+    "records": [],
+    "command": [
+      "tg",
+      "{profile}",
+      "store",
+      "import",
+      "{path}",
+      "--yes"
+    ]
+  },
+  {
+    "kind": "telegram",
+    "account": "telegram",
+    "profile": "tg",
+    "path": "telegram/DataExport/result.json",
+    "records": [
+      "5af5b43480",
+      "0a6b1cd352",
+      "0dce54c4fc",
+      "df03b8f1a5",
+      "349236e301",
+      "58cda9ac04",
+      "2defe448ff",
+      "0e99e1a73f",
+      "922e3e2ec8",
+      "5316bb6c80",
+      "78b41734a7",
+      "99edcb0754",
+      "8bbaabeab5",
+      "2f592463b8",
+      "22438a8108",
+      "af1fd4858d",
+      "a19587cf10",
+      "c669f84f9b",
+      "a17bd6af39",
+      "d39e5bd045",
+      "341c4413ce",
+      "829ffc76bb",
+      "73ab27d957",
+      "881f18b384",
+      "95cea59c15",
+      "a64c8a2e80",
+      "4d31e61cac",
+      "0cd0030759",
+      "79bc65872a",
+      "2c5d2a6310",
+      "0acd9d9c71",
+      "b2616aaa9b",
+      "7d025e00c4",
+      "2f429d98c8",
+      "50060670e1",
+      "691dbda9c6",
+      "ef7a3546f2",
+      "29a7f1e3ca",
+      "af57e3dc39",
+      "2c88d71ae2",
+      "0076fb5cb5",
+      "67561d888f",
+      "8234481ed3",
+      "978914ab7c",
+      "5c5c11687e",
+      "82a72e2198",
+      "69e7fed4f9",
+      "7f68a96a24",
+      "1b54e73c9b",
+      "fea321e881",
+      "c1d04d6270",
+      "aad0c097a5",
+      "136d58a91b",
+      "71895c5b01",
+      "ecfacc0101",
+      "90d889689a",
+      "2c44644b0b",
+      "ca96ad5aa1",
+      "acacbd6823",
+      "f2fb32a251",
+      "8b5904733f",
+      "b7806d6bb5",
+      "20f92db7d0",
+      "6fb91115ea",
+      "d77e9c8052",
+      "55107bb3ab",
+      "cdab99bf7c",
+      "967caa29fe",
+      "21e5340784",
+      "b40d0a51a8",
+      "e86bc544ab",
+      "54aa88e10a",
+      "efc18aa3a7",
+      "8e006c5f8f",
+      "bcbe1f057e",
+      "eb3d5a96f6",
+      "461488049f",
+      "0937877dd6",
+      "223e7f211b",
+      "6b46128651",
+      "405a088dab",
+      "0872f297c9",
+      "0be3f3b6d5",
+      "03c3b020a6",
+      "ca8236ec78",
+      "23172fc652",
+      "8dc4f30e88",
+      "58d8398ed1",
+      "6cff68ea28",
+      "8f95132beb",
+      "dc0084dd71",
+      "95dda9548d",
+      "12b53b3ebd",
+      "91b7db9f0f",
+      "7b10e74ce0",
+      "8187d14b3d",
+      "50aaaa80e7",
+      "01ff99c7b7",
+      "79eac2557b",
+      "d03865b50d",
+      "87c2b8fa47",
+      "a35ff9bea8",
+      "77f8711237",
+      "662f0142f9",
+      "9b0b00fcad",
+      "bf5a52365c",
+      "079755197b",
+      "781d1d0cb8",
+      "28cc2b4954",
+      "27f64ebdbd",
+      "6388bb743b",
+      "53ee807fa9",
+      "62fba8fcfe",
+      "af48abe60e",
+      "9379f0b5ce",
+      "408ee57236",
+      "fb3ba4a64e",
+      "1de72f2cda",
+      "89c0e60a2e",
+      "8d26c688a9",
+      "95d847c205",
+      "8e8f1bf05c",
+      "d52b2120e7",
+      "ee84848c6b",
+      "7b08b735c8",
+      "1cefa8b391",
+      "cb6fa993ef",
+      "1aa372cd14",
+      "aee55b295f",
+      "fb5724830c",
+      "9e2f3fa4c7",
+      "dfcce54583",
+      "17b86d93ae",
+      "7256655da5",
+      "98741df796",
+      "4ad65ea6ae",
+      "b503951443",
+      "e14e13b0fa",
+      "30c5ba6bc4",
+      "8b6ec4808d",
+      "fdb6ba00d3",
+      "7f4db8ace5",
+      "cc8979d4f9",
+      "5f273e6484",
+      "191576ca64",
+      "16d2a9cdc9",
+      "bff9953b48",
+      "f2b57bf564",
+      "04f19fb356",
+      "48c639c2f6",
+      "8f87a1dc4e",
+      "fd6b4013fd",
+      "09683bc6f6",
+      "a99ccb84b6",
+      "cb7f2eeb0c",
+      "26304248b6",
+      "f568f03ac9",
+      "e9344a5d97",
+      "2576a5142b",
+      "fa7a83fd9f",
+      "42e2a8c631",
+      "908cf62d9a",
+      "f789d68d03",
+      "b7aaff5b09",
+      "d55f30a433",
+      "00b6d6b509",
+      "42920cb433",
+      "71f3333590",
+      "21c8a52a45",
+      "61ebfacb10",
+      "c51e96dcca",
+      "4b89df6602",
+      "103427d26d",
+      "0701db19b7",
+      "939717a8e0",
+      "240219eb66",
+      "f9f0541e6d",
+      "660869ffc9",
+      "d4d1fe7607",
+      "d753fe61ec",
+      "c3c1a64b3d"
+    ],
+    "command": [
+      "tg",
+      "{profile}",
+      "import",
+      "{path}",
+      "--yes"
+    ]
+  },
+  {
+    "kind": "setup",
+    "account": "slack-community",
+    "profile": "slk-community",
+    "path": null,
+    "records": [],
+    "command": [
+      "slk",
+      "{profile}",
+      "config",
+      "set",
+      "limit",
+      "20"
+    ]
+  },
+  {
+    "kind": "slack",
+    "account": "slack-community",
+    "profile": "slk-community",
+    "path": "slack/community/seed.json",
+    "records": [
+      "3fe9bc96a7",
+      "34f67facf9",
+      "b685d17824",
+      "957660930f",
+      "7ab642cfae",
+      "d72d2b75dd",
+      "a76abab7df",
+      "04eaf74030",
+      "1acbea09d2",
+      "e5b24f5b24",
+      "1e93f2ca88",
+      "c6c86390ed",
+      "20145b4606",
+      "c36eb404a2",
+      "5a0166f4fb",
+      "2036251efc",
+      "189492ab8f",
+      "87e9a8c4ba",
+      "8c31677321",
+      "2af63488d2",
+      "0ad6d4a465",
+      "b26bb5091c",
+      "13ab85171d",
+      "ff3c6416a5",
+      "6fc4a1fdda",
+      "10bc0450f6",
+      "608c71ca59",
+      "fdab331118",
+      "d82f4c72b0",
+      "010afdb053",
+      "020199fdd3",
+      "70cc2dedc0",
+      "c0deddcb02",
+      "bce5d34d83",
+      "9c0f49943b",
+      "f1bad042f1",
+      "f102c8f21d",
+      "22a6774058",
+      "56accea8e2",
+      "a08cd277d8",
+      "5d68b573a9",
+      "325305b243",
+      "9a733bca6f",
+      "01bb5937b4"
+    ],
+    "command": [
+      "slk",
+      "{profile}",
+      "store",
+      "import",
+      "{path}",
+      "--yes"
+    ]
+  },
+  {
+    "kind": "slack-export",
+    "account": "slack-community",
+    "profile": null,
+    "path": "slack/community/community Slack export.zip",
+    "records": [
+      "3fe9bc96a7",
+      "34f67facf9",
+      "b685d17824",
+      "957660930f",
+      "7ab642cfae",
+      "d72d2b75dd",
+      "a76abab7df",
+      "04eaf74030",
+      "1acbea09d2",
+      "e5b24f5b24",
+      "1e93f2ca88",
+      "c6c86390ed",
+      "20145b4606",
+      "c36eb404a2",
+      "5a0166f4fb",
+      "2036251efc",
+      "189492ab8f",
+      "87e9a8c4ba",
+      "8c31677321",
+      "2af63488d2",
+      "0ad6d4a465",
+      "b26bb5091c",
+      "13ab85171d",
+      "ff3c6416a5",
+      "6fc4a1fdda",
+      "10bc0450f6",
+      "608c71ca59",
+      "fdab331118",
+      "d82f4c72b0",
+      "010afdb053",
+      "020199fdd3",
+      "70cc2dedc0",
+      "c0deddcb02",
+      "bce5d34d83",
+      "9c0f49943b",
+      "f1bad042f1",
+      "f102c8f21d",
+      "22a6774058",
+      "56accea8e2",
+      "a08cd277d8",
+      "5d68b573a9",
+      "325305b243",
+      "9a733bca6f",
+      "01bb5937b4"
+    ],
+    "command": null
+  },
+  {
+    "kind": "setup",
+    "account": "slack-work",
+    "profile": "slk-work",
+    "path": null,
+    "records": [],
+    "command": [
+      "slk",
+      "{profile}",
+      "config",
+      "set",
+      "limit",
+      "20"
+    ]
+  },
+  {
+    "kind": "slack",
+    "account": "slack-work",
+    "profile": "slk-work",
+    "path": "slack/work/seed.json",
+    "records": [
+      "f5c57cf071",
+      "7054d2b3aa",
+      "0403ea5539",
+      "7a1c3521d7",
+      "e4aaf481f1",
+      "c4d481c893",
+      "125826c8f1",
+      "0554432e71",
+      "6598e31bd3",
+      "486cc39e2a",
+      "137e179385",
+      "5073d62bda",
+      "ee44b09ee9",
+      "c74119ca68",
+      "78a99f4b67",
+      "59fa3423a3",
+      "499841a68a",
+      "396fca852a",
+      "7148c363e0",
+      "4cc818535e",
+      "0d1db5667e",
+      "454fd965e9",
+      "ecc09237dd",
+      "48f9dc1a82",
+      "5a9686de42",
+      "0bf4d74342",
+      "f701578d80",
+      "5eef34dd7f",
+      "094ca430b3",
+      "657e262648",
+      "9f3be79857",
+      "e344463406",
+      "0453b627ac",
+      "c62ae43a6e",
+      "41f40cfd83",
+      "4505fd8108",
+      "e186f00e43",
+      "328e2f8619",
+      "e434018bd3",
+      "41a445e458",
+      "49279341fc",
+      "b1b564cc71",
+      "8254594b00",
+      "efb8a5b4f7",
+      "40abe55aff",
+      "f4d4922d14",
+      "46fab74620",
+      "3fa3acf828",
+      "f173facc92",
+      "e2e952bbef",
+      "94c9758620",
+      "e0513e3201",
+      "4500cd60ea",
+      "1ac8fec073",
+      "5b15474a16",
+      "dea94d8a10",
+      "1801fc111d",
+      "b7336e72cd",
+      "78b4580b2a",
+      "0820506ce8",
+      "64c166bbc4",
+      "7fd96f4c87",
+      "a13ca9e490",
+      "d4f0c81bd9",
+      "7b77a8e77b",
+      "be28cd82e6",
+      "8c849a647d",
+      "6e35125be8",
+      "277b2c3641",
+      "746b309759",
+      "416484627c",
+      "412768bd30",
+      "1fa151d131",
+      "608648f423",
+      "e9bef52cdc",
+      "01fea79eaa",
+      "637c229909",
+      "a28b265426",
+      "dfe0e05382",
+      "5d7ad0c450",
+      "a81c6ea005",
+      "a765495245",
+      "5f4e2ba171",
+      "dcbd4ccd59",
+      "11c237a86a",
+      "e79c576226",
+      "9d94b7cdfe",
+      "fec28a71b1",
+      "25ebb07fc9",
+      "f26171d034",
+      "58d4dc10ef",
+      "fa699a705e",
+      "3ee6f9b4e0",
+      "55b0d815fe",
+      "a8c747a813",
+      "b90bb48ee9",
+      "63fe917fc2",
+      "4728f8d022",
+      "7cf12ffad8",
+      "1e61e1bac4",
+      "bd4995e3ae",
+      "5a53161a07",
+      "a504d66c1c",
+      "239ecb471c",
+      "ef648d3400",
+      "a31135317b",
+      "f036b21c14",
+      "5b5733912e",
+      "45c0a8879e",
+      "241ba36fca",
+      "f04af11f9e",
+      "9066d11bad",
+      "117a12f657",
+      "fb0e4b777c",
+      "90d96a504f",
+      "f8711db15f",
+      "e5a0a28f7e",
+      "6ccbd99b30",
+      "730b638471",
+      "9d37e176a6",
+      "8916ffc61b",
+      "1394b4c4a9",
+      "db339b7bb2",
+      "bf122cd428",
+      "de065e2e39",
+      "487c84e7dd",
+      "c47a62db5b",
+      "ea0db7b14b",
+      "08b366340b",
+      "b608486a9b",
+      "ac8c15703c",
+      "f6e9e05837",
+      "ed659a02fd",
+      "06ca49afeb",
+      "f891fb1e28",
+      "e549b8ed19",
+      "c3025f4064",
+      "2094b03322",
+      "a62d679a27",
+      "3f1d90becb",
+      "b9b3ed624f",
+      "e8f3a828a6",
+      "5ae725b5f0",
+      "713ab72455",
+      "e0b02572a6",
+      "15e8fee0a1",
+      "42850aac8c",
+      "a98500e4e4",
+      "6a99b4f84f",
+      "077298ee81",
+      "663c1e6d5e",
+      "34d6ad18c0",
+      "45b1da198c",
+      "9b6562a96e",
+      "69a21c5abb",
+      "45b56ee56b",
+      "e85e40d9ca",
+      "7228835e64",
+      "f7a21e1c78",
+      "57c27c4971",
+      "83b0d6e24a",
+      "40ec5e7903",
+      "603dddafef",
+      "56c14a64f7",
+      "33f06cdf6c",
+      "66183fb2da",
+      "f7a71cb22b",
+      "56c240a04d",
+      "23c9d31179",
+      "dacaf26a09",
+      "381cdc5511",
+      "5e67f1f539",
+      "534233b52a",
+      "888c36a216",
+      "f825a46971",
+      "3d4390bfcc",
+      "9ebac655b0",
+      "db4e991c1f",
+      "499aa4231a",
+      "592400e143",
+      "84819b3d86",
+      "0f9c9bd987",
+      "858ecd5032",
+      "123c2282ac",
+      "2598e1ecf3",
+      "994399b41e",
+      "dd169d3bf0",
+      "3794d6a2d2",
+      "19e78c7b04",
+      "55dbd38b41",
+      "fd75779396",
+      "c5dbf3af0f",
+      "22bd8b6a6f",
+      "b3fea66a1d",
+      "054ae89306",
+      "2d42d30f7b",
+      "8bac5a5d7f",
+      "8edfa716e7",
+      "668d394cc3",
+      "836bfeb390",
+      "f4d98030a9",
+      "e09086d8a4",
+      "d7a4dc058f",
+      "05b700cc6f",
+      "232ca13e5d",
+      "efdab909f2",
+      "6a564ac14e",
+      "224c7a1dd7",
+      "447c387b26",
+      "a1d153ffef",
+      "811f943ece",
+      "ac5f240171",
+      "c843ca76ce",
+      "6ee8dbfbe0",
+      "14b4890d7c",
+      "cdc6655857",
+      "389ae3b169",
+      "91a8f9bb7c",
+      "78b57a0615",
+      "2520f186f1",
+      "f5b26722e5",
+      "720e8871b0",
+      "ea2fc96db7",
+      "8beb897545",
+      "31946ad3bc",
+      "3db23f2259",
+      "5b19976a3a",
+      "505b27820f",
+      "c4177e857e",
+      "9132f3a153",
+      "1e988c533d",
+      "8a0046a895",
+      "d437af024b",
+      "dfb591ae56",
+      "98fbc45f3d",
+      "7d08a9cdfc",
+      "cdac65e572",
+      "9853d6b098",
+      "4b87497b8e",
+      "2a1516f0cb",
+      "023d14f207",
+      "0c81222209",
+      "dbed5d69cc",
+      "b9a09295ec",
+      "1d9eff2a61",
+      "61d0cfa4eb",
+      "77a62e0aea",
+      "82c93e6275",
+      "c2fd26291d",
+      "b59838346d",
+      "11c48e722e",
+      "982ff2e69f",
+      "5b2e854a4f",
+      "b320a2feed",
+      "01a3e20311",
+      "1e36376a48",
+      "b665a17eed",
+      "edc72fec79",
+      "be746eb579",
+      "db6ccbf089",
+      "73a7c3ae1b",
+      "79bab1fb7d",
+      "9b436b6324",
+      "c1611e21b6",
+      "75d627e018",
+      "6a1150b356",
+      "d1eac0daf6",
+      "07481caeb8",
+      "9681811607",
+      "923e0d4109",
+      "39c00ba823",
+      "d5c64f957a",
+      "2100dfd2a1",
+      "c882313658",
+      "4335f710ce",
+      "0cfe3d3b4d",
+      "783a094969",
+      "8dea3aa30c",
+      "90cc4facce",
+      "e0f8949701",
+      "985407b3c1",
+      "50b4b479a7",
+      "691486b21f",
+      "9aa3991d5c",
+      "8cb6a34d1a",
+      "d63752b13b",
+      "bda5d40fb9",
+      "9a14e9c295",
+      "5756362761",
+      "289b01f8b2",
+      "818505626a",
+      "baf5e6ff1d",
+      "57db362ffc",
+      "62b7c5d4b4",
+      "db856e5778",
+      "cb78b40230",
+      "f074d528c4",
+      "150e04d5b4",
+      "5f7db64fcc",
+      "53ba891980",
+      "e5c9628f4e",
+      "3bfc673abf",
+      "96ab671109",
+      "9836e0c867",
+      "330305e3d5",
+      "8ad603ab7b",
+      "f5fd00bbbb",
+      "db1556c152",
+      "99048fc19f",
+      "143c6a0338",
+      "e65ea32608",
+      "6d7f588779",
+      "289ca14903",
+      "17f4e6aae5",
+      "d365b154c1",
+      "33250aab9a",
+      "6e46718a0f",
+      "71c4662078",
+      "435a17af69",
+      "cccd31b4ea",
+      "628edf06e9",
+      "fc9ed1db31",
+      "43e0749e1e",
+      "4931ae2db3",
+      "9cd3396a7b",
+      "ca7fce79ea",
+      "3d5987d899",
+      "8e2cc8bc3d",
+      "de4cc05485",
+      "b7d7d3408c",
+      "4f9f15e36d",
+      "f391369ab6",
+      "6154826dee",
+      "759c34a668",
+      "c2bc3e2727",
+      "17fa1f17e7",
+      "a5dda9ebe1",
+      "7d24807da3",
+      "5e9f46e409",
+      "bf3e4aacf1",
+      "414e8c777e",
+      "9bcdbf1c15",
+      "0a0a827fee",
+      "7dba46bcc9",
+      "313b0e258f",
+      "7202ee8b86",
+      "87b42c5e0c",
+      "9c26f4bdba",
+      "cdb9bedf48",
+      "0065e9d791",
+      "ee62f92f3e",
+      "bdf2d441b7",
+      "45febc59a0",
+      "e7f8a16fcd",
+      "8ddc099aff",
+      "8d797779bd",
+      "0bd2cf8e33",
+      "2d9dc7066f",
+      "c1e160073d",
+      "74856e1e7c",
+      "727e32bd33",
+      "c744642d8e",
+      "fe2180c7ed",
+      "7361863ffa",
+      "9dda3a757a",
+      "9a36d1b9ea",
+      "b6316e434e",
+      "1d1a87d3ca",
+      "b52b4336ac",
+      "d86a7f0ca9",
+      "56e06903c9",
+      "4881502e55",
+      "188bda9208",
+      "f6aa741162",
+      "933e17690e",
+      "3c578543a2",
+      "4051ee7675",
+      "aeeb6eddf4",
+      "011b018d3c",
+      "bd1777352c",
+      "d7601182e2",
+      "237bce22ce",
+      "2eb296490b",
+      "0b088d396b",
+      "ab0e1d20d7",
+      "2db66034f2",
+      "c8d1ea8848",
+      "e4dd996d2d",
+      "a9c8500607",
+      "cfa07bc604",
+      "8e5ddd4c02",
+      "af6d45f878",
+      "bb014edae1",
+      "533ae8fec1",
+      "4e0dfe6b30",
+      "fc18eeff4b",
+      "7abd781a3d",
+      "125cf045a6",
+      "3cda8585f4",
+      "8d614764d3",
+      "3f462ccc04",
+      "dc8b96316d",
+      "d813f2b826",
+      "f9a63b44e1",
+      "fb86c597e0",
+      "980d267464",
+      "15439f99f3",
+      "a40601c037",
+      "32a082b73c",
+      "fd1a7adaef",
+      "68fdff07b8",
+      "aba362f0ca",
+      "3d712fa218",
+      "21fcbd8838",
+      "7a80ce7605",
+      "75568b8ec2",
+      "78248469c5",
+      "96e4faa989",
+      "dd818fc417",
+      "6190d2d533",
+      "2bd079939a",
+      "b90ded4264",
+      "20bb8b7862",
+      "75f50b8618",
+      "769ba65fbc",
+      "448c852c7b",
+      "b44ffacdab",
+      "96d920d235",
+      "288758c830",
+      "50ff20b71d",
+      "641ade6f88",
+      "0d129e87f0",
+      "2e0c566484",
+      "7e8a5d9c11",
+      "6ccb42be7c",
+      "f9505986df",
+      "e4e659adf2",
+      "7c6b3bdd67",
+      "120993f669",
+      "eb5e30bf95",
+      "4981f34058",
+      "338a17eecf",
+      "7cea8529f7",
+      "a208aa6835",
+      "0ab2350b11",
+      "1786a071c4",
+      "12899f1a65",
+      "97c18143da",
+      "b232f7370e",
+      "12039170a7",
+      "a149ddcf46",
+      "40628ab945",
+      "396cec471b",
+      "85dda281d8",
+      "0c507299c0",
+      "4352833f5f",
+      "bd2eabe593",
+      "fe18569d6d",
+      "67f72f88d8",
+      "b899d49402",
+      "51f4642c2f",
+      "e090cb90d1",
+      "ae6a29aa79",
+      "51c3b29ef4",
+      "646d984119",
+      "388186d18e",
+      "737a23eea3",
+      "25177638d7",
+      "6adc1658fa",
+      "0e391886ed",
+      "4888dc8680",
+      "3876f35351",
+      "38147278d6",
+      "e7b176bd15",
+      "2be8fe6fd1",
+      "e9ecee85c3",
+      "6dd1155e65",
+      "522827e02e",
+      "9ab4a0eb6e",
+      "f6a56c360f",
+      "91ac611c93",
+      "100c31b1aa",
+      "2a22d60602",
+      "dd52d889b1",
+      "019943e074",
+      "68a9633938",
+      "a310b3cf41",
+      "d804b906fc",
+      "3b6bb76ffa",
+      "4070e2ba2b",
+      "6a5d7e3fef",
+      "f84d2c9cf2",
+      "8e5252ea46",
+      "6fee1e8227",
+      "de52088f01",
+      "1fdeb0b489",
+      "553b9067fa",
+      "4aa9be0d3c",
+      "e61380d258",
+      "6b33e0e881",
+      "e404c836a5",
+      "8ee71ac575",
+      "f37439a92c",
+      "cd944c1454"
+    ],
+    "command": [
+      "slk",
+      "{profile}",
+      "store",
+      "import",
+      "{path}",
+      "--yes"
+    ]
+  },
+  {
+    "kind": "slack-export",
+    "account": "slack-work",
+    "profile": null,
+    "path": "slack/work/work Slack export.zip",
+    "records": [
+      "f5c57cf071",
+      "7054d2b3aa",
+      "0403ea5539",
+      "7a1c3521d7",
+      "e4aaf481f1",
+      "c4d481c893",
+      "125826c8f1",
+      "0554432e71",
+      "6598e31bd3",
+      "486cc39e2a",
+      "137e179385",
+      "5073d62bda",
+      "ee44b09ee9",
+      "c74119ca68",
+      "78a99f4b67",
+      "59fa3423a3",
+      "499841a68a",
+      "396fca852a",
+      "7148c363e0",
+      "4cc818535e",
+      "0d1db5667e",
+      "454fd965e9",
+      "ecc09237dd",
+      "48f9dc1a82",
+      "5a9686de42",
+      "0bf4d74342",
+      "f701578d80",
+      "5eef34dd7f",
+      "094ca430b3",
+      "657e262648",
+      "9f3be79857",
+      "e344463406",
+      "0453b627ac",
+      "c62ae43a6e",
+      "41f40cfd83",
+      "4505fd8108",
+      "e186f00e43",
+      "328e2f8619",
+      "e434018bd3",
+      "41a445e458",
+      "49279341fc",
+      "b1b564cc71",
+      "8254594b00",
+      "efb8a5b4f7",
+      "40abe55aff",
+      "f4d4922d14",
+      "46fab74620",
+      "3fa3acf828",
+      "f173facc92",
+      "e2e952bbef",
+      "94c9758620",
+      "e0513e3201",
+      "4500cd60ea",
+      "1ac8fec073",
+      "5b15474a16",
+      "dea94d8a10",
+      "1801fc111d",
+      "b7336e72cd",
+      "78b4580b2a",
+      "0820506ce8",
+      "64c166bbc4",
+      "7fd96f4c87",
+      "a13ca9e490",
+      "d4f0c81bd9",
+      "7b77a8e77b",
+      "be28cd82e6",
+      "8c849a647d",
+      "6e35125be8",
+      "277b2c3641",
+      "746b309759",
+      "416484627c",
+      "412768bd30",
+      "1fa151d131",
+      "608648f423",
+      "e9bef52cdc",
+      "01fea79eaa",
+      "637c229909",
+      "a28b265426",
+      "dfe0e05382",
+      "5d7ad0c450",
+      "a81c6ea005",
+      "a765495245",
+      "5f4e2ba171",
+      "dcbd4ccd59",
+      "11c237a86a",
+      "e79c576226",
+      "9d94b7cdfe",
+      "fec28a71b1",
+      "25ebb07fc9",
+      "f26171d034",
+      "58d4dc10ef",
+      "fa699a705e",
+      "3ee6f9b4e0",
+      "55b0d815fe",
+      "a8c747a813",
+      "b90bb48ee9",
+      "63fe917fc2",
+      "4728f8d022",
+      "7cf12ffad8",
+      "1e61e1bac4",
+      "bd4995e3ae",
+      "5a53161a07",
+      "a504d66c1c",
+      "239ecb471c",
+      "ef648d3400",
+      "a31135317b",
+      "f036b21c14",
+      "5b5733912e",
+      "45c0a8879e",
+      "241ba36fca",
+      "f04af11f9e",
+      "9066d11bad",
+      "117a12f657",
+      "fb0e4b777c",
+      "90d96a504f",
+      "f8711db15f",
+      "e5a0a28f7e",
+      "6ccbd99b30",
+      "730b638471",
+      "9d37e176a6",
+      "8916ffc61b",
+      "1394b4c4a9",
+      "db339b7bb2",
+      "bf122cd428",
+      "de065e2e39",
+      "487c84e7dd",
+      "c47a62db5b",
+      "ea0db7b14b",
+      "08b366340b",
+      "b608486a9b",
+      "ac8c15703c",
+      "f6e9e05837",
+      "ed659a02fd",
+      "06ca49afeb",
+      "f891fb1e28",
+      "e549b8ed19",
+      "c3025f4064",
+      "2094b03322",
+      "a62d679a27",
+      "3f1d90becb",
+      "b9b3ed624f",
+      "e8f3a828a6",
+      "5ae725b5f0",
+      "713ab72455",
+      "e0b02572a6",
+      "15e8fee0a1",
+      "42850aac8c",
+      "a98500e4e4",
+      "6a99b4f84f",
+      "077298ee81",
+      "663c1e6d5e",
+      "34d6ad18c0",
+      "45b1da198c",
+      "9b6562a96e",
+      "69a21c5abb",
+      "45b56ee56b",
+      "e85e40d9ca",
+      "7228835e64",
+      "f7a21e1c78",
+      "57c27c4971",
+      "83b0d6e24a",
+      "40ec5e7903",
+      "603dddafef",
+      "56c14a64f7",
+      "33f06cdf6c",
+      "66183fb2da",
+      "f7a71cb22b",
+      "56c240a04d",
+      "23c9d31179",
+      "dacaf26a09",
+      "381cdc5511",
+      "5e67f1f539",
+      "534233b52a",
+      "888c36a216",
+      "f825a46971",
+      "3d4390bfcc",
+      "9ebac655b0",
+      "db4e991c1f",
+      "499aa4231a",
+      "592400e143",
+      "84819b3d86",
+      "0f9c9bd987",
+      "858ecd5032",
+      "123c2282ac",
+      "2598e1ecf3",
+      "994399b41e",
+      "dd169d3bf0",
+      "3794d6a2d2",
+      "19e78c7b04",
+      "55dbd38b41",
+      "fd75779396",
+      "c5dbf3af0f",
+      "22bd8b6a6f",
+      "b3fea66a1d",
+      "054ae89306",
+      "2d42d30f7b",
+      "8bac5a5d7f",
+      "8edfa716e7",
+      "668d394cc3",
+      "836bfeb390",
+      "f4d98030a9",
+      "e09086d8a4",
+      "d7a4dc058f",
+      "05b700cc6f",
+      "232ca13e5d",
+      "efdab909f2",
+      "6a564ac14e",
+      "224c7a1dd7",
+      "447c387b26",
+      "a1d153ffef",
+      "811f943ece",
+      "ac5f240171",
+      "c843ca76ce",
+      "6ee8dbfbe0",
+      "14b4890d7c",
+      "cdc6655857",
+      "389ae3b169",
+      "91a8f9bb7c",
+      "78b57a0615",
+      "2520f186f1",
+      "f5b26722e5",
+      "720e8871b0",
+      "ea2fc96db7",
+      "8beb897545",
+      "31946ad3bc",
+      "3db23f2259",
+      "5b19976a3a",
+      "505b27820f",
+      "c4177e857e",
+      "9132f3a153",
+      "1e988c533d",
+      "8a0046a895",
+      "d437af024b",
+      "dfb591ae56",
+      "98fbc45f3d",
+      "7d08a9cdfc",
+      "cdac65e572",
+      "9853d6b098",
+      "4b87497b8e",
+      "2a1516f0cb",
+      "023d14f207",
+      "0c81222209",
+      "dbed5d69cc",
+      "b9a09295ec",
+      "1d9eff2a61",
+      "61d0cfa4eb",
+      "77a62e0aea",
+      "82c93e6275",
+      "c2fd26291d",
+      "b59838346d",
+      "11c48e722e",
+      "982ff2e69f",
+      "5b2e854a4f",
+      "b320a2feed",
+      "01a3e20311",
+      "1e36376a48",
+      "b665a17eed",
+      "edc72fec79",
+      "be746eb579",
+      "db6ccbf089",
+      "73a7c3ae1b",
+      "79bab1fb7d",
+      "9b436b6324",
+      "c1611e21b6",
+      "75d627e018",
+      "6a1150b356",
+      "d1eac0daf6",
+      "07481caeb8",
+      "9681811607",
+      "923e0d4109",
+      "39c00ba823",
+      "d5c64f957a",
+      "2100dfd2a1",
+      "c882313658",
+      "4335f710ce",
+      "0cfe3d3b4d",
+      "783a094969",
+      "8dea3aa30c",
+      "90cc4facce",
+      "e0f8949701",
+      "985407b3c1",
+      "50b4b479a7",
+      "691486b21f",
+      "9aa3991d5c",
+      "8cb6a34d1a",
+      "d63752b13b",
+      "bda5d40fb9",
+      "9a14e9c295",
+      "5756362761",
+      "289b01f8b2",
+      "818505626a",
+      "baf5e6ff1d",
+      "57db362ffc",
+      "62b7c5d4b4",
+      "db856e5778",
+      "cb78b40230",
+      "f074d528c4",
+      "150e04d5b4",
+      "5f7db64fcc",
+      "53ba891980",
+      "e5c9628f4e",
+      "3bfc673abf",
+      "96ab671109",
+      "9836e0c867",
+      "330305e3d5",
+      "8ad603ab7b",
+      "f5fd00bbbb",
+      "db1556c152",
+      "99048fc19f",
+      "143c6a0338",
+      "e65ea32608",
+      "6d7f588779",
+      "289ca14903",
+      "17f4e6aae5",
+      "d365b154c1",
+      "33250aab9a",
+      "6e46718a0f",
+      "71c4662078",
+      "435a17af69",
+      "cccd31b4ea",
+      "628edf06e9",
+      "fc9ed1db31",
+      "43e0749e1e",
+      "4931ae2db3",
+      "9cd3396a7b",
+      "ca7fce79ea",
+      "3d5987d899",
+      "8e2cc8bc3d",
+      "de4cc05485",
+      "b7d7d3408c",
+      "4f9f15e36d",
+      "f391369ab6",
+      "6154826dee",
+      "759c34a668",
+      "c2bc3e2727",
+      "17fa1f17e7",
+      "a5dda9ebe1",
+      "7d24807da3",
+      "5e9f46e409",
+      "bf3e4aacf1",
+      "414e8c777e",
+      "9bcdbf1c15",
+      "0a0a827fee",
+      "7dba46bcc9",
+      "313b0e258f",
+      "7202ee8b86",
+      "87b42c5e0c",
+      "9c26f4bdba",
+      "cdb9bedf48",
+      "0065e9d791",
+      "ee62f92f3e",
+      "bdf2d441b7",
+      "45febc59a0",
+      "e7f8a16fcd",
+      "8ddc099aff",
+      "8d797779bd",
+      "0bd2cf8e33",
+      "2d9dc7066f",
+      "c1e160073d",
+      "74856e1e7c",
+      "727e32bd33",
+      "c744642d8e",
+      "fe2180c7ed",
+      "7361863ffa",
+      "9dda3a757a",
+      "9a36d1b9ea",
+      "b6316e434e",
+      "1d1a87d3ca",
+      "b52b4336ac",
+      "d86a7f0ca9",
+      "56e06903c9",
+      "4881502e55",
+      "188bda9208",
+      "f6aa741162",
+      "933e17690e",
+      "3c578543a2",
+      "4051ee7675",
+      "aeeb6eddf4",
+      "011b018d3c",
+      "bd1777352c",
+      "d7601182e2",
+      "237bce22ce",
+      "2eb296490b",
+      "0b088d396b",
+      "ab0e1d20d7",
+      "2db66034f2",
+      "c8d1ea8848",
+      "e4dd996d2d",
+      "a9c8500607",
+      "cfa07bc604",
+      "8e5ddd4c02",
+      "af6d45f878",
+      "bb014edae1",
+      "533ae8fec1",
+      "4e0dfe6b30",
+      "fc18eeff4b",
+      "7abd781a3d",
+      "125cf045a6",
+      "3cda8585f4",
+      "8d614764d3",
+      "3f462ccc04",
+      "dc8b96316d",
+      "d813f2b826",
+      "f9a63b44e1",
+      "fb86c597e0",
+      "980d267464",
+      "15439f99f3",
+      "a40601c037",
+      "32a082b73c",
+      "fd1a7adaef",
+      "68fdff07b8",
+      "aba362f0ca",
+      "3d712fa218",
+      "21fcbd8838",
+      "7a80ce7605",
+      "75568b8ec2",
+      "78248469c5",
+      "96e4faa989",
+      "dd818fc417",
+      "6190d2d533",
+      "2bd079939a",
+      "b90ded4264",
+      "20bb8b7862",
+      "75f50b8618",
+      "769ba65fbc",
+      "448c852c7b",
+      "b44ffacdab",
+      "96d920d235",
+      "288758c830",
+      "50ff20b71d",
+      "641ade6f88",
+      "0d129e87f0",
+      "2e0c566484",
+      "7e8a5d9c11",
+      "6ccb42be7c",
+      "f9505986df",
+      "e4e659adf2",
+      "7c6b3bdd67",
+      "120993f669",
+      "eb5e30bf95",
+      "4981f34058",
+      "338a17eecf",
+      "7cea8529f7",
+      "a208aa6835",
+      "0ab2350b11",
+      "1786a071c4",
+      "12899f1a65",
+      "97c18143da",
+      "b232f7370e",
+      "12039170a7",
+      "a149ddcf46",
+      "40628ab945",
+      "396cec471b",
+      "85dda281d8",
+      "0c507299c0",
+      "4352833f5f",
+      "bd2eabe593",
+      "fe18569d6d",
+      "67f72f88d8",
+      "b899d49402",
+      "51f4642c2f",
+      "e090cb90d1",
+      "ae6a29aa79",
+      "51c3b29ef4",
+      "646d984119",
+      "388186d18e",
+      "737a23eea3",
+      "25177638d7",
+      "6adc1658fa",
+      "0e391886ed",
+      "4888dc8680",
+      "3876f35351",
+      "38147278d6",
+      "e7b176bd15",
+      "2be8fe6fd1",
+      "e9ecee85c3",
+      "6dd1155e65",
+      "522827e02e",
+      "9ab4a0eb6e",
+      "f6a56c360f",
+      "91ac611c93",
+      "100c31b1aa",
+      "2a22d60602",
+      "dd52d889b1",
+      "019943e074",
+      "68a9633938",
+      "a310b3cf41",
+      "d804b906fc",
+      "3b6bb76ffa",
+      "4070e2ba2b",
+      "6a5d7e3fef",
+      "f84d2c9cf2",
+      "8e5252ea46",
+      "6fee1e8227",
+      "de52088f01",
+      "1fdeb0b489",
+      "553b9067fa",
+      "4aa9be0d3c",
+      "e61380d258",
+      "6b33e0e881",
+      "e404c836a5",
+      "8ee71ac575",
+      "f37439a92c",
+      "cd944c1454"
+    ],
+    "command": null
+  },
+  {
+    "kind": "whatsapp",
+    "account": "whatsapp",
+    "profile": null,
+    "path": "whatsapp/WhatsApp Chat with Class 3B parents 🍎.txt",
+    "records": [
+      "7a881ee409",
+      "6afb283752",
+      "fc8d313435",
+      "5bcbf589e3",
+      "8858ce41a7",
+      "3789440198",
+      "05fe0cab11",
+      "0ba1571144",
+      "821bf1a06b",
+      "466c69b153",
+      "dbef7953a8",
+      "cd57e66cd5",
+      "5777e978b3",
+      "f35b32481e",
+      "af856354a4",
+      "28c9971708",
+      "f06fdf1f47",
+      "9168eb0c1f",
+      "adb47dc3dd",
+      "863d54f220",
+      "dd88c76b39",
+      "fb7cd6e2db",
+      "a3f0e005e1",
+      "65c6260045",
+      "58e8bc055c",
+      "62e3e618c8",
+      "835ae5ef99",
+      "09275eda4d",
+      "329bf6fd58",
+      "29d3729a0f",
+      "7d224262cb",
+      "58ee36ab20",
+      "1f975459c5",
+      "4cd0124321"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--account",
+      "import:whatsapp",
+      "--me",
+      "Jackie Drummond",
+      "--date-order",
+      "dmy",
+      "--timezone",
+      "Europe/London"
+    ]
+  },
+  {
+    "kind": "whatsapp",
+    "account": "whatsapp",
+    "profile": null,
+    "path": "whatsapp/WhatsApp Chat with Dad.txt",
+    "records": [
+      "17e074c991",
+      "61c6eae578",
+      "56a287e78b",
+      "a92465f873",
+      "3e533fd393",
+      "3ec2c73c72",
+      "9da98045cb",
+      "73a7b22af8",
+      "da45900621",
+      "be3bcb9f18",
+      "a545d67b9e",
+      "5b391a8422",
+      "23cfadea4e",
+      "4fc68ee428",
+      "e27ae6169c",
+      "1e6b9f750b",
+      "6efac42b44",
+      "f285f0c757",
+      "36ff142344",
+      "01c899ba2b",
+      "1f45f615b5",
+      "58c858c951",
+      "26e3594f8a"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--account",
+      "import:whatsapp",
+      "--me",
+      "Jackie Drummond",
+      "--date-order",
+      "dmy",
+      "--timezone",
+      "Europe/London"
+    ]
+  },
+  {
+    "kind": "whatsapp",
+    "account": "whatsapp",
+    "profile": null,
+    "path": "whatsapp/WhatsApp Chat with Dave.txt",
+    "records": [
+      "f38b873328",
+      "1c37b21b21",
+      "4be0eabd9e",
+      "8fc95ad9f6",
+      "7145aefcbe",
+      "0f165c7342",
+      "dd37e671e2",
+      "f7d37ec307",
+      "319188c1b9",
+      "70291b7570",
+      "c77c5f3057"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--account",
+      "import:whatsapp",
+      "--me",
+      "Jackie Drummond",
+      "--date-order",
+      "dmy",
+      "--timezone",
+      "Europe/London"
+    ]
+  },
+  {
+    "kind": "whatsapp",
+    "account": "whatsapp",
+    "profile": null,
+    "path": "whatsapp/WhatsApp Chat - Fenner Close neighbours 🏡.zip",
+    "records": [
+      "9879347f52",
+      "c7d8b34297",
+      "612cc923c2",
+      "1c473254a8",
+      "3f97036176",
+      "a5b09ace50",
+      "e16f2bcb35",
+      "da6abc2c19",
+      "311ca42f39",
+      "da59746dd8",
+      "878e01b850",
+      "e9599134ce",
+      "da9ec9fa24",
+      "4027b5ba8e",
+      "ec0aaf400c",
+      "bbf07a5c49",
+      "e8097aff1d",
+      "3ed4464f41",
+      "4b6f261ab1",
+      "ac030e7c6d"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--account",
+      "import:whatsapp",
+      "--me",
+      "Jackie Drummond",
+      "--date-order",
+      "dmy",
+      "--timezone",
+      "Europe/London"
+    ]
+  },
+  {
+    "kind": "whatsapp",
+    "account": "whatsapp",
+    "profile": null,
+    "path": "whatsapp/WhatsApp Chat with Francesca Sinclair.txt",
+    "records": [
+      "80eca02dfe",
+      "84402600fe",
+      "9fcebb0d56",
+      "a3971e3c60",
+      "368ab4aa51",
+      "9d242b1ac9",
+      "75b10b573e",
+      "514776cd93",
+      "84b7045f85",
+      "dbffd634be",
+      "ca0d381344",
+      "e467edae4d",
+      "42f43dfdb9",
+      "8be4edd4bd",
+      "9c3f6d33af",
+      "f683821039",
+      "18e1bd7f96",
+      "e0a4a97bc0",
+      "0684760b93",
+      "2765957318",
+      "c4847044de",
+      "858ed73677",
+      "1288b8e5b2",
+      "60564e0584",
+      "3ae77dcf34",
+      "92e52907e5",
+      "5c080ed3d3",
+      "67f9a0cf27",
+      "e54ad8d5aa",
+      "4152ffa24e",
+      "7b63d3dadc",
+      "30adb167cc",
+      "2aee5b575f",
+      "a4651970e4",
+      "224e9c2963"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--account",
+      "import:whatsapp",
+      "--me",
+      "Jackie Drummond",
+      "--date-order",
+      "dmy",
+      "--timezone",
+      "Europe/London"
+    ]
+  },
+  {
+    "kind": "whatsapp",
+    "account": "whatsapp",
+    "profile": null,
+    "path": "whatsapp/WhatsApp Chat with Geoffrey Tucker.txt",
+    "records": [
+      "39402c2665",
+      "ee35947304",
+      "85657ee6d5",
+      "0905fa4d1a",
+      "50b28fb1e5",
+      "a8683f51cc",
+      "63ab20ff1a",
+      "5e39acd6a0",
+      "9e57bf68a1",
+      "e76f883607",
+      "1de855251b",
+      "07831eb4ea",
+      "c5748b1bbb",
+      "aad97bc7f6",
+      "469fc91583",
+      "491caa1807",
+      "44a5d9afc5",
+      "571e29ddf7",
+      "5269d17a20",
+      "b92d2e7ba4",
+      "630d9c622b",
+      "503a5cf647",
+      "68e84cd64b",
+      "c8fc60ba1b",
+      "aeb211de93",
+      "0945d9f4dd",
+      "283e20886d",
+      "e593f44195",
+      "3e3f9032b9",
+      "23b5991945",
+      "3111d0537e",
+      "1128401cf1",
+      "6a8af13f5f",
+      "8798b8863d",
+      "bffe6ad47a",
+      "3a65405854",
+      "b148cf06c9",
+      "c4a124ec49",
+      "cbdd1bf2ed",
+      "4aec815754",
+      "0290e7ba43",
+      "04115fadaf",
+      "b06018143d",
+      "ea6331b379",
+      "6ee15ac2ee",
+      "69bda78792",
+      "bab27a5e65",
+      "97d1b9e5b2",
+      "bab8d9b78b",
+      "0bf3a21360",
+      "e3ed91cef5",
+      "f1a98b32a4",
+      "6524d8c897",
+      "6fd764374e",
+      "326f0d6960",
+      "dd1b45fe00",
+      "962d3e2b20",
+      "cf6b0d948c",
+      "8a7c48963c",
+      "98e4ef3446",
+      "6ad2edef30",
+      "c89a55a654",
+      "cb029e2d37",
+      "548d1fb4e6",
+      "1c8eb54420",
+      "a2d9e118cd",
+      "666ff5b488",
+      "805c596f09",
+      "7e53bd24bb",
+      "892e4b66e1",
+      "386cfe28cd",
+      "dedd439724"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--account",
+      "import:whatsapp",
+      "--me",
+      "Jackie Drummond",
+      "--date-order",
+      "dmy",
+      "--timezone",
+      "Europe/London"
+    ]
+  },
+  {
+    "kind": "whatsapp",
+    "account": "whatsapp",
+    "profile": null,
+    "path": "whatsapp/WhatsApp Chat - Harvey.zip",
+    "records": [
+      "bdc43f130e",
+      "aba16d5138",
+      "e245dbfa4b",
+      "7f46ee7115",
+      "69c37714f3",
+      "e71bb4d286",
+      "fc76dc31de"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--account",
+      "import:whatsapp",
+      "--me",
+      "Jackie Drummond",
+      "--date-order",
+      "dmy",
+      "--timezone",
+      "Europe/London"
+    ]
+  },
+  {
+    "kind": "whatsapp",
+    "account": "whatsapp",
+    "profile": null,
+    "path": "whatsapp/WhatsApp Chat - Jo.zip",
+    "records": [
+      "b8edceffb7",
+      "683da9d7b2",
+      "65411e01fe"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--account",
+      "import:whatsapp",
+      "--me",
+      "Jackie Drummond",
+      "--date-order",
+      "dmy",
+      "--timezone",
+      "Europe/London"
+    ]
+  },
+  {
+    "kind": "whatsapp",
+    "account": "whatsapp",
+    "profile": null,
+    "path": "whatsapp/WhatsApp Chat - Kat.zip",
+    "records": [
+      "843c846637",
+      "74f82a5317",
+      "11da9dc402",
+      "f478466a46",
+      "a26ed02718",
+      "1c84e0d4b4",
+      "c0ee0f435d",
+      "3feacf653a",
+      "7a9e4b9ace",
+      "f058afe424",
+      "c8f45a900b"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--account",
+      "import:whatsapp",
+      "--me",
+      "Jackie Drummond",
+      "--date-order",
+      "dmy",
+      "--timezone",
+      "Europe/London"
+    ]
+  },
+  {
+    "kind": "whatsapp",
+    "account": "whatsapp",
+    "profile": null,
+    "path": "whatsapp/WhatsApp Chat with Kate.txt",
+    "records": [
+      "435d9a1d21",
+      "86e9064151",
+      "e7f30fdcb6",
+      "6e33da7966",
+      "7006f0227e",
+      "c7ee40942e",
+      "c4ca08038e",
+      "a6ca31bb45",
+      "88689d16fc",
+      "b2bd7f7fa6",
+      "4623adab40",
+      "80034e9708",
+      "c83a177df4",
+      "b07312e566",
+      "182a6003c9",
+      "78b193ff62",
+      "ff6d054de7",
+      "17aa585dee",
+      "805273889c",
+      "3e82122c03",
+      "1f1187e3fe",
+      "ce02d82f34",
+      "96baeba9de",
+      "fa40a364e4",
+      "f398e0aada",
+      "a0f3c0850d",
+      "f4c7d55b9f",
+      "93ed90d6ad",
+      "ccf40ff107",
+      "08f1bcb739"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--account",
+      "import:whatsapp",
+      "--me",
+      "Jackie Drummond",
+      "--date-order",
+      "dmy",
+      "--timezone",
+      "Europe/London"
+    ]
+  },
+  {
+    "kind": "whatsapp",
+    "account": "whatsapp",
+    "profile": null,
+    "path": "whatsapp/WhatsApp Chat with Kayla.txt",
+    "records": [
+      "61bb4eba16",
+      "a085ab6b47",
+      "e4955707d0",
+      "25d8843341",
+      "680f80f9d1",
+      "25bae377a4"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--account",
+      "import:whatsapp",
+      "--me",
+      "Jackie Drummond",
+      "--date-order",
+      "dmy",
+      "--timezone",
+      "Europe/London"
+    ]
+  },
+  {
+    "kind": "whatsapp",
+    "account": "whatsapp",
+    "profile": null,
+    "path": "whatsapp/WhatsApp Chat with Kelvin Dawson.txt",
+    "records": [
+      "c4f50f5cc1",
+      "857dadf7cb",
+      "278041921e",
+      "83b74c6067",
+      "f226839971"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--account",
+      "import:whatsapp",
+      "--me",
+      "Jackie Drummond",
+      "--date-order",
+      "dmy",
+      "--timezone",
+      "Europe/London"
+    ]
+  },
+  {
+    "kind": "whatsapp",
+    "account": "whatsapp",
+    "profile": null,
+    "path": "whatsapp/WhatsApp Chat - Mum.zip",
+    "records": [
+      "940e7e15ab",
+      "2769e21091",
+      "7b9663c695",
+      "6ef5ebb228",
+      "9d66cb95f2",
+      "0891a0d87a",
+      "f0fdf9ccb6",
+      "09f75c6148",
+      "a154a129c6",
+      "7a462a0546",
+      "8306b7c470",
+      "3a899f363b",
+      "7284140eb3",
+      "4a66b9b94f",
+      "f597e88cd4",
+      "70660f40fa",
+      "c6d9e2af1a",
+      "ad18ac327d",
+      "245b5870eb",
+      "1fd237a663",
+      "92eee8b361",
+      "c6d2a5603f",
+      "200896b99e"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--account",
+      "import:whatsapp",
+      "--me",
+      "Jackie Drummond",
+      "--date-order",
+      "dmy",
+      "--timezone",
+      "Europe/London"
+    ]
+  },
+  {
+    "kind": "whatsapp",
+    "account": "whatsapp",
+    "profile": null,
+    "path": "whatsapp/WhatsApp Chat with Nicole Savage.txt",
+    "records": [
+      "0fb7420671",
+      "4e03f0e23b",
+      "bd13975b67",
+      "0f0cf09f9e",
+      "6dc0d14511"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--account",
+      "import:whatsapp",
+      "--me",
+      "Jackie Drummond",
+      "--date-order",
+      "dmy",
+      "--timezone",
+      "Europe/London"
+    ]
+  },
+  {
+    "kind": "whatsapp",
+    "account": "whatsapp",
+    "profile": null,
+    "path": "whatsapp/WhatsApp Chat - Year 5 Parents 2026-27 📚.zip",
+    "records": [
+      "fdc10f4d2b",
+      "dc1c82d607",
+      "1d1011ff24",
+      "d9e0858ac3",
+      "e1048551f8",
+      "9b76f69088",
+      "ced9dd4a36",
+      "3d4f18f415",
+      "fd87b9a4a2",
+      "8931bd41c9",
+      "1a32ab1971",
+      "b0f3df309a",
+      "acf1c91643",
+      "523c291639",
+      "d82ca0bac6",
+      "0076a6d203",
+      "1f7736e152",
+      "ad9507037d",
+      "f726f1f59b",
+      "119487f2f6",
+      "fd006f382d",
+      "8bee12c60f",
+      "6bc19e0024",
+      "c106c7b3e6",
+      "02d7b74fcb",
+      "103fa76186",
+      "dee334e81a"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--account",
+      "import:whatsapp",
+      "--me",
+      "Jackie Drummond",
+      "--date-order",
+      "dmy",
+      "--timezone",
+      "Europe/London"
+    ]
+  },
+  {
+    "kind": "whatsapp",
+    "account": "whatsapp",
+    "profile": null,
+    "path": "whatsapp/WhatsApp Chat with 🍷 Thursday crew.txt",
+    "records": [
+      "9ab32aa58d",
+      "589cabea9c",
+      "c1961a5eda",
+      "f8a91cc172",
+      "3c426fd9b9",
+      "684da2adc0",
+      "ec8326176e",
+      "36c3068a59",
+      "8528732633",
+      "57bb7b5ce3",
+      "127c9935dd",
+      "fb2de6cf46",
+      "36a7133747",
+      "4bf208eb06",
+      "2094aee3b3",
+      "404e24d08a",
+      "21118920fd",
+      "0f76b87d24",
+      "8b2b8d756e",
+      "62fc7c8828",
+      "a53389d70b",
+      "4188589930",
+      "47ba97f3e0",
+      "f8d2809ff5",
+      "a8a0bb4eee",
+      "39b5af514d",
+      "e7f52c0230",
+      "747ec2ffb1",
+      "151d6d2b31",
+      "aa895fee59",
+      "4820bcfaed",
+      "3a4f1f87ae",
+      "53f7699671",
+      "677dad4e96",
+      "3135833fed",
+      "8ce38d0818",
+      "3fdd1b6348",
+      "64418fc0a5",
+      "6927e8f39f"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--account",
+      "import:whatsapp",
+      "--me",
+      "Jackie Drummond",
+      "--date-order",
+      "dmy",
+      "--timezone",
+      "Europe/London"
+    ]
+  },
+  {
+    "kind": "whatsapp",
+    "account": "whatsapp",
+    "profile": null,
+    "path": "whatsapp/WhatsApp Chat with 🏃‍♀️ Road Runners committee.txt",
+    "records": [
+      "418eebf8b0",
+      "4a2246f11a",
+      "4b460f36fd",
+      "8ed0a59034",
+      "a3e3e173fe",
+      "3382db0be7",
+      "19c5ae3909",
+      "add196ecfc",
+      "1cbc690dcf",
+      "6220b7bae9",
+      "37e422fcf0",
+      "4a229e6a09",
+      "d4564eb992",
+      "8729ae04d1",
+      "e70a41e80a",
+      "00315d10ea",
+      "d516c52d73",
+      "f469e6eb3c",
+      "33a1f5c24f",
+      "e3c7fb2996",
+      "d195130de7",
+      "23b7b09522",
+      "a542957b77",
+      "54592d372a",
+      "3abd231094",
+      "d75e47be2e",
+      "66e2a6127f",
+      "7c571b5ded",
+      "78f3813882",
+      "a1cc6e081e",
+      "436f391ccd",
+      "71ca1b6c43",
+      "aed0b389e9",
+      "61e724dfec",
+      "f48458ba23",
+      "e98366282b",
+      "322299ce38",
+      "898b46d8f2",
+      "73d5dbe70e",
+      "68362db2b2",
+      "62acb0a3c8",
+      "e90f7b0646",
+      "fe50bb49f2",
+      "a09f550395",
+      "d1747eab07",
+      "ca5dbee056",
+      "a5d3182b84",
+      "2ea571be2a",
+      "9523505128",
+      "2a648d3737",
+      "249b463d15",
+      "5dd191a6bb"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--account",
+      "import:whatsapp",
+      "--me",
+      "Jackie Drummond",
+      "--date-order",
+      "dmy",
+      "--timezone",
+      "Europe/London"
+    ]
+  },
+  {
+    "kind": "whatsapp",
+    "account": "whatsapp",
+    "profile": null,
+    "path": "whatsapp/WhatsApp Chat - 👨‍👩‍👧 Drummond family.zip",
+    "records": [
+      "e6f0fabfc5",
+      "6852fe6144",
+      "8c37a77755",
+      "fe8cc4aeda",
+      "dd15e255a2",
+      "2f84c52f19",
+      "97b9c81098",
+      "b2d1e36477",
+      "2396f39a3b",
+      "b46546cb7d",
+      "0198fd344a",
+      "2f00cc35b8",
+      "302f250949",
+      "aa6b244d47",
+      "22dba4e4f1",
+      "d5ee724c8f",
+      "dbb1f55476",
+      "f87381ac20",
+      "6d4dabdffb",
+      "0bd03e90ae",
+      "b259aa1f94",
+      "803c55170a",
+      "36da0c84f8",
+      "3741a68051",
+      "6749b8aa68",
+      "253a5befaa",
+      "f4c0d6cc9e",
+      "a6889175ad",
+      "c7c4d2416e",
+      "933340ffb9",
+      "3b681419e1",
+      "df297fd695",
+      "f4398ca3a8",
+      "74534fa354",
+      "57710d5418",
+      "c4852437b7",
+      "3f2aabb0bf",
+      "6cdf560f89",
+      "ae43ee18b4",
+      "7223366923",
+      "851508458a",
+      "c5f0376b8c",
+      "8717654bf0",
+      "9b4dd7df2c",
+      "de17eb8364",
+      "7633900246",
+      "0e888f8a2e",
+      "402cf626a0",
+      "9c56e799ff",
+      "c148137917",
+      "1626732d96",
+      "cd28cb228c",
+      "b58623cb6c",
+      "89c78813c7",
+      "d4f21e9236",
+      "107f035f06",
+      "e7814a3e15"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--account",
+      "import:whatsapp",
+      "--me",
+      "Jackie Drummond",
+      "--date-order",
+      "dmy",
+      "--timezone",
+      "Europe/London"
+    ]
+  },
+  {
+    "kind": "setup",
+    "account": "personal",
+    "profile": "mail-personal",
+    "path": null,
+    "records": [],
+    "command": [
+      "mail",
+      "{profile}",
+      "config",
+      "set",
+      "address",
+      "jackiedrummond73@mailbox.example"
+    ]
+  },
+  {
+    "kind": "setup",
+    "account": "personal",
+    "profile": "mail-personal",
+    "path": null,
+    "records": [],
+    "command": [
+      "mail",
+      "{profile}",
+      "config",
+      "set",
+      "imap_host",
+      "imap.gmail.com"
+    ]
+  },
+  {
+    "kind": "mail",
+    "account": "personal",
+    "profile": "mail-personal",
+    "path": "mail/personal/Takeout/Mail/All mail Including Spam and Trash.mbox",
+    "records": [
+      "597ed9ecc6",
+      "4382ef257e",
+      "18dbb8dd93",
+      "b4b2e1d8f6",
+      "fd5b7a7880",
+      "993f225ce3",
+      "907c74c98b",
+      "8a27f6a4e6",
+      "8a65c1bd58",
+      "e3d45aa2fb",
+      "1a46a27155",
+      "46e2219004",
+      "241f5bba21",
+      "584b1cb8fb",
+      "4bcb5432bd",
+      "e0779ac406",
+      "2ae48dc78f",
+      "5c27059079",
+      "c6297a5aee",
+      "fd786ea1ce",
+      "fd51d30902",
+      "5b051596b1",
+      "bd9e8d8ec5",
+      "a0e0d26c9c",
+      "192ce2ebb5",
+      "a7be514c47",
+      "f29e5fc4bd",
+      "37afe4c800",
+      "5f37f37ee2",
+      "4d2edbf818",
+      "83221c4224",
+      "fb5736799c",
+      "feccfe35e8",
+      "197dd5c8fd",
+      "ad097499cd",
+      "ccf7cae4ff",
+      "f208e69a17",
+      "cdbb79fc51",
+      "74b8eca8e9",
+      "5e4c57fa28",
+      "1abfeb9e31",
+      "b301526e92",
+      "3088d018bd",
+      "aee8e220c1",
+      "976ca99eea",
+      "e5baf0fa63",
+      "a800348211",
+      "7522db6e97",
+      "37b70a4861",
+      "b94db83949",
+      "ef2dfa8193",
+      "2cb7b0ded0",
+      "6cb99b11d9",
+      "71b8ef82f7",
+      "af6f9c239a",
+      "b5a7c2baff",
+      "65ca3978f0",
+      "69ac13f105",
+      "84e356b64e",
+      "d3ab47c45d",
+      "6436336aa7",
+      "754cc65aa7",
+      "bf5b5ff9cb",
+      "ab9e6f2a17",
+      "0bef59d7d1",
+      "5534847cbf",
+      "20b43098ae",
+      "b775667fa1",
+      "9429012144",
+      "eae02685db",
+      "c13d227919",
+      "4bda0df406",
+      "d3ea886be9",
+      "b235c67478",
+      "3387313b41",
+      "7668095c27",
+      "8d3d9eef61",
+      "d429ba06c3",
+      "19c6af061b",
+      "bdec7d830f",
+      "237d8d7661",
+      "8964669ca5",
+      "b759f84325",
+      "a9f6fb5322",
+      "4821a7c759",
+      "f4b224fd8a",
+      "03c944221f",
+      "eb65f285e3",
+      "4f7872ec80",
+      "2076125ca0",
+      "17006c4de1",
+      "749a20318d",
+      "35a29f20f2",
+      "8a2b022b59",
+      "96313458ed",
+      "1013d947af",
+      "c34eb72d35",
+      "0fcc5e7767",
+      "8dc61e56b7",
+      "e610d998f6",
+      "3e3536a5ad",
+      "d147723d71",
+      "29512cc6a0",
+      "0cb8484618",
+      "c2d30ead35",
+      "979ecc11d8"
+    ],
+    "command": [
+      "mail",
+      "{profile}",
+      "messages",
+      "import",
+      "{path}"
+    ],
+    "repeat_until": {
+      "complete": true,
+      "remaining": 0
+    },
+    "max_runs": 1000
+  },
+  {
+    "kind": "setup",
+    "account": "work",
+    "profile": "mail-work",
+    "path": null,
+    "records": [],
+    "command": [
+      "mail",
+      "{profile}",
+      "config",
+      "set",
+      "address",
+      "jackie.drummond@kestrelworks.example"
+    ]
+  },
+  {
+    "kind": "setup",
+    "account": "work",
+    "profile": "mail-work",
+    "path": null,
+    "records": [],
+    "command": [
+      "mail",
+      "{profile}",
+      "config",
+      "set",
+      "imap_host",
+      "imap.gmail.com"
+    ]
+  },
+  {
+    "kind": "mail",
+    "account": "work",
+    "profile": "mail-work",
+    "path": "mail/work/Takeout/Mail/All mail Including Spam and Trash.mbox",
+    "records": [
+      "a0146f04da",
+      "0cf52406ae",
+      "a8fa19f540",
+      "e357d382b4",
+      "8865fe954d",
+      "04fb04acbe",
+      "a6ba06c5c0",
+      "fd2471656c",
+      "87c2c6e223",
+      "a1c1caf37b",
+      "3ebc5d417c",
+      "a7a3abc482",
+      "9b4ada5426",
+      "4258ea1258",
+      "049f125d40",
+      "da49a0bbb6",
+      "8e2c6d828c",
+      "fad3bc72ef",
+      "30eab37279",
+      "c95c625ac1",
+      "bb77a3a2e9",
+      "9292e433f6",
+      "279cb9413f",
+      "ca83c664ad",
+      "7035207a33",
+      "57ea70237c",
+      "ef884e97c8",
+      "84fa496c63",
+      "fddc75ffeb",
+      "44dcc3ef0f",
+      "748787d9c9",
+      "0a217f2f78",
+      "24e13797dd",
+      "7868a88bb6",
+      "e36673d2a6",
+      "8d07535ae0",
+      "f803ae738f",
+      "d34363f55f",
+      "f9d7843f6a",
+      "41d8a6d479",
+      "66fa3e81b8",
+      "8995ecfe2c",
+      "7142a2c253",
+      "b300efedf5",
+      "93621016c0",
+      "4ddd821e48",
+      "0c86e25072",
+      "763808cbf6",
+      "873baf7e5c",
+      "131695696d",
+      "060591d302",
+      "372492f385",
+      "8ae2f16752",
+      "b90cb2e39b",
+      "d1fa01bdb7",
+      "0536b29d7c",
+      "0192378ddf",
+      "664829cf14",
+      "befdbbe581",
+      "8724887105",
+      "17151737bd",
+      "9b9179993c",
+      "725ece79af",
+      "e3f94f5730",
+      "e7f8eb95f2",
+      "e5a1bab230",
+      "d20417b92e",
+      "1faebdee8d",
+      "1eae6e85b5",
+      "6e7271c009",
+      "790919309b",
+      "bc5dd1bd50",
+      "a518205020",
+      "afaa0df287",
+      "a3cc12638c",
+      "de43b8f7b2",
+      "8d13eac732",
+      "933763cd7e",
+      "142d8bddc3",
+      "feb8c4dfd8",
+      "6de2e90fc4",
+      "633156725f",
+      "d96f4324f6",
+      "e940464f23",
+      "846cfa2489",
+      "613aefa50a",
+      "a4a0fee2cb",
+      "9dca0707d4",
+      "588df7a873",
+      "375c046490",
+      "49b027a329",
+      "b289e964de",
+      "12330a2c0f",
+      "003295ef4c",
+      "dd4e701b6b",
+      "6e5ec07117",
+      "03ef9edfc6",
+      "c9fd966af0",
+      "5c083d4478",
+      "eefc378514",
+      "affb15a827",
+      "33ce8c4705",
+      "f8ca4d6308",
+      "0c1a3fb094",
+      "e2839b17cc",
+      "63f3a44310",
+      "41cfeb77a6",
+      "63d380ba5b",
+      "92297277f2",
+      "8fe441e0e3",
+      "8a6627a38a",
+      "c27e44b078",
+      "1b34af0046",
+      "def9f19865",
+      "3cfc2609cc",
+      "3f67a599a0",
+      "1714c4ba04",
+      "190325b8b9",
+      "7f508c9a9b",
+      "c7f53e64e9",
+      "c7af9aa26a",
+      "8800d05548",
+      "15fbff6984",
+      "41f2f66bed",
+      "12a7251e01",
+      "af5ca7bacd",
+      "c5ad5a92c5",
+      "0f4c9baf09",
+      "816575dadb",
+      "3ab1a95acc",
+      "a248bf2fca",
+      "f23ac0ce94",
+      "1176cf0095",
+      "df50ab3abc",
+      "1f07538d7e",
+      "f0c8160325",
+      "c5eaec74fb",
+      "4d4c80f067",
+      "240e39cc0e",
+      "45dcf1221c",
+      "27b62482cd",
+      "ac79112d43",
+      "2d3b161010",
+      "a752455aa2",
+      "b546904bd2",
+      "623e252040",
+      "42202403dc",
+      "f80ac895da",
+      "8f5fc4157d",
+      "8fb537b2ed",
+      "f356b685f8",
+      "0ca82880bb",
+      "1159ef9316",
+      "6ec8e62ac8",
+      "85384bbeed",
+      "35a99dfb75",
+      "6c955ace64",
+      "3c4967bf71",
+      "d41a2109f6",
+      "6a48de0385",
+      "716a603cff",
+      "17c6c8b099",
+      "a8de35ece2",
+      "1d859603ec",
+      "ce03712d69",
+      "94ab39626c",
+      "20150c9a97",
+      "9627de8cd9",
+      "0847656d6b",
+      "4b8b5d625f",
+      "4f1fd69959",
+      "b9e9ef7d4b",
+      "aa36a18f1b",
+      "ed71baaf86",
+      "339db22a6c",
+      "daa3e1159b",
+      "4a9a2d1650",
+      "7b8530ad63",
+      "b4aa65969b",
+      "97c917e65e",
+      "b7dd1ffde3",
+      "180c4ad29b",
+      "0f8ef01b77",
+      "6985b075f8",
+      "c03129c5a8",
+      "65a564f874",
+      "053bca3589",
+      "7d20af953f",
+      "a1608aa5c5",
+      "678ec49383",
+      "e6b4186ebe",
+      "7b4de231bd",
+      "fa9e1abbbf",
+      "5916acf020",
+      "8272e3f620",
+      "dc370b046f",
+      "e7f767cae8",
+      "a47c6e80df",
+      "bbd073f7cc",
+      "3556a48ed7",
+      "5e6a17197c",
+      "1538ec3b9a",
+      "9c08d51575",
+      "6a251100a6",
+      "f6175dabe2",
+      "d8c799b40d",
+      "a0d70a1022",
+      "a2a402f80d",
+      "3439b2f212",
+      "300aab8501",
+      "69d3174189",
+      "9a51723f3a",
+      "3356051242",
+      "187a66b380",
+      "b8fc7d8930"
+    ],
+    "command": [
+      "mail",
+      "{profile}",
+      "messages",
+      "import",
+      "{path}"
+    ],
+    "repeat_until": {
+      "complete": true,
+      "remaining": 0
+    },
+    "max_runs": 1000
+  },
+  {
+    "kind": "calendar",
+    "account": "calendar-family",
+    "profile": null,
+    "path": "calendar/Family.ics",
+    "records": [
+      "4f3cc66d97",
+      "e70347a189",
+      "c721288c57",
+      "a183022878",
+      "6ee90061a7",
+      "b05ed8c920",
+      "d69815669a",
+      "9136f7c430",
+      "667e27e590",
+      "a9082947c3",
+      "7f7b8d0da3",
+      "13a3c644b9",
+      "aafbb5a72d",
+      "fbfa1e13c5",
+      "5f7f6d681d",
+      "9c018aab5f",
+      "8245bc88d0",
+      "03173709d2",
+      "17e8506394",
+      "72d0c7b126",
+      "96be81ddcf",
+      "811b4c96c4",
+      "4aac0a53d4",
+      "81ee2f4ed5",
+      "ba7cd16f89",
+      "148382ef5e",
+      "ec3344a511",
+      "cd39f4174a",
+      "7c963a1adf",
+      "326b31fb18",
+      "63da1fd6bf",
+      "e7d1c65a20",
+      "9bf11ae00f",
+      "8f0ba2958c",
+      "4e01083ea7",
+      "48b3ec8643",
+      "b12e00426b",
+      "b0daa6a415",
+      "f61ffb17a4",
+      "d60f5ff476",
+      "a8fc67577b",
+      "4aa3437c3f"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--account",
+      "import:calendar-family"
+    ]
+  },
+  {
+    "kind": "calendar",
+    "account": "calendar-work",
+    "profile": null,
+    "path": "calendar/Work.ics",
+    "records": [
+      "c19aa35dcb",
+      "02772aca05",
+      "3cc5a64dec",
+      "6ed720f006",
+      "d3ce86e493",
+      "d1d1782e11",
+      "7da9079378",
+      "026fc4417c",
+      "9462b93f7e",
+      "83dff31848",
+      "f605a777cf",
+      "137a144f8e",
+      "1d313485e7",
+      "5ab479f6b9",
+      "0bed8172a8",
+      "8c0229e9ad",
+      "91f4612a6b",
+      "600fa820d1",
+      "cec8672dcd",
+      "06e5b39e15",
+      "3342946aed",
+      "3d136b8f6a",
+      "5a353c40e4",
+      "2d69eb5eaa",
+      "dbe10c11fb",
+      "4b4ffe9304",
+      "9aad069ead",
+      "4370a28612",
+      "df701d441b",
+      "0c67ec8fa4",
+      "e9dff57ccf",
+      "84e46402e6",
+      "ccce3ba9ad",
+      "4f42d52424",
+      "bfa29705f4",
+      "330af36f90",
+      "5c675d962d",
+      "f6caacc8a3",
+      "0f941aa0bb",
+      "eadbc782ea",
+      "9f18dae7a2",
+      "8a5bbada2f",
+      "2607b9e9c2",
+      "a607d937ec",
+      "2e33eabc3d",
+      "c84c47d55c",
+      "81748f66ee",
+      "9c979fd8e6",
+      "382230eb05",
+      "614f7d03ed",
+      "46e43977fe",
+      "04a81d0ddc",
+      "c92bcdd7e9"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--account",
+      "import:calendar-work"
+    ]
+  },
+  {
+    "kind": "document",
+    "account": "drive",
+    "profile": null,
+    "path": "documents/drive",
+    "records": [
+      "c3ae6aba84",
+      "aa5c2389ca",
+      "fe4cd93ad7",
+      "b193e37837",
+      "64173900ce",
+      "e26e2d0d10",
+      "550c227850",
+      "8ed942fd6f",
+      "a02d9b306f",
+      "e97ec4b843",
+      "ba5ded068b",
+      "6bc52da708",
+      "2d82569c8b",
+      "49d02dc4b6",
+      "386c30b3b4",
+      "66e647066e",
+      "49a03d33d1",
+      "ffc674fe59",
+      "7d0337c1f6",
+      "6d32d200e8",
+      "a7fa7591f0",
+      "89b71e1f46",
+      "45b51e88d0",
+      "c6b8078033",
+      "5a9b5fbeb8",
+      "7ab7f1da8f",
+      "5cbd292200",
+      "83c5181a1e",
+      "c4a437f999",
+      "dc33f4fabe",
+      "2cc1fe3480",
+      "c89663a933",
+      "a0e9578e36",
+      "287a5913e9",
+      "4bbb9eda00",
+      "debff102d4",
+      "96b55b2b64",
+      "17457a192b",
+      "f1ca7b12fd",
+      "4182ed845e",
+      "59da3145e8",
+      "4131caa2a8",
+      "c596800d86",
+      "1aa6cabf65",
+      "eb7b848bcf",
+      "cd4b8fda76",
+      "d49192107f",
+      "06726a9263",
+      "8766f5c1c5",
+      "4b3f8c91b7",
+      "0351110cf4",
+      "c06fc59aee",
+      "541750a695",
+      "57e1ef65cf",
+      "47b33916b8",
+      "edef35c7a5",
+      "b2d3d4b91d",
+      "00780fceea",
+      "151739553e",
+      "f47defc6ad",
+      "175b20047d",
+      "7b25c51220",
+      "5b83f57fbe",
+      "777444d4c0",
+      "1998f37b36",
+      "23579cc1b4",
+      "3309a8d6ef",
+      "921b442b9e",
+      "019f105965",
+      "ddb5b28921",
+      "ea48bf0c1c",
+      "7be32c50a3",
+      "03c06d1706",
+      "8f2f459557",
+      "325b3e20e2",
+      "b9e6b82666",
+      "add6b7eb25",
+      "44a89c870d",
+      "35784582f9",
+      "5f0f59be8d",
+      "c215f9ab19",
+      "aea36b8fb1"
+    ],
+    "command": [
+      "files",
+      "import",
+      "{path}",
+      "--account",
+      "import:drive"
+    ]
+  },
+  {
+    "kind": "document",
+    "account": "local",
+    "profile": null,
+    "path": "documents/local",
+    "records": [
+      "3fe8ef4a12",
+      "178271fece",
+      "4edff7b54d",
+      "64968844b0",
+      "5d820d480d",
+      "98c9c3c600",
+      "22808d448c",
+      "aa7ba2fb34",
+      "dc48ee9fea",
+      "58ee23bcfe",
+      "950cdb77f3",
+      "190b1a9b90",
+      "0c97fe4bd4",
+      "987adc5882",
+      "1e563816c7",
+      "d963d31648",
+      "d4d01b973f",
+      "b7cf2c45af",
+      "2d6f040181",
+      "cec8fd4b78",
+      "04ddd2f51b"
+    ],
+    "command": [
+      "files",
+      "import",
+      "{path}",
+      "--account",
+      "import:local"
+    ]
+  },
+  {
+    "kind": "setup",
+    "account": "zoom",
+    "profile": "zm",
+    "path": null,
+    "records": [],
+    "command": [
+      "zm",
+      "{profile}",
+      "config",
+      "set",
+      "files.timezone",
+      "Europe/London"
+    ]
+  },
+  {
+    "kind": "transcript",
+    "account": "zoom",
+    "profile": "zm",
+    "path": "meetings/zoom",
+    "records": [
+      "3005dec109",
+      "65a7bc18a6",
+      "aa468c06d4",
+      "4953524eae",
+      "15407e6d58",
+      "3bc95280ef",
+      "d58006f9a1",
+      "9c5f9bdc28",
+      "cdf21e5109",
+      "30c8b5ce66",
+      "3862c51492",
+      "df4c77a465",
+      "25c32a0215",
+      "186f92518e",
+      "7936dad0c1",
+      "59e4abe58e",
+      "ef6ae6d2d9",
+      "1df508384d",
+      "6282ab1b54",
+      "7ebcfd3bdf",
+      "2c3c528add",
+      "38f419967b",
+      "6f6c6d8d66",
+      "4b555fc2e3",
+      "1259fc0a3c",
+      "28a8562b50",
+      "f1adfa6a81",
+      "77a78290ae",
+      "bf7634c8b1",
+      "a1acd067c7",
+      "8088f4af53",
+      "4d758412e8",
+      "49c550a1a6",
+      "39eff847d9",
+      "fb489622d6",
+      "c8cc46f72e",
+      "1b05c784f0",
+      "283ceed3d5",
+      "ea2b310c2b",
+      "be38219704",
+      "1d30a43c53",
+      "fdafc1fc5c",
+      "3308f4ab06",
+      "433dd4cac6",
+      "b217e0fed6",
+      "3f93183342",
+      "6b0638e7d3",
+      "a6b3f3b0ea"
+    ],
+    "command": [
+      "zm",
+      "{profile}",
+      "meetings",
+      "import",
+      "{path}"
+    ]
+  },
+  {
+    "kind": "transcript",
+    "account": "phone-recorder",
+    "profile": null,
+    "path": "recordings",
+    "records": [
+      "d6502f6f6b",
+      "f12a274737",
+      "32644e955c",
+      "ef96341604",
+      "835c44b1c7",
+      "61028c637a",
+      "e13c8bbc03",
+      "92c1c1b1e7",
+      "fbec085d01",
+      "70bdf3275f",
+      "c37ba10366",
+      "2013f6a32a",
+      "fdc2d5442d"
+    ],
+    "command": [
+      "files",
+      "import",
+      "{path}",
+      "--account",
+      "phone:recorder"
+    ]
+  },
+  {
+    "kind": "note",
+    "account": "notes",
+    "profile": null,
+    "path": "notes/Vault",
+    "records": [
+      "88b2a8ddc5",
+      "4523ce748f",
+      "ae1065de44",
+      "40ce6283b6",
+      "ea4e971e91",
+      "7932c31beb",
+      "9fe504edf7",
+      "a67147202e",
+      "efd41f191c",
+      "4488797c25",
+      "7874e4731e",
+      "08834e7dd9",
+      "b17314eba0",
+      "4110d58590",
+      "573f9d7b62",
+      "dde8ebec38",
+      "2da37857c4",
+      "b50508b60f",
+      "3eef2b44de",
+      "7a96122bb1",
+      "db1061c9d8",
+      "aaaacfc5a7",
+      "1857840629",
+      "3a9459f3a2",
+      "7aa06963cc",
+      "6d183443f9",
+      "b4b5d57b4c",
+      "0b0503cc84"
+    ],
+    "command": [
+      "files",
+      "folders",
+      "add",
+      "{path}",
+      "--format",
+      "obsidian"
+    ]
+  },
+  {
+    "kind": "note",
+    "account": "notes",
+    "profile": null,
+    "path": null,
+    "records": [],
+    "command": [
+      "files",
+      "sync"
+    ]
+  },
+  {
+    "kind": "task",
+    "account": "tracker",
+    "profile": null,
+    "path": "tasks",
+    "records": [
+      "ce680c90be",
+      "dc6d838db1",
+      "b97b02863f",
+      "e8ba8bcdfc",
+      "1ada94b554",
+      "2df38ca509",
+      "e0a5867aa1",
+      "599e709cb0",
+      "548f5c25fa",
+      "d36009bf85",
+      "f51f14384f",
+      "de69e6bee3",
+      "80b8f09921",
+      "4889e4c5c4",
+      "76766a5393",
+      "c8c6c32b3d",
+      "2ab0546ecf",
+      "4a73ebfad9",
+      "fd9cd4b6ad",
+      "634792f611",
+      "e85e08eea8",
+      "1053bfa155",
+      "df0402ef35",
+      "e48747c02a",
+      "43b9d409ae",
+      "175dac0732",
+      "c2412c03e1",
+      "0aa1d21d4f",
+      "b28282a010",
+      "363de9e233",
+      "39db35638b",
+      "9d17330207",
+      "3792755002",
+      "4441bb9414",
+      "eeb12884a0",
+      "768564e1bd",
+      "28b79ed8ed",
+      "0373aee183",
+      "a8ba1d5389",
+      "e79062182d",
+      "7d9054c8d8",
+      "c9d231071d",
+      "f7c9b7f0ca",
+      "18a50db2d6",
+      "f684643b97",
+      "7de9d16265",
+      "a205c8339e",
+      "1ca2c05385",
+      "47ed5d053c",
+      "add31ce90e",
+      "9a8e51a5e3",
+      "d8dfe70fde",
+      "ea80bf10a0",
+      "2f73cacb76",
+      "f3fa0c9510",
+      "d9f1c3e10b",
+      "fa66f8fe4a",
+      "36758fb077",
+      "a0f084eebb",
+      "fbb567310f"
+    ],
+    "command": [
+      "files",
+      "import",
+      "{path}",
+      "--account",
+      "import:tracker"
+    ]
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2024-12-31.csv",
+    "records": [
+      "fffdfed801"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2024-12-31.csv",
+    "records": [
+      "fffdfed801"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2025-01-04.csv",
+    "records": [
+      "57170f9199",
+      "b8dbaa391e",
+      "464b62a22d",
+      "ca865379f0"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2025-01-04.csv",
+    "records": [
+      "57170f9199",
+      "b8dbaa391e",
+      "464b62a22d",
+      "ca865379f0"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2025-01-23.csv",
+    "records": [
+      "785540e79b"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2025-01-23.csv",
+    "records": [
+      "785540e79b"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2025-02-05.csv",
+    "records": [
+      "9a99f5e44c"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2025-02-05.csv",
+    "records": [
+      "9a99f5e44c"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2025-02-16.csv",
+    "records": [
+      "660beb3ada"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2025-02-16.csv",
+    "records": [
+      "660beb3ada"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2025-02-17.csv",
+    "records": [
+      "4d4c6f0f99",
+      "ad388acebc"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2025-02-17.csv",
+    "records": [
+      "4d4c6f0f99",
+      "ad388acebc"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2025-03-18.csv",
+    "records": [
+      "1d206fd6d6"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2025-03-18.csv",
+    "records": [
+      "1d206fd6d6"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2025-03-23.csv",
+    "records": [
+      "99a233049f"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2025-03-23.csv",
+    "records": [
+      "99a233049f"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2025-05-31.csv",
+    "records": [
+      "c9850639f9"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2025-05-31.csv",
+    "records": [
+      "c9850639f9"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2025-06-10.csv",
+    "records": [
+      "28c4c5f3f1"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2025-06-10.csv",
+    "records": [
+      "28c4c5f3f1"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2025-06-17.csv",
+    "records": [
+      "406785581d"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2025-06-17.csv",
+    "records": [
+      "406785581d"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2025-06-18.csv",
+    "records": [
+      "3b3b814686"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2025-06-18.csv",
+    "records": [
+      "3b3b814686"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2025-06-30.csv",
+    "records": [
+      "ccd9d5f26f"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2025-06-30.csv",
+    "records": [
+      "ccd9d5f26f"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2025-07-19.csv",
+    "records": [
+      "919723dc6a",
+      "fb59bb7f40"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2025-07-19.csv",
+    "records": [
+      "919723dc6a",
+      "fb59bb7f40"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2025-07-31.csv",
+    "records": [
+      "a9705851a1"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2025-07-31.csv",
+    "records": [
+      "a9705851a1"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2025-08-01.csv",
+    "records": [
+      "9b0e415553"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2025-08-01.csv",
+    "records": [
+      "9b0e415553"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2025-08-22.csv",
+    "records": [
+      "bbef144df9"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2025-08-22.csv",
+    "records": [
+      "bbef144df9"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2025-08-25.csv",
+    "records": [
+      "bc7ce363ab"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2025-08-25.csv",
+    "records": [
+      "bc7ce363ab"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2025-09-22.csv",
+    "records": [
+      "471c6f087f"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2025-09-22.csv",
+    "records": [
+      "471c6f087f"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2025-10-15.csv",
+    "records": [
+      "0593dd85a0"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2025-10-15.csv",
+    "records": [
+      "0593dd85a0"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2025-10-22.csv",
+    "records": [
+      "9c58bf7f59",
+      "93a4968474",
+      "5c16ab1ef7"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2025-10-22.csv",
+    "records": [
+      "9c58bf7f59",
+      "93a4968474",
+      "5c16ab1ef7"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2025-10-26.csv",
+    "records": [
+      "d2bebbfab9"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2025-10-26.csv",
+    "records": [
+      "d2bebbfab9"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2025-11-07.csv",
+    "records": [
+      "df8b28d321",
+      "10f007ebb0"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2025-11-07.csv",
+    "records": [
+      "df8b28d321",
+      "10f007ebb0"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2025-11-16.csv",
+    "records": [
+      "89a11adf21"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2025-11-16.csv",
+    "records": [
+      "89a11adf21"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2025-12-22.csv",
+    "records": [
+      "f46eeb66b7"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2025-12-22.csv",
+    "records": [
+      "f46eeb66b7"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2025-12-25.csv",
+    "records": [
+      "b382ba698f"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2025-12-25.csv",
+    "records": [
+      "b382ba698f"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2025-12-26.csv",
+    "records": [
+      "7f9c02ae83"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2025-12-26.csv",
+    "records": [
+      "7f9c02ae83"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2026-01-22.csv",
+    "records": [
+      "f50b88bf7d"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2026-01-22.csv",
+    "records": [
+      "f50b88bf7d"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2026-01-29.csv",
+    "records": [
+      "e6df2d0309"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2026-01-29.csv",
+    "records": [
+      "e6df2d0309"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2026-01-31.csv",
+    "records": [
+      "a5290ed741"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2026-01-31.csv",
+    "records": [
+      "a5290ed741"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2026-03-28.csv",
+    "records": [
+      "0e66774312"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2026-03-28.csv",
+    "records": [
+      "0e66774312"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2026-05-03.csv",
+    "records": [
+      "a85cdf4d64"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2026-05-03.csv",
+    "records": [
+      "a85cdf4d64"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2026-06-02.csv",
+    "records": [
+      "8148ea944d",
+      "1345fa1160"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2026-06-02.csv",
+    "records": [
+      "8148ea944d",
+      "1345fa1160"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2026-07-22.csv",
+    "records": [
+      "50d5038085",
+      "2004410a79",
+      "be03a0856a",
+      "9e841ae503",
+      "1ce994e469"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2026-07-22.csv",
+    "records": [
+      "50d5038085",
+      "2004410a79",
+      "be03a0856a",
+      "9e841ae503",
+      "1ce994e469"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2026-08-04.csv",
+    "records": [
+      "79bcd4ad87"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2026-08-04.csv",
+    "records": [
+      "79bcd4ad87"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2026-08-19.csv",
+    "records": [
+      "44b1e485d9",
+      "f18b6c6879",
+      "0878009f89"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2026-08-19.csv",
+    "records": [
+      "44b1e485d9",
+      "f18b6c6879",
+      "0878009f89"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2026-08-26.csv",
+    "records": [
+      "2da6000e31"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2026-08-26.csv",
+    "records": [
+      "2da6000e31"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2026-09-05.csv",
+    "records": [
+      "b0124fcc0e"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2026-09-05.csv",
+    "records": [
+      "b0124fcc0e"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2026-09-08.csv",
+    "records": [
+      "78949359e8",
+      "f128455ef2"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2026-09-08.csv",
+    "records": [
+      "78949359e8",
+      "f128455ef2"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2026-10-04.csv",
+    "records": [
+      "b86d051877"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2026-10-04.csv",
+    "records": [
+      "b86d051877"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2026-11-09.csv",
+    "records": [
+      "0e59c3da75"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2026-11-09.csv",
+    "records": [
+      "0e59c3da75"
+    ],
+    "command": null
+  },
+  {
+    "kind": "call",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/events/calls_2026-11-14.csv",
+    "records": [
+      "adb81c4504"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "event",
+      "--account",
+      "import:phone"
+    ]
+  },
+  {
+    "kind": "call-log",
+    "account": "phone",
+    "profile": null,
+    "path": "calls/raw/calllog_2026-11-14.csv",
+    "records": [
+      "adb81c4504"
+    ],
+    "command": null
+  },
+  {
+    "kind": "setup",
+    "account": "bank",
+    "profile": null,
+    "path": "setup/wallets.csv",
+    "records": [],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "wallet",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2024-12-01.csv",
+    "records": [
+      "108a790209"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2024-12-01.csv",
+    "records": [
+      "108a790209"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2024-12-03.csv",
+    "records": [
+      "be4e37d7db",
+      "fdf88e4ebe"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2024-12-03.csv",
+    "records": [
+      "be4e37d7db",
+      "fdf88e4ebe"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2025-02-05.csv",
+    "records": [
+      "60c68fad27"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2025-02-05.csv",
+    "records": [
+      "60c68fad27"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2025-02-06.csv",
+    "records": [
+      "54ce75d712"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2025-02-06.csv",
+    "records": [
+      "54ce75d712"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2025-03-03.csv",
+    "records": [
+      "3edb838cf9"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2025-03-03.csv",
+    "records": [
+      "3edb838cf9"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2025-03-23.csv",
+    "records": [
+      "2a06164ecf"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2025-03-23.csv",
+    "records": [
+      "2a06164ecf"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2025-04-05.csv",
+    "records": [
+      "a8af285576"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2025-04-05.csv",
+    "records": [
+      "a8af285576"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2025-07-15.csv",
+    "records": [
+      "381b7cfa4d",
+      "63998d51d6"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2025-07-15.csv",
+    "records": [
+      "381b7cfa4d",
+      "63998d51d6"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2025-07-29.csv",
+    "records": [
+      "ed9c73cbd2"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2025-07-29.csv",
+    "records": [
+      "ed9c73cbd2"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2025-08-15.csv",
+    "records": [
+      "5c907bd378",
+      "b2a87a4e55"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2025-08-15.csv",
+    "records": [
+      "5c907bd378",
+      "b2a87a4e55"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2025-09-19.csv",
+    "records": [
+      "1052451821"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2025-09-19.csv",
+    "records": [
+      "1052451821"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2025-10-01.csv",
+    "records": [
+      "cdd5db6260"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2025-10-01.csv",
+    "records": [
+      "cdd5db6260"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2025-10-04.csv",
+    "records": [
+      "784f0906bc"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2025-10-04.csv",
+    "records": [
+      "784f0906bc"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2025-11-14.csv",
+    "records": [
+      "33f10e857f"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2025-11-14.csv",
+    "records": [
+      "33f10e857f"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2025-11-28.csv",
+    "records": [
+      "c0abe09e79"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2025-11-28.csv",
+    "records": [
+      "c0abe09e79"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2025-12-03.csv",
+    "records": [
+      "9705ce35b3"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2025-12-03.csv",
+    "records": [
+      "9705ce35b3"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2026-02-01.csv",
+    "records": [
+      "27a0523992"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2026-02-01.csv",
+    "records": [
+      "27a0523992"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2026-02-27.csv",
+    "records": [
+      "65c6b16bd0"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2026-02-27.csv",
+    "records": [
+      "65c6b16bd0"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2026-04-01.csv",
+    "records": [
+      "4a49687fb3"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2026-04-01.csv",
+    "records": [
+      "4a49687fb3"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2026-04-03.csv",
+    "records": [
+      "25e47197e3"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2026-04-03.csv",
+    "records": [
+      "25e47197e3"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2026-04-20.csv",
+    "records": [
+      "b233ffd1da"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2026-04-20.csv",
+    "records": [
+      "b233ffd1da"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2026-04-25.csv",
+    "records": [
+      "078f003106"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2026-04-25.csv",
+    "records": [
+      "078f003106"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2026-05-03.csv",
+    "records": [
+      "3ea2f25d52"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2026-05-03.csv",
+    "records": [
+      "3ea2f25d52"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2026-08-28.csv",
+    "records": [
+      "b58568d570"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2026-08-28.csv",
+    "records": [
+      "b58568d570"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2026-09-03.csv",
+    "records": [
+      "9afa882c71",
+      "bc9f8f92d1"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2026-09-03.csv",
+    "records": [
+      "9afa882c71",
+      "bc9f8f92d1"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2026-09-15.csv",
+    "records": [
+      "71c801136d"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2026-09-15.csv",
+    "records": [
+      "71c801136d"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2026-10-26.csv",
+    "records": [
+      "2abc870115"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2026-10-26.csv",
+    "records": [
+      "2abc870115"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/transactions/2026-11-01.csv",
+    "records": [
+      "5bdfe2621a",
+      "635ba8b367"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "bank-current",
+    "profile": null,
+    "path": "bank/bank-current/statements/bank-current_2026-11-01.csv",
+    "records": [
+      "5bdfe2621a",
+      "635ba8b367"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2024-12-12.csv",
+    "records": [
+      "8d48996e19"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2024-12-12.csv",
+    "records": [
+      "8d48996e19"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2024-12-16.csv",
+    "records": [
+      "1b514140c9"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2024-12-16.csv",
+    "records": [
+      "1b514140c9"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2025-01-07.csv",
+    "records": [
+      "45a7a4a4d7"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2025-01-07.csv",
+    "records": [
+      "45a7a4a4d7"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2025-01-13.csv",
+    "records": [
+      "670de03854"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2025-01-13.csv",
+    "records": [
+      "670de03854"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2025-01-26.csv",
+    "records": [
+      "a4f73b160d"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2025-01-26.csv",
+    "records": [
+      "a4f73b160d"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2025-02-14.csv",
+    "records": [
+      "84da61246d"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2025-02-14.csv",
+    "records": [
+      "84da61246d"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2025-02-28.csv",
+    "records": [
+      "9d4fc221ba"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2025-02-28.csv",
+    "records": [
+      "9d4fc221ba"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2025-03-01.csv",
+    "records": [
+      "8f38b57048"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2025-03-01.csv",
+    "records": [
+      "8f38b57048"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2025-03-04.csv",
+    "records": [
+      "c25cd1933e"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2025-03-04.csv",
+    "records": [
+      "c25cd1933e"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2025-03-06.csv",
+    "records": [
+      "6d4a115f38"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2025-03-06.csv",
+    "records": [
+      "6d4a115f38"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2025-03-14.csv",
+    "records": [
+      "489df3886b",
+      "162877cb73"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2025-03-14.csv",
+    "records": [
+      "489df3886b",
+      "162877cb73"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2025-07-06.csv",
+    "records": [
+      "4a4f316db9",
+      "859cd963b5"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2025-07-06.csv",
+    "records": [
+      "4a4f316db9",
+      "859cd963b5"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2025-07-19.csv",
+    "records": [
+      "70eeda9dc2"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2025-07-19.csv",
+    "records": [
+      "70eeda9dc2"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2025-08-16.csv",
+    "records": [
+      "a4a35818f2"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2025-08-16.csv",
+    "records": [
+      "a4a35818f2"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2025-09-16.csv",
+    "records": [
+      "a75dda751c",
+      "09e1876701"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2025-09-16.csv",
+    "records": [
+      "a75dda751c",
+      "09e1876701"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2025-09-29.csv",
+    "records": [
+      "e76aa1bead"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2025-09-29.csv",
+    "records": [
+      "e76aa1bead"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2025-10-09.csv",
+    "records": [
+      "b5599f4b2d",
+      "5a2a71a376"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2025-10-09.csv",
+    "records": [
+      "b5599f4b2d",
+      "5a2a71a376"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2025-10-21.csv",
+    "records": [
+      "d769bbaec8"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2025-10-21.csv",
+    "records": [
+      "d769bbaec8"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2025-11-15.csv",
+    "records": [
+      "cea60e4554"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2025-11-15.csv",
+    "records": [
+      "cea60e4554"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2025-11-18.csv",
+    "records": [
+      "fe297b295f"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2025-11-18.csv",
+    "records": [
+      "fe297b295f"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2025-12-20.csv",
+    "records": [
+      "738c0e11b7"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2025-12-20.csv",
+    "records": [
+      "738c0e11b7"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2026-01-03.csv",
+    "records": [
+      "6d11e886c5"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2026-01-03.csv",
+    "records": [
+      "6d11e886c5"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2026-01-24.csv",
+    "records": [
+      "bafa240099"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2026-01-24.csv",
+    "records": [
+      "bafa240099"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2026-02-12.csv",
+    "records": [
+      "d3a96eb500"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2026-02-12.csv",
+    "records": [
+      "d3a96eb500"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2026-03-11.csv",
+    "records": [
+      "40fb847bfa"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2026-03-11.csv",
+    "records": [
+      "40fb847bfa"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2026-03-13.csv",
+    "records": [
+      "37046bd66c"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2026-03-13.csv",
+    "records": [
+      "37046bd66c"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2026-03-21.csv",
+    "records": [
+      "765f4db57a"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2026-03-21.csv",
+    "records": [
+      "765f4db57a"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2026-04-17.csv",
+    "records": [
+      "990113525c"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2026-04-17.csv",
+    "records": [
+      "990113525c"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2026-05-10.csv",
+    "records": [
+      "7bd810da51"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2026-05-10.csv",
+    "records": [
+      "7bd810da51"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2026-05-29.csv",
+    "records": [
+      "8f52c7b053"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2026-05-29.csv",
+    "records": [
+      "8f52c7b053"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2026-06-04.csv",
+    "records": [
+      "6e0c015963"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2026-06-04.csv",
+    "records": [
+      "6e0c015963"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2026-06-16.csv",
+    "records": [
+      "35d229d3d7"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2026-06-16.csv",
+    "records": [
+      "35d229d3d7"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2026-06-29.csv",
+    "records": [
+      "a91a9f946e"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2026-06-29.csv",
+    "records": [
+      "a91a9f946e"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2026-07-11.csv",
+    "records": [
+      "a57986e393"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2026-07-11.csv",
+    "records": [
+      "a57986e393"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2026-08-13.csv",
+    "records": [
+      "fd2a0985b3"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2026-08-13.csv",
+    "records": [
+      "fd2a0985b3"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2026-08-14.csv",
+    "records": [
+      "41d7e38617",
+      "cfced1c00e"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2026-08-14.csv",
+    "records": [
+      "41d7e38617",
+      "cfced1c00e"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2026-09-02.csv",
+    "records": [
+      "23552ae5f7"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2026-09-02.csv",
+    "records": [
+      "23552ae5f7"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2026-09-11.csv",
+    "records": [
+      "149ee73487",
+      "2a7d6c418a"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2026-09-11.csv",
+    "records": [
+      "149ee73487",
+      "2a7d6c418a"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2026-10-06.csv",
+    "records": [
+      "b4a86205b9",
+      "17204f5f1c",
+      "f9a962045d",
+      "4407881fff"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2026-10-06.csv",
+    "records": [
+      "b4a86205b9",
+      "17204f5f1c",
+      "f9a962045d",
+      "4407881fff"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2026-10-10.csv",
+    "records": [
+      "69b28a0836"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2026-10-10.csv",
+    "records": [
+      "69b28a0836"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2026-11-15.csv",
+    "records": [
+      "bca3357dbd"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2026-11-15.csv",
+    "records": [
+      "bca3357dbd"
+    ],
+    "command": null
+  },
+  {
+    "kind": "payment",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/transactions/2026-11-30.csv",
+    "records": [
+      "02371a88aa",
+      "c7d05e4ae2"
+    ],
+    "command": [
+      "wcat",
+      "records",
+      "import",
+      "{path}",
+      "--type",
+      "transaction",
+      "--account",
+      "import:bank"
+    ]
+  },
+  {
+    "kind": "bank-statement",
+    "account": "card",
+    "profile": null,
+    "path": "bank/card/statements/card_2026-11-30.csv",
+    "records": [
+      "02371a88aa",
+      "c7d05e4ae2"
+    ],
+    "command": null
+  }
+]

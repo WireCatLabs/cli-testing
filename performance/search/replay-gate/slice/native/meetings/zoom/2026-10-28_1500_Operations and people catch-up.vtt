@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:20.938
+Jackie Drummond: So, thanks for joining. I thought we’d use this as an operations and people catch-up, then leave room for Brindle’s live issues.
+
+2
+00:00:20.938 --> 00:00:37.117
+Nicole Freeman: That works. The main thing for us is the dispatch team’s day-to-day use, not a big review.
+
+3
+00:00:37.117 --> 00:02:16.097
+Jackie Drummond: So, um, I’ll start there. We’ve had the same thread from your team in the last few conversations: dispatchers can get a job onto an engineer quickly, but when a customer rings back and the visit has changed, they are hopping between the job screen, the engineer view and the report status. I don’t think that means the workflow is broken. It does mean the handover is harder when the phone is busy. Wanda has been pulling examples together, and I want to separate what is training, what is a configuration choice at Brindle, and what Kestrel needs to look at in the product.
+
+4
+00:02:16.097 --> 00:02:28.469
+Wanda Atkins: yeah so i found the examples. most were changed visits, not new jobs
+
+5
+00:02:28.469 --> 00:04:18.869
+Nicole Freeman: Yes, and that distinction matters. A new job has a clear path because people start at the customer record. The changed visit is more awkward because the dispatcher is usually already on a call, trying to see whether the engineer has checked in, whether a report has been started, and whether moving the appointment will send something confusing to the customer. They are not asking for us to change how engineers work in the field. They want the office side to feel less like a hunt. If there is a way to keep the job context visible while they move it, that would help. If there is not, we need a realistic way to train it.
+
+6
+00:04:18.869 --> 00:04:48.372
+Anita Moss: From a people perspective, I would separate speed from confidence here. A dispatcher who knows the route but hesitates during a customer call will still experience it as a difficult process.
+
+7
+00:04:48.372 --> 00:05:06.455
+Jackie Drummond: I think that’s fair. Wanda, were the examples all from the same people, or spread across the Brindle group?
+
+8
+00:05:06.455 --> 00:05:20.731
+Wanda Atkins: spread out. two people had more than one, though. i can send the clips after
+
+9
+00:05:20.731 --> 00:05:21.683
+Nicole Freeman: Yep.
+
+10
+00:05:21.683 --> 00:05:43.572
+Jackie Drummond: Good. Nicole, could you have your team mark the point where they stop being sure, not try to solve it in the note?
+
+11
+00:05:43.572 --> 00:05:55.945
+Nicole Freeman: Yes. That is workable. We can collect the actual calls that trigger it.
+
+12
+00:05:55.945 --> 00:05:56.897
+Wanda Atkins: mhm
+
+13
+00:05:56.897 --> 00:07:00.662
+Anita Moss: I would just flag one thing before we move on. If people are recording examples from customer calls, it is worth being clear internally about what is being captured and who can see it. I am not suggesting a formal process for every note. It is simply easy for a useful training example to become a wider collection of customer information if nobody has set a boundary.
+
+14
+00:07:00.662 --> 00:07:20.648
+Jackie Drummond: Right. Keep it to screen steps and a brief description of the call, then. No customer details in the training pack.
+
+15
+00:07:20.648 --> 00:07:33.021
+Nicole Freeman: That suits us. We can describe the situation without passing around call material.
+
+16
+00:07:33.021 --> 00:07:34.924
+Wanda Atkins: got it
+
+17
+00:07:34.924 --> 00:08:07.283
+Jackie Drummond: On Kestrel’s side, Wanda can turn the examples into a short walkthrough. I’ll also ask product to look at the screen changes, but I don’t want to imply a fix is already lined up.
+
+18
+00:08:07.283 --> 00:08:08.234
+Anita Moss: Quite.
+
+19
+00:08:08.234 --> 00:08:26.317
+Nicole Freeman: The main thing for us is knowing whether to coach around the current flow or wait for something different.
+
+20
+00:08:26.317 --> 00:08:54.869
+Jackie Drummond: Well, I’d coach around the current flow. If product sees a clear improvement, I’ll tell you what they say and when, but your dispatch work should not sit on that.
+
+21
+00:08:54.869 --> 00:10:37.655
+Anita Moss: From a people perspective, that is the steadier message. I would avoid presenting a possible product change as relief for a team that is already feeling pressure. They may hear it as, well, ‘carry on until the system saves us’, and that is not useful to anybody. Give them the workable sequence now. Then, if Kestrel changes the sequence later, it becomes an update rather than a promise they have been waiting on. Jackie, your wording there keeps the responsibility in the right place too. Brindle can decide how to run its dispatch desk, and Kestrel can be clear about what support and product review we can offer.
+
+22
+00:10:37.655 --> 00:10:38.607
+Wanda Atkins: right
+
+23
+00:10:38.607 --> 00:10:56.690
+Nicole Freeman: I agree. We can coach it as a current process, with a note that you are reviewing the friction.
+
+24
+00:10:56.690 --> 00:11:21.434
+Jackie Drummond: Okay. The other bit I wanted to cover is reporting. Nicole, your last note said engineers were completing work but managers were seeing gaps later on.
+
+25
+00:11:21.434 --> 00:11:52.841
+Nicole Freeman: Yes. The reports exist, but the operational impact is that the manager opens a job after the engineer has left and cannot tell whether the report is final or still waiting on something.
+
+26
+00:11:52.841 --> 00:12:04.262
+Wanda Atkins: i saw that too. the status labels look very close on mobile
+
+27
+00:12:04.262 --> 00:12:24.248
+Anita Moss: Is that an engineer training point, or does it look like the labels themselves are being read differently by different people?
+
+28
+00:12:24.248 --> 00:12:26.152
+Nicole Freeman: Both, probably.
+
+29
+00:12:26.152 --> 00:12:54.703
+Jackie Drummond: I think we should avoid guessing. Wanda, can you pull a small set where the final state was unclear and compare what the engineer did with what the manager saw?
+
+30
+00:12:54.703 --> 00:12:55.655
+Wanda Atkins: yeah
+
+31
+00:12:55.655 --> 00:13:24.207
+Jackie Drummond: And Nicole, if you can tell us what decision the manager was trying to make at that point, that will help. Was it invoicing, a follow-up visit, or something else?
+
+32
+00:13:24.207 --> 00:13:27.062
+Nicole Freeman: No, go on.
+
+33
+00:13:27.062 --> 00:15:02.234
+Nicole Freeman: Sorry, I thought you were handing back to Anita. On the report point, it is mostly follow-up work. A manager sees a visit marked complete and assumes the customer has everything they need. Then a customer calls because an item was not resolved, or because they expected a document, and the manager has to work out whether the engineer flagged that before leaving. The report status is part of that, but the notes and attachments matter too. We need people to see the difference between a completed visit and a closed customer outcome. Those are not always the same thing.
+
+34
+00:15:02.234 --> 00:17:06.910
+Anita Moss: That sounds like a useful distinction to put into the training language. Not as a criticism of engineers. More that the report has several audiences after the visit: the customer, the manager, and the person arranging any follow-up. If the labels are close together, people will fill in the meaning from habit. I would just flag that changing the wording of a training guide can help, but it should be tested with the people who use it under pressure. A calm review of screenshots tends to produce agreement that vanishes on a busy afternoon. Wanda could perhaps show the examples, pause at the decision point, and ask what they think the next action is. That would expose whether the issue is the label, the sequence, or the local expectation at Brindle.
+
+35
+00:17:06.910 --> 00:17:20.234
+Wanda Atkins: i can do that. maybe a short live session, then send the steps after
+
+36
+00:17:20.234 --> 00:17:43.076
+Jackie Drummond: That feels sensible. Nicole, would a live session with your dispatch leads be useful, or would that pull too many people away from work?
+
+37
+00:17:43.076 --> 00:17:44.028
+Nicole Freeman: Fine.
+
+38
+00:17:44.028 --> 00:19:19.200
+Nicole Freeman: A live session would be useful if it stays close to real cases. What matters to us is that it does not become a broad tour of the platform. Our dispatch leads know the basics. They need to talk through the moments where a job changes, a report needs follow-up, and the customer is waiting for an answer. I can bring the operational questions from Brindle. Wanda can show what Kestrel sees in the workflow. That division is clear for the team, and it means nobody is assuming there is a single fix before we have looked at the examples.
+
+39
+00:19:19.200 --> 00:20:27.724
+Anita Moss: One small people point from Kestrel’s side. Wanda, if you are leading that session, please do not feel you have to answer a product question on the spot if it needs checking. It is fine to capture it and bring it back through Jackie. I am saying that because customer sessions can become fast-moving, and a careful answer later is better than a confident answer that creates an expectation we cannot support.
+
+40
+00:20:27.724 --> 00:20:39.145
+Wanda Atkins: yeah, pls do that. i’ll note questions and send them to jackie
+
+41
+00:20:39.145 --> 00:21:13.407
+Jackie Drummond: Right, that gives us a useful next step. Wanda will prepare the examples and session outline, Nicole will bring the Brindle scenarios, and I’ll take the interface points to product. Anita, thanks for the handling guidance.
+
+42
+00:21:13.407 --> 00:23:00.000
+Anita Moss: Before we leave it, I would keep the session invitation very plain. Say it is a working review of changed visits and report follow-up, not a performance discussion. People can become guarded if they think examples are being used to assess them, particularly where an engineer’s notes are on screen. The aim is to understand the handoffs between dispatch, field work and management. If someone raises a broader concern about workload or local practice, that can be captured separately. It does not need to be solved in the meeting. That leaves Jackie and Wanda able to focus on the Kestrel support, while Nicole can decide what needs to happen within Brindle afterwards.

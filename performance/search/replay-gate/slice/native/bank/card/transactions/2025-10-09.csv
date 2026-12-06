@@ -1,0 +1,3 @@
+external_id,direction,amount,currency,date,description,counterparty_name,reference,wallet
+CU6YWAAD6NLY1HPCBB,out,32.29,GBP,2025-10-09,CARD PAYMENT TO HERON COFFEE,Heron Coffee,,card
+CGANMSYN32L147EQ5L,out,11.95,GBP,2025-10-09,CARD PAYMENT TO COBBLE PHARMACY,Cobble Pharmacy,,card
