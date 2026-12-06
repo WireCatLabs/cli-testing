@@ -20,3 +20,5 @@ Measurements of what WireCat hands an agent about facts that change over time.
   people scan now joins one first and last name without asking (the owner's ruling): all 52 (1x) and 132 (10x)
   merged on the first scan, none wrongly, each undoable. The world has no namesakes; cli-core's tests cover how
   namesakes join and undo (2026-12-03).
+- [memory round 3](../agents/memory-r3/README.md): an agent with wcat and six rival memory tools on a synthetic
+  archive of 9,778 records where the latest record wins. It lives under `agents/` beside round 2 (2026-12-06).
