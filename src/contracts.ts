@@ -209,7 +209,7 @@ Module.syncBuiltinESMExports();
 
 export const runContracts = async (plan: ContractPlan, deps: ContractDependencies = {}) => {
   if (plan.command !== process.execPath) throw new Error("offline contracts require the current Node executable")
-  const timeout = deps.timeout ?? 5000
+  const timeout = deps.timeout ?? 60_000
   if (!Number.isSafeInteger(timeout) || timeout < 1 || timeout > 60000) throw new Error("invalid contract timeout")
   if (
     !plan.command ||
