@@ -225,6 +225,8 @@ The store build, store check and pilot commands are listed at the top of `script
 - The routing fix of 2026-12-06 sends every judge disagreement to a third reader, partial against wrong included.
   Before it, a split was counted only when one judge said "correct". The fix moved each row by 0 to 1 question in
   this column.
+- The grep row: 3 of its 90 answerable sessions were invalid runs and are counted as wrong. Leaving them out gives
+  50 of 87. The conclusion does not change.
 
 ### Cost: tokens
 
