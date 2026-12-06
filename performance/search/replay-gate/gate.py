@@ -92,8 +92,9 @@ def install(spec: str, cli_core: Path | None = None) -> tuple[str, Path]:
         package = Path(spec).resolve()
         if not (package / "dist/program.js").exists():
             sys.exit(f"{package}/dist/program.js is missing: build wcat first (pnpm build)")
-        # The built code, not the commit, names the build: a rebuild under one commit is a new build.
-        return f"local-{git_head(package)}-{dist_hash(package)}", package
+        # The built code, not the commit, names the build: a rebuild under one commit is a new build. cli-core is not
+        # bundled into dist, so the cli-core it loads names the build too.
+        return f"local-{git_head(package)}-{dist_hash(package)}+core-{cli_core_id(package)}", package
     if not re.fullmatch(r"\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?", spec):
         sys.exit(f"{spec}: neither an npm version of @wirecat/wirecat nor a wcat folder")
     npm = CACHE / "builds" / f"wcat-{spec}"
@@ -129,16 +130,31 @@ def dist_hash(package: Path) -> str:
     return digest.hexdigest()[:8]
 
 
-def cli_core_of(package: Path) -> str:
-    """The cli-core version a build really loads, as Node resolves it from wcat, and whether it is a local checkout."""
+def cli_core_folder(package: Path) -> tuple[str, Path] | None:
+    """The cli-core version and folder a build really loads, as Node resolves it from wcat."""
     found = subprocess.run(
         ["node", "-e", "const r=require('module').createRequire(process.argv[1]+'/package.json');"
          "const p=r.resolve('@wirecat/cli-core/package.json');"
          "console.log(require(p).version+' '+require('fs').realpathSync(require('path').dirname(p)))",
          str(package)], capture_output=True, text=True)
     version, _, folder = found.stdout.strip().partition(" ")
-    if not version:
+    return (version, Path(folder)) if version else None
+
+
+def cli_core_id(package: Path) -> str:
+    found = cli_core_folder(package)
+    if not found:
+        sys.exit(f"{package}: node cannot resolve @wirecat/cli-core from it: install wcat's dependencies first")
+    version, folder = found
+    return f"{version}-{dist_hash(folder)}"
+
+
+def cli_core_of(package: Path) -> str:
+    """The cli-core version a build really loads and whether it is a local checkout."""
+    found = cli_core_folder(package)
+    if not found:
         return "unresolved"
+    version, folder = found
     # The folder is not printed: reports are published, and a local path shows the machine's layout.
     return f"{version} ({'npm' if Path(folder).is_relative_to(CACHE.resolve()) else 'local'})"
 

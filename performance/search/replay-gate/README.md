@@ -40,7 +40,9 @@ The idea is the search audit's IDEA-34. The owner ruled on 2026-12-06 that our t
 3. **The store** is built once by pinned tools ([`builder.json`](builder.json): wcat 3.10.33 and the benchmark's
    pins of tg, mail, files, zm, slk and wa), from those exports, then embedded until `wcat sync` has nothing left.
 4. **Each build replays every call** on its own copy of the store, in one Node process (no agent, no model besides
-   the local embedding model for the query). Pages are cached per build, so the last release replays once.
+   the local embedding model for the query). Pages are cached per build, so the last release replays once. A local
+   wcat build is named by its commit, its `dist` and the cli-core it loads (version and `dist`), so relinking cli-core
+   replays again.
 5. **The check** ([`THRESHOLDS.md`](THRESHOLDS.md), committed before the first run) compares the candidate with the
    baseline and exits 1 when one rule fails.
 
