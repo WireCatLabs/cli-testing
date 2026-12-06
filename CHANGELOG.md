@@ -33,6 +33,13 @@ Every entry says what changed as a caller sees it, why, and what to watch for �
   Injection cases and the canary run with `CLI_TESTING_CONFIRM` blank, whatever the caller's shell holds. See
   [docs/security/AGENT-TEST.md](docs/security/AGENT-TEST.md#confirmation-cases).
 
+### Fixed
+
+- **`cli-contract` gives each case 60 s, not 5 s.** On a computer whose disk other jobs kept busy, bitrix24-cli's
+  upgrade seed step (`contracts/seed.mjs`) took 13–15 s, so `pnpm contracts:upgrade` failed its release although the
+  CLI was fine. The MCP tool listing shares the same budget. A case that hangs now fails after 60 s instead of 5 s;
+  a passing run takes as long as before.
+
 ## 0.7.4 — 19.11.2026
 
 ### Fixed

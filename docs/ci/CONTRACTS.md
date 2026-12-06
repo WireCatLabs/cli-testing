@@ -45,8 +45,9 @@ the command catches its exception. The runner accepts only the current Node exec
 This is a regression-test guard for trusted CLI builds, not a sandbox for arbitrary untrusted code.
 Plans must use offline metadata operations. The MCP client initializes and lists tools; it calls a
 tool only in the `deny` check, for a command that profile denies. Temporary directories and server processes are closed afterward.
-Cases default to a five-second process limit; MCP uses one five-second request budget across
-initialization and pagination. Process output has an eight-megabyte limit.
+Cases default to a 60-second process limit; MCP uses one 60-second request budget across
+initialization and pagination. The limit is wide because a seed step that writes and syncs files
+took 13–15 s on a computer whose disk other jobs kept busy, and a tighter limit failed a good release. Process output has an eight-megabyte limit.
 
 ## Run and review
 
