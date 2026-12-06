@@ -6,6 +6,15 @@ Notable changes to `@wirecat/cli-testing`, one section per version, newest first
 Every entry says what changed as a caller sees it, why, and what to watch for — the rules are
 [`docs/dev/CONVENTIONS.md`](docs/dev/CONVENTIONS.md#the-changelog).
 
+## Unreleased
+
+### Fixed
+
+- **The search replay gate no longer reuses a local wcat build's pages after its cli-core changed.** A local wcat
+  build was named by its commit and its `dist` only, and cli-core is not bundled into `dist`, so the same wcat linked
+  to another cli-core replayed nothing and reported the old pages. The name now carries the cli-core version and a
+  hash of its `dist`, as Node resolves it from the wcat folder. Pages cached under the old names are not read again.
+
 ## 0.7.5 — 06.12.2026
 
 ### Added
