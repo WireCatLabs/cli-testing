@@ -8,8 +8,9 @@ verdict until the second key review rules on them. Nothing on this page may be q
 
 ## Summary
 
-- **Data.** One invented person's archive in English, 9,778 records over two years: chats, mail, calendars, bank
-  statements, call transcripts, documents, notes and tasks. Written from scratch for the test.
+- **Data.** The archive of one person created for this test, in English, 9,778 records over two years: chats, mail,
+  calendars, bank statements, call transcripts, documents, notes and tasks. Written from scratch so that the whole
+  archive can be published and anyone can rerun the benchmark (see [Commands](#commands)).
 - **Questions.** 90 answerable held-out questions in three sets, plus 9 unanswerable ones inside them and a fourth
   set of 20 questions whose answer is in no record. When two records disagree, the latest one is the answer.
 - **Agent.** One agent for every row: Hermes with gpt-5.6-terra, one session per question, the question as a user
@@ -66,7 +67,7 @@ made both the dev and the held-out questions. It does not show how any tool does
 
 ### The persona and the archive
 
-- **Who.** One invented person: head of customer operations at a B2B software company of about 180 people, based in
+- **Who.** One person created for the test: head of customer operations at a B2B software company of about 180 people, based in
   the UK, with two children and a seat on a running club's committee. A work life and a private life, both in
   English.
 - **Time.** Records from 2024-12-01 to 2026-11-30. "Now" is **Monday 30 November 2026, 09:30 Europe/London**.
@@ -178,8 +179,12 @@ logged ruling:
 
 ### Commands
 
-The harness is [wcatbench](https://github.com/WireCatLabs/wcatbench). Each row and set is one stage, built and judged
-by the same command, here for Basic Memory on heldout-1:
+The benchmark is built so that anyone can rerun it, on their own memory tool or their own project. The archive, the
+questions and the keys are at `{{TODO:corpus-link}}`. The harness is
+[wcatbench](https://github.com/WireCatLabs/wcatbench): install it with `task install` (uv sync and the git hooks), add
+a tool as one more row (`ROWS` and the tool line in `src/wcatbench/pipeline/memory_r3.py`, plus its store build and
+sandbox setup, the `qmd-md` row is a worked example), and run one stage per row and set. Each
+stage is built and judged by the same command, here for Basic Memory on heldout-1:
 
 ```sh
 uv run python scripts/memory-r3/round.py stage --size 1x --set heldout-1 --rows basic-memory-md \
@@ -492,9 +497,9 @@ separate page on wcat's changes.
 
 ## What was not measured
 
-- **Real data.** One invented UK office worker with a family, written by language models from one world plan.
+- **Other people's archives.** One UK office worker with a family, written by language models from one world plan.
   Held-out questions guard against tuning to the questions, not against tuning to how this generator writes facts.
-  A real archive is messier, and these numbers do not say how any tool does on one.
+  Another person's archive has another life and other mess, and these numbers do not say how any tool does on one.
 - **More than one run per row.** Only Memory Bank and the ceiling ran 20 questions twice.
 - **10x.** Only 1x ran.
 - **Memory Bank with only its curated files.** They hold the evidence for none of the questions, so it would mostly
