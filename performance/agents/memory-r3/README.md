@@ -1,7 +1,7 @@
 # Memory round 3: an agent with wcat and six rivals on a synthetic English archive (corpus v3)
 
-**Status: draft, 2026-12-06.** Every row has run and been judged except two. The OpenViking row has heldout-3 only
-(heldout-1, heldout-2 and unans-1 are running), and the final wcat row ("wcat + fix3", a local build) is running.
+**Status: draft, 2026-12-06.** Every row has run and been judged except two. The OpenViking row has heldout-1 and heldout-3
+(heldout-2 and unans-1 are running), and the final wcat row ("wcat + fix3", a local build) is running.
 Their numbers are marked `{{OV:…}}` and `{{FIX3:…}}`. The other numbers are the official line after the third-read
 routing fix of 2026-12-06. Two answer keys whose judge rule contradicts their own value are held at their earlier
 verdict until the second key review rules on them. Nothing on this page may be quoted until this status line is gone.
@@ -116,7 +116,7 @@ misremembered details.
 | dev | 14 (of a 20-question gate set) | 6 | pilots and gates for wcat builds. wcat may be fixed on it. Not reported as a result |
 | heldout-1 | 39 | 3 | main result |
 | heldout-2 | 14 | 2 | main result |
-| heldout-3 | 37 | 4 | main result. Written on 2026-12-05 with the same generator and audits, after wcat fixes were made from heldout-1 and -2, so that the fixed wcat had questions it had never run on |
+| heldout-3 | 37 | 4 | main result. Written on 2026-12-05 with the same generator and audits, after wcat code fixes were made from heldout-1 and -2. Not unseen for wcat's skill, see [How wcat changed](#how-wcat-changed-during-the-round) |
 | unans-1 | | 20 | every answer is in no record. Four kinds: the subject is only in a look-alike project, it was never discussed, it was discussed without that detail, or it was planned and cancelled first |
 
 Every held-out question passed three gates before it was sealed: an answer-leak check (a model of the other family
@@ -136,7 +136,7 @@ Every row ran as it ships, with its own documented setup and its own agent skill
 | wcat + fix3 | the same store and binary as above plus three general fixes from the failure analysis (a hit's snippet shows the passage that matches the query, one extra line under a page for a calendar event that scored well in its own kind, two skill clauses). Local build, not on npm. See [wcat + fix3](#wcat--fix3) |
 | qmd | qmd 2.9.0 with its packaged skill, on the integrated GPU |
 | Basic Memory | Basic Memory 1.0.0, its CLI with its packaged read skills |
-| MemPalace | MemPalace 3.12.0, its CLI. This is the vendor's documented fallback. The vendor prefers MCP, which was not run |
+| MemPalace | MemPalace 3.12.0, its CLI. Its MCP server was not run. `{{CHECK:mempalace-mcp-preferred}}` (the harness label says the vendor prefers MCP; the vendor README read on 2026-12-06 does not say so) |
 | Mem0 | hosted Mem0, default extraction (`infer` on), no custom instructions, its CLI. `{{CHECK:mem0-plan-and-model}}` |
 | OpenViking | OpenViking 0.5.6, its `ov` CLI with its skill. Summaries by gpt-5.6-terra through Codex, local qwen3-embedding:0.6b |
 | Memory Bank | dapi/memory-bank at `e1b428dd`, its brownfield protocol run by Codex CLI 0.172.0 with gpt-5.6-terra. The agent gets the 100 curated files plus the raw export read-only, as the protocol describes |
@@ -197,7 +197,7 @@ uv run python scripts/memory-r3/round.py stage --size 1x --set heldout-1 --rows 
 | qmd | 25 | 11 | 25 | 61 | 0.58 to 0.77 | `{{RESCORE:gap-qmd}}` | 11 / 25 |
 | Basic Memory | 25 | 8 | 23 | 56 | 0.52 to 0.72 | -4.4 (-14.4 to +5.6) | 10 / 22 |
 | Mem0 | 24 | 7 | 24 | 55 | 0.51 to 0.71 | -5.6 (-15.6 to +4.4) | 3 / 10 |
-| OpenViking | `{{OV:h1}}` | `{{OV:h2}}` | 21 | `{{OV:all}}` | `{{OV:wilson}}` | `{{OV:gap}}` | `{{OV:calls}}` |
+| OpenViking | 24 | `{{OV:h2}}` | 21 | `{{OV:all}}` | `{{OV:wilson}}` | `{{OV:gap}}` | `{{OV:calls}}` |
 | MemPalace | 21 | 7 | 21 | 49 | 0.44 to 0.64 | -12.2 (-23.3 to -1.1) | 8 / 19 |
 | Memory Bank | 22 | 8 | 19 | 49 | 0.44 to 0.64 | `{{RESCORE:gap-mb}}` | 15 / 30 |
 | Ceiling (not ranked) | 24 | 7 | 19 | 50 | 0.45 to 0.65 | -11.1 (-21.1 to -1.1) | 17 / 32 |
@@ -253,16 +253,18 @@ minute timestamp or a 6-word run no other record holds).
 
 ### Answer keys
 
-After all rows ran, a blind review checked 21 doubted keys: two independent Claude readers, and a third on splits.
-They saw the question, the key and the records, never a row or an answer.
+After all rows ran, a blind review checked 24 doubted keys in two batches: independent Claude readers, and a third
+on splits. They saw the question, the key and the records, never a row or an answer.
 
-- 10 kept, 7 changed (6 to a later record, 1 to a corrected value), 2 dropped (no defensible answer), 2 left open
-  (two questions on one amount, where the readers name different later records).
-- The official scores above use the original keys. On a separate line with the 7 changed keys and without the 2
-  dropped ones, the 90-question totals move by: wcat +2, qmd -1, Basic Memory +2, Mem0 +1, MemPalace +3, Memory Bank
-  +1, ceiling +1, OpenViking `{{OV:keys}}`, wcat + fix3 `{{FIX3:keys}}`. No order between rows changes beyond noise.
-  `{{RESCORE:key-line}}`: these deltas were counted before the routing fix and are rechecked with the second key
-  review.
+- Batch 1 (21 keys): 10 kept, 7 changed (6 to a later record, 1 to a corrected value), 2 dropped (no defensible
+  answer), 2 left open (two questions on one amount, where the readers name different later records).
+- Batch 2 (3 keys): 2 keys carried a judge rule ("correct only if it says not found") that contradicted their own
+  value. The value was kept and the rule removed. 1 key moved to a later record.
+- The official scores above use the original keys. On a separate line with both batches (10 changed keys, the 2
+  dropped ones left out), the 90-question totals move by: wcat +4, qmd -2, Basic Memory +3, Mem0 +2, MemPalace +2,
+  Memory Bank +2, ceiling +2, OpenViking `{{OV:keys}}`, wcat + fix3 `{{FIX3:keys}}`. On that line wcat has 64 and
+  qmd 59, still inside the noise. Two of qmd's four-question lead on heldout-2 sit on the two batch-2 keys.
+  `{{RESCORE:key-line}}`: confirm these deltas against the refreshed results file.
 
 ### Side tests
 
@@ -323,8 +325,11 @@ scored lower:
 | + fix3 (local) | `{{FIX3:h1}}` | `{{FIX3:h2}}` | `{{FIX3:h3}}` | `{{FIX3:all}}` |
 
 3.10.36 against 3.10.31: +16.7 points (7.8 to 25.6), paired over the 90 questions. heldout-3 was written after the
-fixes to 3.10.31 were made from heldout-1 and -2, so on heldout-3 no fix had seen a question: 3.10.36 had 26 of 37
-there against 19 for 3.10.31. The rivals were not tuned. What each fix was and how it was found is in a separate
+code fixes to 3.10.31 were made from heldout-1 and -2: 3.10.36 had 26 of 37 there against 19 for 3.10.31. But the
+shipped agent skill was then chosen among several wcat arms with heldout-3 and unans-1 scores among the evidence (a
+rule written before the deciding run), and heldout-3 transcripts were read for general skill fixes. So heldout-3 is
+not unseen for 3.10.36's skill, nor for fix3, whose fixes came from the misses on every set. The rivals were not
+tuned. What each fix was and how it was found is in a separate
 page: `{{TODO:wcat-fixes-page}}`.
 
 ## Data quality gates
@@ -449,7 +454,7 @@ separate page on wcat's changes.
 - **Memory Bank with only its curated files.** They hold the evidence for none of the questions, so it would mostly
   answer "not found".
 - **A control row with the ceiling over the Markdown copy** that qmd, Basic Memory and MemPalace read.
-- **MCP.** MemPalace ran its documented CLI fallback, and no row ran through MCP.
+- **MCP.** MemPalace ran through its CLI, and no row ran through MCP.
 - **The careful prompt on heldout-3 for Memory Bank and the ceiling**, to save the answering agent's quota.
 - **Another agent or model.** Hermes with gpt-5.6-terra only.
 - **Time per session.** The machine was shared, so time is not compared.
