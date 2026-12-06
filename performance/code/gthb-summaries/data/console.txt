@@ -1,0 +1,29 @@
+runs: data/runs.csv at 2026-12-06T04:19:56+00:00
+Q1 stale: gh 5 gthb 5
+Q1b unmerged: gh 0 gthb 0
+Q2 pushes: gh 7 gthb 7 dropped: gh 41 gthb 41
+Q3 merged: gh 57 median h 11.1 | gthb 57 {'count': 57, 'median_ms': 40032000, 'p90_ms': 844999000}
+Q3 issues closed: gh 11 gthb 11
+Q4 totals: gh {'opened': 9, 'merged': 9, 'reviewed': 0, 'issues': 0, 'commits': 46} | gthb {'opened': 9, 'merged': 9, 'reviewed': 0, 'issues': 0, 'commits': 7}
+Q1 stale: gh 5 gthb 5
+Q1b unmerged: gh 0 gthb 0
+Q2 pushes: gh 7 gthb 7 dropped: gh 41 gthb 41
+Q3 merged: gh 57 median h 11.1 | gthb 57 {'count': 57, 'median_ms': 40032000, 'p90_ms': 844999000}
+Q3 issues closed: gh 11 gthb 11
+Q4 totals: gh {'opened': 9, 'merged': 9, 'reviewed': 0, 'issues': 0, 'commits': 46} | gthb {'opened': 9, 'merged': 9, 'reviewed': 0, 'issues': 0, 'commits': 7}
+Q1 stale: gh 5 gthb 5
+Q1b unmerged: gh 0 gthb 0
+Q2 pushes: gh 7 gthb 7 dropped: gh 41 gthb 41
+Q3 merged: gh 57 median h 11.1 | gthb 57 {'count': 57, 'median_ms': 40032000, 'p90_ms': 844999000}
+Q3 issues closed: gh 11 gthb 11
+Q4 totals: gh {'opened': 9, 'merged': 9, 'reviewed': 0, 'issues': 0, 'commits': 46} | gthb {'opened': 9, 'merged': 9, 'reviewed': 0, 'issues': 0, 'commits': 7}
+Q1 stale branches                          gthb  calls   1 requests   1 seconds median  2.52 (min 2.34, max 2.99)
+Q1 stale branches                          gh    calls   1 requests   1 seconds median  0.95 (min 0.81, max 1.09)
+Q1b unmerged branches (own repo)           gthb  calls   1 requests   1 seconds median  1.89 (min 1.85, max 3.58)
+Q1b unmerged branches (own repo)           gh    calls   4 requests   4 seconds median  2.39 (min 2.37, max 2.52)
+Q2 force pushes (own repo)                 gthb  calls   1 requests   2 seconds median  3.15 (min 3.15, max 3.45)
+Q2 force pushes (own repo)                 gh    calls   8 requests   8 seconds median  5.93 (min 5.47, max 6.06)
+Q3 repository numbers                      gthb  calls   1 requests   2 seconds median  5.24 (min 4.97, max 5.33)
+Q3 repository numbers                      gh    calls   6 requests   6 seconds median  5.39 (min 5.25, max 5.48)
+Q4 one person's activity (own account)     gthb  calls   1 requests   1 seconds median  3.53 (min 2.96, max 5.32)
+Q4 one person's activity (own account)     gh    calls   5 requests   5 seconds median  4.43 (min 4.02, max 4.46)
