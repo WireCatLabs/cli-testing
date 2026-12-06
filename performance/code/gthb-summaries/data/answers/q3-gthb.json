@@ -1,0 +1,95 @@
+{
+  "repo": "tj/commander.js",
+  "since": "2026-05-31T22:00:00.000Z",
+  "since_local": "2026-06-01T00:00:00.000+02:00",
+  "pulls": {
+    "opened": 158,
+    "merged": 57,
+    "open_now": 2,
+    "open_drafts": 1,
+    "open_age": {
+      "count": 2,
+      "median_ms": 173924304,
+      "p90_ms": 773211304
+    },
+    "time_to_first_review": {
+      "count": 56,
+      "median_ms": 7847000,
+      "p90_ms": 442640000
+    },
+    "waiting_for_first_review": 2,
+    "time_to_merge": {
+      "count": 57,
+      "median_ms": 40032000,
+      "p90_ms": 844999000
+    }
+  },
+  "reviews": {
+    "count": 79,
+    "by_person": [
+      {
+        "login": "shadowspawn",
+        "reviews": 37
+      },
+      {
+        "login": "abetomo",
+        "reviews": 28
+      },
+      {
+        "login": "copilot-pull-request-reviewer",
+        "reviews": 7
+      },
+      {
+        "login": "otrumb",
+        "reviews": 4
+      },
+      {
+        "login": "nrps9909",
+        "reviews": 2
+      },
+      {
+        "login": "official-burak",
+        "reviews": 1
+      }
+    ]
+  },
+  "issues": {
+    "open_now": 6,
+    "closed": 11,
+    "close_time": {
+      "count": 11,
+      "median_ms": 2947394000,
+      "p90_ms": 12334183000
+    },
+    "closed_not_planned": 0
+  },
+  "checks": {
+    "branch": "master",
+    "commits": 49,
+    "with_checks": 49,
+    "failed": 1,
+    "failure_rate": 0.02040816326530612
+  },
+  "releases": {
+    "published": 1,
+    "gap": {
+      "count": 1,
+      "median_ms": 13968451000,
+      "p90_ms": 13968451000
+    },
+    "last_published_at": "2026-11-07T01:28:32.000Z",
+    "last_published_at_local": "2026-11-07T02:28:32.000+01:00"
+  },
+  "untrusted": ["reviews.by_person.login"],
+  "_meta": {
+    "run_id": "20261206T042129Z-repos-stats-766cfe",
+    "duration_ms": 4086,
+    "window": {
+      "since": "2026-05-31T22:00:00.000Z",
+      "until": "2026-12-06T04:21:29.304Z"
+    },
+    "complete": true,
+    "timezone": "Europe/Madrid"
+  },
+  "_missing": null
+}

@@ -1,0 +1,142 @@
+{
+  "data": {
+    "repository": {
+      "refs": {
+        "nodes": [
+          {
+            "name": "dependabot/github_actions/develop/codeql-actions-dd39455b1f",
+            "target": {
+              "committedDate": "2026-12-04T04:02:43Z"
+            },
+            "compare": {
+              "aheadBy": 0,
+              "behindBy": 6
+            },
+            "associatedPullRequests": {
+              "nodes": []
+            }
+          },
+          {
+            "name": "develop",
+            "target": {
+              "committedDate": "2026-12-02T08:08:45Z"
+            },
+            "compare": {
+              "aheadBy": 0,
+              "behindBy": 5
+            },
+            "associatedPullRequests": {
+              "nodes": [
+                {
+                  "number": 1142,
+                  "mergedAt": "2020-01-06T09:14:39Z"
+                }
+              ]
+            }
+          },
+          {
+            "name": "gh-pages",
+            "target": {
+              "committedDate": "2015-10-13T15:35:06Z"
+            },
+            "compare": {
+              "aheadBy": 1113,
+              "behindBy": 26
+            },
+            "associatedPullRequests": {
+              "nodes": []
+            }
+          },
+          {
+            "name": "master",
+            "target": {
+              "committedDate": "2026-11-07T01:22:53Z"
+            },
+            "compare": {
+              "aheadBy": 0,
+              "behindBy": 0
+            },
+            "associatedPullRequests": {
+              "nodes": [
+                {
+                  "number": 1,
+                  "mergedAt": "2017-12-07T06:58:54Z"
+                }
+              ]
+            }
+          },
+          {
+            "name": "release/2.x",
+            "target": {
+              "committedDate": "2019-10-11T05:39:25Z"
+            },
+            "compare": {
+              "aheadBy": 939,
+              "behindBy": 3
+            },
+            "associatedPullRequests": {
+              "nodes": []
+            }
+          },
+          {
+            "name": "release/13.x",
+            "target": {
+              "committedDate": "2024-12-30T02:09:12Z"
+            },
+            "compare": {
+              "aheadBy": 169,
+              "behindBy": 0
+            },
+            "associatedPullRequests": {
+              "nodes": []
+            }
+          },
+          {
+            "name": "release/14.x",
+            "target": {
+              "committedDate": "2025-05-16T22:18:43Z"
+            },
+            "compare": {
+              "aheadBy": 130,
+              "behindBy": 0
+            },
+            "associatedPullRequests": {
+              "nodes": []
+            }
+          },
+          {
+            "name": "release/15.x",
+            "target": {
+              "committedDate": "2026-05-26T07:55:47Z"
+            },
+            "compare": {
+              "aheadBy": 50,
+              "behindBy": 0
+            },
+            "associatedPullRequests": {
+              "nodes": [
+                {
+                  "number": 2522,
+                  "mergedAt": "2026-05-29T08:45:05Z"
+                }
+              ]
+            }
+          },
+          {
+            "name": "release/16.x",
+            "target": {
+              "committedDate": "2026-12-01T04:57:06Z"
+            },
+            "compare": {
+              "aheadBy": 0,
+              "behindBy": 9
+            },
+            "associatedPullRequests": {
+              "nodes": []
+            }
+          }
+        ]
+      }
+    }
+  }
+}
