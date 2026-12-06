@@ -1,8 +1,8 @@
 # Memory round 3: an agent with wcat and six rivals on a synthetic English archive (corpus v3)
 
-**Status: draft, 2026-12-06.** Every row has run and been judged. Pending: the final wcat row ("wcat + fix3"),
-marked `{{FIX3:…}}`, and OpenViking's re-judged heldout-1, heldout-2 and unans-1 answers, marked `{{OV:…}}`. The other numbers are the official line after the third-read routing fix of 2026-12-06. Two answer keys
-whose judge rule contradicts their own value are held at their earlier verdict until the second key review rules on
+**Status: draft, 2026-12-06.** Every row has run and been judged except the final wcat row ("wcat + fix3"),
+marked `{{FIX3:…}}`. The other numbers are the official line after the third-read routing fix of 2026-12-06. Two
+answer keys whose judge rule contradicts their own value are held at their earlier verdict until the second key review rules on
 them. Nothing on this page may be quoted until this status line is gone.
 
 ## Summary
@@ -14,9 +14,9 @@ them. Nothing on this page may be quoted until this status line is gone.
   set of 20 questions whose answer is in no record. When two records disagree, the latest one is the answer.
 - **Agent.** One agent for every row: Hermes with gpt-5.6-terra, one session per question, the question as a user
   would type it, at most 30 memory calls.
-- **Result.** wcat 3.10.36 and qmd answer 60 and 61 of 90. Basic Memory (56) and Mem0 (55) are inside the noise of
-  both. MemPalace (49), Memory Bank (49) and the ceiling (grep and friends over the raw export, 50) are below wcat,
-  with intervals that exclude zero. OpenViking: `{{OV:all}}` of 90.
+- **Result.** wcat 3.10.36 and qmd answer 60 and 61 of 90. Basic Memory (56), Mem0 (55) and OpenViking (54) are
+  inside the noise of both. MemPalace (49), Memory Bank (49) and the ceiling (grep and friends over the raw export,
+  50) are below wcat, with intervals that exclude zero.
 - **Cost.** qmd reads about twice wcat's input for the same accuracy: median input per session 106K tokens against
   47K, uncached 27K against 14K. Over the whole run Mem0 uses the least input and wcat the least uncached input.
 - **Questions without an answer.** Every row mostly answers them from a real record about a nearby thing. No row
@@ -176,10 +176,10 @@ logged ruling:
   source): Claude (Claude Code headless, Haiku) and GPT (Codex CLI 0.172.0, gpt-5.6-terra, effort medium). Row
   names, tool names and paths are masked. Every disagreement goes to a third reader (Claude Sonnet, fresh, blind).
   Both judges caught 115 of 116 planted wrong answers.
-- **Stale verdicts.** A session rerun after an agent gateway error replaced the answer, but the judges' verdict on
-  the first answer was kept. Found on 2026-12-06 and fixed: every verdict now stores the hash of the sheet it judged,
-  and every stage with a gateway rerun was audited. Only OpenViking's heldout-1, heldout-2 and unans-1 answers and
-  2 answers of the "dig" side test were re-judged. Every other row held.
+- **Stale verdicts.** A session that failed to start was run again, but the judging step kept the verdict on the
+  first, empty answer. Found on 2026-12-06 and fixed: a verdict now stores a hash of what the judge saw, and a
+  changed answer is judged again. An audit of every stage found such verdicts only in OpenViking (11 answers) and in
+  side tests, and those were judged again. OpenViking rose from 51 to 54, and no other ranked row changed.
 - **Statistics.** One run per row and question. Accuracy with a Wilson 95% interval. Gaps between rows are paired over
   the same questions, with a bootstrap of 10,000 resamples.
 
@@ -211,12 +211,13 @@ The store build, store check and pilot commands are listed at the top of `script
 | qmd | 25 | 11 | 25 | 61 | 0.58 to 0.77 | +1.1 (-8.9 to +11.1) | 11 / 25 |
 | Basic Memory | 25 | 8 | 23 | 56 | 0.52 to 0.72 | -4.4 (-14.4 to +5.6) | 10 / 22 |
 | Mem0 | 24 | 7 | 24 | 55 | 0.51 to 0.71 | -5.6 (-15.6 to +4.4) | 3 / 10 |
-| OpenViking | `{{OV:h1}}` | `{{OV:h2}}` | 21 | `{{OV:all}}` | `{{OV:wilson}}` | `{{OV:gap}}` | 11 / 26 |
+| OpenViking | 25 | 8 | 21 | 54 | 0.50 to 0.70 | -6.7 (-15.6 to +2.2) | 11 / 26 |
 | MemPalace | 21 | 7 | 21 | 49 | 0.44 to 0.64 | -12.2 (-23.3 to -1.1) | 8 / 19 |
 | Memory Bank | 22 | 8 | 19 | 49 | 0.44 to 0.64 | -12.2 (-23.3 to -1.1) | 15 / 30 |
 | Ceiling (not ranked) | 24 | 7 | 19 | 50 | 0.45 to 0.65 | -11.1 (-21.1 to -1.1) | 17 / 32 |
 
-- wcat 3.10.36 and qmd are 1 apart, inside the noise. Basic Memory and Mem0 are within the noise of both.
+- wcat 3.10.36 and qmd are 1 apart, inside the noise. Basic Memory, Mem0 and
+  OpenViking are within the noise of both.
 - On heldout-1 and heldout-3 wcat is first or tied first. On heldout-2 (14 questions) qmd leads with 11.
 - Mem0 makes the fewest memory calls (median 3). Memory Bank and the ceiling make the most.
 - The routing fix of 2026-12-06 sends every judge disagreement to a third reader, partial against wrong included.
@@ -274,7 +275,7 @@ Measured while other runs shared the machine. A quiet-machine rerun follows, and
 | qmd | 2 | 2 | 4 |
 | Basic Memory | 3 | 4 | 5 |
 | Mem0 | 1 | 4 | 4 |
-| OpenViking | `{{OV:un9}}` | `{{OV:u1}}` | `{{OV:u1-lenient}}` |
+| OpenViking | 3 | 3 | 5 |
 | MemPalace | 3 | 4 | 4 |
 | Memory Bank | 6 | 8 | 9 |
 | Ceiling | 3 | 3 | 4 |
@@ -318,7 +319,7 @@ on splits. They saw the question, the key and the records, never a row or an ans
   value. The value was kept and the rule removed. 1 key moved to a later record.
 - The official scores above use the original keys. A separate line scores the same answers against the reviewed
   keys, without the 2 dropped questions, so out of 88: wcat 65, Basic Memory 60, qmd 59, Mem0 59, ceiling 54,
-  Memory Bank 53, MemPalace 52, OpenViking `{{OV:keys}}`, wcat + fix3 `{{FIX3:keys}}`. On that line wcat leads qmd by 6, still
+  Memory Bank 53, OpenViking 53, MemPalace 52, wcat + fix3 `{{FIX3:keys}}`. On that line wcat leads qmd by 6, still
   inside the noise. One of qmd's four-question lead on heldout-2 sits on a key whose judge rule contradicted its own value
   (the other such key is on heldout-1).
 
@@ -329,7 +330,7 @@ on splits. They saw the question, the key and the records, never a row or an ans
   about the size of the gaps between most rows.
 - **wcat with a "dig until found" line in the prompt** (wcat only, not a ranked row: the other rows ran the plain
   prompt). Answerable right did not change: 10 against 9 of 14 on dev, 24 against 26 of 37 on heldout-3. "Not
-  found" on unans-1 went up from 4 to `{{DIG:u1}}` of 20. The cost was about 3 times the memory calls
+  found" on unans-1 went up from 4 to 10 of 20. The cost was about 3 times the memory calls
   (median 18 to 28.5 against 6.5 to 10), and 12 to 50% of sessions reached the 30-call guard.
 - **A careful prompt that asks for the source** (heldout-1): Memory Bank 21 of 39, ceiling 28 of 39. On heldout-3 it
   was run for qmd and one wcat build, and it did not help either.
@@ -353,7 +354,7 @@ on splits. They saw the question, the key and the records, never a row or an ans
 ## What it showed
 
 - **No row leads beyond the noise.** wcat 3.10.36, qmd, Basic Memory and Mem0 are within 6 questions of each other
-  on 90, and a plain rerun flips 15 to 20% of verdicts.
+  on 90, OpenViking is 6 below wcat with an interval that includes zero, and a plain rerun flips 15 to 20% of verdicts.
 - **Grep over the raw export lands below the best tools here.** Only wcat's gap to it was tested (+11.1 points, 1.1
   to 21.1). qmd is 11 above it; Basic Memory and Mem0 are 5 to 6 above, untested and likely inside noise. In the earlier
   [knowledge-graph-memory](../knowledge-graph-memory/README.md) runs, plain files were as good as any tool. With 9,778
