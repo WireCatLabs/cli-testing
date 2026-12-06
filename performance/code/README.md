@@ -27,3 +27,7 @@ hosts) and of gthb, the WireCat CLI for GitHub that fills it.
   [Sync with nothing new](gthb-usability/unchanged-sync.md): one read of the repository record a run, ETags on lists
   and a one-item probe before the pull request page; two repositories on the fake from 25 counted requests to 1
   (2026-12-05).
+- [gthb-startup](gthb-startup/README.md): where gthb's start goes (714 ms of `--help`: about 330 ms is loading
+  cli-core's one 9.9 MB chunk, 110 ms building every command) and the first cuts: github-cli#57 cuts the package from
+  20.3 to 9.0 MB unpacked; skipping the `api` group's 598 commands saved `status` 0.14 s of CPU but broke `api.*`
+  permission keys, so it waits for cli-core (2026-12-06).
