@@ -133,7 +133,8 @@ Every row ran as it ships, with its own documented setup and its own agent skill
 | Row | What the agent gets |
 |---|---|
 | wcat 3.10.36 | `@wirecat/wirecat` with its own skill (`wcat skill install`), local EmbeddingGemma, its own store built from the export with the CLIs' documented import steps. Measured on a local build with the same agent skill and the same search code as the npm release 3.10.36 (cli-core 3.15.3): the measured cli-core commit and 3.15.3 differ in no search or ranking source. It may also call the CLIs the store was built with (`slk`, `tg`, `mail`, `files`, `zm`) with their read verbs |
-| wcat + fix3 | the same store, on wcat `{{FIX3:version}}`: wirecat 3.10.38 (adds #1079 and #1083 over the row above) with cli-core 3.15.5 (no search change against 3.15.3), plus general fixes from the failure analysis: one extra line under a page for a calendar event that scored well in its own kind, two skill clauses, and `{{CHECK:fix3-snippet}}` a hit's snippet showing the passage that matches the query. The gap to wcat 3.10.36 measures all of these together. See [wcat + fix3](#wcat--fix3) |
+| wcat + fix3 | the same store, on wcat `{{FIX3:version}}`: wirecat 3.10.38 (adds #1079 and #1083 over the row above) with cli-core 3.15.5 (no search change against 3.15.3), plus general fixes from the failure analysis: one extra line under a page for a calendar event that scored well in its own kind, two skill clauses, and a long record's snippet that shows its best-matching line with its neighbours (at most 480
+characters, picked at query time, no reindex). The gap to wcat 3.10.36 measures all of these together. See [wcat + fix3](#wcat--fix3) |
 | qmd | qmd 2.9.0 with its packaged skill, on the integrated GPU |
 | Basic Memory | Basic Memory 1.0.0, its CLI with its packaged read skills |
 | MemPalace | MemPalace 3.12.0, its CLI. Its MCP server was not run. `{{CHECK:mempalace-mcp-preferred}}` (the harness label says the vendor prefers MCP; the vendor README read on 2026-12-06 does not say so) |
@@ -283,9 +284,9 @@ on splits. They saw the question, the key and the records, never a row or an ans
 
 `{{FIX3:section}}`: fill from the judged run. Fixed before the run (2026-12-06, before any fix3 session):
 
-- **What changed.** General fixes from the analysis of every set's misses, with no tuning to any question.
-  `{{CHECK:fix3-snippet}}` A hit's snippet shows the matching passage with its context, not the opening of the
-  record (planned; the pin of 2026-12-06 12:12 lists only the next two). One extra line under a page names a
+- **What changed.** The row runs wcat main 3.10.38 with cli-core 3.15.5, not 3.10.36, plus general fixes from the
+  analysis of every set's misses, with no tuning to any question. A long record's snippet shows its best-matching
+  line with the lines around it (at most 480 characters), not the opening of the record. One extra line under a page names a
   calendar event that scored well in its own kind but did not reach the merged first page. Two skill clauses: the latest record about the same thing wins (a newer record about another thing does not replace it), and
   a status question is answered with the current state first.
 - **Gate, written before data.** 70 questions ran first: all 35 answerable questions wcat 3.10.36 got wrong (dev and
