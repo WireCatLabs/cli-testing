@@ -117,9 +117,45 @@ Median of 11 runs; CPU and wall time in seconds, peak memory in MB.
    Their numbers come from the profiles above and from small benchmarks named in each pull request, not from this
    A/B run.
 
+## After the shared fixes
+
+Run 2026-12-06, later the same day, to check finding 4 on a built gthb before gthb 0.2.3.
+
+- **Builds.** `before` is github-cli `main` at 9667d23 (cli-core 3.15.4, cli-base 3.2.10). `after` is the adoption
+  branch of [github-cli#60](https://github.com/WireCatLabs/github-cli/pull/60): cli-core 3.15.6 (with #3789, #3790
+  and the tracker changes of #3796) and cli-base 3.2.11 (with #835). Each runs from its own checkout, so each loads its
+  own cli-core and cli-base.
+- **Same machine and method** as above: two runs of [scripts/measure.py](scripts/measure.py), 2 warm-up rounds and 11
+  measured each, load average 15 to 20. Data: [data/runs-adopt.csv](data/runs-adopt.csv),
+  [data/runs-adopt-2.csv](data/runs-adopt-2.csv).
+
+Median CPU and wall time in seconds, peak memory in MB; run 1 / run 2.
+
+| Scenario | CPU before | CPU after | Wall before | Wall after | MB before | MB after |
+| --- | --- | --- | --- | --- | --- | --- |
+| `perf --help` | 0.61 / 0.63 | 0.56 / 0.59 | 0.49 / 0.53 | 0.43 / 0.53 | 199 | 192 |
+| `perf doctor` | 0.65 / 0.65 | 0.58 / 0.67 | 0.49 / 0.60 | 0.44 / 0.53 | 203 | 198 |
+| `commands --json` | 0.89 / 0.98 | 0.93 / 0.97 | 0.67 / 0.69 | 0.67 / 0.68 | 238 / 239 | 233 / 232 |
+| `perf status --json` (offline) | 0.66 / 0.70 | 0.61 / 0.71 | 0.56 / 0.55 | 0.49 / 0.51 | 208 | 202 / 201 |
+| `perf api repos get` (offline) | 0.97 / 1.04 | **0.73 / 0.72** | 0.68 / 0.77 | **0.59 / 0.59** | 291 / 290 | **216 / 215** |
+| `api graphql` one query (live) | 0.81 / 0.82 | 0.89 / 0.89 | 1.05 / 1.07 | 1.17 / 1.05 | 235 | 236 / 223 |
+| `repos branches` summary (live) | 0.73 / 0.76 | 0.79 / 0.85 | 1.23 / 1.23 | 1.26 / 1.52 | 232 | 232 / 231 |
+
+What it showed:
+
+1. **An `api` operation is a quarter cheaper.** 0.25 to 0.32 s of CPU and 75 MB less in both runs: cli-core#3789
+   leaves GitHub's 1.7 MB generated schemas unloaded when nothing is checked against them. The profile above put it at
+   about 80 ms of run time; the CPU saving is larger, as compiling and collecting that module ran on other threads too.
+2. **Short offline commands are 5 to 7 MB lighter, and their time moved within the noise.** `--help` was 0.04 to 0.05 s
+   faster in both runs; `doctor` and `status` were faster in one run and level in the other. #3790 and #835 each save
+   about 20 ms, which this machine's load hides.
+3. **The two live commands cost 0.06 to 0.09 s more CPU in both runs.** Their wall time is within the noise. The
+   cause is not known: these builds differ by two cli-core releases, not only the three fixes. It is on
+   [cli-core#3734](https://github.com/WireCatLabs/cli-core/issues/3734) to profile.
+
 ## What was not measured
 
-- The shared fixes on a built gthb: measure again after gthb's next cli-core and cli-base bump.
+- Where the live commands' extra CPU in cli-core 3.15.6 goes: no profile was taken of the after build.
 - A cold start (first run after install, empty compile cache), and a machine without other load.
 - Splitting cli-core's `index` chunk, which is the biggest part left. It is on cli-core#3734 with these numbers.
 - `gh` again: its numbers are on the [summary commands page](../gthb-summaries/README.md).

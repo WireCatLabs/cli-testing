@@ -30,4 +30,6 @@ hosts) and of gthb, the WireCat CLI for GitHub that fills it.
 - [gthb-startup](gthb-startup/README.md): where gthb's start goes (714 ms of `--help`: about 330 ms is loading
   cli-core's one 9.9 MB chunk, 110 ms building every command) and the first cuts: github-cli#57 cuts the package from
   20.3 to 9.0 MB unpacked; skipping the `api` group's 598 commands saved `status` 0.14 s of CPU but broke `api.*`
-  permission keys, so it waits for cli-core (2026-12-06).
+  permission keys, so it waits for cli-core (2026-12-06). After cli-core 3.15.6 and cli-base 3.2.11, an `api` operation
+  uses 0.25 to 0.32 s less CPU and 75 MB less memory; the two live commands use 0.06 to 0.09 s more, cause not yet
+  found (2026-12-06).
