@@ -298,7 +298,8 @@ on splits. They saw the question, the key and the records, never a row or an ans
 
 - **No row leads beyond the noise.** wcat 3.10.36, qmd, Basic Memory and Mem0 are within 6 questions of each other
   on 90, and a plain rerun flips 15 to 20% of verdicts.
-- **Grep over the raw export lands below several tools here.** In the earlier
+- **Grep over the raw export lands below the best tools here.** Only wcat's gap to it was tested (+11.1 points, 1.1
+  to 21.1). qmd is 11 above it; Basic Memory and Mem0 are 5 to 6 above, untested and likely inside noise. In the earlier
   [knowledge-graph-memory](../knowledge-graph-memory/README.md) runs, plain files were as good as any tool. With 9,778
   records over two years and questions where the latest record wins, the ceiling row answers 50 of 90 with the same
   agent, the same 30-call guard and a median of 17 commands. It stays the ceiling row by definition (a person with
