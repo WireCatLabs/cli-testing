@@ -366,17 +366,6 @@ rewrite of that skill was tried on dev and heldout-3 and dropped, and the choice
 small additions followed a rule written before the deciding run. Every set was rerun whole on each version. The
 rivals were not tuned.
 
-**Tried, not shipped.** A later local build (wirecat 3.10.38 with cli-core 3.15.5, plus three general changes from
-the failure analysis: longer search snippets, about 480 characters where 3.10.36 shows about 320, an "also:" line
-under the last hit for a word-matched event, and a skill rule that the latest record about the same thing wins)
-scored lower than 3.10.36: 22 of 39, 6 of 14 and 18 of 37, so 46 of 90 (Wilson 0.41 to 0.61) against 60, a paired
-gap of -15.6 points (-24.4 to -6.7). On unans-1 it said "not found" 3 times of 20, and with the reviewed keys it
-scores 50 of 88. Token use matched 3.10.36. Three of its sessions never started and count as wrong. It was not
-shipped, and the cause is being bisected change by change. 3.10.36 stays the measured wcat row.
-
-The later heldout-3 rows of the day also moved by run-to-run variance: a control rerun of wcat 3.10.36 with
-identical inputs scored 25 of 37 on heldout-3, against 26 in the overnight run.
-
 ## Data quality gates
 
 The data checks run as code before any store build, and a failure stops the stage
