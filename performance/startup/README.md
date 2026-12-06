@@ -36,5 +36,7 @@ Measurements of what a WireCat CLI costs before it does any work: install size a
   211 ms), byte-identical under npm and pnpm, a running MCP server survives an upgrade between two bundles (also when
   started with a flag before `mcp serve`); about 2.5 MB more to download (2026-10-27).
 - [packed-install](packed-install/README.md): packed releases installed with npm, pnpm and Bun in isolated directories (2026-10-24).
+- [gthb-startup](../code/gthb-startup/README.md): a profile of gthb's start by part and an A/B of the first cuts, in
+  the code area (2026-12-06).
 
 - [WhatsApp on npm 12](wa-npm12/README.md): whether an unapproved global install hook runs, and the scoped approval flag.
