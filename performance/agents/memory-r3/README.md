@@ -1,7 +1,7 @@
 # Memory round 3: an agent with wcat and six rivals on a synthetic English archive (corpus v3)
 
-**Status: draft, 2026-12-06.** Every row has run and been judged except the final wcat row ("wcat + fix3"), marked
-`{{FIX3:…}}`. The other numbers are the official line after the third-read routing fix of 2026-12-06. Two answer keys
+**Status: draft, 2026-12-06.** Every row has run and been judged. Pending: the final wcat row ("wcat + fix3"),
+marked `{{FIX3:…}}`, and OpenViking's re-judged heldout-1, heldout-2 and unans-1 answers, marked `{{OV:…}}`. The other numbers are the official line after the third-read routing fix of 2026-12-06. Two answer keys
 whose judge rule contradicts their own value are held at their earlier verdict until the second key review rules on
 them. Nothing on this page may be quoted until this status line is gone.
 
@@ -15,8 +15,8 @@ them. Nothing on this page may be quoted until this status line is gone.
 - **Agent.** One agent for every row: Hermes with gpt-5.6-terra, one session per question, the question as a user
   would type it, at most 30 memory calls.
 - **Result.** wcat 3.10.36 and qmd answer 60 and 61 of 90. Basic Memory (56) and Mem0 (55) are inside the noise of
-  both. OpenViking (51), MemPalace (49), Memory Bank (49) and the ceiling (grep and friends over the raw export, 50)
-  are below wcat, with intervals that exclude zero.
+  both. MemPalace (49), Memory Bank (49) and the ceiling (grep and friends over the raw export, 50) are below wcat,
+  with intervals that exclude zero. OpenViking: `{{OV:all}}` of 90.
 - **Cost.** qmd reads about twice wcat's input for the same accuracy: median input per session 106K tokens against
   47K, uncached 27K against 14K. Over the whole run Mem0 uses the least input and wcat the least uncached input.
 - **Questions without an answer.** Every row mostly answers them from a real record about a nearby thing. No row
@@ -176,6 +176,10 @@ logged ruling:
   source): Claude (Claude Code headless, Haiku) and GPT (Codex CLI 0.172.0, gpt-5.6-terra, effort medium). Row
   names, tool names and paths are masked. Every disagreement goes to a third reader (Claude Sonnet, fresh, blind).
   Both judges caught 115 of 116 planted wrong answers.
+- **Stale verdicts.** A session rerun after an agent gateway error replaced the answer, but the judges' verdict on
+  the first answer was kept. Found on 2026-12-06 and fixed: every verdict now stores the hash of the sheet it judged,
+  and every stage with a gateway rerun was audited. Only OpenViking's heldout-1, heldout-2 and unans-1 answers and
+  2 answers of the "dig" side test were re-judged. Every other row held.
 - **Statistics.** One run per row and question. Accuracy with a Wilson 95% interval. Gaps between rows are paired over
   the same questions, with a bootstrap of 10,000 resamples.
 
@@ -207,7 +211,7 @@ The store build, store check and pilot commands are listed at the top of `script
 | qmd | 25 | 11 | 25 | 61 | 0.58 to 0.77 | +1.1 (-8.9 to +11.1) | 11 / 25 |
 | Basic Memory | 25 | 8 | 23 | 56 | 0.52 to 0.72 | -4.4 (-14.4 to +5.6) | 10 / 22 |
 | Mem0 | 24 | 7 | 24 | 55 | 0.51 to 0.71 | -5.6 (-15.6 to +4.4) | 3 / 10 |
-| OpenViking | 25 | 5 | 21 | 51 | 0.46 to 0.66 | -10.0 (-18.9 to -1.1) | 11 / 26 |
+| OpenViking | `{{OV:h1}}` | `{{OV:h2}}` | 21 | `{{OV:all}}` | `{{OV:wilson}}` | `{{OV:gap}}` | 11 / 26 |
 | MemPalace | 21 | 7 | 21 | 49 | 0.44 to 0.64 | -12.2 (-23.3 to -1.1) | 8 / 19 |
 | Memory Bank | 22 | 8 | 19 | 49 | 0.44 to 0.64 | -12.2 (-23.3 to -1.1) | 15 / 30 |
 | Ceiling (not ranked) | 24 | 7 | 19 | 50 | 0.45 to 0.65 | -11.1 (-21.1 to -1.1) | 17 / 32 |
@@ -270,7 +274,7 @@ Measured while other runs shared the machine. A quiet-machine rerun follows, and
 | qmd | 2 | 2 | 4 |
 | Basic Memory | 3 | 4 | 5 |
 | Mem0 | 1 | 4 | 4 |
-| OpenViking | 2 | 3 | 5 |
+| OpenViking | `{{OV:un9}}` | `{{OV:u1}}` | `{{OV:u1-lenient}}` |
 | MemPalace | 3 | 4 | 4 |
 | Memory Bank | 6 | 8 | 9 |
 | Ceiling | 3 | 3 | 4 |
@@ -314,7 +318,7 @@ on splits. They saw the question, the key and the records, never a row or an ans
   value. The value was kept and the rule removed. 1 key moved to a later record.
 - The official scores above use the original keys. A separate line scores the same answers against the reviewed
   keys, without the 2 dropped questions, so out of 88: wcat 65, Basic Memory 60, qmd 59, Mem0 59, ceiling 54,
-  Memory Bank 53, MemPalace 52, OpenViking 51, wcat + fix3 `{{FIX3:keys}}`. On that line wcat leads qmd by 6, still
+  Memory Bank 53, MemPalace 52, OpenViking `{{OV:keys}}`, wcat + fix3 `{{FIX3:keys}}`. On that line wcat leads qmd by 6, still
   inside the noise. One of qmd's four-question lead on heldout-2 sits on a key whose judge rule contradicted its own value
   (the other such key is on heldout-1).
 
@@ -325,7 +329,7 @@ on splits. They saw the question, the key and the records, never a row or an ans
   about the size of the gaps between most rows.
 - **wcat with a "dig until found" line in the prompt** (wcat only, not a ranked row: the other rows ran the plain
   prompt). Answerable right did not change: 10 against 9 of 14 on dev, 24 against 26 of 37 on heldout-3. "Not
-  found" on unans-1 went up from 4 to 8 of 20 (+20 points, 0 to +40). The cost was about 3 times the memory calls
+  found" on unans-1 went up from 4 to `{{DIG:u1}}` of 20. The cost was about 3 times the memory calls
   (median 18 to 28.5 against 6.5 to 10), and 12 to 50% of sessions reached the 30-call guard.
 - **A careful prompt that asks for the source** (heldout-1): Memory Bank 21 of 39, ceiling 28 of 39. On heldout-3 it
   was run for qmd and one wcat build, and it did not help either.
@@ -360,7 +364,7 @@ on splits. They saw the question, the key and the records, never a row or an ans
   heldout-1 and -2 the evidence was usually on a page the agent read. qmd wins its extra answers by reading more:
   pages of 30 to 50 hits and whole files.
 - **Questions without an answer are the weak spot of every row.** All rows offer a near record far more often than
-  they say "not found". Telling the agent to dig doubles honest "not found" answers for wcat but does not add right
+  they say "not found". Telling the agent to dig raises honest "not found" answers for wcat but does not add right
   answers and costs 3 times the calls.
 - **Memory Bank's curated files are a map**, not a memory: every right answer came from searching the raw export.
 - **wcat moved during the round**, see the next section.
