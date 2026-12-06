@@ -1,9 +1,9 @@
 # Memory round 3: an agent with wcat and six rivals on a synthetic English archive (corpus v3)
 
-**Status: draft, 2026-12-06.** Every row has run and been judged except the final wcat row ("wcat + fix3"),
-marked `{{FIX3:…}}`. The other numbers are the official line after the third-read routing fix of 2026-12-06. Two
-answer keys whose judge rule contradicts their own value are held at their earlier verdict until the second key review rules on
-them. Nothing on this page may be quoted until this status line is gone.
+**Status: draft, 2026-12-06.** Every row has run and been judged. The numbers of a later wcat build that was tried
+and not shipped are marked `{{FIX3C:…}}`. The other numbers are the official line after the third-read routing fix
+of 2026-12-06. Two answer keys whose judge rule contradicts their own value are held at their earlier verdict until
+the second key review rules on them. Nothing on this page may be quoted until this status line is gone.
 
 ## Summary
 
@@ -22,8 +22,6 @@ them. Nothing on this page may be quoted until this status line is gone.
 - **Questions without an answer.** Every row mostly answers them from a real record about a nearby thing. No row
   made a value up. Memory Bank says "not found" most often (8 of 20), wcat and three rivals 4 of 20, qmd 2.
 - **Noise.** A plain rerun of the same row flips 15 to 20% of verdicts, about the size of most gaps between rows.
-- **wcat + fix3** (wcat `{{FIX3:version}}`, general fixes after the failure analysis): `{{FIX3:all}}` of 90, paired
-  gap to wcat 3.10.36 `{{FIX3:gap-vs-3.10.36}}` points.
 
 ## Why this round was run
 
@@ -136,8 +134,6 @@ Every row ran as it ships, with its own documented setup and its own agent skill
 | Row | What the agent gets |
 |---|---|
 | wcat 3.10.36 | `@wirecat/wirecat` with its own skill (`wcat skill install`), local EmbeddingGemma, its own store built from the export with the CLIs' documented import steps. Measured on a local build with the same agent skill and the same search code as the npm release 3.10.36 (cli-core 3.15.3): the measured cli-core commit and 3.15.3 differ in no search or ranking source. It may also call the CLIs the store was built with (`slk`, `tg`, `mail`, `files`, `zm`) with their read verbs |
-| wcat + fix3 | the same store, on wcat `{{FIX3:version}}`: wirecat 3.10.38 (adds #1079 and #1083 over the row above) with cli-core 3.15.5 (no search change against 3.15.3), plus general fixes from the failure analysis: one extra line under a page for a calendar event that scored well in its own kind, two skill clauses, and a long record's snippet that shows its best-matching line with its neighbours (at most 480
-characters, picked at query time, no reindex). The gap to wcat 3.10.36 measures all of these together. See [wcat + fix3](#wcat--fix3) |
 | qmd | qmd 2.9.0 with its packaged skill, on the integrated GPU |
 | Basic Memory | Basic Memory 1.0.0, its CLI with its packaged read skills |
 | MemPalace | MemPalace 3.12.0, its CLI. Its MCP server was not run |
@@ -207,7 +203,6 @@ The store build, store check and pilot commands are listed at the top of `script
 | Row | heldout-1 /39 | heldout-2 /14 | heldout-3 /37 | all /90 | Wilson 95% | gap to wcat 3.10.36, points (95%) | memory calls, median / p90 |
 |---|---:|---:|---:|---:|---|---|---|
 | wcat 3.10.36 | 27 | 7 | 26 | 60 | 0.56 to 0.76 | | 7 / 16 |
-| wcat + fix3 | `{{FIX3:h1}}` | `{{FIX3:h2}}` | `{{FIX3:h3}}` | `{{FIX3:all}}` | `{{FIX3:wilson}}` | `{{FIX3:gap-vs-3.10.36}}` | `{{FIX3:calls}}` |
 | qmd | 25 | 11 | 25 | 61 | 0.58 to 0.77 | +1.1 (-8.9 to +11.1) | 11 / 25 |
 | Basic Memory | 25 | 8 | 23 | 56 | 0.52 to 0.72 | -4.4 (-14.4 to +5.6) | 10 / 22 |
 | Mem0 | 24 | 7 | 24 | 55 | 0.51 to 0.71 | -5.6 (-15.6 to +4.4) | 3 / 10 |
@@ -271,7 +266,6 @@ Measured while other runs shared the machine. A quiet-machine rerun follows, and
 | Row | inside the held-out sets, said "not found" /9 | unans-1, strict /20 | unans-1, lenient /20 |
 |---|---:|---:|---:|
 | wcat 3.10.36 | 4 | 4 | 5 |
-| wcat + fix3 | `{{FIX3:un9}}` | `{{FIX3:u1}}` | `{{FIX3:u1-lenient}}` |
 | qmd | 2 | 2 | 4 |
 | Basic Memory | 3 | 4 | 5 |
 | Mem0 | 1 | 4 | 4 |
@@ -319,7 +313,7 @@ on splits. They saw the question, the key and the records, never a row or an ans
   value. The value was kept and the rule removed. 1 key moved to a later record.
 - The official scores above use the original keys. A separate line scores the same answers against the reviewed
   keys, without the 2 dropped questions, so out of 88: wcat 65, Basic Memory 60, qmd 59, Mem0 59, ceiling 54,
-  Memory Bank 53, OpenViking 53, MemPalace 52, wcat + fix3 `{{FIX3:keys}}`. On that line wcat leads qmd by 6, still
+  Memory Bank 53, OpenViking 53, MemPalace 52. On that line wcat leads qmd by 6, still
   inside the noise. One of qmd's four-question lead on heldout-2 sits on a key whose judge rule contradicted its own value
   (the other such key is on heldout-1).
 
@@ -334,22 +328,6 @@ on splits. They saw the question, the key and the records, never a row or an ans
   (median 18 to 28.5 against 6.5 to 10), and 12 to 50% of sessions reached the 30-call guard.
 - **A careful prompt that asks for the source** (heldout-1): Memory Bank 21 of 39, ceiling 28 of 39. On heldout-3 it
   was run for qmd and one wcat build, and it did not help either.
-
-### wcat + fix3
-
-`{{FIX3:section}}`: fill from the judged run. Fixed before the run (2026-12-06, before any fix3 session):
-
-- **What changed.** The row runs wcat main 3.10.38 with cli-core 3.15.5, not 3.10.36, plus general fixes from the
-  analysis of every set's misses, with no tuning to any question. A long record's snippet shows its best-matching
-  line with the lines around it (at most 480 characters), not the opening of the record. One extra line under a page names a
-  calendar event that scored well in its own kind but did not reach the merged first page. Two skill clauses: the latest record about the same thing wins (a newer record about another thing does not replace it), and
-  a status question is answered with the current state first.
-- **Gate, written before data.** 70 questions ran first: all 35 answerable questions wcat 3.10.36 got wrong (dev and
-  the three held-out sets) and 35 of its 69 right ones drawn by a fixed seed. Go on to the full sets only if fix3
-  gains at least 3 net on the first group and loses at most 1 of the second. Gate result: `{{FIX3:gate}}`.
-- **Then** every set was rerun whole on fix3, so each set has one table. The row is compared with wcat 3.10.36 on
-  the whole of each set, never on the 35 selected misses alone: a set picked from one run's misses gains by chance on
-  a rerun at this flip rate.
 
 ## What it showed
 
@@ -380,14 +358,18 @@ scored lower:
 |---|---:|---:|---:|---:|
 | 3.10.31 | 21 | 5 | 19 | 45 |
 | 3.10.36 | 27 | 7 | 26 | 60 |
-| + fix3 (`{{FIX3:version}}`) | `{{FIX3:h1}}` | `{{FIX3:h2}}` | `{{FIX3:h3}}` | `{{FIX3:all}}` |
 
 3.10.36 against 3.10.31: +16.7 points (7.8 to 25.6), paired over the 90 questions. heldout-3 was written after the
 code fixes to 3.10.31 were made from heldout-1 and -2: 3.10.36 had 26 of 37 there against 19 for 3.10.31. The agent
 skill that 3.10.36 ships (wirecat 441e251, 2026-12-05 20:42 CET) was written before any wcat session on heldout-3. A
 rewrite of that skill was tried on dev and heldout-3 and dropped, and the choice between the plain skill and one with
-small additions followed a rule written before the deciding run. fix3's changes are general rules from the misses on
-every set. Every set was rerun whole on each version. The rivals were not tuned.
+small additions followed a rule written before the deciding run. Every set was rerun whole on each version. The
+rivals were not tuned.
+
+**Tried, not shipped.** A later build (wirecat 3.10.38 with cli-core 3.15.5, plus a long record's snippet that shows
+its best-matching line, an extra calendar-event line under a page and two skill clauses) scored lower than 3.10.36:
+`{{FIX3C:h1}}`, `{{FIX3C:h2}}` and `{{FIX3C:h3}}`, so `{{FIX3C:all}}` of 90 against 60. It was not shipped, and the
+cause is being bisected change by change. 3.10.36 stays the measured wcat row.
 
 ## Data quality gates
 
