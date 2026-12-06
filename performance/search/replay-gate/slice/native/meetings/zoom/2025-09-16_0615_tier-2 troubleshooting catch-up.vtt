@@ -1,0 +1,189 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:26.957
+Jackie Drummond: Morning. I’ve got the Larkspur screen up. This is the tier-2 troubleshooting catch-up, so we’ll keep it fairly loose.
+
+2
+00:00:26.957 --> 00:00:28.375
+Beverly Naylor: Morning.
+
+3
+00:00:28.375 --> 00:00:53.913
+Lauren Stone: so um morning, i can hear you both rn, my phone nearly did that weird mute thing again
+
+4
+00:00:53.913 --> 00:00:55.332
+Jackie Drummond: Yep.
+
+5
+00:00:55.332 --> 00:01:35.057
+Jackie Drummond: Before we start, Lauren and Beverly, you’re here to listen in and ask from the customer side. You’re not being asked to run any of the support work.
+
+6
+00:01:35.057 --> 00:01:50.664
+Beverly Naylor: That suits me. I’ll stop you if I lose the thread.
+
+7
+00:01:50.664 --> 00:02:19.039
+Lauren Stone: so um yeah, that helps actually. i do not know the fancy bits, i just know when something feels stuck
+
+8
+00:02:19.039 --> 00:02:20.458
+Beverly Naylor: Mm.
+
+9
+00:02:20.458 --> 00:03:05.858
+Jackie Drummond: Okay, so, first bit. A tier-2 case is not a bigger inbox. It’s the point where the first checks have been done and somebody needs to trace what the platform actually did.
+
+10
+00:03:05.858 --> 00:04:50.847
+Jackie Drummond: With Kestrel Works, that usually means following a job from scheduling through dispatch and then into the engineer’s report. If an engineer says a visit vanished, don’t start by guessing at their phone. Look at the job history, the assignment events, and the sync record in that order. Um, if the assignment was removed by a dispatcher, that is one conversation. If it stayed assigned but never reached the device, that’s a different one.
+
+11
+00:04:50.847 --> 00:05:13.547
+Lauren Stone: yeah, so it’s less like clicking about till it comes back, more finding where it stopped
+
+12
+00:05:13.547 --> 00:06:51.442
+Jackie Drummond: Exactly. And write down the case in plain language first. Not a giant technical note. Something like, the office can see the job, the engineer can’t, and the report has not started. That gives the next person a place to begin. Then you add the evidence. People skip that bit because they feel they’ve seen it before, and then the case turns into, um, three people remembering it differently.
+
+13
+00:06:51.442 --> 00:07:09.886
+Beverly Naylor: People do that. They say it’s gone, but it’s only moved somewhere else.
+
+14
+00:07:09.886 --> 00:09:04.805
+Jackie Drummond: Yes. And the wording matters. If it is really a permissions problem, say that after you’ve checked who can see the schedule. If the job is present but filtered out, don’t call it missing. You’ve saved yourself half an hour there. The Larkspur exercises are built around that sort of thing. They give you a complaint that sounds simple, then one detail changes the route. The detail is usually buried in the history, not in the first sentence of the case.
+
+15
+00:09:04.805 --> 00:09:45.950
+Lauren Stone: i get that from helping with the junior runners, actually. someone says they never got the details and then it turns out they were looking at last week’s thing
+
+16
+00:09:45.950 --> 00:10:04.394
+Jackie Drummond: That’s a fair comparison. You don’t blame the person, you check the trail.
+
+17
+00:10:04.394 --> 00:10:12.906
+Beverly Naylor: And you ask what they saw.
+
+18
+00:10:12.906 --> 00:10:44.119
+Jackie Drummond: Right. What they saw, when they saw it, and what they did next. Those three tend to pull the useful bits out.
+
+19
+00:10:44.119 --> 00:10:45.538
+Lauren Stone: Right.
+
+20
+00:10:45.538 --> 00:11:28.101
+Jackie Drummond: The assessment result is in too. The tier-2 cohort, passed assessment = 5. I’d said six earlier, sorry, I was counting one person who is still finishing the last scenario.
+
+21
+00:11:28.101 --> 00:11:32.357
+Beverly Naylor: Five passed. Good.
+
+22
+00:11:32.357 --> 00:11:36.613
+Lauren Stone: No, go on.
+
+23
+00:11:36.613 --> 00:13:08.833
+Jackie Drummond: The last scenario is worth talking through, because it catches a common habit. The customer says reports are late. The easy answer is to look at reporting. But if the engineer completed the job offline, then came back on patchy signal, the report may be waiting behind a sync issue. You need to see whether the completion event arrived before you start changing report settings.
+
+24
+00:13:08.833 --> 00:13:13.089
+Beverly Naylor: Fine by me.
+
+25
+00:13:13.089 --> 00:13:47.140
+Lauren Stone: so if you changed the report bit first, you could make it look like you fixed it when it would have turned up anyway
+
+26
+00:13:47.140 --> 00:13:49.977
+Beverly Naylor: I can.
+
+27
+00:13:49.977 --> 00:14:24.027
+Jackie Drummond: Could you say that back in the plainest way, Lauren? Pretend I’m the customer and I’m fed up because I can’t see the report.
+
+28
+00:14:24.027 --> 00:15:16.522
+Lauren Stone: well, I’d say we can see the visit was completed, but the report has not reached the office yet, and we’re checking the connection bit before changing anything else. maybe not connection bit, sorry, the sync bit
+
+29
+00:15:16.522 --> 00:15:42.059
+Jackie Drummond: That is good. It gives them a real answer without pretending you know the cause before you do.
+
+30
+00:15:42.059 --> 00:17:34.142
+Jackie Drummond: For the advanced part, the person handling it should open the event trail and read it from oldest to newest. Don’t jump straight to the red-looking entry. Sometimes the red entry is only the last consequence. A dispatcher might have reassigned a job, the engineer’s device may still hold an old copy, and then a completion comes back against that old copy. You need the sequence before deciding whether it needs an escalation or a correction in the schedule.
+
+31
+00:17:34.142 --> 00:17:52.586
+Beverly Naylor: So you’re reading the story backwards if you start at the red bit.
+
+32
+00:17:52.586 --> 00:17:55.423
+Lauren Stone: That tracks.
+
+33
+00:17:55.423 --> 00:18:13.867
+Jackie Drummond: Yes, that’s it. There’s a temptation to chase the loudest thing on screen.
+
+34
+00:18:13.867 --> 00:18:16.705
+Beverly Naylor: People do.
+
+35
+00:18:16.705 --> 00:18:18.124
+Jackie Drummond: Okay.
+
+36
+00:18:18.124 --> 00:20:20.137
+Jackie Drummond: One more angle. Tier-2 doesn’t mean keeping every case yourself. If the evidence says the schedule was changed by someone at the customer’s office, explain what happened and point them to the change. If the evidence suggests a platform fault, capture the exact steps and pass it on with the trail. If you cannot tell yet, say that too. An uncertain answer with the next check is more useful than a confident guess. And, um, don’t bury the useful detail under a page of copied logs.
+
+37
+00:20:20.137 --> 00:22:44.851
+Lauren Stone: uh, that sounds nicer for the person asking too. like, they get what you checked, not a wall of stuff they can’t read. i had a cereal bar for breakfast, and this is making me think i should’ve had two, sorry, but yeah, i’d want the short version first. Then if they ask, you can say what the trail showed. If you put every little system thing in the first message, people kind of panic and pick the one word that sounds bad. And you’ve still got to do the actual checking after that, so it’s not like writing loads proves anything.
+
+38
+00:22:44.851 --> 00:23:06.133
+Jackie Drummond: No need to apologise. You’ve got the point. Short explanation first, evidence ready behind it.
+
+39
+00:23:06.133 --> 00:23:11.808
+Beverly Naylor: Mm. Keep the papers.
+
+40
+00:23:11.808 --> 00:23:30.252
+Jackie Drummond: Pretty much. Keep the trail, don’t throw it at people all at once.
+
+41
+00:23:30.252 --> 00:27:38.535
+Jackie Drummond: I want to stay on that for a minute because it is where the training gets difficult. When somebody has a frustrated customer on one side and a queue on the other, they want a quick label. Sync issue. Permission issue. Reporting issue. But those labels are only useful after the checks. Suppose the job appears on the dispatcher’s board, the engineer says it was never there, and the report is blank. You start with the job record. Did the assignment exist? Did it reach the device? Was there an update after the assignment? Did the engineer complete something under an earlier copy? Each answer moves you. If you find a scheduling change, you can explain it. If you find a device delivery failure, you have a narrower problem. If all the events look normal but the report is still absent, then you’ve got material for the next level. That is the work. Not sounding clever about it, just taking the path in front of you and leaving enough for someone else to pick up.
+
+42
+00:27:38.535 --> 00:27:41.373
+Beverly Naylor: Got it.
+
+43
+00:27:41.373 --> 00:29:26.362
+Lauren Stone: um, when you say leave enough, i think i’d put what i checked in the order i checked it, then what i found. not every screen, just the bits that changed the answer. Because if somebody else opens it later, they won’t have to guess why i stopped looking at the first thing. And for the customer, i’d keep that separate, yeah? they don’t need the whole trail unless it helps them do something.
+
+44
+00:29:26.362 --> 00:29:27.780
+Jackie Drummond: Yeah.
+
+45
+00:29:27.780 --> 00:30:48.650
+Jackie Drummond: Separate audiences, same evidence. The internal note needs enough detail for the next troubleshooting step. The customer update needs the outcome, the current position, and what happens next. I’ll put the Larkspur scenario back on screen now. Take the first case slowly, even if it feels obvious. The obvious one is usually where someone skips the history.
+
+46
+00:30:48.650 --> 00:30:54.325
+Beverly Naylor: All right. I’m following.
+
+47
+00:30:54.325 --> 00:31:00.000
+Lauren Stone: yeah, go on then

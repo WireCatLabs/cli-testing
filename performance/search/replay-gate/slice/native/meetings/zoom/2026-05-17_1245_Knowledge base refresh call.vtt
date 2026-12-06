@@ -1,0 +1,205 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:24.051
+Jackie Drummond: Right, it’s 12:45, Sun 17th May. Knowledge base refresh call. Can you all hear me?
+
+2
+00:00:24.051 --> 00:00:28.861
+Danny Little: yeah, hear you
+
+3
+00:00:28.861 --> 00:00:40.084
+Christine Clark: Yes, Jackie, I can hear you clearly.
+
+4
+00:00:40.084 --> 00:00:41.688
+Wayne Hawkins: Morning.
+
+5
+00:00:41.688 --> 00:01:18.565
+Jackie Drummond: Thanks. I know this is a slightly odd mix of people on one call, so say if the screen share is a nuisance.
+
+6
+00:01:18.565 --> 00:01:20.169
+Jonathan Parker: Mm-hm.
+
+7
+00:01:20.169 --> 00:01:37.806
+Christine Clark: It is fine so far. The writing is quite small, though.
+
+8
+00:01:37.806 --> 00:02:13.080
+Jackie Drummond: I can enlarge it. There. I’m looking at the help pages customers see when they are booking engineers and checking completed jobs.
+
+9
+00:02:13.080 --> 00:02:17.890
+Danny Little: looks better now
+
+10
+00:02:17.890 --> 00:02:51.561
+Jonathan Parker: I can see it. The headings jump about a bit when you scroll, or maybe that is only on my screen.
+
+11
+00:02:51.561 --> 00:05:14.262
+Jackie Drummond: So, um, the main thing is we are refreshing the knowledge base because too many pages still describe an older route through the platform. Somebody looking for a dispatch answer gets a page that starts with reports, then sends them through three links before the useful bit. I’m not asking any of you to do Kestrel Works work. I wanted ordinary first reactions to the wording and the order. The new style guide has Elijah Sims as reviewer, so he will check the finished pages before they go live.
+
+12
+00:05:14.262 --> 00:05:15.865
+Wayne Hawkins: Yep.
+
+13
+00:05:15.865 --> 00:05:46.329
+Christine Clark: Oh, I see. So we can say where we get lost, but not decide what goes on the site.
+
+14
+00:05:46.329 --> 00:05:49.536
+Danny Little: Go on.
+
+15
+00:05:49.536 --> 00:07:06.498
+Jackie Drummond: That is it. I will take the business decisions away after this. For now, look at the page called Reassigning a visit. It starts with a paragraph about permissions, then gives the steps. Does that first paragraph tell you enough, or are you already looking for the button?
+
+16
+00:07:06.498 --> 00:09:21.181
+Jonathan Parker: I suppose the slightly awkward bit is I read the first line and assumed I had done something wrong. It says a coordinator may reassign a visit where permissions allow, and I’m thinking, well, am I a coordinator, where do I find that out, have I got the wrong page? Then the steps are clear enough. If the person has arrived there from a search result, they probably want the actual action first, with the permissions bit nearby but not blocking the way in.
+
+17
+00:09:21.181 --> 00:11:21.435
+Jackie Drummond: Yes, that helps. We have people arriving from search, from a link in the product, and from support replies, so they do not all begin with the same context. I had been leaning towards a short warning at the top, then a plain first step. Not a big block of policy language. If the permission is missing, the page can point to the person who manages access, but it should not bury the reassignment steps.
+
+18
+00:11:21.435 --> 00:11:47.089
+Christine Clark: The little numbered list is easier for me than the paragraph. I would read that first.
+
+19
+00:11:47.089 --> 00:12:17.553
+Jackie Drummond: Good. The numbers stay. Danny, when you look at it on your phone, do the steps still feel separate?
+
+20
+00:12:17.553 --> 00:12:27.173
+Danny Little: bit tight. can read it though
+
+21
+00:12:27.173 --> 00:12:48.017
+Wayne Hawkins: Right then. The blue box takes up a lot of the phone screen.
+
+22
+00:12:48.017 --> 00:13:58.565
+Jackie Drummond: That blue box is the warning, so that is useful. I can ask for it to be shorter, maybe one line with the link underneath. I do not want a person to scroll past half a screen before they see what they came for.
+
+23
+00:13:58.565 --> 00:16:24.473
+Jonathan Parker: Yeah, and the other thing, um, the words reassign and move are both being used. I know they may mean the same thing in the product, but a reader sees move a visit in one heading and reassign a visit in the next bit and pauses. It is not a disaster, tbh, but it makes you wonder if one means moving the time and the other means handing it to another engineer. If those are different, say so in the first sentence. If not, pick one word and stick to it.
+
+24
+00:16:24.473 --> 00:16:26.076
+Christine Clark: Right.
+
+25
+00:16:26.076 --> 00:18:15.105
+Jackie Drummond: They are different, actually. Reassign changes the engineer. Moving changes the date or time. That is exactly the sort of snag I wanted spotted. I will split those pages more clearly and put a small line near the top saying what changes. The search titles need looking at too, because at the moment both results begin with Visit changes. That gives people no clue until they open them.
+
+26
+00:18:15.105 --> 00:20:39.409
+Jonathan Parker: On the search point, I tried the other terms you showed us. I typed late engineer, because that is what I would probably think if somebody had not turned up, and the result list gave me arrival windows, tracking, and a page about cancelling. I got there in the end, but only after reading a few descriptions. A title like Check an engineer’s arrival time feels much more direct. You can keep the formal terms inside the page if they matter, but the search result needs the everyday wording too.
+
+27
+00:20:39.409 --> 00:22:31.646
+Jackie Drummond: That matches a support issue we see. People describe the problem in their own words, while our older articles used the labels from the product menus. I will add plain-language search terms where they belong, then keep the screen labels in the steps so no one is hunting for a button that has been renamed in the article. Elijah can flag anything that drifts from the style guide during review.
+
+28
+00:22:31.646 --> 00:22:34.852
+Danny Little: No, fine.
+
+29
+00:22:34.852 --> 00:23:00.506
+Christine Clark: Could the first bit say what the page will help with? Just one short line, perhaps.
+
+30
+00:23:00.506 --> 00:23:03.713
+Wayne Hawkins: I see.
+
+31
+00:23:03.713 --> 00:24:51.139
+Jackie Drummond: Yes. Something like, use this page when you need to change the engineer assigned to a scheduled visit. Then the steps. We can avoid assuming the reader knows our internal labels. I am also going to remove a few old screenshots. They show menus from before the latest layout, and that can be worse than no screenshot because people start looking for things that are not there.
+
+32
+00:24:51.139 --> 00:24:54.346
+Jonathan Parker: Carry on.
+
+33
+00:24:54.346 --> 00:27:02.616
+Jackie Drummond: The next page is Completed job reports. This one matters because it has grown into a dumping ground. There is an overview, then exporting, then a note on photos, then a sentence about what a customer can see. I think it needs separate pages, but I do not want to break a route that someone uses every week. When you read this opening section, do you understand whether it is about viewing a report, sending it, or changing the contents?
+
+34
+00:27:02.616 --> 00:27:31.477
+Christine Clark: At first I thought it was about printing it. Then I saw the photos and was not sure.
+
+35
+00:27:31.477 --> 00:27:33.080
+Danny Little: Okay.
+
+36
+00:27:33.080 --> 00:29:07.679
+Jackie Drummond: That is a fair read. I will put viewing and sending first, then link out to photos and exports. The page title can be View a completed job report, and the other actions can have their own names. No grand rewrite in one go. We will test the first few pages, see where people still stop, then keep going.
+
+37
+00:29:07.679 --> 00:29:09.283
+Wayne Hawkins: Fair.
+
+38
+00:29:09.283 --> 00:29:47.764
+Jonathan Parker: I like that. If you open a page with one thing in mind, extra options can feel like you have picked the wrong door.
+
+39
+00:29:47.764 --> 00:31:04.726
+Jackie Drummond: Exactly. I have a list of the pages to tackle first, but I will not read all of it out now. The common ones are visit changes, engineer arrival, completed reports, and customer notifications. The rest can wait until we have seen whether this new pattern holds up.
+
+40
+00:31:04.726 --> 00:31:06.329
+Christine Clark: Nope.
+
+41
+00:31:06.329 --> 00:31:20.759
+Jackie Drummond: Christine, anything on the page language before we finish?
+
+42
+00:31:20.759 --> 00:31:30.380
+Danny Little: the button names help. keep those
+
+43
+00:31:30.380 --> 00:33:38.650
+Jonathan Parker: One small thing on tone. The warnings sound a little like a telling-off at the moment. Not rude, no, but they start with Do not and then explain the risk. I would put the useful action first. Something like check the visit status before you change the engineer, then the reason beneath it. People tend to arrive at help pages when they are already trying to fix a problem. A page that sounds calm makes it easier to keep reading.
+
+44
+00:33:38.650 --> 00:33:59.494
+Jackie Drummond: Right, a good distinction. Clear, calm, and specific. I can work with that.
+
+45
+00:33:59.494 --> 00:34:04.304
+Wayne Hawkins: Mm, fair enough.
+
+46
+00:34:04.304 --> 00:34:29.958
+Christine Clark: Well, I follow that bit. I would stop after the first page, then go back later.
+
+47
+00:34:29.958 --> 00:35:10.042
+Jackie Drummond: That tells me the links between pages need to be obvious too. I will keep the next action visible at the end of each one.
+
+48
+00:35:10.042 --> 00:36:57.468
+Jonathan Parker: One final thought. If a page sends somebody elsewhere, say why before the link. Not just See another article. Say something like, for changing the time of the visit, use this page. It gives the reader a reason to click and they can tell whether it is relevant. That is the bit I kept looking for when I moved between the report page and the notification page.
+
+49
+00:36:57.468 --> 00:36:59.072
+Wayne Hawkins: Ta.
+
+50
+00:36:59.072 --> 00:37:15.105
+Christine Clark: That sounds sensible. I have nothing else from my side.
+
+51
+00:37:15.105 --> 00:38:00.000
+Jackie Drummond: Right, shall we leave it there? I’ll revise the first set, send it through the review route, and keep the wording plain. Thanks for giving me your reactions.

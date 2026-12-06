@@ -1,0 +1,201 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:24.850
+Jackie Drummond: Right, shall we get going. It's the knowledge base refresh today, and Teddy's with us for the tooling side.
+
+2
+00:00:24.850 --> 00:00:47.084
+Teddy Morrison: Afternoon all. From our side the export is ready, assuming nobody renames the folders again before Friday.
+
+3
+00:00:47.084 --> 00:01:08.011
+Bridget Kirby: So I went through the billing section last week. Some of those articles are really old.
+
+4
+00:01:08.011 --> 00:01:09.319
+Jean Chan: mm
+
+5
+00:01:09.319 --> 00:01:21.090
+Jackie Drummond: Bridget, how old are we talking? And how many?
+
+6
+00:01:21.090 --> 00:03:01.798
+Bridget Kirby: So there are 212 billing articles, sorry, 218. Of those, about sixty mention the old invoice screen, the one we dropped in the spring. A lot of them are near duplicates too. Like three different ones on refunds for annual plans, and they don't agree with each other. I'd say we merge those into one and archive the rest. I haven't deleted anything yet, I just tagged them yellow in the sheet so we can look together.
+
+7
+00:03:01.798 --> 00:04:37.275
+Shelby Fuller: yeah the refund ones are a mess lol. i had a customer yesterday who quoted one at me, um, the one that says thirty days, and the other says fourteen. so i just... i had to look in the policy doc anyway. tbh half the team doesn't trust the kb now so they ask in chat instead and that's the actual problem i think. if the articles were right nobody would ping me
+
+8
+00:04:37.275 --> 00:04:52.970
+Wanda Atkins: Mm, same for the onboarding ones. Does that sound right to everyone?
+
+9
+00:04:52.970 --> 00:08:35.313
+Teddy Morrison: If I can add something from the tooling side. So the, um, the export gives you every article with its last edited date, its view count and the tags, in one spreadsheet. What I'd suggest, and this is just a suggestion, is you sort by views first. Anything with fewer than, say, ten views in the last year is probably safe to archive, although I'd want someone to look before it goes, because some of those are the rare edge cases that only matter once a quarter. The other thing is the redirects. If you merge articles, the old links in customer emails will break unless we set up redirects, and that part, from our side, takes about two days to turn around, assuming you send the list in one go and not in pieces. FYI the archive isn't permanent either, we keep it ninety days, so there's a safety net there. ETA for the first clean export is Friday, but I wouldn't promise Friday if the folders keep moving.
+
+10
+00:08:35.313 --> 00:08:45.777
+Jackie Drummond: Okay, that's useful. Redirects in one list, noted.
+
+11
+00:08:45.777 --> 00:10:26.485
+Wanda Atkins: I can take onboarding and the getting started section. There are about 90 there, I think, and a lot of screenshots are out of date. Those are the slow part, because every screenshot needs retaking, and half of them show the old menu on the left. I'd rather retake them all in one go next week than patch them one by one. Could someone share the test account login again, pls? Mine stopped working after the reset.
+
+12
+00:10:26.485 --> 00:10:34.332
+Jean Chan: i can send it after this
+
+13
+00:10:34.332 --> 00:12:35.967
+Bridget Kirby: So for billing, my plan is three passes. First pass is the merge, so refunds, invoices and plan changes each become one article. Second pass is checking every price and every date against the current pricing page, because I found two articles still saying the annual discount is 15 percent. It's 20, I checked. Third pass is links. I'd like to finish pass one by the 5th of June, sorry, the 6th, since the 5th is a Friday and I'm out. Pass two and three after that, probably the week of the 9th.
+
+14
+00:12:35.967 --> 00:14:16.676
+Shelby Fuller: ok so i can do troubleshooting, um, the login and password stuff and the app crashes. that's like 70 articles, maybe 75, lol i'll count properly. my worry is tone. some of them are super stiff and some are written like a text message, like one literally says oops sorry about that. so before i rewrite all of it i'd like to know what we're aiming for, is there a style guide or are we winging it
+
+15
+00:14:16.676 --> 00:14:27.139
+Wanda Atkins: And who reviews them once they're rewritten, pls?
+
+16
+00:14:27.139 --> 00:14:58.529
+Jackie Drummond: Yes, there's a new style guide, it's final now, I'll send it today. Reviewer is Elijah Sims. Everything goes to him before it's published.
+
+17
+00:14:58.529 --> 00:15:01.144
+Shelby Fuller: ah ok
+
+18
+00:15:01.144 --> 00:15:22.071
+Bridget Kirby: Good. Does he need the changes marked in the draft, or is a clean copy fine?
+
+19
+00:15:22.071 --> 00:15:24.687
+Jean Chan: marked yeah
+
+20
+00:15:24.687 --> 00:17:23.706
+Teddy Morrison: Marked is probably better for us too on this one, since the tool keeps a version history, but only if you edit inside it and not in a separate doc. If people paste in from Word, the history is lost, and the formatting comes in a bit strangely, with extra spaces and odd bullets. I've seen that cause trouble before with another client. So, I'd say draft in the tool, assuming everyone has edit rights, which I'd need to check for Jean and Shelby because their accounts are still read only.
+
+21
+00:17:23.706 --> 00:18:23.869
+Jackie Drummond: Okay, just to land this. Teddy, you check edit rights for Jean and Shelby by tomorrow. Bridget has billing, Wanda has onboarding, Shelby has troubleshooting. Jean, what are you picking up? I'd like the first drafts in by the 12th, and then Elijah has a week.
+
+22
+00:18:23.869 --> 00:18:25.177
+Wanda Atkins: mhm
+
+23
+00:18:25.177 --> 00:18:36.948
+Jean Chan: um, I’ll take integrations, it’s the smallest, like 40
+
+24
+00:18:36.948 --> 00:18:38.256
+Bridget Kirby: right
+
+25
+00:18:38.256 --> 00:18:57.875
+Jackie Drummond: Fine. Are the integration ones in good shape, or are they as bad as billing?
+
+26
+00:18:57.875 --> 00:19:08.338
+Jean Chan: worse tbh. the zapier one is from 2022
+
+27
+00:19:08.338 --> 00:19:50.191
+Teddy Morrison: On that one, the connector changed its name, so the article probably points to a page that no longer exists. I can check what else points there, if the logs let me.
+
+28
+00:19:50.191 --> 00:19:52.807
+Shelby Fuller: lol yeah
+
+29
+00:19:52.807 --> 00:20:21.580
+Wanda Atkins: Could we also add a short note at the top of each article saying when it was last checked? Customers like that.
+
+30
+00:20:21.580 --> 00:20:42.507
+Bridget Kirby: I like that. FYI the tool has a field for it already, it just isn't shown.
+
+31
+00:20:42.507 --> 00:20:43.815
+Jackie Drummond: Uh.
+
+32
+00:20:43.815 --> 00:20:50.354
+Jean Chan: can teddy turn it on
+
+33
+00:20:50.354 --> 00:21:28.283
+Teddy Morrison: Probably, yes, although it may need a template change, and that depends on whether your plan includes custom templates. I'll look this afternoon and tell you what I find.
+
+34
+00:21:28.283 --> 00:23:53.460
+Bridget Kirby: So one more thing on archiving. Last time we archived about 40 articles and then the support team found customers still searching for two of them. Um, the proxy settings one and the old mobile app install guide. We had to restore both. So this time can we keep a list of everything archived, with the date and who decided, in the shared sheet? That way if someone asks, we can say right away what happened and put it back in a minute instead of hunting through the history. I can set the sheet up today, it's just three columns, title, date archived, and the person's name. Nothing fancy at all.
+
+35
+00:23:53.460 --> 00:23:57.384
+Jackie Drummond: Yes, do that.
+
+36
+00:23:57.384 --> 00:24:14.387
+Shelby Fuller: can i add a column for why, like a reason? otherwise we'll forget
+
+37
+00:24:14.387 --> 00:24:24.850
+Wanda Atkins: Good idea. Does four columns sound right then?
+
+38
+00:24:24.850 --> 00:24:30.082
+Jean Chan: yeah four is fine
+
+39
+00:24:30.082 --> 00:24:32.698
+Teddy Morrison: Yes, probably.
+
+40
+00:24:32.698 --> 00:26:59.183
+Wanda Atkins: One question on the search side, for Teddy. When customers search now, the top result for "cancel" is an article from 2021 about closing an account, and the better one is page two. Is that something we fix by rewriting titles, or does the tool rank by views? Because if it's views, then archiving the old one helps, but if it's titles then we need a different plan, and I'd rather know before I start renaming forty articles in onboarding. Also the word "cancel" shows up in about five different articles for different things, like cancelling a trial, a plan, a booking and so on, and they all compete with each other.
+
+41
+00:26:59.183 --> 00:27:01.798
+Shelby Fuller: sure thing
+
+42
+00:27:01.798 --> 00:27:26.649
+Bridget Kirby: Wanda, yeah, it’s both. Titles matter a lot, and views lift things a little. I’d rename first and see.
+
+43
+00:27:26.649 --> 00:27:30.572
+Jean Chan: fine by me
+
+44
+00:27:30.572 --> 00:27:47.575
+Jackie Drummond: Agreed. Teddy, can you confirm the ranking after you look at the templates?
+
+45
+00:27:47.575 --> 00:28:07.193
+Shelby Fuller: so um can i start renaming the stuff now or wait for the style guide,
+
+46
+00:28:07.193 --> 00:29:37.439
+Jackie Drummond: Wait for the guide, it's coming today. Okay, just to land this. Edit rights by tomorrow from Teddy. Bridget's sheet today, four columns. Drafts in by the 12th, and then they go to the reviewer. Redirect list goes to Teddy in one go once the merges are done, Bridget owns that. Next check-in is the 3rd of June, same time, and we'll look at how many articles are done.
+
+47
+00:29:37.439 --> 00:29:38.747
+Wanda Atkins: ta
+
+48
+00:29:38.747 --> 00:31:46.921
+Teddy Morrison: Yep, I’ll check edit rights and the template question tomorrow, then send what I find in a single email so you’re not having to chase me. I can do the redirects in two days once I have Bridget’s list, assuming it’s complete. If it arrives in pieces, it’ll take longer, and I’d rather flag that now. Just so you know, I’m out on the 29th, so send anything urgent before then by Thursday. The search ranking answer may need a call with our support team, so I can’t promise it by tomorrow. I’d expect it early next week.
+
+49
+00:31:46.921 --> 00:31:49.537
+Jackie Drummond: Okay, done.
+
+50
+00:31:49.537 --> 00:32:00.000
+Shelby Fuller: cool, going to go count my 75 now

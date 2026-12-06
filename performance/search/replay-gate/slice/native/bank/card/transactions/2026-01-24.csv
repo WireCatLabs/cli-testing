@@ -1,0 +1,2 @@
+external_id,direction,amount,currency,date,description,counterparty_name,reference,wallet
+TNYFFD9A91AZKSAX7D,out,17.38,GBP,2026-01-24,CARD PAYMENT TO JUNIPER HARDWARE,Juniper Hardware,,card

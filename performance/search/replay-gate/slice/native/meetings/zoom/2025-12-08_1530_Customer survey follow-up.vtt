@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:15.707
+Jackie Drummond: Right, shall we start with what people actually said, then see what we can move this week?
+
+2
+00:00:15.707 --> 00:00:27.717
+Craig Hill: I pulled the verbatims into themes. There are some pretty blunt ones, FYI.
+
+3
+00:00:27.717 --> 00:00:33.261
+Dillon Smart: yeah, saw a few of those
+
+4
+00:00:33.261 --> 00:00:47.120
+Shelby Fuller: i mean some are blunt but fair tbh, the invoice screenshots made it pretty obvious
+
+5
+00:00:47.120 --> 00:01:58.261
+Craig Hill: Just a caveat before we pile in. The people who answered are more likely to have had a problem, so it is not a clean mood reading. Still, the same things came up from accounts of different sizes, and the comments line up with the support queue. One person said they spent their lunch break chasing a reply, then got an invoice they could not map to their order. That is the bit I would treat seriously.
+
+6
+00:01:58.261 --> 00:01:59.185
+Wendy Akhtar: Mm.
+
+7
+00:01:59.185 --> 00:03:03.859
+Shelby Fuller: so the support comments, um, they are not all asking for some huge change. people mostly want someone to say they have seen the ticket and give them a real next step. i mean, i got stuck reading one thread because the customer had copied three replies and each one sounded like a new person had picked it up cold. that feels fixable, even if the actual fix takes longer
+
+8
+00:03:03.859 --> 00:03:16.793
+Jackie Drummond: That is useful. Dillon, does that sound like what your team hears on calls?
+
+9
+00:03:16.793 --> 00:03:23.261
+Dillon Smart: yeah yeah. people hate the silence bit
+
+10
+00:03:23.261 --> 00:04:21.467
+Wendy Akhtar: I went through the account notes as well. Um, there is a pattern where the first reply asks for details already attached to the ticket. That gets customers wound up fast. We could give the front line a short check before they send, and use an acknowledgement that says who owns it. If that helps, I can draft both from the actual examples.
+
+11
+00:04:21.467 --> 00:04:41.793
+Craig Hill: The invoices are a separate irritation. Customers can see a charge, but not always the service period or the add-on behind it.
+
+12
+00:04:41.793 --> 00:04:52.880
+Shelby Fuller: yeah and they think it is a duplicate, even when it isnt
+
+13
+00:04:52.880 --> 00:04:53.804
+Jackie Drummond: Right.
+
+14
+00:04:53.804 --> 00:05:01.196
+Dillon Smart: can we show the order name on it?
+
+15
+00:05:01.196 --> 00:05:18.750
+Wendy Akhtar: Probably. I need finance to check the template fields, but the order name and contact name should be available.
+
+16
+00:05:18.750 --> 00:05:37.228
+Craig Hill: Just to be precise, I said contact name there, sorry, account name. The contact can change halfway through a renewal.
+
+17
+00:05:37.228 --> 00:05:44.620
+Jackie Drummond: Good catch. Keep it tied to the account.
+
+18
+00:05:44.620 --> 00:05:45.543
+Dillon Smart: yep
+
+19
+00:05:45.543 --> 00:07:02.228
+Shelby Fuller: on the app stuff, yeah, it is a bit messy bc some people say crash and by that they mean it spins forever, but there are actual crash reports too. i looked at the comments around them and honestly nobody cares what we call it really, they just want to finish the thing they opened it for. one person was trying to approve something on the train and ended up waiting till they got home, so yeah, that is where it feels bad
+
+20
+00:07:02.228 --> 00:07:18.859
+Wendy Akhtar: Can product split those reports by device and screen? That would give us something practical to hand over.
+
+21
+00:07:18.859 --> 00:07:30.870
+Craig Hill: They can. I have asked for the export, w/ the comments alongside it.
+
+22
+00:07:30.870 --> 00:07:43.804
+Jackie Drummond: And the missing reports? I do not want that buried under the app conversation.
+
+23
+00:07:43.804 --> 00:07:46.576
+Wendy Akhtar: No, go on.
+
+24
+00:07:46.576 --> 00:08:19.837
+Craig Hill: That one seems tied to permissions and the report email landing in spam. There are also people expecting a report to appear straight away after setup. The wording in the product leaves room for that assumption.
+
+25
+00:08:19.837 --> 00:08:34.620
+Shelby Fuller: i can rewrite the setup bit with support, if they tell me where people get stuck
+
+26
+00:08:34.620 --> 00:08:50.326
+Dillon Smart: Would help, tbh. Sales is promising a smooth first week and then support gets the awkward call.
+
+27
+00:08:50.326 --> 00:08:51.250
+Craig Hill: Okay.
+
+28
+00:08:51.250 --> 00:10:10.707
+Jackie Drummond: I do not want this to become five disconnected fixes. The customer only sees one company, even when finance, product and support each own a piece. Craig, can you keep the comments attached to the work, not just the chart? If someone says the report never arrived, I want the team reading the sentence around it. It changes how they see the problem. And Dillon, bring us the call examples where an expectation was set too high. We need to hear those before we rewrite anything.
+
+29
+00:10:10.707 --> 00:10:12.554
+Dillon Smart: got it
+
+30
+00:10:12.554 --> 00:11:07.989
+Wendy Akhtar: Um, for the support side, I can take the reply template and the ticket check. I would like someone from the queue to try it before it goes live, because they will spot anything that sounds too scripted. If that helps, I will put the customer wording beside the proposed wording so we do not lose the reason for it.
+
+31
+00:11:07.989 --> 00:11:29.239
+Craig Hill: I can tag the survey comments to those work items. Just not every comment, sorry, the ones with enough detail to act on.
+
+32
+00:11:29.239 --> 00:15:01.739
+Jackie Drummond: Right, let us turn that into an action plan. The top complaints are slow ticket replies, confusing invoices, mobile app crashes, missing reports, and long onboarding. Wendy owns the support response work, including the acknowledgement and the check that stops us asking for an attachment we already have. Craig owns the evidence pack, with the original customer comments linked to each item and the app cases separated so product can see where people were when it failed. Dillon, take the sales and client-call examples, especially where the handover has set an expectation support cannot meet. I will speak to finance about the invoice layout and to product about the app and report work. I do not need a polished presentation from anyone. I need us to show the customer that a ticket has a person on it, that an invoice explains itself, that the app problem is being investigated from real cases, and that a new customer is not left guessing during setup. For onboarding, Shelby, work with Wendy on the copy and the handoff. Read it as someone who has never used us before. If it sounds like internal language, pull it apart. We will review the actual drafts and the customer comments together, then decide what needs wider engineering or finance work. Shall we keep the work visible in one place so nothing quietly slips off the edge?
+
+33
+00:15:01.739 --> 00:15:12.826
+Shelby Fuller: yeah, i can do that. and i will keep it plain, promise
+
+34
+00:15:12.826 --> 00:15:35.000
+Wendy Akhtar: I will send the first support draft to the queue for a real read-through. Then I will bring back the bits they cannot use.
+
+35
+00:15:35.000 --> 00:15:35.924
+Dillon Smart: uh-huh
+
+36
+00:15:35.924 --> 00:16:12.880
+Craig Hill: One small thing. A few customers use the word report for the email, and a few mean the page in the product. I will label those separately in the pack, so we do not send product after an inbox problem.
+
+37
+00:16:12.880 --> 00:16:13.804
+Jackie Drummond: Fine.
+
+38
+00:16:13.804 --> 00:16:31.359
+Shelby Fuller: i will ask support for the exact points where new people stop, not just their general take on it
+
+39
+00:16:31.359 --> 00:16:48.913
+Wendy Akhtar: That gives us enough to start. I will keep the customer language in the draft, you know, for clarity.
+
+40
+00:16:48.913 --> 00:17:00.000
+Jackie Drummond: Right, let us leave it there and get the first pieces moving.

@@ -1,0 +1,201 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:19.817
+Leon Moore: Morning. I want the service position first, then the credit request.
+
+2
+00:00:19.817 --> 00:00:48.641
+Gilbert Cunningham: morning. i have the qa notes open, though some are still evidence rather than confirmed defects
+
+3
+00:00:48.641 --> 00:02:58.349
+Jackie Drummond: So, just to frame it, this is the Brindle health review and the credit request. The open pain points I have are slow dispatch sync, mobile app logouts, report export timeouts, engineer calendar mismatch, and slow reply times. I do not want us to blend those into one cause, because some may be product behaviour, some may be support handling, and some need a clean repro before Gilbert can call them defects.
+
+4
+00:02:58.349 --> 00:03:14.562
+Leon Moore: Right. That is the list from our side, yes.
+
+5
+00:03:14.562 --> 00:03:50.592
+Gilbert Cunningham: i can start with the sync one. the logs show delay, but i need the before-and-after dispatch actions from Brindle
+
+6
+00:03:50.592 --> 00:03:52.394
+Jackie Drummond: Mm.
+
+7
+00:03:52.394 --> 00:04:14.012
+Leon Moore: Those actions can be supplied. What do you need beyond the timestamps?
+
+8
+00:04:14.012 --> 00:04:55.446
+Gilbert Cunningham: the user role, the engineer assignment, and whether the browser page was left open. sounds fussy, i know, but it changes the trail
+
+9
+00:04:55.446 --> 00:05:17.064
+Jackie Drummond: I can ask for a small sample, not a full data dump.
+
+10
+00:05:17.064 --> 00:05:24.270
+Leon Moore: Fine. Keep it limited.
+
+11
+00:05:24.270 --> 00:05:26.072
+Gilbert Cunningham: uh-huh
+
+12
+00:05:26.072 --> 00:06:02.102
+Jackie Drummond: On the credit, Leon, I need to separate what Brindle experienced from what our agreement says triggers a service credit.
+
+13
+00:06:02.102 --> 00:06:12.911
+Leon Moore: I need the basis for that.
+
+14
+00:06:12.911 --> 00:06:14.712
+Leon Moore: Yeah.
+
+15
+00:06:14.712 --> 00:06:47.139
+Gilbert Cunningham: the support thread is easier to assess than the app one, actually. there are clear gaps between replies
+
+16
+00:06:47.139 --> 00:07:23.169
+Jackie Drummond: I have seen that. I am checking the queue history and the hand-offs before I put any view to you.
+
+17
+00:07:23.169 --> 00:07:24.971
+Gilbert Cunningham: right
+
+18
+00:07:24.971 --> 00:07:51.993
+Jackie Drummond: The export reports, were they timing out on one report type or across the board?
+
+19
+00:07:51.993 --> 00:07:59.199
+Leon Moore: Mostly the bigger ones.
+
+20
+00:07:59.199 --> 00:08:29.825
+Gilbert Cunningham: that helps a bit. size can point to the report job, though it does not prove it
+
+21
+00:08:29.825 --> 00:14:06.706
+Jackie Drummond: I see the decision path this way. We need evidence for each technical item, and we need the support record separately because that is within my team to assess. If the evidence shows a qualifying service failure, I will take a credit recommendation through our approval route. If it does not, I will still give you a written explanation of what we found and the actions Kestrel Works is taking. I am not going to put a number on a call before that review, because it would be guesswork and it would not help either side. What I can own today is gathering the account record, getting Gilbert the narrow examples he needs, and giving Brindle one response that says what is confirmed, what is still being tested, and when the next update is due. The calendar issue also needs care. A mismatch on screen may be a display problem, an update delay, or an underlying assignment issue. Those are different things operationally. Leon, I know you need something you can take into procurement, so I will keep the commercial basis explicit, not buried in technical notes.
+
+22
+00:14:06.706 --> 00:14:24.721
+Leon Moore: That is reasonable, provided the written view does not drift.
+
+23
+00:14:24.721 --> 00:14:48.140
+Gilbert Cunningham: Right, a small set will do. I do not need every engineer record.
+
+24
+00:14:48.140 --> 00:15:11.560
+Jackie Drummond: Good. Leon, can you have the examples sent through your normal secure route?
+
+25
+00:15:11.560 --> 00:15:20.567
+Leon Moore: Yes. I will arrange it.
+
+26
+00:15:20.567 --> 00:17:30.275
+Gilbert Cunningham: for the calendar side, i would want screenshots from the engineer view and the planner view, plus the assignment history. i can reproduce a mismatch only if i know whether an update was edited, moved, or removed. and, um, if the mobile session had already expired, that can make the report look stranger than it is. i am not saying that happened here. i am saying the evidence needs to show it.
+
+27
+00:17:30.275 --> 00:18:02.702
+Jackie Drummond: That is fair. Please put those requests in plain language. Brindle should not have to decode QA notes.
+
+28
+00:18:02.702 --> 00:18:15.313
+Leon Moore: Agreed. Procurement needs an intelligible record too.
+
+29
+00:18:15.313 --> 00:18:58.549
+Gilbert Cunningham: i will write it as steps, not a test plan. open this view, do this action, send the result. that should be less painful
+
+30
+00:18:58.549 --> 00:19:00.350
+Leon Moore: Noted.
+
+31
+00:19:00.350 --> 00:21:31.676
+Jackie Drummond: One concern from my side is that slow replies can turn a contained fault into a bigger operational problem. I will review each hand-off in the support history, including whether the case was waiting for Brindle, waiting for Kestrel Works, or sitting unassigned. That does not settle the credit on its own, but it gives us a basis to discuss it plainly. I will also keep the technical findings separate from that service review so nobody reads an investigation note as a commercial decision.
+
+32
+00:21:31.676 --> 00:21:47.890
+Leon Moore: That distinction matters. We have had mixed messages before.
+
+33
+00:21:47.890 --> 00:23:35.980
+Gilbert Cunningham: the dispatch delay needs one other check. if an assignment changes twice in quick succession, the first update can look missing until the later state arrives. i can see whether that pattern is present from the examples. if it is not, then i will keep digging. i do not want to label it a platform defect off a screenshot, tbh.
+
+34
+00:23:35.980 --> 00:23:59.399
+Jackie Drummond: And if it is that pattern, what can Brindle do while you investigate?
+
+35
+00:23:59.399 --> 00:24:03.003
+Leon Moore: Good question.
+
+36
+00:24:03.003 --> 00:24:53.445
+Gilbert Cunningham: i would not tell them to change their process yet. first i need to see the sequence. after that, maybe there is a safe workaround, but not before
+
+37
+00:24:53.445 --> 00:24:55.246
+Leon Moore: Mhm.
+
+38
+00:24:55.246 --> 00:25:31.276
+Jackie Drummond: I will state that carefully in the update. No workaround will be presented as settled until QA has tested it.
+
+39
+00:25:31.276 --> 00:25:34.879
+Leon Moore: That works.
+
+40
+00:25:34.879 --> 00:27:42.786
+Gilbert Cunningham: on the mobile sessions, i need the device details and the exact point where the person was sent back in. i can reproduce it, but only in a narrow setup so far. there may be more than one route into the same symptom. i will compare the records once the examples arrive, then say whether the evidence joins up or not. sorry, whether it points to one cause or separate ones.
+
+41
+00:27:42.786 --> 00:28:33.228
+Jackie Drummond: Thank you. Leon, I will not ask Brindle to repeat the whole history. We will use the material already provided and only request the gaps Gilbert has identified.
+
+42
+00:28:33.228 --> 00:28:35.029
+Leon Moore: Fine.
+
+43
+00:28:35.029 --> 00:28:58.449
+Gilbert Cunningham: Sure, keep the requests short. Three or four things, not a huge questionnaire.
+
+44
+00:28:58.449 --> 00:29:39.883
+Jackie Drummond: Well, the written service and commercial assessment will follow once the review is complete, with QA findings marked confirmed or still under investigation.
+
+45
+00:29:39.883 --> 00:31:56.797
+Leon Moore: Please include the agreement reference and the evidence relied on. I need that before I can assess any proposed credit internally, and I need it to distinguish delayed support from the technical investigation. If there is a gap in the record, say that directly. Do not fill it with assumptions. We can provide the examples Gilbert asked for, but I cannot commit Brindle to accepting a conclusion until I have the basis in front of me.
+
+46
+00:31:56.797 --> 00:31:58.599
+Gilbert Cunningham: yes
+
+47
+00:31:58.599 --> 00:32:50.842
+Jackie Drummond: Understood. I will keep the conclusion conditional where the evidence is incomplete, and I will not present a credit as approved unless it has gone through the required review.
+
+48
+00:32:50.842 --> 00:34:47.940
+Leon Moore: One last point from procurement. If the assessment finds no qualifying credit, I still need the remedy plan expressed in operational terms. Who is monitoring the support path, what QA is checking, and what Brindle should watch for in the platform. That is not an acceptance of the outcome. It is the information I need to decide what we do next on the commercial side.
+
+49
+00:34:47.940 --> 00:35:23.970
+Gilbert Cunningham: Well, I’ll provide the QA portion of that, with the limits spelled out. No promises before the tests are done.
+
+50
+00:35:23.970 --> 00:36:00.000
+Jackie Drummond: Good. I will coordinate the account response and keep the service review, QA evidence, and credit decision as separate sections.

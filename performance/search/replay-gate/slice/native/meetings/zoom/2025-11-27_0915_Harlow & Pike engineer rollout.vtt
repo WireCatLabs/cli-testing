@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:19.388
+Jackie Drummond: Morning. I’ve got the rollout board up. Nicole, Dillon, can you hear us?
+
+2
+00:00:19.388 --> 00:00:22.371
+Dillon Smart: yep, loud
+
+3
+00:00:22.371 --> 00:02:35.105
+Jackie Drummond: Okay, so this is the Harlow & Pike engineer rollout, and I want to keep the first part on people and access, then let Shane and Wendy take the live support picture. For kickoff, I have Samantha Carter, Katherine Hyde, Jenny Cross, Louise Metcalfe, and Jean Chan attending. Nicole, I know Brindle is looking at the reporting handoff too, so interrupt if that overlaps with your side. Dillon, we’ll come to the Corran vehicle issue after Harlow & Pike, because I don’t want the two customer threads getting muddled.
+
+4
+00:02:35.105 --> 00:02:54.493
+Nicole Freeman: Uh-huh. From our side, that order works. I’ve got the reporting notes open.
+
+5
+00:02:54.493 --> 00:03:40.727
+Armando Donnelly: Look, bigger picture, this is the point where early setup calls either stay useful or turn into a queue of little blockers. I’d like us to hear the actual blockers first.
+
+6
+00:03:40.727 --> 00:03:43.709
+Shane Nelson: got it
+
+7
+00:03:43.709 --> 00:04:09.063
+Jackie Drummond: Shane, start with what came in overnight, pls. Not solutions yet, just the shape of the calls.
+
+8
+00:04:09.063 --> 00:04:12.046
+Shane Nelson: three tickets
+
+9
+00:04:12.046 --> 00:04:41.874
+Shane Nelson: so um, one login, one job status thing, one engineer asking where the app download is. none looked stuck yet
+
+10
+00:04:41.874 --> 00:05:07.228
+Wendy Akhtar: Did the login one have the new user’s email, or was it somebody using a shared address?
+
+11
+00:05:07.228 --> 00:05:25.124
+Shane Nelson: new user. i asked for the email and havent got it back
+
+12
+00:05:25.124 --> 00:06:02.409
+Nicole Freeman: That sounds normal for the first morning. From our side, we can watch whether the reporting feed sees those first jobs once they are submitted.
+
+13
+00:06:02.409 --> 00:06:03.901
+Dillon Smart: right
+
+14
+00:06:03.901 --> 00:06:39.694
+Jackie Drummond: Wendy, can you take the download question after this call? Shane keeps the status ticket until we know whether it is app-side or dispatch-side.
+
+15
+00:06:39.694 --> 00:07:08.031
+Wendy Akhtar: Yeah. I’ll ask what phone they’re on and whether they reached the sign-in screen. That narrows it down fast.
+
+16
+00:07:08.031 --> 00:09:17.782
+Armando Donnelly: Look, I don’t want to inflate three tickets into a crisis. Three is three. But the useful question is whether they all came from the same bit of the rollout, because then Jackie can raise it with Harlow & Pike as an onboarding question, not support trying to decode it case by case. And, um, Nicole’s point matters too. If an engineer can sign in, start a job, then we see the first completed record travel through, that is more meaningful than a tidy training attendance list.
+
+17
+00:09:17.782 --> 00:11:18.585
+Nicole Freeman: Well, I agree with the test, though I have one reservation. We should use a real engineer job, not a made-up one, because the fields people skip under pressure are usually the ones that affect the report. If Harlow & Pike can point us to one completed visit later today, we can check the timestamps, status, and notes coming through. I’m not saying we’ll find a fault. I mean, it gives us something concrete to look at before people start guessing.
+
+18
+00:11:18.585 --> 00:15:12.734
+Jackie Drummond: Okay, so I’ll ask their kickoff group for one real completed visit, when they have one, and I’ll keep that separate from asking them to chase every engineer. The timing matters here. They are still getting used to dispatch, and if we ask for too much evidence too early we’ll get partial screenshots and no context. Nicole, you can wait for the job reference once they send it. Shane, if the login reply arrives before then, add it to the case and don’t close it on the basis of a successful password reset alone. Wendy, the download caller needs a plain route back in, not a long troubleshooting script. I’ll tell Harlow & Pike we are watching the first live job flow and that they can send issues through their normal support route. On the commercial bit, the H&P onboarding invoice is confirmed at £25,750. That is settled, so it doesn’t need to distract today’s rollout conversation.
+
+19
+00:15:12.734 --> 00:15:42.562
+Dillon Smart: for Corran, can i flag a routing thing after this? it’s not urgent but it affects the drivers this afternoon
+
+20
+00:15:42.562 --> 00:16:01.950
+Jackie Drummond: Yes, go on. Keep it to the route behaviour and what you saw.
+
+21
+00:16:01.950 --> 00:16:39.235
+Dillon Smart: two runs got sent round the same loading bay. drivers noticed it before leaving, so no missed drop. i can send the job refs after
+
+22
+00:16:39.235 --> 00:16:40.727
+Shane Nelson: mhm
+
+23
+00:16:40.727 --> 00:17:18.011
+Wendy Akhtar: Just to be clear, were those jobs created separately, or was one duplicated from the other? That changes what we ask for in the case.
+
+24
+00:17:18.011 --> 00:17:29.943
+Dillon Smart: separate jobs, same bay. same morning slot too
+
+25
+00:17:29.943 --> 00:19:32.237
+Wendy Akhtar: Okay. Please send the two job references when you can, Dillon. I’ll log what you’ve said as a routing question, then we can see whether the location details match or whether dispatch treated two entries as the same stop. I won’t tell you it is fixed before we see that. If the drivers have screenshots of the route order, those help, but the job references are enough to begin. Shane can pick it up once his Harlow & Pike replies are in.
+
+26
+00:19:32.237 --> 00:19:33.728
+Shane Nelson: yep
+
+27
+00:19:33.728 --> 00:21:27.075
+Armando Donnelly: Look, that is the useful discipline, tbh. Corran has caught it before a failed delivery, Harlow & Pike has caught it before a first-day rumour grows legs, and neither needs a grand statement from us. We have a customer telling us what happened, a case owner, and something we can inspect. Jackie, you own the Harlow & Pike contact. The support work sits with the team, not with an executive thread. I’m happy with that split.
+
+28
+00:21:27.075 --> 00:21:56.902
+Nicole Freeman: …yes. On our end, send the Harlow & Pike job reference when it exists and we’ll check the report path.
+
+29
+00:21:56.902 --> 00:22:35.679
+Jackie Drummond: Good. Nicole owns that check on Brindle’s side. Shane, you own the open Harlow & Pike cases. Wendy owns the Corran intake until the refs arrive.
+
+30
+00:22:35.679 --> 00:22:40.153
+Dillon Smart: ta, thats all
+
+31
+00:22:40.153 --> 00:23:23.403
+Jackie Drummond: I’ll send Harlow & Pike the short note after we finish, and I’ll keep it factual. No need for a bigger meeting unless the first live job exposes something.
+
+32
+00:23:23.403 --> 00:23:38.317
+Nicole Freeman: Fine by me. I’ll keep an eye out for it.
+
+33
+00:23:38.317 --> 00:26:00.000
+Jackie Drummond: Well, I mean, we’re not trying to manufacture certainty from a first morning here. Harlow & Pike have the kickoff people identified, their onboarding invoice is confirmed, and the useful next signal is one real completed engineer visit. Shane has the login and job-status cases, Wendy has the app-download question and will open Corran once Dillon sends those references. Nicole will check the reporting flow when the Harlow & Pike reference reaches her. I’ll hold the customer contact and decide if another rollout call is needed after we see that evidence. That’s enough for now.

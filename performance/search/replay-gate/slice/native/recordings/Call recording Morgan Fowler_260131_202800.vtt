@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:10.574
+Jackie Drummond: Hi Morgan, Jackie from Kestrel Works. You alright to talk for a bit?
+
+2
+00:00:10.574 --> 00:00:11.388
+Morgan Fowler: yeah
+
+3
+00:00:11.388 --> 00:00:27.656
+Jackie Drummond: Good. I saw your note about the service jobs sitting in the wrong order. Talk me through what you saw.
+
+4
+00:00:27.656 --> 00:00:47.177
+Morgan Fowler: yeah, it looked odd from our side. the jobs were there, but the order the engineers saw didn't feel like the order we'd set.
+
+5
+00:00:47.177 --> 00:01:40.048
+Jackie Drummond: Okay, so, when you say order, do you mean the order in the schedule screen, or the route the engineer gets on their phone? I’m asking because those can look close, then behave differently. If it’s the schedule itself, I’d want to know whether someone moved work after dispatch. If it’s the mobile route, it may be using the travel order from the last sync.
+
+6
+00:01:40.048 --> 00:03:02.201
+Morgan Fowler: yeah, so um, both a bit, i think. I was moving the urgent repairs up the schedule, then one engineer called because his phone still had the older run. I thought maybe I’d done it wrong, because I changed a couple back, then the office view looked fine but his didn’t. The bigger problem was we were trying to tell people when someone would arrive, and I didn’t want to give a tenant a time based on something that had already shifted. We can work round it for a day, but it gets messy fast when maintenance calls start coming in.
+
+7
+00:03:02.201 --> 00:03:15.215
+Jackie Drummond: That makes sense. Was the engineer still out in the field when you moved those jobs?
+
+8
+00:03:15.215 --> 00:03:16.029
+Morgan Fowler: mhm
+
+9
+00:03:16.029 --> 00:03:42.057
+Jackie Drummond: Then I’d start with the sync point. If they’d already opened the day on mobile, a change in the office may need a refresh on their side before the new route appears.
+
+10
+00:03:42.057 --> 00:04:44.689
+Morgan Fowler: yeah, so um that sounds likely. they don’t always refresh unless someone tells them, because if the first job is going fine they leave the phone alone. And I get that, it’s not like they’re sat looking at it. What I need is a way for us to know whether a change has actually reached them before I ring a tenant and say someone’s on the way. I don’t need anything fancy, I need to stop guessing.
+
+11
+00:04:44.689 --> 00:05:28.612
+Jackie Drummond: Right. The useful check is whether the job shows as acknowledged or updated from the engineer’s device. I don’t want to pretend that tells you they’ve read every detail, but it can tell you the device has checked in. Could you try that on the next schedule change while you’ve got one engineer available?
+
+12
+00:05:28.612 --> 00:05:37.560
+Morgan Fowler: i can, yeah. one of them is still on calls, though.
+
+13
+00:05:37.560 --> 00:05:38.373
+Jackie Drummond: Right
+
+14
+00:05:38.373 --> 00:06:27.177
+Morgan Fowler: the other thing is the reports. when a job gets moved, we sometimes end up with the work done but the report looking like it belongs with the earlier visit. not every time. I’ve been trying to pin down what people are tapping, but it’s difficult because they’re busy and they describe it as, you know, ‘the thing went weird’.
+
+15
+00:06:27.177 --> 00:07:23.301
+Jackie Drummond: Okay, so let’s separate that from the route problem. If the job itself is reassigned or moved after work starts, I’d want to see whether the engineer completed the original visit before the change. The report stays tied to the job record, so the sequence matters. Can you send me one example after the call, with the job reference and what you expected to see? No tenant details needed.
+
+16
+00:07:23.301 --> 00:08:32.440
+Morgan Fowler: right, er, i can do that. I’ve got one from today where the notes are there and the photos are there, but the timing in the office made it look as if the visit happened before the engineer got to the property. I don’t think anyone has done anything daft exactly. It feels more like somebody moved it because another repair came in, then the engineer carried on from what was already on their phone. I’ll pull the reference and send only what you need.
+
+17
+00:08:32.440 --> 00:08:34.880
+Jackie Drummond: No, go on
+
+18
+00:08:34.880 --> 00:08:48.708
+Morgan Fowler: sorry. also, can we stop people moving a job once it’s started, or is that too blunt?
+
+19
+00:08:48.708 --> 00:09:54.593
+Jackie Drummond: You can set your own working rule around it, and I think that may help. I wouldn’t block every change, because urgent maintenance work does happen. But you could agree that the coordinator calls the engineer first if a started job needs moving, then records why in the job notes. That gives the office some context later. For the platform side, I can look at the activity trail with your example and see whether the sequence is doing what we expect.
+
+20
+00:09:54.593 --> 00:11:53.349
+Morgan Fowler: right, um, that’s probably the piece we’ve been missing. We’ve been treating a moved job like it’s just an office change, but for the engineer it’s already part of their day. And, honestly, I’m trying to cover incoming repairs, call tenants back, and keep the schedule useful, so I shift something quickly and assume the phone catches up. Sometimes it does. When it doesn’t, we’ve got the engineer driving one way, the office looking at another order, and a tenant waiting for a call that I’m not comfortable making. If we say started work needs a call first, that’s clear enough. I can put that to the service side. I’d also like to know whether there’s some simple wording for the engineers, because I don’t want it to sound like I’m blaming them for not constantly checking their phones. They’re handling the actual repair, you know.
+
+21
+00:11:53.349 --> 00:11:54.163
+Jackie Drummond: Okay
+
+22
+00:11:54.163 --> 00:12:35.646
+Jackie Drummond: I’d keep it plain: if dispatch changes while you’re out, refresh before you set off to the next job, and call Morgan if the route still looks wrong. That’s not a product promise, it’s just a workable habit while we check the example. Does that fit how your engineers actually work?
+
+23
+00:12:35.646 --> 00:14:02.679
+Morgan Fowler: Um, mostly. They’ll do it if it’s one instruction and not a whole process. I can say it at the start of the day and put the same line in the job note when I’m changing something. The concern is when an urgent repair comes in and I need somebody redirected quickly. I’d ring them anyway in that case, so that part’s fine. For the normal reshuffle, refreshing before travel feels reasonable. I’ll also stop moving jobs that are already underway unless I’ve spoken to them first. That should cut out a lot of the weird reporting as well, or at least show us where it starts.
+
+24
+00:14:02.679 --> 00:14:03.493
+Jackie Drummond: Fair
+
+25
+00:14:03.493 --> 00:14:48.230
+Jackie Drummond: On the report example, don’t spend ages cleaning it up before you send it. The useful bit for me is what happened in the real order, even if the screen looks muddled. I’ll check the job activity and come back with what I can see, plus whether there’s a setting or workflow point worth changing.
+
+26
+00:14:48.230 --> 00:15:50.048
+Morgan Fowler: Right, I’ll send it as it is. And, er, I’ll try the refresh thing with the engineer who’s still out, if he gets a gap. If the office view changes and his route doesn’t, I’ll note that too. I don’t need you to fix it on the call, I mainly wanted to know we weren’t missing something obvious. It’s been one of those weeks where every small change kind of lands on top of another one.
+
+27
+00:15:50.048 --> 00:16:29.904
+Jackie Drummond: That’s fair. You’re not describing anything silly. You’ve got dispatch changing live work, so it needs a little handoff between the office and the person doing the visit. Send the reference when you can, and I’ll use that to check the actual sequence instead of guessing from a description.
+
+28
+00:16:29.904 --> 00:16:33.158
+Morgan Fowler: yeah. that helps, cheers.
+
+29
+00:16:33.158 --> 00:16:41.292
+Jackie Drummond: Anything else on the platform before we leave it there?
+
+30
+00:16:41.292 --> 00:16:42.105
+Morgan Fowler: Yep
+
+31
+00:16:42.105 --> 00:16:55.933
+Morgan Fowler: no, that’s it. I’ll get the example over and speak to the engineers about the refresh bit.
+
+32
+00:16:55.933 --> 00:17:00.000
+Jackie Drummond: All right. Speak soon, Morgan.

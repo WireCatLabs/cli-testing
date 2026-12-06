@@ -1,0 +1,201 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:34.286
+Jackie Drummond: Okay, so, thanks for getting on. I want to hear what the survey actually says before we start fixing bits.
+
+2
+00:00:34.286 --> 00:00:36.000
+Leon Moore: yeah.
+
+3
+00:00:36.000 --> 00:01:08.571
+Kerry Skinner: I pulled the comments into themes, not just the scores, because the comments are where people got pretty specific.
+
+4
+00:01:08.571 --> 00:01:27.429
+Misty Warner: i read loads of them last night. some were kinda brutal
+
+5
+00:01:27.429 --> 00:01:56.571
+Jackie Drummond: That is useful, though. Leon, stop me if any of it sounds unlike what your team sees.
+
+6
+00:01:56.571 --> 00:01:58.286
+Leon Moore: mhm.
+
+7
+00:01:58.286 --> 00:04:05.143
+Kerry Skinner: So um, the overall feeling was not that people dislike the service. They do see the value, especially once they are settled in. The rough bit is the period when something goes wrong and they need an answer quickly. I suppose the score drops hardest there. A few people said they had chased, then felt nobody owned the next reply. That wording came up more than once, with slightly different spelling and all that.
+
+8
+00:04:05.143 --> 00:04:06.857
+Misty Warner: right.
+
+9
+00:04:06.857 --> 00:04:54.857
+Jackie Drummond: Okay, so, was there anything in the comments that surprised you? Not a score moving a bit, I mean something we had not really noticed day to day.
+
+10
+00:04:54.857 --> 00:07:10.286
+Kerry Skinner: Yeah, the invoice stuff was more emotional than I expected. People were not saying they cannot read a bill, exactly. They were saying they could read it and still did not know why the total changed. One person described opening it three times and giving up. Then the app comments were very practical, like they had been on a train or visiting a customer and it shut down. Those are different problems, but they pile up in somebody's head.
+
+11
+00:07:10.286 --> 00:07:41.143
+Misty Warner: and when the app dies they usually go to support, then that wait feels worse. like, it stacks.
+
+12
+00:07:41.143 --> 00:08:34.286
+Jackie Drummond: That tracks. We have been looking at each queue separately, and customers are seeing one thing. Um, what did they say about getting started? I know onboarding has been noisy internally.
+
+13
+00:08:34.286 --> 00:08:44.571
+Leon Moore: right, new users get stuck early
+
+14
+00:08:44.571 --> 00:09:24.000
+Kerry Skinner: They do, although not all in the same place. Some want a person sooner, some want the steps written less like internal instructions.
+
+15
+00:09:24.000 --> 00:09:46.286
+Misty Warner: the setup emails are a bit dense tbh. i got lost rereading them
+
+16
+00:09:46.286 --> 00:09:51.429
+Jackie Drummond: no, go on.
+
+17
+00:09:51.429 --> 00:10:06.857
+Leon Moore: we can simplify the first screen. less to choose.
+
+18
+00:10:06.857 --> 00:12:29.143
+Kerry Skinner: I would keep that separate from the training question, though they meet at the same point. The people who said they wanted training were often already annoyed because they had missed a report or could not tell what had happened after setup. So if we only make a nicer welcome screen, it may look better for a week and then the same cases come through. We need somebody to walk the first account check, I think, and the product steps need trimming too.
+
+19
+00:12:29.143 --> 00:12:46.286
+Misty Warner: yeah, like a real first check-in, not another auto email
+
+20
+00:12:46.286 --> 00:13:06.857
+Jackie Drummond: Who could do that without taking support off the phones all afternoon?
+
+21
+00:13:06.857 --> 00:13:08.571
+Leon Moore: agreed.
+
+22
+00:13:08.571 --> 00:13:41.143
+Kerry Skinner: The account team could own the check-in, with a short handoff from support when there is a live issue.
+
+23
+00:13:41.143 --> 00:14:08.571
+Misty Warner: i can map where people drop out in the setup flow. not today maybe, but soon
+
+24
+00:14:08.571 --> 00:14:46.286
+Jackie Drummond: Good. And on the reports, I do not want us guessing whether it is delivery or people not knowing where to look.
+
+25
+00:14:46.286 --> 00:14:48.000
+Leon Moore: yep.
+
+26
+00:14:48.000 --> 00:16:46.286
+Kerry Skinner: There are both kinds. A few comments sound like the report never arrived. Others say they found it later but did not know that was the finished version. I can split those in the export, because the wording is fairly clear. It will not be perfect, but enough to give product a usable list. FYI, some people typed on phones, so there are a few magnificent typos in there.
+
+27
+00:16:46.286 --> 00:16:48.000
+Misty Warner: fair.
+
+28
+00:16:48.000 --> 00:17:18.857
+Jackie Drummond: Let's park the export detail for a minute. Leon, from the client side, what would feel visible first?
+
+29
+00:17:18.857 --> 00:19:22.286
+Kerry Skinner: I suppose reply speed is the thing people notice first, even if the underlying fix takes longer. If somebody gets a human update, they calm down a lot. But we should not send vague updates either. The comments really dislike being told it is being looked at and then hearing nothing. A clear owner and a next step would go a long way, um, even where the answer is not ready yet.
+
+30
+00:19:22.286 --> 00:19:25.714
+Leon Moore: got it.
+
+31
+00:19:25.714 --> 00:27:39.429
+Jackie Drummond: Right, um, here is the action plan as I see it. Support will put one named person on every open ticket and send a useful update when the case moves, not a filler note. Finance will rewrite the invoice page and add a plain explanation beside each charge. Product will take the mobile crash list, reproduce it, and tell support what workaround is safe to give people. The reporting team will check both delivery failures and the place where customers mistake a draft for the finished report. For onboarding, account management will do an early check-in and Misty will cut the setup flow down to what somebody needs on day one. The top complaints are slow ticket replies, confusing invoices, mobile app crashes, missing reports, and long onboarding. I do not want those turned into five separate projects that disappear into five different boards. We need owners talking to each other when one customer has more than one of them. Leon, your team should see the first changes in the actual cases, not hear about a plan from us after the fact. Kerry, keep the survey wording beside the work so people do not sand off what customers meant. And Misty, if the setup change needs a call from product, pull me in early. We can argue about the polish later. Right now, it needs to be easier to get help, easier to understand the bill, and less likely to break when someone is out working. I mean, these are connected problems from the customer side, even if they land with different teams. Let us keep the handoffs visible, make sure the updates say what changed, and flag anything that blocks the next step before it sits around.
+
+32
+00:27:39.429 --> 00:28:15.429
+Misty Warner: yeah, i can do the setup bit. the mobile one needs product access though, bc i can't see their crash notes
+
+33
+00:28:15.429 --> 00:28:27.429
+Leon Moore: right, send me the owner list pls
+
+34
+00:28:27.429 --> 00:28:56.571
+Kerry Skinner: I can put the comments under each workstream, with the messy wording left in where it helps.
+
+35
+00:28:56.571 --> 00:29:17.143
+Jackie Drummond: Do that. Keep it short enough that people will actually open it.
+
+36
+00:29:17.143 --> 00:29:37.714
+Misty Warner: i'll make the setup notes less wall-of-text too. like, fewer choices first
+
+37
+00:29:37.714 --> 00:29:44.571
+Leon Moore: phone users need that
+
+38
+00:29:44.571 --> 00:30:22.286
+Kerry Skinner: And I will flag comments where somebody had more than one issue, because those are the ones that read most fed up.
+
+39
+00:30:22.286 --> 00:30:24.000
+Jackie Drummond: okay.
+
+40
+00:30:24.000 --> 00:30:56.571
+Misty Warner: can we show support the wording before it goes out? they will spot the bits that sound fake fast
+
+41
+00:30:56.571 --> 00:31:03.429
+Leon Moore: yes. send it over.
+
+42
+00:31:03.429 --> 00:33:01.714
+Kerry Skinner: One thing on that, um, people do not need a cheerful message when their app has failed. They need a small, direct note saying who has it and what they can do meanwhile. Same with reports. If the report is still processing, say that. If it was sent to the wrong place, say that. The survey is pretty unforgiving about polished words that do not answer the actual problem.
+
+43
+00:33:01.714 --> 00:35:05.143
+Jackie Drummond: I agree. The first customer-facing changes should be boring and clear. Leon, can you have your support lead look at the proposed updates before they go live? And if they see a case where an invoice question is really a product problem, send it across instead of closing it as billing. We need those handoffs visible for a bit, otherwise we will convince ourselves it is fixed because one queue got quieter.
+
+44
+00:35:05.143 --> 00:35:06.857
+Leon Moore: true.
+
+45
+00:35:06.857 --> 00:35:29.143
+Misty Warner: i'll put the setup draft somewhere people can comment, then. no fancy deck
+
+46
+00:35:29.143 --> 00:35:32.571
+Jackie Drummond: carry on.
+
+47
+00:35:32.571 --> 00:37:37.714
+Kerry Skinner: I will send the working comments file to Jackie and Leon, then add a small tag for repeat issues across teams. I do not think we need another survey straight away. Better to listen in the tickets and onboarding calls while these changes land, because that gives us the actual language people use when something still breaks. If a new complaint starts showing up, we can catch it before the next survey cycle.
+
+48
+00:37:37.714 --> 00:37:49.714
+Misty Warner: cool, i'll start on it after lunch
+
+49
+00:37:49.714 --> 00:37:58.286
+Leon Moore: send me the draft pls
+
+50
+00:37:58.286 --> 00:38:00.000
+Jackie Drummond: thanks.

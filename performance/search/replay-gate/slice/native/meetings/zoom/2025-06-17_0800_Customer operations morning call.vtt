@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:10.909
+Jackie Drummond: Morning, Dylan, Jean, Emily, Kristy. Okay, so, quick customer ops call.
+
+2
+00:00:10.909 --> 00:00:15.868
+Emily McCarthy: Morning. How is everyone doing?
+
+3
+00:00:15.868 --> 00:00:20.826
+Dylan Cook: yeah, bit tired but here
+
+4
+00:00:20.826 --> 00:00:31.736
+Kristy Field: morning, all. phone keeps muting me so shout if i vanish
+
+5
+00:00:31.736 --> 00:00:49.587
+Jean Chan: Morning. I am here, and I have my notes this time, so that feels like a reasonable start.
+
+6
+00:00:49.587 --> 00:00:50.579
+Dylan Cook: yeah.
+
+7
+00:00:50.579 --> 00:01:07.438
+Jackie Drummond: Good. Dylan, start with the queue, then Kristy. Jean can pick up the onboarding side after that.
+
+8
+00:01:07.438 --> 00:01:08.430
+Kristy Field: mhm.
+
+9
+00:01:08.430 --> 00:02:16.860
+Dylan Cook: so um, queue is not mad. i had the usual login stuff, then one job that looked like dispatch wasnt saving. it was saving, though, theyd left the engineer filter on and were looking at an empty bit. i talked them through it. there are a couple sitting there now but no one sounds stuck-stuck. one reply came in while i was making coffee, ill get that after this.
+
+10
+00:02:16.860 --> 00:05:49.091
+Jean Chan: On the onboarding calls, there is a slightly awkward bit that has come up in two different ways. People are getting through the first screens, then they reach the part where they have to think about how their own engineers are grouped, and that is where the language becomes a little slippery. They say team when they mean region, or they have one person who does both planning and field work, so they assume the platform needs a separate setup for every exception. I mean, it does not, usually, but if I answer too quickly they hear it as me brushing past the thing that is confusing them. So I have been slowing down and asking them to describe one real working day first. Who receives the work, who assigns it, who closes it. Then the setup conversation is much less abstract. It also gives them something useful to take back to the person who was not on the call. One person had clearly been sent in with a list of questions and did not know why the questions mattered. By the end, they were explaining the workflow back to me in their own words. That is the bit I want to keep. Not extra material, just a pause before we start clicking around.
+
+11
+00:05:49.091 --> 00:06:46.612
+Jackie Drummond: That sounds sensible. Keep using the real-day question. We do not need a separate route through onboarding for every unusual team structure, but we do need the person on the call to understand the choice they are making. If something looks like a product gap, bring it here with the context and we will sort the next owner.
+
+12
+00:06:46.612 --> 00:07:53.058
+Emily McCarthy: From my side, I only wanted to check the pace this week. The call volume has been uneven, and those can be tiring days because you never settle into a rhythm. If helpful, take a few minutes between conversations when you can. I am not asking for a report on it, I just want people to flag it early if the workload is becoming hard to hold.
+
+13
+00:07:53.058 --> 00:07:54.050
+Kristy Field: Right.
+
+14
+00:07:54.050 --> 00:09:06.446
+Kristy Field: yeah, mine were mostly small things. one person thought a visit had disappeared because they were on the wrong day in the schedule. another had put the engineer name in the customer search, so nothing made sense after that. i showed them where to switch it. there was one call where they were getting annoyed, but once we slowed it down they were fine. no need to move anything up from my side.
+
+15
+00:09:06.446 --> 00:09:13.388
+Dylan Cook: i had that search thing too, actually
+
+16
+00:09:13.388 --> 00:09:16.364
+Jackie Drummond: No, go on.
+
+17
+00:09:16.364 --> 00:09:29.256
+Dylan Cook: they were swapping between tabs, so i think they lost where they were
+
+18
+00:09:29.256 --> 00:09:30.248
+Jean Chan: Yep.
+
+19
+00:09:30.248 --> 00:10:12.893
+Jackie Drummond: That is useful. It may be wording, it may just be the first-week learning curve. Jean, keep an ear out for it in sessions. Dylan and Kristy, note it when it comes up, but do not turn every instance into a case review.
+
+20
+00:10:12.893 --> 00:10:52.562
+Emily McCarthy: I can also put a short note in the internal guidance on taking a breath with someone who is flustered. Not a script. More a reminder that they may be looking at the right information, only in the wrong place.
+
+21
+00:10:52.562 --> 00:10:54.545
+Kristy Field: Got it.
+
+22
+00:10:54.545 --> 00:10:58.512
+Dylan Cook: yeah thatd help tbh
+
+23
+00:10:58.512 --> 00:11:26.281
+Jean Chan: I would use that too. The moment somebody says they have broken something, it is often not that at all, but they have already decided they are behind.
+
+24
+00:11:26.281 --> 00:11:29.256
+Jackie Drummond: Fine by me.
+
+25
+00:11:29.256 --> 00:11:59.008
+Jackie Drummond: Anything else that needs a decision from this group? Keep it to customer ops or people support. We can park product discussion if it is not blocking a customer today.
+
+26
+00:11:59.008 --> 00:13:03.471
+Dylan Cook: one thing, um. when people call back after a dropped call, they sometimes give the whole story again before i can find the earlier note. i dont think its a big process thing. could we use the first line of the note for where we got to, maybe. like, checking schedule view, or looking at job status. then whoever gets them has a starting point.
+
+27
+00:13:03.471 --> 00:14:46.612
+Jean Chan: That would help on my side as well, although I would keep it very light. A short plain-language line is enough. The risk with a template is that people spend more time filling it in than listening, and then the note sounds neat but does not tell the next person what the customer was actually trying to do. I mean, if it says checking schedule view, plus one sentence about what they expected to see, that is already useful. It gives the next person a place to begin and it also stops the customer having to retell the whole thing while they are irritated.
+
+28
+00:14:46.612 --> 00:15:15.372
+Emily McCarthy: Perhaps try that informally for a few days and see whether it takes pressure off. I can help word a small prompt for the guidance, if Jackie wants one.
+
+29
+00:15:15.372 --> 00:15:57.025
+Jackie Drummond: Yes. Dylan and Kristy, use a brief first line when it helps. Jean, use it only where it fits your notes. Emily, draft the prompt and send it to me. We will look at how it is landing on the next call.
+
+30
+00:15:57.025 --> 00:16:00.000
+Kristy Field: cool, will do

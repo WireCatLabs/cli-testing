@@ -1,0 +1,11 @@
+#!/usr/bin/env sh
+# Replays the agents' saved `wcat search all` calls on a slice of the v3 synthetic corpus, the last release against
+# a candidate, and fails when the candidate's first pages get worse (performance/search/replay-gate/README.md).
+# cli-core and wcat run it before a release:
+#
+#   bin/search-replay-gate run --candidate /abs/path/to/wirecat                       # wcat, built (pnpm build)
+#   bin/search-replay-gate run --candidate 3.10.33 --cli-core /abs/path/to/cli-core   # cli-core, built
+#
+# exit 0 = pass, 1 = fail (the report says which check), 2 = bad arguments, 3 = error.
+set -eu
+exec python3 "$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)/performance/search/replay-gate/gate.py" "$@"

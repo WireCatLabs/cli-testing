@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "description": "The pinned tools that import the slice into the gate's store: wcat and the CLIs whose import commands slice/native/imports.json runs. The messenger and file CLIs are the v3 benchmark's pins. Change only with the slice, the embedding model or a store schema an older wcat cannot read.",
+  "dependencies": {
+    "@wirecat/wirecat": "3.10.33",
+    "@wirecat/tg-cli": "0.144.7",
+    "@wirecat/mail-cli": "0.43.3",
+    "@wirecat/files-cli": "0.6.9",
+    "@wirecat/whatsapp-cli": "0.55.2",
+    "@wirecat/slack-cli": "0.8.2",
+    "@wirecat/zoom-cli": "0.86.9"
+  }
+}

@@ -1,0 +1,205 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:29.483
+Jackie Drummond: Morning. Customer survey results and follow-up. We have half an hour, so let’s stay on the follow-up work.
+
+2
+00:00:29.483 --> 00:00:31.121
+Neil Vaughan: yeah
+
+3
+00:00:31.121 --> 00:00:49.138
+Elijah Sims: I have the responses open, plus the verbatim comments beside them.
+
+4
+00:00:49.138 --> 00:00:50.776
+Jackie Drummond: Good.
+
+5
+00:00:50.776 --> 00:01:05.517
+Neil Vaughan: phone view is tiny but i can see it
+
+6
+00:01:05.517 --> 00:02:58.534
+Elijah Sims: The response count is useful, though I would not lean too hard on it by team. We have enough to see the repeated problems, um, but not enough to say every customer experiences them the same way. The written comments are clearer than the score movement. People tend to describe the point where work stopped, then what they had to do next, and that is where the frustration sits.
+
+7
+00:02:58.534 --> 00:03:00.172
+Jackie Drummond: Mm.
+
+8
+00:03:00.172 --> 00:03:34.569
+Neil Vaughan: on onboarding, people were getting stuck before their first live jobs. not all of them. enough that i noticed it too.
+
+9
+00:03:34.569 --> 00:03:47.672
+Jackie Drummond: Was that setup material, or the handover call?
+
+10
+00:03:47.672 --> 00:05:39.052
+Neil Vaughan: mostly the handover bit. they’ve watched the clips, then they’re trying to map their own engineers and jobs into it. i say, um, start with one dispatch flow, but some arrive with everything already loaded and want it live that afternoon. then a small question becomes three calls. i can give them a tighter first-week route, but it needs room for their actual data, not a generic checklist.
+
+11
+00:05:39.052 --> 00:07:32.069
+Elijah Sims: The comments line up with that. I started by grouping words, then restarted because that made it look tidier than it was. The useful split is timing. People who had an early live job described confidence going up. People who waited for a broad rollout described confusion building. It is not proof of cause, tbh, but it gives Neil something concrete to test in the next set of handovers.
+
+12
+00:07:32.069 --> 00:07:43.534
+Jackie Drummond: What could you change this week, Neil?
+
+13
+00:07:43.534 --> 00:07:45.172
+Neil Vaughan: yep
+
+14
+00:07:45.172 --> 00:08:26.121
+Neil Vaughan: i can send a short first-job plan before the handover call. then ask them to bring one real engineer and one real job. less guessing.
+
+15
+00:08:26.121 --> 00:08:27.759
+Elijah Sims: Right.
+
+16
+00:08:27.759 --> 00:08:49.052
+Jackie Drummond: That sounds usable. Keep the existing material, then add that route on top.
+
+17
+00:08:49.052 --> 00:09:13.621
+Elijah Sims: I can tag the next comments against that change, if we keep the wording stable.
+
+18
+00:09:13.621 --> 00:09:15.259
+Neil Vaughan: sure
+
+19
+00:09:15.259 --> 00:09:43.103
+Jackie Drummond: Elijah, talk me through support and product issues. Start with what repeats, not the loudest single comment.
+
+20
+00:09:43.103 --> 00:12:03.966
+Elijah Sims: There is a pattern around the gap between asking for help and being able to continue work. I should say, that does not mean every reply is late. Some comments are about needing a clear owner, others about getting an answer that fixes only the first part. The mobile comments are separate in tone. Those are people in the field saying the app stopped during an ordinary task, then they had to recreate the work later. That is more immediate than a low score alone shows.
+
+21
+00:12:03.966 --> 00:12:08.879
+Neil Vaughan: yeah, that tracks
+
+22
+00:12:08.879 --> 00:12:35.086
+Jackie Drummond: What do we need from the survey before we put work in front of the teams?
+
+23
+00:12:35.086 --> 00:15:22.155
+Elijah Sims: I would give them the comment themes with examples stripped of any customer detail, then a small count beside each theme. Not a league table. The count helps them see where to start, but the wording explains why. For the app issue, I would ask for a path from the comment to an existing incident, if one exists, because survey text cannot tell us whether people hit the same fault or several faults that feel alike. For service replies, I would take a short sample of cases and check elapsed time, ownership changes, and whether the customer had to repeat the context.
+
+24
+00:15:22.155 --> 00:15:41.810
+Jackie Drummond: Do that. Neil, your piece stays focused on the first live job.
+
+25
+00:15:41.810 --> 00:15:45.086
+Neil Vaughan: got it
+
+26
+00:15:45.086 --> 00:17:59.397
+Elijah Sims: One thing. The invoice comments may sit between operations and product wording. I would not assume people mean the calculation is wrong. Several describe not knowing what a line is for, then pausing approval. If we pass it on as “billing is broken,” that loses the useful part. I can pull the exact phrasing into a short note and separate unclear labels from actual disputed charges. There may be overlap, but I have not checked enough individual accounts to call it yet.
+
+27
+00:17:59.397 --> 00:18:15.776
+Jackie Drummond: Fine. Bring that note to me before it goes wider.
+
+28
+00:18:15.776 --> 00:18:17.414
+Neil Vaughan: mhm
+
+29
+00:18:17.414 --> 00:18:37.069
+Jackie Drummond: And no broad customer message yet. We need the changes named first.
+
+30
+00:18:37.069 --> 00:20:30.086
+Elijah Sims: Agreed. I can have the cut of comments and the case sample ready tomorrow morning. I mean, the comment cut tomorrow morning. The case sample depends on access to the support history, but I can start it today. I will mark anything uncertain instead of folding it into the totals. That should leave us with a list people can act on, plus the bits that need a closer look.
+
+31
+00:20:30.086 --> 00:25:11.810
+Jackie Drummond: So, action plan. The top complaints are slow ticket replies, confusing invoices, mobile app crashes, missing reports, and long onboarding. Elijah will give me the comments, the support-case check, and the invoice wording split. Neil will put the first-job route into upcoming handovers and tell us where it breaks. I’ll take the service, app, reporting and invoice themes to the owners with the customer wording attached. We are not promising dates from this call. We are deciding what evidence goes with each request, who owns the next move, and what we can tell customers once there is something real to say. For the onboarding change, Neil, I want a few notes after each handover, not a polished report. Did they bring a real engineer and a real job, did they complete the first flow, where did they stop. If that first step is still awkward, we change it again. Elijah, if the support review shows a different issue from the survey language, flag it. Don’t force the comments to fit our categories.
+
+32
+00:25:11.810 --> 00:25:36.379
+Neil Vaughan: i’ll do that. quick notes after each one, then i’ll send the rough bits over
+
+33
+00:25:36.379 --> 00:25:38.017
+Elijah Sims: Noted.
+
+34
+00:25:38.017 --> 00:25:54.397
+Jackie Drummond: How many handovers are coming up that we can use?
+
+35
+00:25:54.397 --> 00:26:15.690
+Neil Vaughan: three this week, i think. one may move if their data isn’t ready
+
+36
+00:26:15.690 --> 00:26:43.534
+Elijah Sims: That is small, so I would treat it as a working test, not a result. Still useful.
+
+37
+00:26:43.534 --> 00:26:45.172
+Jackie Drummond: Okay.
+
+38
+00:26:45.172 --> 00:27:17.931
+Jackie Drummond: Neil, tell the customers there is a clearer route for their session, but do not describe it as a fix.
+
+39
+00:27:17.931 --> 00:27:27.759
+Neil Vaughan: will do. i’ll keep it plain
+
+40
+00:27:27.759 --> 00:27:29.397
+Elijah Sims: Uh-huh.
+
+41
+00:27:29.397 --> 00:27:58.879
+Jackie Drummond: Elijah, when you read the support cases, can you separate a slow first reply from a long back-and-forth?
+
+42
+00:27:58.879 --> 00:30:26.293
+Elijah Sims: Yes. I will keep those as separate fields, because they tell us different things. A slow first reply may be staffing, routing, or the customer choosing a lower-priority channel. A long exchange can mean the case moved between people, the question was incomplete, or the answer did not address the job they were trying to do. I will also look for repeated explanations from the customer side. If someone had to restate their engineer, schedule, and report issue three times, that matters even if the clock does not look extreme.
+
+43
+00:30:26.293 --> 00:30:39.397
+Neil Vaughan: that repeat bit comes up on calls too
+
+44
+00:30:39.397 --> 00:31:03.966
+Jackie Drummond: Put it in the note, then. It may be the handoff, not response speed alone.
+
+45
+00:31:03.966 --> 00:33:42.845
+Elijah Sims: I will. There is one caution on the reporting comments as well. People use “missing” for at least two things. Sometimes they cannot find a report after changing a filter. Sometimes they expect a field to appear and it does not. I need to read them against the product area before we send a single request onward. If I can identify the paths people took, the team gets a reproducible description instead of a complaint with no context. If I cannot, I will say that plainly and keep it as a question for the next survey follow-up.
+
+46
+00:33:42.845 --> 00:34:09.052
+Jackie Drummond: That is the right level. Give owners what they can inspect, not a pile of quotes.
+
+47
+00:34:09.052 --> 00:34:25.431
+Neil Vaughan: i’ll add whether the first-job plan affects reporting setup too
+
+48
+00:34:25.431 --> 00:34:41.810
+Jackie Drummond: Good point. Keep it as an observation, not an assumption.
+
+49
+00:34:41.810 --> 00:36:39.741
+Elijah Sims: Yeah, I can send the working file to Jackie only, and then we can decide what is ready to share. I may need Neil to sanity-check the onboarding wording, because survey respondents sometimes call the whole first month “setup” when they mean a specific call. I do not want to recode that from my desk and lose the practical meaning. The rest I can handle from the data and the case notes.
+
+50
+00:36:39.741 --> 00:36:41.379
+Neil Vaughan: yep
+
+51
+00:36:41.379 --> 00:38:00.000
+Jackie Drummond: Right, we have enough. Elijah sends the working material tomorrow morning, Neil starts with the next handovers, and I’ll use that to assign the follow-up. If either of you finds something that changes the picture, send it straight over. We’ll meet again once the case review is in.

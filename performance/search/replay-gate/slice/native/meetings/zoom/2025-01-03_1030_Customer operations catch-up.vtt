@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:11.930
+Jackie Drummond: So, morning. I thought we’d keep this on the live customer friction, then anything sales is hearing.
+
+2
+00:00:11.930 --> 00:00:16.140
+Pamela Dobson: yeah, queue felt a bit sticky
+
+3
+00:00:16.140 --> 00:00:38.596
+Allan Evans: The customer angle is, they can live with a delay if somebody tells them what is happening. They get annoyed when the engineer looks assigned in one place and unassigned in another.
+
+4
+00:00:38.596 --> 00:00:51.930
+Michelle Whitehouse: From the team side, that sounds familiar. The first reply can get trapped trying to explain the whole history.
+
+5
+00:00:51.930 --> 00:00:52.632
+Byron Schofield: Yeah.
+
+6
+00:00:52.632 --> 00:01:08.772
+Jessie Price: I’ve seen that split a lot. People ask one small question, then the reply arrives with three possible causes and they stop reading.
+
+7
+00:01:08.772 --> 00:02:09.123
+Jackie Drummond: So the immediate bit is the dispatch screen. We have customers seeing an engineer disappear after they move a visit, then show again after a refresh. Pamela, you picked up the first contacts, and Allan, you heard it on the calls. I don’t want us guessing at a fix in replies. If it’s the same behaviour, say we’re checking the change against the schedule, take the account details, then pass the clean example on. Keep the customer from having to rebuild the whole story each time.
+
+8
+00:02:09.123 --> 00:02:09.825
+Pamela Dobson: yep
+
+9
+00:02:09.825 --> 00:02:35.088
+Allan Evans: I had two conversations where the customer had moved the visit, saved it, then gone back into the engineer view. They were not asking for training, really. They wanted to know whether the work had vanished.
+
+10
+00:02:35.088 --> 00:02:35.789
+Michelle Whitehouse: Mm.
+
+11
+00:02:35.789 --> 00:03:03.158
+Byron Schofield: Sales has heard a version of that too. I mean, not as a support case, obviously, but during handover they ask whether dispatch can be trusted when the day gets busy. The wording gets a bit dramatic by then.
+
+12
+00:03:03.158 --> 00:03:20.702
+Jackie Drummond: That’s useful. Please pass those examples in with the handover notes, Byron. No need for sales to diagnose it, but the language customers use helps.
+
+13
+00:03:20.702 --> 00:03:45.965
+Jessie Price: An observation from my side, people often treat a missing row as lost work. Even if it comes back, the first few minutes feel pretty serious to them. A short acknowledgement helps before the investigation starts.
+
+14
+00:03:45.965 --> 00:03:50.175
+Pamela Dobson: i can use that. less techy
+
+15
+00:03:50.175 --> 00:04:51.228
+Michelle Whitehouse: From the team side, I’d separate the reply into two little jobs. First, acknowledge that the visit is not displaying as expected. Then ask for the steps in the order they happened, not a general description. Did they move it from the schedule, did they change the engineer, did they refresh, did the report still show the work. That gives the next person something usable. If an agent starts listing every setting it could be, the customer tends to answer one bit and we lose the thread.
+
+16
+00:04:51.228 --> 00:05:15.088
+Allan Evans: The customer angle is, they also need a sentence about the work record. Something like, we’re checking the display and the visit history, so they don’t assume the engineer’s notes have gone as well.
+
+17
+00:05:15.088 --> 00:05:15.789
+Jackie Drummond: Right.
+
+18
+00:05:15.789 --> 00:06:16.842
+Byron Schofield: I mean, there’s a handover issue around expectations too. I’ve been saying dispatch changes are quick, and they are, but quick can sound like instant everywhere on every screen. That’s not a support answer, I know. It’s more that the customer arrives with that picture already fixed in their head. I can tighten the way we describe it in the calls. Not make it sound uncertain, just say that after a move the schedule updates first and any odd display should be reported with the exact steps.
+
+19
+00:06:16.842 --> 00:06:24.561
+Pamela Dobson: that would help. people say sales told them it was instant
+
+20
+00:06:24.561 --> 00:06:26.667
+Jessie Price: No, go on.
+
+21
+00:06:26.667 --> 00:06:42.105
+Jackie Drummond: I was going to ask about reports. Are customers linking this to a report being late, or is that a separate conversation?
+
+22
+00:06:42.105 --> 00:07:06.667
+Allan Evans: Mostly separate. One customer worried the report would pull the old engineer after a reassignment. I said I’d get the detail checked, because I didn’t want to turn that into a promise on the call.
+
+23
+00:07:06.667 --> 00:08:06.316
+Jessie Price: That restraint matters. At my firm, when support people try to settle a product question in the first breath, they can accidentally create the commitment the customer remembers. I sort of use a three-part note for that kind of case: what they saw, what they did just before it, and what they need to do next. It sounds plain, but it stops the internal conversation drifting into guesses. The customer also sees that somebody has understood the actual concern, not merely filed a ticket-shaped thing.
+
+24
+00:08:06.316 --> 00:08:23.860
+Michelle Whitehouse: I like the three parts. For newer agents, well, it gives them somewhere to start when the customer message is all frustration and no sequence.
+
+25
+00:08:23.860 --> 00:08:25.263
+Byron Schofield: Got it.
+
+26
+00:08:25.263 --> 00:08:30.877
+Pamela Dobson: i’ll put those prompts in my notes pls
+
+27
+00:08:30.877 --> 00:08:31.579
+Allan Evans: Uh-huh.
+
+28
+00:08:31.579 --> 00:10:28.772
+Jackie Drummond: So, one other thing before we drift off it. I don’t want this becoming a big script that people have to hunt through while somebody is waiting. The support reply needs a few plain lines, and the internal note needs enough detail that it can travel. Pamela can keep taking the first contact in the normal way. If the visit has reappeared after refresh, say that clearly, but don’t imply the underlying record has been checked until somebody has checked it. If it has not reappeared, get the account, the visit, the engineer and the sequence of changes. Allan, you can bring the customer wording from your calls into the notes. Byron, send through anything from a handover where the expectation around instant updates has become part of the issue. Michelle and Jessie, you’re here as peers, so I’d value your view on the wording once we’ve got a small draft. Let’s park any wider reporting behaviour until we have an actual example in front of us.
+
+29
+00:10:28.772 --> 00:11:14.386
+Michelle Whitehouse: That sounds workable. I’d keep the customer-facing bit warm but very direct. Something like, we can see why that looks worrying, we’re checking what happened to the visit, and here is what we need from you. Then the internal handoff can hold the fiddly detail. Honestly, people are more likely to use it if it reads like a real reply and not a policy page.
+
+30
+00:11:14.386 --> 00:12:00.000
+Byron Schofield: Yeah, and I’ll alter the handover language. Well, I’ll draft it first, not roll it out as though it settles the product point. The useful bit for sales is saying customers should tell us what changed if the screen looks wrong, because that gets them help faster. I’ll send the draft over when I’ve untangled my notes, tbh they’re a bit of a mess today.

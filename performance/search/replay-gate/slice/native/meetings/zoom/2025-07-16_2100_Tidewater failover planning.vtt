@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:11.453
+Jackie Drummond: Hi Nathaniel, Holly, Mitchell and Katie. Can you all hear me?
+
+2
+00:00:11.453 --> 00:00:15.618
+Nathaniel Gill: yeah, i can hear
+
+3
+00:00:15.618 --> 00:01:43.080
+Jackie Drummond: Thanks. I know this is an odd mix of diaries, so I will keep the opening bit loose. The Tidewater failover test is planned. I am not asking any of you to run it or to speak for your organisations. I wanted the people who actually look at schedules, messages and reports in different ways to tell me where a switch-over would feel confusing. If a screen suddenly looks wrong, or an update arrives late, that is the useful bit for me to hear.
+
+4
+00:01:43.080 --> 00:02:09.111
+Holly Howell: that helps, thanks. i am here as a year 5 parent, so i can say what i would notice, not what the school would decide
+
+5
+00:02:09.111 --> 00:02:37.223
+Mitchell French: I mean, yes, same position for me. I use things from the parent end and tend to notice when the wording leaves too much room for guessing.
+
+6
+00:02:37.223 --> 00:02:55.965
+Katie Knight: right, and i only know the club secretary side. happy to flag anything that would look odd there
+
+7
+00:02:55.965 --> 00:03:15.748
+Jackie Drummond: So, good. Let us start with the first five minutes after the switch. What would you look for first?
+
+8
+00:03:15.748 --> 00:03:18.872
+Nathaniel Gill: my jobs list
+
+9
+00:03:18.872 --> 00:05:26.941
+Mitchell French: I mean, I would probably not begin with the technical status at all. I would open the thing I had already been using, then wonder whether it had saved the last change. If I had sent a note, or moved something, I would be looking for that exact small action, not a green notice at the top saying all systems are fine. And if it was missing, I would not know whether I had done it badly, whether the page had refreshed, or whether the change was still travelling. That is where people start trying it again, I think. Then you get duplicates, or a second message, and the original uncertainty turns into a mess that looks like user error from the outside.
+
+10
+00:05:26.941 --> 00:05:27.983
+Katie Knight: yep
+
+11
+00:05:27.983 --> 00:05:54.013
+Jackie Drummond: That is useful. The notice cannot do all the work if the actual item looks unchanged. Nathaniel, would a job list be enough for you?
+
+12
+00:05:54.013 --> 00:07:12.104
+Holly Howell: i would look for the last message first, i think. if i had been waiting on something, the blank space is what gets me. then i would check the list, but i might refresh it twice because, um, because on a phone it is hard to tell if it has caught up. i would not need a big explanation, just something that says the update is still coming through and i have not lost it
+
+13
+00:07:12.104 --> 00:07:14.187
+Mitchell French: Mm, exactly.
+
+14
+00:07:14.187 --> 00:08:44.772
+Jackie Drummond: So the wording needs to separate three things: the service has switched, the page may be catching up, and the person does not need to repeat their action. I cannot promise the exact behaviour until our technical team has checked it, but I can take that as the customer-facing aim. I also want a route for reporting a missing change that does not force someone to explain the whole history from scratch. A short prompt with the item and what they expected to see may be enough.
+
+15
+00:08:44.772 --> 00:08:49.978
+Nathaniel Gill: yeah, say dont redo it
+
+16
+00:08:49.978 --> 00:08:53.102
+Holly Howell: that sounds kinder
+
+17
+00:08:53.102 --> 00:09:07.679
+Katie Knight: i'd read that. short is better when you're already wondering if you broke it
+
+18
+00:09:07.679 --> 00:09:34.751
+Mitchell French: well, a plain note would help, provided it does not sound like a warning. People see a warning and assume they ought to stop touching everything.
+
+19
+00:09:34.751 --> 00:09:57.657
+Jackie Drummond: Right. I will keep the tone calm and say what to do next, not only what has happened. Katie, anything around reports?
+
+20
+00:09:57.657 --> 00:11:39.696
+Mitchell French: Well, reports are where I would become suspicious later, because a list can look normal while the totals are stale. I would not necessarily spot that at the point of the switch. It would be when I came back to it and thought, hang on, that number is not what I saw earlier. A little timestamp would probably do more for me than a long message. Not an alarming banner, just a clear indication of when the data was last refreshed. Then I can decide whether to wait or ask, instead of trying to reconstruct it from memory.
+
+21
+00:11:39.696 --> 00:12:56.746
+Jackie Drummond: That gives me a useful split. Immediate screens need reassurance about saved actions, while reports need a visible freshness cue. I will ask whether we can expose that in the places people already look. If we cannot, I will not pretend it is there. For the test itself, I will collect examples of what appears delayed and how long it stays that way, then bring back only the bits that affect what people see.
+
+22
+00:12:56.746 --> 00:12:58.829
+Nathaniel Gill: sounds fair
+
+23
+00:12:58.829 --> 00:13:23.818
+Holly Howell: could the message avoid saying it is all fixed too early? i have seen that, then the page still does not show the thing
+
+24
+00:13:23.818 --> 00:13:26.941
+Katie Knight: right, good point
+
+25
+00:13:26.941 --> 00:13:55.054
+Mitchell French: well, perhaps use language that leaves room for the update arriving, but does not make people feel fobbed off. That is quite a difficult little line, really.
+
+26
+00:13:55.054 --> 00:13:56.095
+Jackie Drummond: Noted.
+
+27
+00:13:56.095 --> 00:14:02.343
+Nathaniel Gill: put a time on it maybe
+
+28
+00:14:02.343 --> 00:15:04.816
+Holly Howell: yes, even a small note like “still updating” would stop me wondering if i should start again. and, sorry, i would want it near the item, not hidden in help. people do not go hunting when they are worried. if it stays there until the update lands, that feels clear. then it can disappear and the normal page is back
+
+29
+00:15:04.816 --> 00:15:16.269
+Katie Knight: near the item, yep. i'd notice that on my phone, ta
+
+30
+00:15:16.269 --> 00:16:00.000
+Jackie Drummond: Good. I have enough to take into the planning work: saved actions, report freshness, and plain language close to the affected item. I will send a short note after I have checked what is feasible. Thanks for giving me the real-world view.

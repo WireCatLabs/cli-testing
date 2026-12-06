@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.532
+Jackie Drummond: Afternoon, Dominic, Wendy, Clarence. Let’s start with support, then the customer side.
+
+2
+00:00:08.532 --> 00:00:11.376
+Wendy Akhtar: yeah. phone queue first?
+
+3
+00:00:11.376 --> 00:00:12.088
+Clarence Stephens: Yep.
+
+4
+00:00:12.088 --> 00:00:51.194
+Wendy Akhtar: the main thing today was dispatch status. people are changing an engineer from en route to on site, then the job page looks behind for a bit. i explained the refresh steps, but some were worried the report would keep the old status. no big spike, just the same question coming back in different wording.
+
+5
+00:00:51.194 --> 00:00:51.905
+Dominic Pollard: Mm.
+
+6
+00:00:51.905 --> 00:01:46.655
+Clarence Stephens: On the success calls, that seems to be less about the refresh itself and more about confidence in the record. A customer sees an engineer moving around, sees the field change later, and starts wondering whether the completed job report is trustworthy. I mean, they are not asking for a new feature in those conversations. They seem to need a plain explanation of when the app sends the update and what the office view is waiting for.
+
+7
+00:01:46.655 --> 00:01:57.320
+Jackie Drummond: That tracks. Wendy, are they reaching the same answer after the first reply, or reopening?
+
+8
+00:01:57.320 --> 00:02:08.696
+Wendy Akhtar: mostly reopened once. they want to know if they should tell the office to refresh again
+
+9
+00:02:08.696 --> 00:02:28.605
+Dominic Pollard: I mean, that is a wording problem as much as anything. Sort of a small gap between what people see and what they think the system has accepted.
+
+10
+00:02:28.605 --> 00:02:37.849
+Jackie Drummond: Dominic, from your community work, what would you put in the first response?
+
+11
+00:02:37.849 --> 00:03:41.130
+Dominic Pollard: I would lead with the practical bit, not the machinery. Say the engineer’s app update can take a moment to appear in the office view, then say what to look at before they chase it. You know, people read support replies while somebody is waiting on the phone. If the first two lines tell them what to do, fine. The rest can explain why. And I would avoid sounding as though the user caused it by refreshing at the wrong time, because that gets their back up pretty quickly.
+
+12
+00:03:41.130 --> 00:04:18.104
+Wendy Akhtar: yeah, i can tighten that. at the moment the saved reply starts with the sync bit and its a bit heavy. i can put the office check first, then the app update after. also the report question needs one line on its own, cos thats where they stop reading and reply again.
+
+13
+00:04:18.104 --> 00:06:20.401
+Clarence Stephens: The report question matters on the customer side too. When a manager is looking at completed work, they do not separate dispatch from reporting the way we do internally. They see one job moving through the day. So, um, I would keep the support wording factual and modest, then I can use the same language in my follow-ups. What seems to unsettle them is a mismatch between the live view and the report they need to send on. If we describe the check in the same order each time, it gives them something repeatable: look at the job, refresh the office view, then check the completed record after the update has arrived. I do not want to tell them it will always resolve in a particular way, because I cannot promise that. But I can explain the expected path and ask them to send a screenshot when it does not follow it. That gives Wendy something useful if it comes back, and it stops a success call becoming a long technical diagnosis.
+
+14
+00:06:20.401 --> 00:06:31.778
+Jackie Drummond: Good. Keep the first reply short, then. Clarence, use that same order in your follow-up notes.
+
+15
+00:06:31.778 --> 00:06:50.264
+Dominic Pollard: And leave room for the odd case. Well, if it has genuinely not updated, people need to feel they have a next step, not a lecture.
+
+16
+00:06:50.264 --> 00:06:50.975
+Wendy Akhtar: Right.
+
+17
+00:06:50.975 --> 00:06:55.242
+Jackie Drummond: What else is sitting there, Wendy?
+
+18
+00:06:55.242 --> 00:07:10.884
+Wendy Akhtar: report exports. a few people cant find the filters after changing the date range. no error, they just think the filters vanished
+
+19
+00:07:10.884 --> 00:08:06.345
+Clarence Stephens: That sounds familiar. The managers I speak with tend to set a date range, export, then return later and expect the same view to be sitting there. When it is not, they read that as lost work, even if the report itself is fine. What they seem to need is a quick cue about what persists and what needs selecting again. I can bring that into the next check-ins, but it needs to match what support is saying.
+
+20
+00:08:06.345 --> 00:09:43.045
+Dominic Pollard: Yeah, and I would be careful not to turn that into a big product argument in the reply. Tbh, somebody who cannot see a filter does not want a theory of saved state. They want to get the export out and get back to work. A small screenshot, if your support setup allows it, often does more than a paragraph. Or a numbered path, though not six steps, because by step four they have already started clicking elsewhere. I have seen community threads go sideways when people compare two screens that are technically the same but reached from different places. So the wording needs to name the screen and the action, then stop. If the filter still is not there, then it becomes a case for support to look at, not an argument with the customer.
+
+21
+00:09:43.045 --> 00:09:55.132
+Jackie Drummond: Wendy, can you adjust the saved response and flag any case where the filter is genuinely absent?
+
+22
+00:09:55.132 --> 00:09:59.398
+Wendy Akhtar: yep, ill do that after this
+
+23
+00:09:59.398 --> 00:10:00.820
+Clarence Stephens: Yep, noted.
+
+24
+00:10:00.820 --> 00:10:07.931
+Jackie Drummond: Clarence, anything from your calls that support should see sooner?
+
+25
+00:10:07.931 --> 00:10:09.353
+Clarence Stephens: go on.
+
+26
+00:10:09.353 --> 00:10:56.281
+Clarence Stephens: There is one recurring handover issue. Customers are training office staff and engineers at different times, so the office person knows the report view while the engineer only knows the job app. They then describe the same job using different labels. I can send Wendy the phrases customers are using, not as a script, just so the search terms in replies are closer to their language.
+
+27
+00:10:56.281 --> 00:10:58.414
+Dominic Pollard: Not from me.
+
+28
+00:10:58.414 --> 00:11:08.368
+Jackie Drummond: That would help. Dominic, any concern with feeding those phrases into the support wording?
+
+29
+00:11:08.368 --> 00:12:25.160
+Dominic Pollard: No concern, provided it stays plain. Well, use their words where they help, but do not copy a confused phrase so closely that the answer gets confusing too. The support reply can translate it gently. If somebody says the report disappeared, you can explain where it is and what changed on the screen. That feels more human than correcting them. And, um, it gives Clarence a consistent story when he is talking through adoption issues. I would also keep an eye on whether that same phrase starts appearing around dispatch and reports together, because then it may point to one underlying misunderstanding, rather than two unrelated support topics.
+
+30
+00:12:25.160 --> 00:12:36.536
+Wendy Akhtar: i can add those words to my notes. helps when people call it the wrong tab
+
+31
+00:12:36.536 --> 00:12:38.669
+Jackie Drummond: Fine by me.
+
+32
+00:12:38.669 --> 00:13:00.000
+Jackie Drummond: So, Wendy updates the two saved replies. Clarence sends the customer wording he is hearing. Dominic, thanks for the outside view. We’ll pick this up after those are in use.

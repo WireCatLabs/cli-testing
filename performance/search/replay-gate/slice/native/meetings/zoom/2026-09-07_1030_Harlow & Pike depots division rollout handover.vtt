@@ -1,0 +1,193 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:13.514
+Jackie Drummond: Morning, Jeanne, Stefan. Okay, shall we start?
+
+2
+00:00:13.514 --> 00:00:15.445
+Stefan Hartley: Morning.
+
+3
+00:00:15.445 --> 00:00:28.959
+Jeanne Page: morning, yep, i can hear you both
+
+4
+00:00:28.959 --> 00:01:13.362
+Jackie Drummond: Good. This is the Harlow & Pike depots division rollout handover, so I want the open bits spoken through before we leave it.
+
+5
+00:01:13.362 --> 00:03:13.057
+Jackie Drummond: The depots division rollout status is kickoff held. We had the kickoff with Corran Foods, and that gives us a live starting point, not a finished plan. Stefan, I mainly need your view on what IT needs sight of first. Jeanne is here from sales development to pass on the context she has, and I will keep the customer operations side moving.
+
+6
+00:03:13.057 --> 00:03:32.362
+Stefan Hartley: IT needs the access route first, then the data fields.
+
+7
+00:03:32.362 --> 00:03:34.293
+Jeanne Page: yeah.
+
+8
+00:03:34.293 --> 00:04:09.043
+Jackie Drummond: Okay, so access route first. Is that an internal Corran Foods check, or something you need from Kestrel?
+
+9
+00:04:09.043 --> 00:06:18.391
+Stefan Hartley: It starts with us. We need to see what the cloud platform asks for, then I can put it through our review. I do not need a sales overview for that. I need the practical bit: who signs in, what data is coming across, what gets held, and whether the depot users need anything installed locally. If it is browser access, say that plainly in the material.
+
+10
+00:06:18.391 --> 00:06:20.322
+Jeanne Page: mm.
+
+11
+00:06:20.322 --> 00:08:54.767
+Jackie Drummond: That is helpful. The platform is cloud based, so the operational users access it in a browser. For the review pack, I will pull together the sign-in approach, the data we need for scheduling, dispatch and reporting, and the points where Corran Foods controls access. I will not try to answer technical questions on the call if we have not checked them. Stefan, send the route you use for that review and I will get the right material into it.
+
+12
+00:08:54.767 --> 00:09:10.212
+Stefan Hartley: Fine. I can send the route after this.
+
+13
+00:09:10.212 --> 00:10:00.406
+Jeanne Page: i had noted the depot side wanted dispatch visible early, i think. not saying that changes the IT order, just so it does not get lost.
+
+14
+00:10:00.406 --> 00:10:54.462
+Jackie Drummond: It should stay in view. Dispatch is one of the reasons they are taking the platform, alongside scheduling and reporting. What did you hear around the day-to-day use?
+
+15
+00:10:54.462 --> 00:11:42.727
+Jeanne Page: they were talking about people seeing the next job and updates as things move, sort of. i did not get into system setup with them.
+
+16
+00:11:42.727 --> 00:11:44.657
+Stefan Hartley: Right.
+
+17
+00:11:44.657 --> 00:14:11.380
+Jackie Drummond: That matches the handover notes. The issue for us is not describing every screen now. It is getting the depot workflow described by Corran Foods in enough detail that Kestrel can configure against it. We need to hear where jobs arrive, who dispatches them, what an engineer reports back, and what the reporting users expect to see. Stefan, you may not own those answers, but can you point us to the place they should come from?
+
+18
+00:14:11.380 --> 00:14:17.172
+Jeanne Page: no, go on.
+
+19
+00:14:17.172 --> 00:14:55.783
+Stefan Hartley: I can ask for the operational contact to feed it through the project route. I will not invent their process.
+
+20
+00:14:55.783 --> 00:15:44.047
+Jackie Drummond: Exactly. Please do that. I will frame the questions so they are usable, not a big blank request. Then we can work from their answers.
+
+21
+00:15:44.047 --> 00:16:28.450
+Jeanne Page: yeah, so i can add the bits from the sales conversations into my notes, but i will leave the customer questions with Jackie.
+
+22
+00:16:28.450 --> 00:16:30.381
+Stefan Hartley: Yep.
+
+23
+00:16:30.381 --> 00:18:30.076
+Jackie Drummond: One thing I want to separate is access from operating decisions. IT can review the first. Corran Foods still needs to say who will use scheduling, who will dispatch, and who needs reports. If those names or roles shift later, that is normal, but we need an initial version to start the configuration discussion. Stefan, does that distinction work from your side?
+
+24
+00:18:30.076 --> 00:18:53.243
+Stefan Hartley: Yes. Keep the two threads separate and it will be easier internally.
+
+25
+00:18:53.243 --> 00:18:57.104
+Jeanne Page: i see.
+
+26
+00:18:57.104 --> 00:21:16.105
+Jackie Drummond: I will own the customer operations thread. I will, well, Kestrel will take that one: send the workflow questions, prepare the IT pack, and keep the handover moving. Stefan, you will send the Corran Foods review route and raise the operational input through the project route. Jeanne, capture anything from the sales side that helps explain why Harlow & Pike needs the rollout, but no need to turn that into a commitment.
+
+27
+00:21:16.105 --> 00:23:38.967
+Jeanne Page: yeah, so the context i have is mostly the interest in getting the depot work less scattered. i can write that up as context, not as a spec. i also have a couple of rough notes where they used different words for the same thing, like jobs, visits, callouts, so i will keep those visible for Jackie. tbh i do not want to flatten that into assumptions before Corran Foods says what they mean.
+
+28
+00:23:38.967 --> 00:23:58.273
+Stefan Hartley: That is sensible. Their terms may matter for the fields.
+
+29
+00:23:58.273 --> 00:26:32.718
+Jackie Drummond: Yes, and that is worth keeping. A label that sounds minor can affect how people recognise work when they are dispatching it. We can put their wording back to them in the questions, then use their answer. On the reporting side, I would ask what they currently need to know about completed work, delayed work and engineer activity. I am not asking you, Stefan, to define the reports now. I only want the route for getting the right people involved.
+
+30
+00:26:32.718 --> 00:26:59.746
+Stefan Hartley: I can get that routed. It may come back as one response or several.
+
+31
+00:26:59.746 --> 00:27:01.677
+Jeanne Page: fine.
+
+32
+00:27:01.677 --> 00:28:59.441
+Jackie Drummond: Sure, fine. Separate answers are still useful. We can line them up once they arrive. I would prefer we not guess from the kickoff discussion, because the people who use dispatch may describe the work differently from those reading reports. When you send the route, Stefan, I will keep the request brief enough that it can actually be answered, you know.
+
+33
+00:28:59.441 --> 00:29:11.025
+Stefan Hartley: Good. I will send it today.
+
+34
+00:29:11.025 --> 00:29:36.122
+Jeanne Page: Sure, I’ll gather the sales notes in one place for you too, Jackie.
+
+35
+00:29:36.122 --> 00:30:20.525
+Jackie Drummond: Please do. Keep any uncertainty in there as uncertainty. It is useful context, and it stops us asking the same opening questions twice.
+
+36
+00:30:20.525 --> 00:30:35.970
+Stefan Hartley: Do you need me on the workflow questions?
+
+37
+00:30:35.970 --> 00:30:37.900
+Jackie Drummond: Okay.
+
+38
+00:30:37.900 --> 00:32:43.387
+Jackie Drummond: Only if a question touches the IT review or access. I will send you the questions as well so you can see what has gone out, but I do not need you to answer for the depot users. If a response raises a technical concern, flag it and we will deal with that piece. Otherwise, I would keep your time on getting the review moving.
+
+39
+00:32:43.387 --> 00:32:45.318
+Jeanne Page: noted.
+
+40
+00:32:45.318 --> 00:33:08.484
+Stefan Hartley: That works. I will look for the pack when it comes through.
+
+41
+00:33:08.484 --> 00:34:56.596
+Jackie Drummond: I will send the pack after I have your route, so it goes to the right place. In the meantime I will draft it from the kickoff material and keep it limited to what IT needs. The workflow request can go alongside it, but as a separate item. That keeps the conversations readable for Corran Foods.
+
+42
+00:34:56.596 --> 00:34:58.527
+Jeanne Page: agreed.
+
+43
+00:34:58.527 --> 00:35:27.485
+Stefan Hartley: One point. Browser access is likely fine, but do not state that as approved yet.
+
+44
+00:35:27.485 --> 00:35:31.346
+Jackie Drummond: Carry on.
+
+45
+00:35:31.346 --> 00:36:00.305
+Stefan Hartley: We still need the review. Put it as the intended access method, pending our check.
+
+46
+00:36:00.305 --> 00:37:52.278
+Jackie Drummond: Yes, that is the wording I will use. Intended browser access, pending Corran Foods IT review. I will not present it as settled. Once you send the route, I can put that into the pack and send the workflow questions out. Jeanne, send your notes to me, and I will use them only as context for the handover.
+
+47
+00:37:52.278 --> 00:37:58.069
+Jeanne Page: will do, ta
+
+48
+00:37:58.069 --> 00:38:00.000
+Stefan Hartley: Done.

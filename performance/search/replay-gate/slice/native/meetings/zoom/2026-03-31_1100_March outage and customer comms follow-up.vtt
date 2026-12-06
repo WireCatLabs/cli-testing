@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:26.544
+Jackie Drummond: Okay, so, March outage and what we told customers. Alejandro, can you run through what actually happened first? Then we'll look at the comms.
+
+2
+00:00:26.544 --> 00:00:27.650
+Sonny Barnett: Yeah.
+
+3
+00:00:27.650 --> 00:00:51.982
+Alejandro Newman: Sure. So I'll go from the alerts, because that's where we have proper timestamps. Give me a second to pull it up.
+
+4
+00:00:51.982 --> 00:00:53.088
+Craig Hill: Right.
+
+5
+00:00:53.088 --> 00:04:13.272
+Alejandro Newman: So the first alert came in just after two in the morning, um, 2.07 I think, on the Tuesday. It was the database failover that didn't complete. The on-call engineer saw it at 2.15, restarted the primary, and that made it worse because the replica was still catching up. So we lost writes for roughly forty minutes. Then, uh, the API started returning errors around 3 and stayed that way till about half 5. So the, the actual customer facing downtime was two and a half hours, not the three hours we first said in the status post. FYI the status page also didn't update until 4.10, which is nearly two hours after the first alert, and that's the part customers were most annoyed about. The fix itself was simple in the end. We rebuilt the replica from the last snapshot and pointed traffic back. Where it got slow was nobody being sure who had the authority to call a full rollback. So that's the timeline. ETA for the written postmortem is end of this week, no, sorry, early next week.
+
+6
+00:04:13.272 --> 00:04:14.378
+Kyle Burgess: uh-huh
+
+7
+00:04:14.378 --> 00:06:48.111
+Samuel Morton: Can I add something on the comms side? Because, um, what I noticed going back through the tickets, and this is just from the support queue, not the forum, is that the first reply we sent was, well, it was a template from last year. It said we were experiencing degraded performance, but for a lot of people it was a complete outage, so, you know, the wording didn't match what they were seeing. Then the second message came in about three hours after that, and by then a few of the bigger accounts had already emailed their account managers directly. So I think the problem wasn't only the delay, it was that the first message was, um, wrong in tone. We sounded calm when they weren't. I'd say that's the thing to fix first, approx. before any tooling.
+
+8
+00:06:48.111 --> 00:06:55.853
+Sonny Barnett: How many customers were hit in total?
+
+9
+00:06:55.853 --> 00:08:54.194
+Alejandro Newman: So from the logs, about 1,900 active accounts saw errors, no, 1,940. Out of those, 212 opened a ticket and 37 were on the enterprise plan. Of the enterprise ones, I know at least six escalated to their account manager the same morning. The rest probably just waited it out and noticed on their own dashboards. So the ticket count is a lot smaller than the real impact, and that's worth remembering when we look at how bad the comms felt. People who didn't write in still saw nothing from us for a long time, and I don't think we can say they were fine with that.
+
+10
+00:08:54.194 --> 00:09:08.571
+Jackie Drummond: Okay, so that's useful. Kyle, what was the mood on the community side?
+
+11
+00:09:08.571 --> 00:10:52.535
+Kyle Burgess: yeah yeah so the forum was kind of loud that morning tbh. there were maybe a dozen threads by 9, mostly people asking is it just me. a couple were pretty angry, one guy said he'd lost a whole batch of orders, but most calmed down once someone posted the status link. the problem was the link was stale lol. i ended up replying by hand to like twenty people with what alejandro told me in the chat. i think a pinned post early would've saved a lot of that, if that makes sense
+
+12
+00:10:52.535 --> 00:10:54.747
+Craig Hill: Fair enough.
+
+13
+00:10:54.747 --> 00:11:31.244
+Samuel Morton: Are we doing a formal incident review for this, or is it just this call? And if so, who's actually in it, because last time it was, well, it was too many people.
+
+14
+00:11:31.244 --> 00:13:00.829
+Jackie Drummond: Yes, we are, and I've kept it small this time. So the incident review attendees are Carter Manning, Allan Bennett, Alfred Davison, Teddy Morrison and Connie Hughes. Five people, plus whoever from this group wants to listen in. Carter will lead it since he was closest to the failover. I'd like Alejandro's timeline as the starting document so we don't argue about when things happened. Pls send any extra points to me beforehand rather than raising them cold in the room
+
+15
+00:13:00.829 --> 00:14:24.885
+Samuel Morton: That's good, that's a sensible list. I only ask because, um, when we ran the one for the January thing, we had, I think, nine or ten people, and half of them hadn't read anything. So, well, five is better. One question though, does Connie cover the customer side or the engineering side? Because if it's engineering we still don't have anyone from support in the room, and that's where the first template reply came from.
+
+16
+00:14:24.885 --> 00:14:33.733
+Sonny Barnett: Support needs a seat. Kyle can cover it.
+
+17
+00:14:33.733 --> 00:14:49.217
+Kyle Burgess: yeah yeah i can do that, no problem pls just send me the invite
+
+18
+00:14:49.217 --> 00:14:56.959
+Craig Hill: OK. I'll draft the new outage template.
+
+19
+00:14:56.959 --> 00:16:40.922
+Alejandro Newman: So if Craig is doing the template, I'd suggest three versions. One for degraded, one for full outage, one for resolved. The old one only had a degraded wording, which is why it was wrong on the day. I can add the thresholds, e.g. error rate over five percent for ten minutes means we call it an outage and post within fifteen minutes. FYI those numbers are a starting point, we can argue about them in the review. I just want a rule that doesn't depend on someone's judgement at 2 in the morning.
+
+20
+00:16:40.922 --> 00:16:42.028
+Sonny Barnett: Good.
+
+21
+00:16:42.028 --> 00:17:14.101
+Jackie Drummond: Right, Craig has the template, Alejandro has the thresholds, and Kyle takes the support seat. Um, does anyone object to a pinned forum post being part of the plan?
+
+22
+00:17:14.101 --> 00:18:55.853
+Kyle Burgess: no objection from me, i'd actually push for it. when stuff breaks people go to the forum first, before the status page, at least the regulars do. so if we pin something within like ten minutes, even just we know and we're looking, that takes most of the heat out. the angry threads this time were mostly angry about silence not about the outage itself, tbh. also we should tell the mods what they're allowed to say, because two of them guessed at an ETA and got it wrong, which didn't help
+
+23
+00:18:55.853 --> 00:18:56.959
+Samuel Morton: Mm-hm.
+
+24
+00:18:56.959 --> 00:19:22.396
+Jackie Drummond: Good point on the mods. Kyle, can you write a short guide for them? Just what they can say and who to ping.
+
+25
+00:19:22.396 --> 00:19:29.032
+Craig Hill: I'll have the template by Friday.
+
+26
+00:19:29.032 --> 00:19:47.834
+Alejandro Newman: Fine. I'll send the timeline to the review group before then so it's in their hands early.
+
+27
+00:19:47.834 --> 00:20:22.120
+Samuel Morton: One more thing, and it might be, um, a bit outside this. Should we send something to the six enterprise accounts that escalated? A direct apology, not just the status post?
+
+28
+00:20:22.120 --> 00:20:28.756
+Sonny Barnett: Yes. Account managers send it. ASAP.
+
+29
+00:20:28.756 --> 00:20:46.452
+Kyle Burgess: i can give them the list of who emailed in, i've got it in a sheet
+
+30
+00:20:46.452 --> 00:20:48.664
+Jackie Drummond: Okay, ta.
+
+31
+00:20:48.664 --> 00:21:14.101
+Samuel Morton: Right, and I'll draft the wording for the account managers so they all say roughly the same thing. Not word for word, obviously.
+
+32
+00:21:14.101 --> 00:21:17.419
+Craig Hill: Keep it short.
+
+33
+00:21:17.419 --> 00:21:31.797
+Alejandro Newman: Agreed. Customers only need what happened, what we changed, and who to contact.
+
+34
+00:21:31.797 --> 00:22:03.871
+Jackie Drummond: Right, that’s the owners sorted. Samuel on the account manager wording, Kyle on the mod guide, Craig on the template, Alejandro on the timeline. Anything else before we stop?
+
+35
+00:22:03.871 --> 00:23:56.682
+Samuel Morton: Only that, um, I'd like us to agree who has the authority to call a rollback, since Alejandro mentioned that as the slow part. If nobody decides that in the review, we'll have the same delay next time, and the template won't help with that. So maybe, well, one named person on call, with a named backup, and it's written down somewhere people will actually look. I don't mind who it is, I just think it needs to be decided and not left as, you know, whoever's awake. Otherwise we're back here in six months with a different date on the postmortem.
+
+36
+00:23:56.682 --> 00:24:00.000
+Sonny Barnett: Fine by me.

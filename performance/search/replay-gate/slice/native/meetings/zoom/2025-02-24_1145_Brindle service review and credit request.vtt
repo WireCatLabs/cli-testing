@@ -1,0 +1,209 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:41.115
+Jackie Drummond: Right, this is the Brindle service review and credit request. Kerry, start where you are, then Ricardo can fill in the product side.
+
+2
+00:00:41.115 --> 00:00:42.903
+Kerry Skinner: yeah
+
+3
+00:00:42.903 --> 00:02:42.674
+Kerry Skinner: i spoke with Brindle this morning. they are still pretty wound up, mostly because each issue has been arriving as a separate thing for them. they don’t see our internal buckets, obviously. they see a dispatcher waiting, an engineer asking why the day changed, then someone chasing a report. the credit request came up after that. i said we were reviewing it, not that it was agreed.
+
+4
+00:02:42.674 --> 00:04:24.568
+Ricardo Bates: yeah, so from product’s side i can see why it feels like one bad week, even if the causes are sort of separate. i’ve been looking at the support notes and the timings don’t line up neatly enough for me to say there’s one root cause, tho. the calendar side has the clearest trail. exports, less so.
+
+5
+00:04:24.568 --> 00:04:26.356
+Jackie Drummond: mhm
+
+6
+00:04:26.356 --> 00:05:57.525
+Jackie Drummond: The Brindle health review needs the open pain points stated plainly: slow dispatch sync, mobile app logouts, report export timeouts, engineer calendar mismatch, and slow reply times. I do not want us folding those into one vague service issue. Kerry, they will ask what each one meant in the working day.
+
+7
+00:05:57.525 --> 00:07:07.242
+Kerry Skinner: yeah. dispatch were redoing assignments, and the engineers were getting different calendar views. the logouts made that worse because people had to get back into the app mid-job. i can talk through that bit, just not the technical cause.
+
+8
+00:07:07.242 --> 00:08:13.384
+Ricardo Bates: right, and i can cover the caveat there. the mismatch looked like data arriving late in one place, not calendars being overwritten. i say looked because the evidence is from the cases, not a clean reproduction yet.
+
+9
+00:08:13.384 --> 00:08:31.261
+Jackie Drummond: Good. What did Brindle actually ask for on the credit?
+
+10
+00:08:31.261 --> 00:09:53.491
+Kerry Skinner: they asked whether we would consider a service credit for the disruption, especially the time their dispatch team spent checking work twice. they did not put a number on it. i said i’d bring it into this review and come back after we had a position.
+
+11
+00:09:53.491 --> 00:09:58.854
+Ricardo Bates: no, go on
+
+12
+00:09:58.854 --> 00:10:31.031
+Jackie Drummond: Kerry, did they connect the request to a renewal conversation, or was it contained to the service issue?
+
+13
+00:10:31.031 --> 00:11:10.359
+Kerry Skinner: contained, mostly. they said trust had dropped. no threat or deadline from them. i don’t want to read too much into that.
+
+14
+00:11:10.359 --> 00:12:41.528
+Ricardo Bates: yeah, so that tracks with what i saw. if someone is checking dispatches by hand, the report timeout becomes more than an annoying screen. it means they’re already unsure whether yesterday’s numbers are complete. iirc the timeout reports were not every export, but enough that they stopped trusting the bigger ones.
+
+15
+00:12:41.528 --> 00:13:02.979
+Jackie Drummond: And our replies? I want the customer view, not our internal explanation.
+
+16
+00:13:02.979 --> 00:14:10.909
+Kerry Skinner: slow, in places. one case sat while the engineer calendar question was being passed around. i did keep Brindle updated, but the update was often that we were still checking. they heard that as no answer, fair enough.
+
+17
+00:14:10.909 --> 00:15:27.777
+Ricardo Bates: i think the awkward bit is that product did respond in the case, but it was after support had already told them someone was looking. so, um, from Brindle’s seat, that’s still a slow reply. there isn’t much value in defending the handoff.
+
+18
+00:15:27.777 --> 00:15:29.565
+Jackie Drummond: Right.
+
+19
+00:15:29.565 --> 00:16:17.830
+Jackie Drummond: For the health review, Elijah Sims is the presenter. He can take the opening, then we should keep the discussion with the people who own the follow-up.
+
+20
+00:16:17.830 --> 00:16:46.432
+Kerry Skinner: i’ll let him know the customer context, then. he needs the tone, not every case note.
+
+21
+00:16:46.432 --> 00:18:37.265
+Ricardo Bates: right, i can give Elijah the product wording before then. not a script, just the distinction between what we observed and what we still need to test. i don’t want him saying the calendar problem is fixed if all we’ve got is a likely cause. the mobile logouts are similar, honestly. there are reports, but the pattern isn’t stable enough for certainty.
+
+22
+00:18:37.265 --> 00:18:47.991
+Jackie Drummond: Send it to him today, pls.
+
+23
+00:18:47.991 --> 00:18:51.566
+Kerry Skinner: will do
+
+24
+00:18:51.566 --> 00:20:22.735
+Jackie Drummond: On the credit, I’m not ready to put an amount in front of Brindle. We need a recommendation that matches the disruption and the response gap, with the facts behind it. Kerry, can you pull the customer-facing timeline together? Not every internal comment, just what they experienced and when we replied.
+
+25
+00:20:22.735 --> 00:21:32.452
+Kerry Skinner: yes, i can do that. i’ll keep the case references in my notes in case anyone asks, but the main version will read like the customer’s week. i’ll flag where i’m unsure whether a reply reached the right person.
+
+26
+00:21:32.452 --> 00:21:34.240
+Ricardo Bates: agreed
+
+27
+00:21:34.240 --> 00:23:21.497
+Ricardo Bates: right, for my bit, i’ll separate the dispatch sync from the calendar mismatch, even though they overlap in the story. dispatch sync is about when assignment changes appeared. calendar mismatch is about the engineer view not matching what dispatch expected. that distinction may sound a bit fussy, but it affects whether the review says we’re investigating one pathway or two.
+
+28
+00:23:21.497 --> 00:23:46.524
+Jackie Drummond: It is useful. Keep it plain enough that Kerry can use it with Brindle.
+
+29
+00:23:46.524 --> 00:24:06.188
+Kerry Skinner: and report exports? they’ll ask if those are still timing out.
+
+30
+00:24:06.188 --> 00:24:09.763
+Ricardo Bates: i’m checking
+
+31
+00:24:09.763 --> 00:27:24.614
+Ricardo Bates: well, the export issue is the least clean one. the cases describe timeouts on larger report runs, but there are also successful runs around the same period. that could mean load, report size, a transient queue delay, or something else we haven’t seen. i don’t want to turn that into a confident explanation. what i can say is we’ve got enough to treat it as a real customer-impacting problem, and we’re checking the conditions around those runs. if Elijah gets pushed for a fix date, i think he should say we’re still validating it. that’s more useful than guessing, even if it feels a bit thin in the room.
+
+32
+00:27:24.614 --> 00:27:42.490
+Jackie Drummond: That is fine. We can be direct about the gap.
+
+33
+00:27:42.490 --> 00:28:12.880
+Kerry Skinner: mm. Brindle were more annoyed by no clear answer than by the words “still investigating”, i think.
+
+34
+00:28:12.880 --> 00:29:35.111
+Ricardo Bates: yeah. and, tbh, the app logout thread needs the same care. we can say we saw it reported, we are looking at why sessions ended, and we know it interrupted people in the field. i wouldn’t connect it to the other problems unless the evidence changes.
+
+35
+00:29:35.111 --> 00:30:07.288
+Jackie Drummond: Kerry, can you tell them we are considering the credit, but not frame it as a done deal?
+
+36
+00:30:07.288 --> 00:30:37.678
+Kerry Skinner: yeah, i can say it’s under review and explain the review has the service detail in it.
+
+37
+00:30:37.678 --> 00:31:09.855
+Jackie Drummond: Good. Keep the conversation calm. If they press for a figure, say we are still assessing the request.
+
+38
+00:31:09.855 --> 00:31:11.642
+Ricardo Bates: yep
+
+39
+00:31:11.642 --> 00:32:58.900
+Ricardo Bates: one thing, um, i’d avoid saying the dispatch sync is fully resolved. there was an improvement after the change we watched, but that is not the same as a clean close. if it comes up, we can say the behaviour improved and we’re continuing to watch it. that gives Brindle something concrete without pretending we’ve proved more than we have.
+
+40
+00:32:58.900 --> 00:33:14.989
+Jackie Drummond: Kerry, does that wording work from the customer side?
+
+41
+00:33:14.989 --> 00:33:40.015
+Kerry Skinner: yeah, mostly. “improved” is better than saying fixed. they’ll remember if it happens again.
+
+42
+00:33:40.015 --> 00:33:41.803
+Jackie Drummond: Exactly.
+
+43
+00:33:41.803 --> 00:34:31.856
+Kerry Skinner: i’ll send Elijah the context after this, then draft the timeline. can i include the slow reply point as a service issue, not tuck it under the cases?
+
+44
+00:34:31.856 --> 00:34:49.733
+Jackie Drummond: Yes. It belongs there. We should own that part plainly.
+
+45
+00:34:49.733 --> 00:36:42.353
+Ricardo Bates: right, when you send Elijah the notes, maybe put the five points in the order Brindle felt them. dispatch and calendars first, then the app interruption, reports, then the reply gap. not because that’s the technical order, just because it gives him a human way into it. sorry, that sounds a bit grand. i mean it keeps the meeting from starting in product-language.
+
+46
+00:36:42.353 --> 00:36:53.079
+Kerry Skinner: no, useful. i can do that.
+
+47
+00:36:53.079 --> 00:37:23.468
+Jackie Drummond: And Ricardo, send your caveats to Elijah directly. Kerry should not have to translate product uncertainty live.
+
+48
+00:37:23.468 --> 00:37:27.044
+Ricardo Bates: got it
+
+49
+00:37:27.044 --> 00:38:09.947
+Jackie Drummond: Right, with Kerry’s timeline and the product notes, I can review the credit recommendation. Then we can decide what to put back to Brindle.
+
+50
+00:38:09.947 --> 00:38:11.734
+Kerry Skinner: ta
+
+51
+00:38:11.734 --> 00:38:51.062
+Ricardo Bates: sounds good. i’ll get the notes across shortly, tho i may add one line if the export check gives us anything clearer.
+
+52
+00:38:51.062 --> 00:39:00.000
+Jackie Drummond: Fine. Let’s leave it there.

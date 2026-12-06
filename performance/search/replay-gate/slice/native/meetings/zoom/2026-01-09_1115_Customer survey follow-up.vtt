@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:13.333
+Jackie Drummond: Morning. It’s 2026-01-09, and this bit is on the survey follow-up.
+
+2
+00:00:13.333 --> 00:01:47.879
+Kendra Powell: so i pulled the comments into themes last night, kind of late, sorry. the scores arent the scary part tbh, people are still saying they like the service once they get somebody. it’s the bit before that where they get annoyed. a few wrote full timelines of chasing, then they’d switch to the billing thing, then back to chasing. i mean it reads like one bad day turns into three separate problems for them, if that makes sense
+
+3
+00:01:47.879 --> 00:01:56.364
+Leon Moore: Right. The chasing is the main issue.
+
+4
+00:01:56.364 --> 00:02:21.818
+Beatrice Swift: So did you split comments from current customers and people still onboarding? They tend to describe the same delay quite differently.
+
+5
+00:02:21.818 --> 00:02:54.545
+Neil Vaughan: Mm-hm. I kept those separate in the sheet. Current customers mostly describe a handoff problem, while newer accounts are still trying to find the first useful answer.
+
+6
+00:02:54.545 --> 00:02:58.182
+Shelby Fuller: yeah, got it
+
+7
+00:02:58.182 --> 00:05:06.667
+Jackie Drummond: Okay, shall we put an actual plan behind this, then. The top complaints are slow ticket replies, confusing invoices, mobile app crashes, missing reports, and long onboarding. I want support to take the oldest open tickets first each morning, not wait for the queue to sort itself. Finance needs a plain-language invoice note and a contact route on the bill. Product can own the crash list, with support feeding them examples as they arrive. For reports, we need someone checking the scheduled sends before customers do. And onboarding needs one named person through the first stretch, because people are getting passed around. Does that sound right?
+
+8
+00:05:06.667 --> 00:05:07.879
+Leon Moore: Right.
+
+9
+00:05:07.879 --> 00:06:49.697
+Neil Vaughan: The support part needs a little care. A quick comparison: some old tickets are genuinely waiting on a customer reply, versus tickets where we have simply not responded. If the team takes every oldest item first, they can spend the morning reopening dead threads. I would tag the waiting-on-us cases overnight, then put those at the top. The owner can still review the aged list, but they are looking at work they can move. That gives us something we can audit next week too.
+
+10
+00:06:49.697 --> 00:08:14.545
+Kendra Powell: yeah and people dont really mind a reply that says we’re checking, i mean, they mind silence. there was one comment where the person had sent screenshots and then heard nothing, so they assumed the whole account had broken. if support had said yep we saw it, give us a day, it probably wouldnt have become this massive invoice complaint too. bc they were already mad when the bill landed
+
+11
+00:08:14.545 --> 00:08:44.848
+Beatrice Swift: So we could give the morning person a short template for that first acknowledgement, then they can add a real ETA when they have one.
+
+12
+00:08:44.848 --> 00:08:49.697
+Leon Moore: Good. Keep it human.
+
+13
+00:08:49.697 --> 00:08:58.182
+Shelby Fuller: the invoice note needs less tiny text
+
+14
+00:08:58.182 --> 00:09:09.091
+Jackie Drummond: Mm, yes. It cannot read like a policy page.
+
+15
+00:09:09.091 --> 00:11:00.606
+Beatrice Swift: I can draft that with Finance. The useful bit may be the order of information. People look for what they paid, what period it covers, and why it changed, then they look for the technical detail only if something feels off. At the moment the adjustment language comes before the explanation, so it sounds as if we are charging them for a mistake. I’ll ask Finance for three real examples and write against those. Then Leon can say if it still sounds like an invoice from our side, not a help article.
+
+16
+00:11:00.606 --> 00:11:03.030
+Kendra Powell: yep, pls
+
+17
+00:11:03.030 --> 00:11:26.061
+Neil Vaughan: For the missing reports, I can trace whether the problem is generation, scheduling, or delivery. Those are different fixes.
+
+18
+00:11:26.061 --> 00:11:35.758
+Leon Moore: Start with delivery. That is what customers see.
+
+19
+00:11:35.758 --> 00:11:38.182
+Shelby Fuller: mhm, noted
+
+20
+00:11:38.182 --> 00:13:29.697
+Jackie Drummond: On the app crashes, I do not want support collecting vague notes for two weeks. Give them a small form: phone type, app version, what the person was doing, and whether they got back in. Kendra, you have seen the comments, so can you write it in normal words? People will tell us what happened if the prompts sound like a person wrote them. Neil, take the answers to Product twice a week, not as a giant pile at month end. If there is one repeat path, we deal with that first.
+
+21
+00:13:29.697 --> 00:13:57.576
+Kendra Powell: i can do that. and maybe add a bit for screenshots, bc people keep saying it froze but then describing totally different stuff
+
+22
+00:13:57.576 --> 00:14:00.000
+Leon Moore: That works.
+
+23
+00:14:00.000 --> 00:14:21.818
+Beatrice Swift: The onboarding owner, do we mean one person for every new account or one person coordinating the handoffs?
+
+24
+00:14:21.818 --> 00:14:32.727
+Shelby Fuller: coordination i think. one person per account sounds rough
+
+25
+00:14:32.727 --> 00:14:50.909
+Neil Vaughan: Agreed. One coordinator can see the gaps without becoming the person doing every setup task.
+
+26
+00:14:50.909 --> 00:14:53.333
+Kendra Powell: yeah, fair
+
+27
+00:14:53.333 --> 00:15:56.364
+Jackie Drummond: Right, coordination. Beatrice, draft the invoice note and the support acknowledgement. Neil, check the report path and set up the crash review. Kendra, do the customer-facing crash questions. Leon, I’d like you to look at the onboarding handoffs from the client side and tell us where it starts feeling like a handball.
+
+28
+00:15:56.364 --> 00:15:57.576
+Leon Moore: Agreed.
+
+29
+00:15:57.576 --> 00:17:46.667
+Kendra Powell: one thing before we go, the survey comments arent asking for loads of new features. i know the app one can sound like that, but mostly they want the existing bits to stop disappearing or to be explained when they change. the people who were nicest about us still had a very specific person they could reach. so, um, if we fix the reply gap and stop sending them confusing stuff while they wait, i think the rest is less dramatic. not easy, just less like five fires at once
+
+30
+00:17:46.667 --> 00:18:00.000
+Beatrice Swift: Right. I’ll put the drafts in the shared folder this afternoon.

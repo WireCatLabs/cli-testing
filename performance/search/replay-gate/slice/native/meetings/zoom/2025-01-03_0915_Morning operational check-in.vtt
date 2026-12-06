@@ -1,0 +1,185 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:15.303
+Jackie Drummond: Morning. Let’s keep this to live operational issues and anything that needs an owner.
+
+2
+00:00:15.303 --> 00:00:16.396
+Jaime Gibbs: Morning.
+
+3
+00:00:16.396 --> 00:00:32.791
+Nicole Freeman: Morning, Jackie. I have the dispatch view open if we need to look at anything.
+
+4
+00:00:32.791 --> 00:00:33.884
+Kristy Field: Yep.
+
+5
+00:00:33.884 --> 00:00:57.931
+Jackie Drummond: Kristy, start with what is sitting with tier one. Then Jaime can pick up the things that have gone past first response.
+
+6
+00:00:57.931 --> 00:01:17.606
+Kristy Field: mostly people asking why a job looks finished on the app but still shows open on the board
+
+7
+00:01:17.606 --> 00:01:23.071
+Jaime Gibbs: i saw those. same pattern?
+
+8
+00:01:23.071 --> 00:01:38.373
+Kristy Field: yeah, i think so. it happens after they send the report, then refresh later
+
+9
+00:01:38.373 --> 00:02:02.420
+Teddy Morrison: Is that visible in the hosted service straight away, or only after the mobile app has had a chance to sync back?
+
+10
+00:02:02.420 --> 00:03:45.166
+Nicole Freeman: From our side, it is not every completed job. That is why the teams are getting a bit stuck with it. A field engineer can finish a visit, attach the report and move on. The coordinator sees the report arrive, so they assume the job is closed, but the scheduling screen still has it in the active column. Then somebody calls the engineer while they are already driving to the next visit. We can work around it for a short spell, but it changes who our coordinators trust, and that becomes messy quite fast.
+
+11
+00:03:45.166 --> 00:03:46.259
+Jaime Gibbs: Mm.
+
+12
+00:03:46.259 --> 00:04:13.585
+Jackie Drummond: That is useful detail. Nicole, when it happens, are they refreshing the browser themselves or does the board change only after somebody opens the job?
+
+13
+00:04:13.585 --> 00:05:49.772
+Teddy Morrison: The short version is, there are two paths there and they do not always finish together. The report upload can reach the application first. The status update then goes through the worker queue, and the board reads the resulting job state. I am not saying that explains every case yet. We need to see whether the queue is slow, whether a message is being retried, or whether the application accepts the report and then declines the status transition for some reason. Those leave different traces on our side.
+
+14
+00:05:49.772 --> 00:06:12.726
+Kristy Field: oh yeah, some people said opening the job seemed to sort it, but not all of them. i didnt promise anything
+
+15
+00:06:12.726 --> 00:07:53.286
+Jackie Drummond: Good. Please keep it at observation, not workaround. If opening a job changes the state, we need to know whether that is a refresh effect or a separate action being triggered. Jaime, can tier two pull examples from the tickets Kristy has already marked? I do not want Brindle spending the morning reconstructing every case from memory. Teddy, if Jaime gives you the job references through the support route, can you compare the application events with the queue activity? We need evidence before anyone changes configuration or tells coordinators to behave differently.
+
+16
+00:07:53.286 --> 00:07:55.472
+Jaime Gibbs: Go on.
+
+17
+00:07:55.472 --> 00:09:39.310
+Teddy Morrison: I can do that. What would help most is the report submission event, the expected status change, and the point where the board was checked. Even an approximate sequence is useful. I mean, if you follow that through, we can tell whether the delay sits before the queue, inside it, or after delivery when the platform processes the message. If there is no matching event at all, that points us somewhere else. I will not call it a hosting fault until we have that comparison, because a healthy queue can still expose an application-side failure.
+
+18
+00:09:39.310 --> 00:10:04.450
+Nicole Freeman: That sounds sensible. My coordinators can add what they saw in the existing cases, but I need the impact kept practical for them.
+
+19
+00:10:04.450 --> 00:10:05.543
+Kristy Field: Right.
+
+20
+00:10:05.543 --> 00:11:08.939
+Jackie Drummond: So, just to place that, Kristy will tell callers we are investigating a delay between report submission and board status. No guessing about cause. Jaime owns the examples and Teddy checks the service evidence. Nicole, if someone is blocked from dispatching work, send that through the same case so it stays visible to the people looking at it.
+
+21
+00:11:08.939 --> 00:11:10.033
+Jaime Gibbs: No.
+
+22
+00:11:10.033 --> 00:11:15.498
+Jackie Drummond: No to the same case?
+
+23
+00:11:15.498 --> 00:12:50.592
+Jaime Gibbs: no, sorry. same case is good. i meant no new wording from us yet. i want to read the ones kristy flagged first, because some say the board was stale and some say the job reopened. Those might be different things. If we write one customer reply now, it could push them together when they are not. I’ll take the report and status sequence, then pass Teddy the clean set. Kristy can keep logging new reports with what the caller actually saw, even if it sounds repetitive.
+
+24
+00:12:50.592 --> 00:14:36.617
+Nicole Freeman: That distinction matters from our side. A stale board is awkward, but an apparently reopened job can lead somebody to schedule work twice. We have not sent anyone twice yet. I want to be careful saying that, because the coordinators are catching it by checking the report. Still, they should not have to use the report as a second dispatch screen. If the cases divide into those two behaviours, tell us in plain terms what to watch for while you investigate. Then I can decide how we handle the work desk for the rest of the day.
+
+25
+00:14:36.617 --> 00:15:19.245
+Teddy Morrison: Yes, and that gives us a cleaner test. A delayed update should show one eventual state transition. A reopen should show a later event changing it back, or an action that looks like one. Those are materially different traces.
+
+26
+00:15:19.245 --> 00:15:34.548
+Kristy Field: i can add a little note for what screen they were looking at too
+
+27
+00:15:34.548 --> 00:15:50.943
+Jackie Drummond: Please do. Keep the note simple enough that it does not slow the call down.
+
+28
+00:15:50.943 --> 00:15:52.036
+Jaime Gibbs: Agreed.
+
+29
+00:15:52.036 --> 00:17:43.526
+Nicole Freeman: There is one other operational thing. The coordinator view is the concern, not the engineers’ app. The engineers can still complete work and submit reports. That is important because we do not want anyone told to stop using the app when the trouble is on the office side. The people on the desk need a clear temporary rule for deciding whether work is still live. At the moment they are checking the report, then checking the job, then asking the engineer if there is any doubt. It is safe, but it is slow and it creates calls that should not be needed.
+
+30
+00:17:43.526 --> 00:17:44.619
+Kristy Field: okay
+
+31
+00:17:44.619 --> 00:18:43.643
+Jackie Drummond: Nicole, can you keep that temporary rule with your operations team for now? We can describe the platform behaviour we are seeing, but the decision about dispatching work sits with Brindle. Once Jaime has separated the cases, we can give you a clearer update on whether the job state is delayed or changing unexpectedly.
+
+32
+00:18:43.643 --> 00:18:44.736
+Teddy Morrison: Fine.
+
+33
+00:18:44.736 --> 00:20:28.575
+Nicole Freeman: Yes. We will keep the report check in place for any job that looks active after an engineer has completed it. I do not want that framed as a fix. It is a temporary control while we understand the system behaviour. If the support case shows a job has genuinely reopened, I need that called out directly, because the response from our desk would be different. For a delayed display, we can hold the job and watch it. For a reopened one, we need to check whether work has been put back into the schedule.
+
+34
+00:20:28.575 --> 00:20:36.226
+Jaime Gibbs: right, got it. i’ll label those separately
+
+35
+00:20:36.226 --> 00:20:51.529
+Kristy Field: and i’ll stop saying refresh might fix it. ppl hear that as the answer
+
+36
+00:20:51.529 --> 00:21:16.669
+Jackie Drummond: Yes. Say we are reviewing the status delay, and route any dispatch risk into the case. That is enough for the front line.
+
+37
+00:21:16.669 --> 00:21:53.832
+Teddy Morrison: I will look for any service-side signal that lines up with the examples once Jaime sends them. If the queue is quiet and the application events are complete, I will say that plainly too.
+
+38
+00:21:53.832 --> 00:21:54.925
+Nicole Freeman: Thanks.
+
+39
+00:21:54.925 --> 00:22:05.856
+Jackie Drummond: Anything else live from Brindle before we close this segment?
+
+40
+00:22:05.856 --> 00:23:49.694
+Nicole Freeman: One small concern, though it may be related. Some coordinators are leaving the board open for most of the day. If the status only catches up after they reopen a job, we need to know whether a full browser refresh changes anything. I am not asking people to test that on active work yet. I would prefer your team tells us whether it is useful, because a loose instruction to refresh can create a lot of noise and people may think the issue has gone away when it has only changed what they can see.
+
+41
+00:23:49.694 --> 00:23:50.787
+Jaime Gibbs: Okay.
+
+42
+00:23:50.787 --> 00:25:24.789
+Teddy Morrison: That is a fair caution. The board may have its own refresh cadence, but I do not want to infer that from a few anecdotes. I can check whether the board requests are returning current state when the cases occur. If they are, the problem is upstream of the display. If they are not, we need Kestrel to inspect the application side of that path. Either way, telling users to refresh repeatedly would muddy the evidence, so I would hold off on that for the moment.
+
+43
+00:25:24.789 --> 00:25:36.812
+Kristy Field: yeah, checking it now would make the tickets harder to read
+
+44
+00:25:36.812 --> 00:26:19.440
+Jackie Drummond: All right. Jaime will take the existing examples, Kristy keeps the intake factual, Teddy checks the service traces, and Nicole keeps the temporary dispatch control with Brindle. We will speak again when there is evidence worth sharing, not speculation.
+
+45
+00:26:19.440 --> 00:26:22.720
+Nicole Freeman: Works for us.
+
+46
+00:26:22.720 --> 00:28:00.000
+Teddy Morrison: One final point from me. When the examples arrive, I will compare the report event, the job-state event and the board read in that order. I will flag gaps, retries, or a clean handoff with an unexpected result. That should give Jackie and Jaime something concrete to take through the Kestrel side, while Nicole has a clear distinction between a display delay and a job state that has changed. Until then, I would keep the current control narrow and avoid asking the engineers to alter their normal completion flow.

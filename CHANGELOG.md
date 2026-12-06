@@ -10,6 +10,14 @@ Every entry says what changed as a caller sees it, why, and what to watch for â€
 
 ### Added
 
+- **A search regression gate for cli-core and wcat releases.** `bin/search-replay-gate run --candidate <wcat>`
+  replays the v3 benchmark agents' saved `wcat search all` calls on a slice of its synthetic corpus, the last wcat
+  on npm against the candidate, with no model call. It fails when a person card the query never named takes a place
+  on over 5% of first pages, when fewer answer records reach a page than with the last release (over the session
+  and within its first 1, 2 and 3 calls), or when a session loses the newest of its answer records (a correction)
+  from the first 3 calls. The first run builds the store (about 30 minutes); each run replays 293 calls per build.
+  It runs from a cli-testing checkout, not from the npm package. See
+  [performance/search/replay-gate](performance/search/replay-gate/README.md).
 - **Checks of the path an agent took, not only of its answer.** `cli-testing agent trajectory <transcript.jsonl>
   <checks.json>` reads a Claude Code `stream-json` transcript into tool calls (name, input, status, turn) and checks
   them: a tool called with given input fields (`called`, with `min` and `max`), calls in order with others between

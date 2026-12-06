@@ -1,0 +1,3 @@
+external_id,direction,amount,currency,date,description,counterparty_name,reference,wallet
+B80AYQ4Z9J8D78YLEF,out,26.65,GBP,2026-11-30,CARD PAYMENT TO LITTLE MARSDEN ROAD RUNNERS,Little Marsden Road Runners,,card
+QFKTZGD7J2GNW9N1DD,out,37.35,GBP,2026-11-30,CARD PAYMENT TO WREN NOODLE BAR,Wren Noodle Bar,,card

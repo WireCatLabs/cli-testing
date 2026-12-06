@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:23.517
+Jackie Drummond: Right, so, help centre clear-out. Ray, where did we land on the article count last week?
+
+2
+00:00:23.517 --> 00:03:05.197
+Ray Shepherd: so, um, when I pulled the export on Tuesday it was 312 articles, i mean 321, sorry, 321 live. And of those about 140 haven't been opened in a year. I mean the analytics only go back twelve months so it could be more. There's a whole block of old billing stuff from before we changed provider, the Corran Pay ones, that's maybe 35 on its own. Those are just wrong now. Then there's the duplicates, like three different 'reset your password' pages, one of them still has the old logo on it. So, um, my gut says we archive the 140 and merge the duplicates and see what's left.
+
+3
+00:03:05.197 --> 00:03:06.667
+Wayne Chadwick: yeah
+
+4
+00:03:06.667 --> 00:03:30.184
+Jackie Drummond: Mm, archive not delete though. I don't want to lose anything if support needs it back.
+
+5
+00:03:30.184 --> 00:03:41.942
+Wayne Chadwick: who signs off the rewrites again? i forget
+
+6
+00:03:41.942 --> 00:04:53.963
+Jackie Drummond: So the style guide has a list. Sign off reviewers are Sarah Turnbull, Alfred Davison, Stephanie Hargreaves, Alejandro Newman and Ricardo Bates. Any rewrite goes to one of them before it goes live, doesn't matter which. Pls don't publish without it, we got caught on that in the spring.
+
+7
+00:04:53.963 --> 00:05:16.010
+Ray Shepherd: right, ta. is Alfred still on leave tho, i thought he was out till october
+
+8
+00:05:16.010 --> 00:05:30.709
+Jackie Drummond: Back on the 6th I think. Anyway there's four others.
+
+9
+00:05:30.709 --> 00:05:32.178
+Wayne Chadwick: uh-huh
+
+10
+00:05:32.178 --> 00:08:00.630
+Ray Shepherd: Right, uh, the other thing, and honestly this is the bit that really worries me, is the search. Like if we archive 140 pages the search results change and people who bookmarked stuff get a dead page. We'd then need redirects, at least for the top twenty, or thirty, whatever the analytics say. I did a rough list of the ones that still get traffic even though they're out of date. The refund one gets like, uh, 400 hits a month and it's wrong. That's the first thing i'd fix, truly it's embarrassing, you know, it's just not right any more.
+
+11
+00:08:00.630 --> 00:08:02.100
+Jackie Drummond: Mm
+
+12
+00:08:02.100 --> 00:09:59.685
+Wayne Chadwick: i can do the redirects. tbh it's just a csv upload, the tool takes it. i did it for the old forum last year and it took an afternoon, maybe less. the only thing is we need the old url and the new url side by side, and someone has to check the new ones actually exist. otherwise we just send people to another 404 lol. so ray if you send the list with the new targets i'll map it
+
+13
+00:09:59.685 --> 00:10:12.913
+Jackie Drummond: Yeah that works. Ray, can you do the targets?
+
+14
+00:10:12.913 --> 00:10:14.383
+Ray Shepherd: right
+
+15
+00:10:14.383 --> 00:10:18.793
+Wayne Chadwick: by when tho
+
+16
+00:10:18.793 --> 00:10:34.961
+Ray Shepherd: well, friday? so the 3rd, not tomorrow. tomorrow's way too soon
+
+17
+00:10:34.961 --> 00:10:37.900
+Jackie Drummond: Go on
+
+18
+00:10:37.900 --> 00:10:55.538
+Ray Shepherd: no that's it, the 3rd, and then Wayne gets a few days
+
+19
+00:10:55.538 --> 00:11:08.766
+Wayne Chadwick: fine by me. the 8th for the upload then
+
+20
+00:11:08.766 --> 00:13:19.580
+Ray Shepherd: uh, can i flag one more thing, because it's the rewrites really. Of the 321, once we've archived and merged, i reckon we're at around 120 that actually need a rewrite, not just a tidy. The setup guides especially, the screenshots are from the old dashboard, like the blue one. Honestly, nobody has the blue one any more. If each reviewer takes, what, 24 each, that's, uh, five reviewers, 120 divided by five, yeah 24. Well, that feels pretty doable over about a month but it depends who's free.
+
+21
+00:13:19.580 --> 00:13:21.050
+Wayne Chadwick: yep
+
+22
+00:13:21.050 --> 00:13:34.278
+Jackie Drummond: Right, but the reviewers aren't writing them. Who's writing?
+
+23
+00:13:34.278 --> 00:16:10.079
+Ray Shepherd: so honestly, um, me and Wayne mostly i'd have thought, and support can pitch in on the ones they get asked about most. I did write a handful of the setup ones in the summer and they were fine, took about forty minutes each if you've got the screenshots ready. The screenshots are the slow bit. You have to log in on the test account and it's always logged out, and then the two factor thing sends a code to Dana's old phone, which is, you know, still a problem we haven't fixed. So maybe ask IT to sort that first or we'll lose a day.
+
+24
+00:16:10.079 --> 00:18:17.953
+Wayne Chadwick: yeah the test account is a pain. last time i got locked out for an hour. i'd say let's get that fixed before anything else, then screenshots are quick. and maybe we batch them, do all the setup guides in one go so the dashboard looks the same across them, and then the billing ones separately. otherwise we end up retaking half of them because someone changed a menu. also i'd want a template, like one layout everyone uses, so the reviewers aren't fixing formatting all day
+
+25
+00:18:17.953 --> 00:18:20.892
+Jackie Drummond: Fair enough
+
+26
+00:18:20.892 --> 00:20:59.633
+Ray Shepherd: honestly the template's easy, there's one in the style guide already, uh, page six i think. Or seven. It's got the headline, a one line summary, the steps numbered, and a bit at the bottom for 'still stuck, contact us'. The only thing is people ignore the summary line and then the search snippet looks terrible. So if we're doing this properly i'd make the summary line compulsory, like the reviewer bounces it if it's missing. That's, uh, a small thing but it makes a big difference to how the search page looks, you know, i checked a few and the ones with a summary are clearly better.
+
+27
+00:20:59.633 --> 00:21:09.921
+Jackie Drummond: Good, add that to the checklist pls.
+
+28
+00:21:09.921 --> 00:21:15.801
+Wayne Chadwick: i'll add it tonight
+
+29
+00:21:15.801 --> 00:21:45.197
+Ray Shepherd: ta x. and the 35 Corran Pay ones, do we just archive those straight off or does someone check first
+
+30
+00:21:45.197 --> 00:22:01.365
+Jackie Drummond: Archive straight off. If it's pre-switch it's wrong, no point checking.
+
+31
+00:22:01.365 --> 00:22:19.003
+Wayne Chadwick: what about the ones that mention both, like half old half new
+
+32
+00:22:19.003 --> 00:22:39.580
+Ray Shepherd: there's maybe four or five, um, six. i'll put those on the rewrite pile
+
+33
+00:22:39.580 --> 00:24:51.864
+Jackie Drummond: Right, so let me say where we are, because I don't want this drifting. Ray sends redirect targets by the 3rd. Wayne uploads on the 8th. Ray archives the 140 and the Corran Pay pages this week, and flags the half and half ones for rewrite. Wayne adds the summary line to the checklist tonight. And I'll ask IT about the test account login tomorrow morning. Rewrites start once that's fixed, and I'd like a first batch of twenty with reviewers by the end of next week. Anything I've missed?
+
+34
+00:24:51.864 --> 00:24:59.213
+Wayne Chadwick: no that's all i had
+
+35
+00:24:59.213 --> 00:25:00.682
+Ray Shepherd: ta
+
+36
+00:25:00.682 --> 00:25:15.381
+Jackie Drummond: Ray, you were saying something about the refund page earlier?
+
+37
+00:25:15.381 --> 00:25:28.609
+Wayne Chadwick: yeah that one gets hit the most i think
+
+38
+00:25:28.609 --> 00:27:43.832
+Ray Shepherd: Right, uh, the refund page. Honestly i'd do that one first, before the batch, like today if i can. It says 14 days and we changed it to 30 ages ago, which means people are emailing support saying they've missed the window when they haven't. I'll just fix the number and put it to a reviewer straight away so it's not sat waiting. It's a two minute change really, it's the review that takes the time. Then i'll tell support it's updated, that way they stop quoting the old one on tickets.
+
+39
+00:27:43.832 --> 00:27:51.181
+Jackie Drummond: Good. Do that today then
+
+40
+00:27:51.181 --> 00:27:54.121
+Wayne Chadwick: lol yeah
+
+41
+00:27:54.121 --> 00:28:00.000
+Jackie Drummond: Right, that's us then.

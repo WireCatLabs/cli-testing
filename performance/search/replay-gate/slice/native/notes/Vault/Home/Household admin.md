@@ -1,0 +1,36 @@
+---
+date: 2025-02-27T21:37:00+00:00
+tags:
+  - admin
+  - home
+  - work
+---
+
+- household bill: £100.70 - allow for it in this month's running total
+- [ ] move the washing before the evening
+- kitchen: wipe the cupboard fronts, especially by the kettle
+- food plan: soup / pasta / eggs on toast / freezer veg
+- [ ] use up the open yoghurt
+- customer operations: start with anything waiting on a decision; then the old replies
+- [[Jackie Drummond]] - keep the queue notes short and useful
+- paper pile beside desk: one pass only, no rearranging it into a different pile
+- [ ] find the spare light bulbs
+- dust living room shelf
+- put clean towels away
+- check which cleaning things are nearly gone
+- Monday: packed lunch, water bottle, charger
+- [ ] write down questions before the next work catch-up
+- no new notebooks
+- small jobs: tighten loose handle; wipe the mirror; empty bedroom bin
+- leave fifteen minutes at the end of the day for tomorrow's first task
+- wardrobe: pull out anything not worn through winter
+- [ ] mend coat pocket if the thread is still there
+- keep receipts together until the bank line catches up
+- messages: reply to the easy ones first, then archive
+- take a break away from the desk, even if it is just tea by the window
+- work bag: notebook, charger, tissues, keys
+- meals need less planning than this; just make enough for tomorrow too
+- [[Jackie Drummond]] - block an hour for the awkward customer cases, without meetings over it
+- [ ] clean out the fridge drawer before the next food shop
+- check the plant soil; it looked dry
+- bedtime earlier if possible

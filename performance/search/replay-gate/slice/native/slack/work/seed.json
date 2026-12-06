@@ -1,0 +1,5393 @@
+{
+ "synthetic": true,
+ "account": {
+  "id": "ULL47BCU49X",
+  "name": "Jackie Drummond",
+  "username": null
+ },
+ "people": [
+  {
+   "id": "B6T7U75L5JX",
+   "name": "Calendar",
+   "username": null
+  },
+  {
+   "id": "BG7UA0LSNF3",
+   "name": "Deploybot",
+   "username": null
+  },
+  {
+   "id": "BHAVTFSCNWV",
+   "name": "Statusbot",
+   "username": null
+  },
+  {
+   "id": "BRNE187JNDP",
+   "name": "PagerAlert",
+   "username": null
+  },
+  {
+   "id": "U11323R5YBX",
+   "name": "Wanda Atkins",
+   "username": null
+  },
+  {
+   "id": "U1HZ0W0L46Z",
+   "name": "Gilbert Cunningham",
+   "username": null
+  },
+  {
+   "id": "U1XWXWPY45V",
+   "name": "Craig Hill",
+   "username": null
+  },
+  {
+   "id": "U2ZX0PNGAES",
+   "name": "Daniel Noble",
+   "username": null
+  },
+  {
+   "id": "U3TX0RGP3G0",
+   "name": "Sarah Turnbull",
+   "username": null
+  },
+  {
+   "id": "U3X28YVM1VP",
+   "name": "Isabel Gibbons",
+   "username": null
+  },
+  {
+   "id": "U4BHZX5KKMH",
+   "name": "Gary Stevens",
+   "username": null
+  },
+  {
+   "id": "U65D2KS3Z8H",
+   "name": "Louise Metcalfe",
+   "username": null
+  },
+  {
+   "id": "U7CKXBE4WLN",
+   "name": "Marcus Kirby",
+   "username": null
+  },
+  {
+   "id": "U83E281DECZ",
+   "name": "Leslie Rhodes",
+   "username": null
+  },
+  {
+   "id": "U8SRJG2NVMV",
+   "name": "Allan Evans",
+   "username": null
+  },
+  {
+   "id": "U9ZGAUEZ2AM",
+   "name": "Samuel Morton",
+   "username": null
+  },
+  {
+   "id": "UA2USUEQB0V",
+   "name": "Kerry Skinner",
+   "username": null
+  },
+  {
+   "id": "UAM760ZEPSP",
+   "name": "Tomas Hopkins",
+   "username": null
+  },
+  {
+   "id": "UAZVMYJC25R",
+   "name": "Wayne Chadwick",
+   "username": null
+  },
+  {
+   "id": "UBNXWMF9XVT",
+   "name": "Brenda Stokes",
+   "username": null
+  },
+  {
+   "id": "UC2F9HYCRZY",
+   "name": "Walter Walton",
+   "username": null
+  },
+  {
+   "id": "UCE0AF2NZQ8",
+   "name": "Alfred Davison",
+   "username": null
+  },
+  {
+   "id": "UD48117BEXU",
+   "name": "Neil Vaughan",
+   "username": null
+  },
+  {
+   "id": "UDGKTKZFGR2",
+   "name": "Connie Hughes",
+   "username": null
+  },
+  {
+   "id": "UE3DAEN80QQ",
+   "name": "Shane Nelson",
+   "username": null
+  },
+  {
+   "id": "UE9E6507720",
+   "name": "Ray Shepherd",
+   "username": null
+  },
+  {
+   "id": "UFWLR791K20",
+   "name": "Dylan Cook",
+   "username": null
+  },
+  {
+   "id": "UH4VF6EQW6D",
+   "name": "Clarence Stephens",
+   "username": null
+  },
+  {
+   "id": "UHSQFS3EFDW",
+   "name": "Kristy Field",
+   "username": null
+  },
+  {
+   "id": "UJAMMCA174E",
+   "name": "Jean Chan",
+   "username": null
+  },
+  {
+   "id": "UJNCCCFES5F",
+   "name": "Jonathan Crawford",
+   "username": null
+  },
+  {
+   "id": "UJNSA48N4G8",
+   "name": "Toni Conway",
+   "username": null
+  },
+  {
+   "id": "UKUHG6QPVMK",
+   "name": "Martin Armstrong",
+   "username": null
+  },
+  {
+   "id": "UKX38786H3G",
+   "name": "Ray Shepherd",
+   "username": null
+  },
+  {
+   "id": "UL6KJ4T4H9F",
+   "name": "Jeanne Page",
+   "username": null
+  },
+  {
+   "id": "UMRUHT82UVU",
+   "name": "Alejandro Newman",
+   "username": null
+  },
+  {
+   "id": "UN65604PDFV",
+   "name": "Stephanie Hargreaves",
+   "username": null
+  },
+  {
+   "id": "UN6WW30G22X",
+   "name": "Rhonda Ball",
+   "username": null
+  },
+  {
+   "id": "UNBYB2R2VUK",
+   "name": "Elijah Sims",
+   "username": null
+  },
+  {
+   "id": "UPLWTJJHBHC",
+   "name": "Bradley Carr",
+   "username": null
+  },
+  {
+   "id": "UQ4QLFMX7NQ",
+   "name": "Armando Donnelly",
+   "username": null
+  },
+  {
+   "id": "UR4UMYEH0HM",
+   "name": "Beatrice Swift",
+   "username": null
+  },
+  {
+   "id": "URZJ0D7L5E8",
+   "name": "Byron Schofield",
+   "username": null
+  },
+  {
+   "id": "USLZ8P7GQSS",
+   "name": "Emily McCarthy",
+   "username": null
+  },
+  {
+   "id": "UUM8905X1UM",
+   "name": "Misty Warner",
+   "username": null
+  },
+  {
+   "id": "UVH17QMLWPW",
+   "name": "Ella Pearson",
+   "username": null
+  },
+  {
+   "id": "UW2QHXV0K32",
+   "name": "Ricardo Bates",
+   "username": null
+  },
+  {
+   "id": "UWBSMEE49KA",
+   "name": "Jaime Gibbs",
+   "username": null
+  },
+  {
+   "id": "UXWBV0BKD2M",
+   "name": "Carter Manning",
+   "username": null
+  },
+  {
+   "id": "UY4A3E7ZJ9X",
+   "name": "Kendra Powell",
+   "username": null
+  },
+  {
+   "id": "UY8N3MNTJJB",
+   "name": "Allan Bennett",
+   "username": null
+  },
+  {
+   "id": "UYA43B8C8Z3",
+   "name": "Justin Charlton",
+   "username": null
+  },
+  {
+   "id": "UZWA87H9YYH",
+   "name": "Anita Moss",
+   "username": null
+  }
+ ],
+ "chats": [
+  {
+   "id": "C1685FW3K6W",
+   "title": "customer-voice",
+   "kind": "group"
+  },
+  {
+   "id": "C3FDG4MTNXX",
+   "title": "helpdesk-migration",
+   "kind": "group"
+  },
+  {
+   "id": "C483MBYP31Q",
+   "title": "random",
+   "kind": "group"
+  },
+  {
+   "id": "C7MJJWK3B3T",
+   "title": "support-leads",
+   "kind": "group"
+  },
+  {
+   "id": "CC0MH9W9Y8U",
+   "title": "support-escalations",
+   "kind": "group"
+  },
+  {
+   "id": "CFWQA392WAF",
+   "title": "hiring",
+   "kind": "group"
+  },
+  {
+   "id": "CGD28U0WVDC",
+   "title": "cs-team",
+   "kind": "group"
+  },
+  {
+   "id": "CH7CRF7MFTW",
+   "title": "general",
+   "kind": "group"
+  },
+  {
+   "id": "CKF8H1ZSR0K",
+   "title": "wins",
+   "kind": "group"
+  },
+  {
+   "id": "CVSW5M00S2S",
+   "title": "incidents",
+   "kind": "group"
+  },
+  {
+   "id": "CYW0PW00VYP",
+   "title": "onboarding",
+   "kind": "group"
+  },
+  {
+   "id": "D0A8LNXT89A",
+   "title": "Alejandro Newman",
+   "kind": "dialog"
+  },
+  {
+   "id": "DA35U7EF8V4",
+   "title": "Ray Shepherd",
+   "kind": "dialog"
+  },
+  {
+   "id": "DB0N39JVE47",
+   "title": "Alfred Davison",
+   "kind": "dialog"
+  },
+  {
+   "id": "DC5Y23EDW8D",
+   "title": "Louise Metcalfe",
+   "kind": "dialog"
+  },
+  {
+   "id": "DDH9T525SH1",
+   "title": "Bradley Carr",
+   "kind": "dialog"
+  },
+  {
+   "id": "DF7XN522W8U",
+   "title": "Isabel Gibbons",
+   "kind": "dialog"
+  },
+  {
+   "id": "DP5N5ZGZZ4Y",
+   "title": "Jaime Gibbs",
+   "kind": "dialog"
+  },
+  {
+   "id": "DU43BPLV5TS",
+   "title": "Anita Moss",
+   "kind": "dialog"
+  },
+  {
+   "id": "GRGWDZRLQNH",
+   "title": "Jackie, Alejandro, Kristy",
+   "kind": "group"
+  },
+  {
+   "id": "GRH9YSB8SRZ",
+   "title": "Jackie, Ella, Rhonda",
+   "kind": "group"
+  },
+  {
+   "id": "GZEPW8C4KZX",
+   "title": "Jackie, Wanda, Jean",
+   "kind": "group"
+  }
+ ],
+ "members": {
+  "CYW0PW00VYP": [
+   {
+    "id": "UJAMMCA174E",
+    "name": "Jean Chan",
+    "username": null
+   },
+   {
+    "id": "UJNCCCFES5F",
+    "name": "Jonathan Crawford",
+    "username": null
+   },
+   {
+    "id": "ULL47BCU49X",
+    "name": "Jackie Drummond",
+    "username": null
+   },
+   {
+    "id": "U65D2KS3Z8H",
+    "name": "Louise Metcalfe",
+    "username": null
+   },
+   {
+    "id": "UH4VF6EQW6D",
+    "name": "Clarence Stephens",
+    "username": null
+   },
+   {
+    "id": "B6T7U75L5JX",
+    "name": "Calendar",
+    "username": null
+   },
+   {
+    "id": "UYA43B8C8Z3",
+    "name": "Justin Charlton",
+    "username": null
+   },
+   {
+    "id": "BG7UA0LSNF3",
+    "name": "Deploybot",
+    "username": null
+   },
+   {
+    "id": "BRNE187JNDP",
+    "name": "PagerAlert",
+    "username": null
+   },
+   {
+    "id": "UD48117BEXU",
+    "name": "Neil Vaughan",
+    "username": null
+   }
+  ],
+  "CC0MH9W9Y8U": [
+   {
+    "id": "ULL47BCU49X",
+    "name": "Jackie Drummond",
+    "username": null
+   },
+   {
+    "id": "U2ZX0PNGAES",
+    "name": "Daniel Noble",
+    "username": null
+   },
+   {
+    "id": "UC2F9HYCRZY",
+    "name": "Walter Walton",
+    "username": null
+   },
+   {
+    "id": "UN65604PDFV",
+    "name": "Stephanie Hargreaves",
+    "username": null
+   },
+   {
+    "id": "UWBSMEE49KA",
+    "name": "Jaime Gibbs",
+    "username": null
+   },
+   {
+    "id": "UCE0AF2NZQ8",
+    "name": "Alfred Davison",
+    "username": null
+   },
+   {
+    "id": "BRNE187JNDP",
+    "name": "PagerAlert",
+    "username": null
+   },
+   {
+    "id": "B6T7U75L5JX",
+    "name": "Calendar",
+    "username": null
+   },
+   {
+    "id": "UAM760ZEPSP",
+    "name": "Tomas Hopkins",
+    "username": null
+   },
+   {
+    "id": "UBNXWMF9XVT",
+    "name": "Brenda Stokes",
+    "username": null
+   },
+   {
+    "id": "U1XWXWPY45V",
+    "name": "Craig Hill",
+    "username": null
+   },
+   {
+    "id": "UDGKTKZFGR2",
+    "name": "Connie Hughes",
+    "username": null
+   },
+   {
+    "id": "BHAVTFSCNWV",
+    "name": "Statusbot",
+    "username": null
+   }
+  ],
+  "C7MJJWK3B3T": [
+   {
+    "id": "BRNE187JNDP",
+    "name": "PagerAlert",
+    "username": null
+   },
+   {
+    "id": "U65D2KS3Z8H",
+    "name": "Louise Metcalfe",
+    "username": null
+   },
+   {
+    "id": "UWBSMEE49KA",
+    "name": "Jaime Gibbs",
+    "username": null
+   },
+   {
+    "id": "ULL47BCU49X",
+    "name": "Jackie Drummond",
+    "username": null
+   },
+   {
+    "id": "UPLWTJJHBHC",
+    "name": "Bradley Carr",
+    "username": null
+   },
+   {
+    "id": "UMRUHT82UVU",
+    "name": "Alejandro Newman",
+    "username": null
+   },
+   {
+    "id": "BHAVTFSCNWV",
+    "name": "Statusbot",
+    "username": null
+   },
+   {
+    "id": "UCE0AF2NZQ8",
+    "name": "Alfred Davison",
+    "username": null
+   },
+   {
+    "id": "BG7UA0LSNF3",
+    "name": "Deploybot",
+    "username": null
+   },
+   {
+    "id": "B6T7U75L5JX",
+    "name": "Calendar",
+    "username": null
+   }
+  ],
+  "D0A8LNXT89A": [
+   {
+    "id": "ULL47BCU49X",
+    "name": "Jackie Drummond",
+    "username": null
+   },
+   {
+    "id": "UMRUHT82UVU",
+    "name": "Alejandro Newman",
+    "username": null
+   }
+  ],
+  "CGD28U0WVDC": [
+   {
+    "id": "UH4VF6EQW6D",
+    "name": "Clarence Stephens",
+    "username": null
+   },
+   {
+    "id": "ULL47BCU49X",
+    "name": "Jackie Drummond",
+    "username": null
+   },
+   {
+    "id": "U8SRJG2NVMV",
+    "name": "Allan Evans",
+    "username": null
+   },
+   {
+    "id": "UA2USUEQB0V",
+    "name": "Kerry Skinner",
+    "username": null
+   },
+   {
+    "id": "UJNCCCFES5F",
+    "name": "Jonathan Crawford",
+    "username": null
+   },
+   {
+    "id": "UPLWTJJHBHC",
+    "name": "Bradley Carr",
+    "username": null
+   },
+   {
+    "id": "U11323R5YBX",
+    "name": "Wanda Atkins",
+    "username": null
+   },
+   {
+    "id": "U7CKXBE4WLN",
+    "name": "Marcus Kirby",
+    "username": null
+   },
+   {
+    "id": "B6T7U75L5JX",
+    "name": "Calendar",
+    "username": null
+   },
+   {
+    "id": "URZJ0D7L5E8",
+    "name": "Byron Schofield",
+    "username": null
+   },
+   {
+    "id": "U83E281DECZ",
+    "name": "Leslie Rhodes",
+    "username": null
+   },
+   {
+    "id": "BG7UA0LSNF3",
+    "name": "Deploybot",
+    "username": null
+   }
+  ],
+  "DC5Y23EDW8D": [
+   {
+    "id": "U65D2KS3Z8H",
+    "name": "Louise Metcalfe",
+    "username": null
+   },
+   {
+    "id": "ULL47BCU49X",
+    "name": "Jackie Drummond",
+    "username": null
+   }
+  ],
+  "C3FDG4MTNXX": [
+   {
+    "id": "ULL47BCU49X",
+    "name": "Jackie Drummond",
+    "username": null
+   },
+   {
+    "id": "UCE0AF2NZQ8",
+    "name": "Alfred Davison",
+    "username": null
+   },
+   {
+    "id": "UN65604PDFV",
+    "name": "Stephanie Hargreaves",
+    "username": null
+   },
+   {
+    "id": "BG7UA0LSNF3",
+    "name": "Deploybot",
+    "username": null
+   },
+   {
+    "id": "U65D2KS3Z8H",
+    "name": "Louise Metcalfe",
+    "username": null
+   },
+   {
+    "id": "UFWLR791K20",
+    "name": "Dylan Cook",
+    "username": null
+   },
+   {
+    "id": "UMRUHT82UVU",
+    "name": "Alejandro Newman",
+    "username": null
+   },
+   {
+    "id": "UUM8905X1UM",
+    "name": "Misty Warner",
+    "username": null
+   }
+  ],
+  "DA35U7EF8V4": [
+   {
+    "id": "UKX38786H3G",
+    "name": "Ray Shepherd",
+    "username": null
+   },
+   {
+    "id": "ULL47BCU49X",
+    "name": "Jackie Drummond",
+    "username": null
+   },
+   {
+    "id": "UE9E6507720",
+    "name": "Ray Shepherd",
+    "username": null
+   }
+  ],
+  "GRGWDZRLQNH": [
+   {
+    "id": "UMRUHT82UVU",
+    "name": "Alejandro Newman",
+    "username": null
+   },
+   {
+    "id": "UHSQFS3EFDW",
+    "name": "Kristy Field",
+    "username": null
+   },
+   {
+    "id": "ULL47BCU49X",
+    "name": "Jackie Drummond",
+    "username": null
+   }
+  ],
+  "CKF8H1ZSR0K": [
+   {
+    "id": "UR4UMYEH0HM",
+    "name": "Beatrice Swift",
+    "username": null
+   },
+   {
+    "id": "U83E281DECZ",
+    "name": "Leslie Rhodes",
+    "username": null
+   },
+   {
+    "id": "BG7UA0LSNF3",
+    "name": "Deploybot",
+    "username": null
+   },
+   {
+    "id": "U9ZGAUEZ2AM",
+    "name": "Samuel Morton",
+    "username": null
+   },
+   {
+    "id": "UKX38786H3G",
+    "name": "Ray Shepherd",
+    "username": null
+   },
+   {
+    "id": "UL6KJ4T4H9F",
+    "name": "Jeanne Page",
+    "username": null
+   },
+   {
+    "id": "UJNSA48N4G8",
+    "name": "Toni Conway",
+    "username": null
+   },
+   {
+    "id": "UQ4QLFMX7NQ",
+    "name": "Armando Donnelly",
+    "username": null
+   },
+   {
+    "id": "UA2USUEQB0V",
+    "name": "Kerry Skinner",
+    "username": null
+   },
+   {
+    "id": "ULL47BCU49X",
+    "name": "Jackie Drummond",
+    "username": null
+   },
+   {
+    "id": "URZJ0D7L5E8",
+    "name": "Byron Schofield",
+    "username": null
+   }
+  ],
+  "DP5N5ZGZZ4Y": [
+   {
+    "id": "UWBSMEE49KA",
+    "name": "Jaime Gibbs",
+    "username": null
+   },
+   {
+    "id": "ULL47BCU49X",
+    "name": "Jackie Drummond",
+    "username": null
+   }
+  ],
+  "DDH9T525SH1": [
+   {
+    "id": "ULL47BCU49X",
+    "name": "Jackie Drummond",
+    "username": null
+   },
+   {
+    "id": "UPLWTJJHBHC",
+    "name": "Bradley Carr",
+    "username": null
+   }
+  ],
+  "CH7CRF7MFTW": [
+   {
+    "id": "UJAMMCA174E",
+    "name": "Jean Chan",
+    "username": null
+   },
+   {
+    "id": "ULL47BCU49X",
+    "name": "Jackie Drummond",
+    "username": null
+   },
+   {
+    "id": "USLZ8P7GQSS",
+    "name": "Emily McCarthy",
+    "username": null
+   },
+   {
+    "id": "UN65604PDFV",
+    "name": "Stephanie Hargreaves",
+    "username": null
+   },
+   {
+    "id": "UAZVMYJC25R",
+    "name": "Wayne Chadwick",
+    "username": null
+   },
+   {
+    "id": "UNBYB2R2VUK",
+    "name": "Elijah Sims",
+    "username": null
+   },
+   {
+    "id": "UKX38786H3G",
+    "name": "Ray Shepherd",
+    "username": null
+   },
+   {
+    "id": "UD48117BEXU",
+    "name": "Neil Vaughan",
+    "username": null
+   },
+   {
+    "id": "BG7UA0LSNF3",
+    "name": "Deploybot",
+    "username": null
+   },
+   {
+    "id": "U8SRJG2NVMV",
+    "name": "Allan Evans",
+    "username": null
+   },
+   {
+    "id": "UDGKTKZFGR2",
+    "name": "Connie Hughes",
+    "username": null
+   },
+   {
+    "id": "UFWLR791K20",
+    "name": "Dylan Cook",
+    "username": null
+   }
+  ],
+  "C483MBYP31Q": [
+   {
+    "id": "UE3DAEN80QQ",
+    "name": "Shane Nelson",
+    "username": null
+   },
+   {
+    "id": "U4BHZX5KKMH",
+    "name": "Gary Stevens",
+    "username": null
+   },
+   {
+    "id": "UUM8905X1UM",
+    "name": "Misty Warner",
+    "username": null
+   },
+   {
+    "id": "UY4A3E7ZJ9X",
+    "name": "Kendra Powell",
+    "username": null
+   },
+   {
+    "id": "ULL47BCU49X",
+    "name": "Jackie Drummond",
+    "username": null
+   }
+  ],
+  "C1685FW3K6W": [
+   {
+    "id": "U3TX0RGP3G0",
+    "name": "Sarah Turnbull",
+    "username": null
+   },
+   {
+    "id": "UN65604PDFV",
+    "name": "Stephanie Hargreaves",
+    "username": null
+   },
+   {
+    "id": "UW2QHXV0K32",
+    "name": "Ricardo Bates",
+    "username": null
+   },
+   {
+    "id": "UBNXWMF9XVT",
+    "name": "Brenda Stokes",
+    "username": null
+   },
+   {
+    "id": "UPLWTJJHBHC",
+    "name": "Bradley Carr",
+    "username": null
+   },
+   {
+    "id": "BHAVTFSCNWV",
+    "name": "Statusbot",
+    "username": null
+   },
+   {
+    "id": "UNBYB2R2VUK",
+    "name": "Elijah Sims",
+    "username": null
+   }
+  ],
+  "CVSW5M00S2S": [
+   {
+    "id": "UY8N3MNTJJB",
+    "name": "Allan Bennett",
+    "username": null
+   },
+   {
+    "id": "BHAVTFSCNWV",
+    "name": "Statusbot",
+    "username": null
+   },
+   {
+    "id": "UKX38786H3G",
+    "name": "Ray Shepherd",
+    "username": null
+   },
+   {
+    "id": "UVH17QMLWPW",
+    "name": "Ella Pearson",
+    "username": null
+   },
+   {
+    "id": "UXWBV0BKD2M",
+    "name": "Carter Manning",
+    "username": null
+   },
+   {
+    "id": "U1HZ0W0L46Z",
+    "name": "Gilbert Cunningham",
+    "username": null
+   },
+   {
+    "id": "UWBSMEE49KA",
+    "name": "Jaime Gibbs",
+    "username": null
+   },
+   {
+    "id": "B6T7U75L5JX",
+    "name": "Calendar",
+    "username": null
+   },
+   {
+    "id": "ULL47BCU49X",
+    "name": "Jackie Drummond",
+    "username": null
+   },
+   {
+    "id": "UDGKTKZFGR2",
+    "name": "Connie Hughes",
+    "username": null
+   }
+  ],
+  "DU43BPLV5TS": [
+   {
+    "id": "ULL47BCU49X",
+    "name": "Jackie Drummond",
+    "username": null
+   },
+   {
+    "id": "UZWA87H9YYH",
+    "name": "Anita Moss",
+    "username": null
+   }
+  ],
+  "CFWQA392WAF": [
+   {
+    "id": "UZWA87H9YYH",
+    "name": "Anita Moss",
+    "username": null
+   },
+   {
+    "id": "UWBSMEE49KA",
+    "name": "Jaime Gibbs",
+    "username": null
+   },
+   {
+    "id": "UCE0AF2NZQ8",
+    "name": "Alfred Davison",
+    "username": null
+   },
+   {
+    "id": "UKUHG6QPVMK",
+    "name": "Martin Armstrong",
+    "username": null
+   },
+   {
+    "id": "ULL47BCU49X",
+    "name": "Jackie Drummond",
+    "username": null
+   },
+   {
+    "id": "USLZ8P7GQSS",
+    "name": "Emily McCarthy",
+    "username": null
+   },
+   {
+    "id": "BG7UA0LSNF3",
+    "name": "Deploybot",
+    "username": null
+   }
+  ],
+  "DB0N39JVE47": [
+   {
+    "id": "ULL47BCU49X",
+    "name": "Jackie Drummond",
+    "username": null
+   },
+   {
+    "id": "UCE0AF2NZQ8",
+    "name": "Alfred Davison",
+    "username": null
+   }
+  ],
+  "GRH9YSB8SRZ": [
+   {
+    "id": "ULL47BCU49X",
+    "name": "Jackie Drummond",
+    "username": null
+   },
+   {
+    "id": "UN6WW30G22X",
+    "name": "Rhonda Ball",
+    "username": null
+   }
+  ],
+  "GZEPW8C4KZX": [
+   {
+    "id": "ULL47BCU49X",
+    "name": "Jackie Drummond",
+    "username": null
+   },
+   {
+    "id": "U11323R5YBX",
+    "name": "Wanda Atkins",
+    "username": null
+   }
+  ],
+  "DF7XN522W8U": [
+   {
+    "id": "U3X28YVM1VP",
+    "name": "Isabel Gibbons",
+    "username": null
+   },
+   {
+    "id": "ULL47BCU49X",
+    "name": "Jackie Drummond",
+    "username": null
+   }
+  ]
+ },
+ "messages": [
+  {
+   "id": "1736676635.872247",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UJAMMCA174E",
+   "senderName": "Jean Chan",
+   "timestamp": "2025-01-12T10:10:35+00:00",
+   "text": "haha"
+  },
+  {
+   "id": "1736676761.596808",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UJAMMCA174E",
+   "senderName": "Jean Chan",
+   "timestamp": "2025-01-12T10:12:41+00:00",
+   "text": "i’ve got 3 tabs open, so fine"
+  },
+  {
+   "id": "1736676817.943931",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UJAMMCA174E",
+   "senderName": "Jean Chan",
+   "timestamp": "2025-01-12T10:13:37+00:00",
+   "text": "screenshot of the missing bit"
+  },
+  {
+   "id": "1736775420.122562",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-01-13T13:37:00+00:00",
+   "text": "Afternoon both. Can we sort the January backlog and cover plan today?"
+  },
+  {
+   "id": "1736777141.560107",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "U2ZX0PNGAES",
+   "senderName": "Daniel Noble",
+   "timestamp": "2025-01-13T14:05:41+00:00",
+   "text": "FYI P1-1842 is still with eng",
+   "replyToId": "1736775420.122562"
+  },
+  {
+   "id": "1736778116.420316",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "U2ZX0PNGAES",
+   "senderName": "Daniel Noble",
+   "timestamp": "2025-01-13T14:21:56+00:00",
+   "text": "👍",
+   "replyToId": "1736775420.122562"
+  },
+  {
+   "id": "1736778629.355021",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "U2ZX0PNGAES",
+   "senderName": "Daniel Noble",
+   "timestamp": "2025-01-13T14:30:29+00:00",
+   "text": "Probably a stale export then",
+   "replyToId": "1736775420.122562"
+  },
+  {
+   "id": "1736778989.538252",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-01-13T14:36:29+00:00",
+   "text": "The overtime rota is agreed with leads now, so Daniel, can you post it in the channel?",
+   "replyToId": "1736775420.122562"
+  },
+  {
+   "id": "1736779167.165223",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "U2ZX0PNGAES",
+   "senderName": "Daniel Noble",
+   "timestamp": "2025-01-13T14:39:27+00:00",
+   "text": "Rota posted in channel files",
+   "replyToId": "1736775420.122562"
+  },
+  {
+   "id": "1736779180.397161",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "UC2F9HYCRZY",
+   "senderName": "Walter Walton",
+   "timestamp": "2025-01-13T14:39:40+00:00",
+   "text": "i recounted, january backlog is 615 not 720",
+   "replyToId": "1736775420.122562"
+  },
+  {
+   "id": "1736779181.229345",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "U2ZX0PNGAES",
+   "senderName": "Daniel Noble",
+   "timestamp": "2025-01-13T14:39:41+00:00",
+   "text": "Stale export, 105 tickets vanished 😅",
+   "replyToId": "1736775420.122562"
+  },
+  {
+   "id": "1736779182.556372",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "UC2F9HYCRZY",
+   "senderName": "Walter Walton",
+   "timestamp": "2025-01-13T14:39:42+00:00",
+   "text": "not stale, i pulled it fresh",
+   "replyToId": "1736775420.122562"
+  },
+  {
+   "id": "1736866560.855678",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "BRNE187JNDP",
+   "senderName": "PagerAlert",
+   "timestamp": "2025-01-14T14:56:00+00:00",
+   "text": "PagerAlert: queue threshold breached; new tickets need triage."
+  },
+  {
+   "id": "1737022980.681376",
+   "chatId": "D0A8LNXT89A",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-01-16T10:23:00+00:00",
+   "text": "morning alejandro\nwanted to chat about support ops"
+  },
+  {
+   "id": "1737023673.031916",
+   "chatId": "D0A8LNXT89A",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-01-16T10:34:33+00:00",
+   "text": "lol\n\ni wanted your read on the queue"
+  },
+  {
+   "id": "1737037261.587547",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "UH4VF6EQW6D",
+   "senderName": "Clarence Stephens",
+   "timestamp": "2025-01-16T14:21:01+00:00",
+   "text": "survey questionnaire is only 6 questions so far lol",
+   "replyToId": "1737037260.963563"
+  },
+  {
+   "id": "1737038351.900671",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-01-16T14:39:11+00:00",
+   "text": "that's a good start, short feels kinder for customers. maybe one open box at the end for anything else they want to say?",
+   "replyToId": "1737037260.963563"
+  },
+  {
+   "id": "1737053031.550158",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "U8SRJG2NVMV",
+   "senderName": "Allan Evans",
+   "timestamp": "2025-01-16T18:43:51+00:00",
+   "text": "Who's asking him about the text?",
+   "replyToId": "1737037260.963563"
+  },
+  {
+   "id": "1737453995.102605",
+   "chatId": "DC5Y23EDW8D",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2025-01-21T10:06:35+00:00",
+   "text": "lol"
+  },
+  {
+   "id": "1737454332.091612",
+   "chatId": "DC5Y23EDW8D",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2025-01-21T10:12:12+00:00",
+   "text": "Could we split into teams?"
+  },
+  {
+   "id": "1737454405.322464",
+   "chatId": "DC5Y23EDW8D",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-01-21T10:13:25+00:00",
+   "text": "yep teams. screenshot of the rsvp list, 27 yes so far"
+  },
+  {
+   "id": "1737454482.329917",
+   "chatId": "DC5Y23EDW8D",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2025-01-21T10:14:42+00:00",
+   "text": "Just wondering, who picks the teams?"
+  },
+  {
+   "id": "1737454527.685374",
+   "chatId": "DC5Y23EDW8D",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2025-01-21T10:15:27+00:00",
+   "text": "Ray says he will pop in for lunch lol. Our everyday spend was £33,036 last year so one more sandwich is fine 😊"
+  },
+  {
+   "id": "1737459003.855009",
+   "chatId": "DC5Y23EDW8D",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-01-21T11:30:03+00:00",
+   "text": "sending the venue link now"
+  },
+  {
+   "id": "1737461460.589990",
+   "chatId": "DC5Y23EDW8D",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2025-01-21T12:11:00+00:00",
+   "text": "Just looked at the link, I think parking is limited there. Our everyday travel spend was £23,953 so a minibus is probably fine 😊"
+  },
+  {
+   "id": "1737461672.971027",
+   "chatId": "DC5Y23EDW8D",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-01-21T12:14:32+00:00",
+   "text": "nah minibus feels overkill, car share?"
+  },
+  {
+   "id": "1737461715.795264",
+   "chatId": "DC5Y23EDW8D",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-01-21T12:15:15+00:00",
+   "text": "everyday fuel kitty is £10 a car, jaime's quiz can wait"
+  },
+  {
+   "id": "1737461716.777005",
+   "chatId": "DC5Y23EDW8D",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2025-01-21T12:15:16+00:00",
+   "text": "👍"
+  },
+  {
+   "id": "1737461717.646646",
+   "chatId": "DC5Y23EDW8D",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2025-01-21T12:15:17+00:00",
+   "text": "Car share might be tricky though"
+  },
+  {
+   "id": "1738061700.150360",
+   "chatId": "C3FDG4MTNXX",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-01-28T10:55:00+00:00",
+   "text": "morning. where are we on the macro cleanup?"
+  },
+  {
+   "id": "1738061994.419238",
+   "chatId": "C3FDG4MTNXX",
+   "senderId": "UCE0AF2NZQ8",
+   "senderName": "Alfred Davison",
+   "timestamp": "2025-01-28T10:59:54+00:00",
+   "text": "Macros: 60 dupes called 'Hello v2'. Mon 10th is more realistic for cleanup",
+   "replyToId": "1738061700.150360"
+  },
+  {
+   "id": "1738078362.321168",
+   "chatId": "C3FDG4MTNXX",
+   "senderId": "UCE0AF2NZQ8",
+   "senderName": "Alfred Davison",
+   "timestamp": "2025-01-28T15:32:42+00:00",
+   "text": "Archive the dupes, don't delete",
+   "replyToId": "1738061700.150360"
+  },
+  {
+   "id": "1738186745.169779",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "UKX38786H3G",
+   "senderName": "Ray Shepherd",
+   "timestamp": "2025-01-29T21:39:05+00:00",
+   "text": "Just emailed them now 👍"
+  },
+  {
+   "id": "1738188329.924357",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-01-29T22:05:29+00:00",
+   "text": "fingers crossed they say yes lol"
+  },
+  {
+   "id": "1738756421.961945",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2025-02-05T11:53:41+00:00",
+   "text": "looking steady so far\n\ni’m chasing one reply",
+   "replyToId": "1738756200.141702"
+  },
+  {
+   "id": "1738760444.608339",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2025-02-05T13:00:44+00:00",
+   "text": "screenshot from the rota here 🙂",
+   "replyToId": "1738756200.141702"
+  },
+  {
+   "id": "1738779444.964165",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2025-02-05T18:17:24+00:00",
+   "text": "yh",
+   "replyToId": "1738756200.141702"
+  },
+  {
+   "id": "1738921140.617831",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-02-07T09:39:00+00:00",
+   "text": "Morning all. Need to sort the Tier-1 induction plan today"
+  },
+  {
+   "id": "1738924950.373687",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UPLWTJJHBHC",
+   "senderName": "Bradley Carr",
+   "timestamp": "2025-02-07T10:42:30+00:00",
+   "text": "Link's in the shared drive now",
+   "replyToId": "1738921140.617831"
+  },
+  {
+   "id": "1738938113.324116",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2025-02-07T14:21:53+00:00",
+   "text": "induction week starts 08:15 each day btw",
+   "replyToId": "1738921140.617831"
+  },
+  {
+   "id": "1738938323.274219",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2025-02-07T14:25:23+00:00",
+   "text": "when does it start this time?",
+   "replyToId": "1738921140.617831"
+  },
+  {
+   "id": "1738940731.959051",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-02-07T15:05:31+00:00",
+   "text": "Alejandro, who's booking the quiet room?",
+   "replyToId": "1738921140.617831"
+  },
+  {
+   "id": "1738940739.765160",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UMRUHT82UVU",
+   "senderName": "Alejandro Newman",
+   "timestamp": "2025-02-07T15:05:39+00:00",
+   "text": "yh fair 😂",
+   "replyToId": "1738921140.617831"
+  },
+  {
+   "id": "1739281785.572957",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UJNCCCFES5F",
+   "senderName": "Jonathan Crawford",
+   "timestamp": "2025-02-11T13:49:45+00:00",
+   "text": "A quick round-up while I have everyone: Corran are still asking sensible questions about how the engineers will be grouped once they start using the new process, and it would help if we keep the language consistent across the notes. I have asked their team to send the terms they use locally, then Justin can map those against the configuration without us guessing. Louise, I have put the Friday summary in my list and will include a short risks section, not just progress. Neil, could you keep the deck changes together rather than circulating fragments? It is much easier for Jackie to review one clean version. For phase 2, I am hearing that the queue owners are available this week, though their diaries are rather tight. Brindle have also asked a general question about workspace access, which I have parked until we know who needs to respond. I counted 14 open notes across all three conversations, but several are merely reminders rather than blockers. I'll sort them into customer actions, our actions and things to watch, then share the concise version here before close."
+  },
+  {
+   "id": "1739288982.485080",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-02-11T15:49:42+00:00",
+   "text": "The depot reporting item is down for 19/2 and has an owner."
+  },
+  {
+   "id": "1741709660.486963",
+   "chatId": "GRGWDZRLQNH",
+   "senderId": "UMRUHT82UVU",
+   "senderName": "Alejandro Newman",
+   "timestamp": "2025-03-11T16:14:20+00:00",
+   "text": "larkspur course runs again Sun 23rd tbh"
+  },
+  {
+   "id": "1741725393.331621",
+   "chatId": "GRGWDZRLQNH",
+   "senderId": "UHSQFS3EFDW",
+   "senderName": "Kristy Field",
+   "timestamp": "2025-03-11T20:36:33+00:00",
+   "text": "ta 👍"
+  },
+  {
+   "id": "1741874549.720311",
+   "chatId": "CKF8H1ZSR0K",
+   "senderId": "UR4UMYEH0HM",
+   "senderName": "Beatrice Swift",
+   "timestamp": "2025-03-13T14:02:29+00:00",
+   "text": "brindle’s second office is go\nJustin Charlton’s leading onboarding ✨",
+   "replyToId": "1741871220.500140"
+  },
+  {
+   "id": "1741875669.420129",
+   "chatId": "CKF8H1ZSR0K",
+   "senderId": "UR4UMYEH0HM",
+   "senderName": "Beatrice Swift",
+   "timestamp": "2025-03-13T14:21:09+00:00",
+   "text": "dropped the rollout screenshot here ✨",
+   "replyToId": "1741871220.500140"
+  },
+  {
+   "id": "1741875693.130266",
+   "chatId": "CKF8H1ZSR0K",
+   "senderId": "U83E281DECZ",
+   "senderName": "Leslie Rhodes",
+   "timestamp": "2025-03-13T14:21:33+00:00",
+   "text": "nice, I’ll keep an eye on it",
+   "replyToId": "1741871220.500140"
+  },
+  {
+   "id": "1742570880.078627",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2025-03-21T15:28:00+00:00",
+   "text": "rota screenshot above, late slot empty"
+  },
+  {
+   "id": "1742906821.651695",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2025-03-25T12:47:01+00:00",
+   "text": "bank holiday cover rota starts 07:45 i think, someone brought hot cross buns for the shift lol"
+  },
+  {
+   "id": "1742914131.086891",
+   "chatId": "DDH9T525SH1",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-03-25T14:48:51+00:00",
+   "text": "what happened both times?"
+  },
+  {
+   "id": "1743158293.522399",
+   "chatId": "CH7CRF7MFTW",
+   "senderId": "UJAMMCA174E",
+   "senderName": "Jean Chan",
+   "timestamp": "2025-03-28T10:38:13+00:00",
+   "text": "Trainer quote’s here, induction week comes to £2,772.26\nhttps://intranet.kestrelworks.example/trainer-quote",
+   "replyToId": "1743156540.717820"
+  },
+  {
+   "id": "1743158343.640267",
+   "chatId": "CH7CRF7MFTW",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-03-28T10:39:03+00:00",
+   "text": "80% pass mark’s too high",
+   "replyToId": "1743156540.717820"
+  },
+  {
+   "id": "1743159113.904986",
+   "chatId": "CH7CRF7MFTW",
+   "senderId": "USLZ8P7GQSS",
+   "senderName": "Emily McCarthy",
+   "timestamp": "2025-03-28T10:51:53+00:00",
+   "text": "quiet room's booked 09:15 for induction quiz",
+   "replyToId": "1743156540.717820"
+  },
+  {
+   "id": "1743435305.793560",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2025-03-31T16:35:05+01:00",
+   "text": "Status: import checks still under review"
+  },
+  {
+   "id": "1743437495.750583",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UH4VF6EQW6D",
+   "senderName": "Clarence Stephens",
+   "timestamp": "2025-03-31T17:11:35+01:00",
+   "text": "yh"
+  },
+  {
+   "id": "1743496620.065510",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "BHAVTFSCNWV",
+   "senderName": "Statusbot",
+   "timestamp": "2025-04-01T09:37:00+01:00",
+   "text": "Statusbot: Saturday-cover draft is ready for lead review."
+  },
+  {
+   "id": "1743497279.064616",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UPLWTJJHBHC",
+   "senderName": "Bradley Carr",
+   "timestamp": "2025-04-01T09:47:59+01:00",
+   "text": "pilot saturdays were 45 before that release",
+   "replyToId": "1743496620.065510"
+  },
+  {
+   "id": "1743680507.741656",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2025-04-03T12:41:47+01:00",
+   "text": "tbh that's me every easter lol"
+  },
+  {
+   "id": "1745326505.298567",
+   "chatId": "C483MBYP31Q",
+   "senderId": "UE3DAEN80QQ",
+   "senderName": "Shane Nelson",
+   "timestamp": "2025-04-22T13:55:05+01:00",
+   "text": "burrito rn? 🌯",
+   "replyToId": "1745325720.407629"
+  },
+  {
+   "id": "1745338380.885519",
+   "chatId": "C483MBYP31Q",
+   "senderId": "U4BHZX5KKMH",
+   "senderName": "Gary Stevens",
+   "timestamp": "2025-04-22T17:13:00+01:00",
+   "text": "yep",
+   "replyToId": "1745325720.407629"
+  },
+  {
+   "id": "1745339318.376444",
+   "chatId": "C483MBYP31Q",
+   "senderId": "UUM8905X1UM",
+   "senderName": "Misty Warner",
+   "timestamp": "2025-04-22T17:28:38+01:00",
+   "text": "I think burritos again is a bit much for me. Last time I was sleepy all afternoon, tbh. Could we do the soup place instead?",
+   "replyToId": "1745325720.407629"
+  },
+  {
+   "id": "1745339896.610038",
+   "chatId": "C483MBYP31Q",
+   "senderId": "UY4A3E7ZJ9X",
+   "senderName": "Kendra Powell",
+   "timestamp": "2025-04-22T17:38:16+01:00",
+   "text": "wait is the soup place still doing the bread bowls",
+   "replyToId": "1745325720.407629"
+  },
+  {
+   "id": "1745579101.831308",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-04-25T12:05:01+01:00",
+   "text": "FYI Clarence is worried about training capacity. Everyday use is at 48% so far",
+   "replyToId": "1745579100.985437"
+  },
+  {
+   "id": "1745588993.160985",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "B6T7U75L5JX",
+   "senderName": "Calendar",
+   "timestamp": "2025-04-25T14:49:53+01:00",
+   "text": "Calendar: Brindle onboarding check-in added. Please bring any customer-facing questions.",
+   "replyToId": "1745579100.985437"
+  },
+  {
+   "id": "1745589863.281059",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UYA43B8C8Z3",
+   "senderName": "Justin Charlton",
+   "timestamp": "2025-04-25T15:04:23+01:00",
+   "text": "Byron wants the pricing sheet btw. Everyday is £15 a licence I think",
+   "replyToId": "1745579100.985437"
+  },
+  {
+   "id": "1745596408.125091",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UJAMMCA174E",
+   "senderName": "Jean Chan",
+   "timestamp": "2025-04-25T16:53:28+01:00",
+   "text": "not encoding, already checked that",
+   "replyToId": "1745579100.985437"
+  },
+  {
+   "id": "1745596410.948007",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UJAMMCA174E",
+   "senderName": "Jean Chan",
+   "timestamp": "2025-04-25T16:53:30+01:00",
+   "text": "yep trying semicolons now",
+   "replyToId": "1745579100.985437"
+  },
+  {
+   "id": "1745612537.666181",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-04-25T21:22:17+01:00",
+   "text": "Use it for the role plays"
+  },
+  {
+   "id": "1745612714.841707",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "UN65604PDFV",
+   "senderName": "Stephanie Hargreaves",
+   "timestamp": "2025-04-25T21:25:14+01:00",
+   "text": "room pics here\n<https://intranet.kestrelworks.example/room-photos>"
+  },
+  {
+   "id": "1745613848.590581",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-04-25T21:44:08+01:00",
+   "text": "👍"
+  },
+  {
+   "id": "1746017821.273558",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-04-30T13:57:01+01:00",
+   "text": "On the service credit for Brindle, Ray Shepherd is the approver, so nothing goes to them until he signs it off.",
+   "replyToId": "1746017820.385376"
+  },
+  {
+   "id": "1746017923.042405",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2025-04-30T13:58:43+01:00",
+   "text": "brindle health review is the 18th btw, they want the credit sorted before then",
+   "replyToId": "1746017820.385376"
+  },
+  {
+   "id": "1746019093.628809",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "UCE0AF2NZQ8",
+   "senderName": "Alfred Davison",
+   "timestamp": "2025-04-30T14:18:13+01:00",
+   "text": "Brindle invite needs checking, will do",
+   "replyToId": "1746017820.385376"
+  },
+  {
+   "id": "1746203098.042352",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "UA2USUEQB0V",
+   "senderName": "Kerry Skinner",
+   "timestamp": "2025-05-02T17:24:58+01:00",
+   "text": "do we have last year's template",
+   "replyToId": "1746200640.892083"
+  },
+  {
+   "id": "1746611684.422257",
+   "chatId": "GRGWDZRLQNH",
+   "senderId": "UMRUHT82UVU",
+   "senderName": "Alejandro Newman",
+   "timestamp": "2025-05-07T10:54:44+01:00",
+   "text": "is there any pre-reading?"
+  },
+  {
+   "id": "1746620156.688995",
+   "chatId": "GRGWDZRLQNH",
+   "senderId": "UMRUHT82UVU",
+   "senderName": "Alejandro Newman",
+   "timestamp": "2025-05-07T13:15:56+01:00",
+   "text": "i'd push back a bit\n2 cars could be easier"
+  },
+  {
+   "id": "1747060721.449081",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "BRNE187JNDP",
+   "senderName": "PagerAlert",
+   "timestamp": "2025-05-12T15:38:41+01:00",
+   "text": "PagerAlert: elevated response time detected in the escalation queue. Triage active cases first; add reproducible details and affected account context to the channel. Engineering has been notified and will post when the check is complete.",
+   "replyToId": "1747054260.143385"
+  },
+  {
+   "id": "1747064626.158116",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "B6T7U75L5JX",
+   "senderName": "Calendar",
+   "timestamp": "2025-05-12T16:43:46+01:00",
+   "text": "Calendar: training hold added. Please check attendance and dietary notes before the room order is placed.",
+   "replyToId": "1747054260.143385"
+  },
+  {
+   "id": "1747065743.066976",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "UN65604PDFV",
+   "senderName": "Stephanie Hargreaves",
+   "timestamp": "2025-05-12T17:02:23+01:00",
+   "text": "yh",
+   "replyToId": "1747054260.143385"
+  },
+  {
+   "id": "1747073909.813837",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "UN65604PDFV",
+   "senderName": "Stephanie Hargreaves",
+   "timestamp": "2025-05-12T19:18:29+01:00",
+   "text": "9 dietary notes for the pilot course\nill book catering",
+   "replyToId": "1747054260.143385"
+  },
+  {
+   "id": "1747074123.477909",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2025-05-12T19:22:03+01:00",
+   "text": "30 mins feels too long",
+   "replyToId": "1747054260.143385"
+  },
+  {
+   "id": "1747116387.506480",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "UAM760ZEPSP",
+   "senderName": "Tomas Hopkins",
+   "timestamp": "2025-05-13T07:06:27+01:00",
+   "text": "do they know if it hits all users or just some"
+  },
+  {
+   "id": "1747121896.241932",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "UC2F9HYCRZY",
+   "senderName": "Walter Walton",
+   "timestamp": "2025-05-13T08:38:16+01:00",
+   "text": "Can Engineering check logs by account?"
+  },
+  {
+   "id": "1747122420.196297",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "UBNXWMF9XVT",
+   "senderName": "Brenda Stokes",
+   "timestamp": "2025-05-13T08:47:00+01:00",
+   "text": "Blocked: waiting on engineering confirmation"
+  },
+  {
+   "id": "1747124100.021957",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "UAM760ZEPSP",
+   "senderName": "Tomas Hopkins",
+   "timestamp": "2025-05-13T09:15:00+01:00",
+   "text": "sent the error screenshot to eng thread"
+  },
+  {
+   "id": "1747143032.123435",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "BG7UA0LSNF3",
+   "senderName": "Deploybot",
+   "timestamp": "2025-05-13T14:30:32+01:00",
+   "text": "Deploybot: Planned service activity is under way. Configuration changes are being applied in stages and routine requests may display later than usual while validation completes. Teams may continue preparing customer material, but please avoid publishing dependent changes until the completion notice is posted. The deployment record will be updated automatically after each validation step. If a customer reports unexpected behaviour, capture the time, workspace and a short description in the service thread; do not repeat the action several times. No action is required from channel members at present. The next automated check will run shortly, and a further notice will be sent only if the service state changes or the work completes. Thank you for keeping related updates in the existing thread.",
+   "replyToId": "1747137900.225395"
+  },
+  {
+   "id": "1747146775.852096",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UH4VF6EQW6D",
+   "senderName": "Clarence Stephens",
+   "timestamp": "2025-05-13T15:32:55+01:00",
+   "text": "For Brindle’s second office, the demo environment is £89.75.",
+   "replyToId": "1747137900.225395"
+  },
+  {
+   "id": "1747301391.179478",
+   "chatId": "C1685FW3K6W",
+   "senderId": "U3TX0RGP3G0",
+   "senderName": "Sarah Turnbull",
+   "timestamp": "2025-05-15T10:29:51+01:00",
+   "text": "I’m checking the question flow",
+   "replyToId": "1747301280.088920"
+  },
+  {
+   "id": "1747310577.146197",
+   "chatId": "C1685FW3K6W",
+   "senderId": "UN65604PDFV",
+   "senderName": "Stephanie Hargreaves",
+   "timestamp": "2025-05-15T13:02:57+01:00",
+   "text": "last year was 30",
+   "replyToId": "1747301280.088920"
+  },
+  {
+   "id": "1747333645.134483",
+   "chatId": "C1685FW3K6W",
+   "senderId": "UW2QHXV0K32",
+   "senderName": "Ricardo Bates",
+   "timestamp": "2025-05-15T19:27:25+01:00",
+   "text": "i'd aim before the 3pm dispatch rush, subject to comms",
+   "replyToId": "1747301280.088920"
+  },
+  {
+   "id": "1747742186.473764",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "UY8N3MNTJJB",
+   "senderName": "Allan Bennett",
+   "timestamp": "2025-05-20T12:56:26+01:00",
+   "text": "Tidewater forecast for Wed 11th, cloudy as usual\n\n[screenshot: cloud bill forecast]",
+   "replyToId": "1747739760.307421"
+  },
+  {
+   "id": "1747742282.943073",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "BHAVTFSCNWV",
+   "senderName": "Statusbot",
+   "timestamp": "2025-05-20T12:58:02+01:00",
+   "text": "Incident channel reminder: record customer impact, owner and next update time.",
+   "replyToId": "1747739760.307421"
+  },
+  {
+   "id": "1747744019.744924",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "UKX38786H3G",
+   "senderName": "Ray Shepherd",
+   "timestamp": "2025-05-20T13:26:59+01:00",
+   "text": "Support should flag 140 outage hours",
+   "replyToId": "1747739760.307421"
+  },
+  {
+   "id": "1747750053.681098",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "UVH17QMLWPW",
+   "senderName": "Ella Pearson",
+   "timestamp": "2025-05-20T15:07:33+01:00",
+   "text": "for customers, that headline works, 9 words is plenty",
+   "replyToId": "1747739760.307421"
+  },
+  {
+   "id": "1747812803.422824",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "UA2USUEQB0V",
+   "senderName": "Kerry Skinner",
+   "timestamp": "2025-05-21T08:33:23+01:00",
+   "text": "FYI I think the health score export is still showing last week's data, tbh"
+  },
+  {
+   "id": "1747815639.128570",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "UJNCCCFES5F",
+   "senderName": "Jonathan Crawford",
+   "timestamp": "2025-05-21T09:20:39+01:00",
+   "text": "how many accounts are we pulling?"
+  },
+  {
+   "id": "1747816279.022974",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "UA2USUEQB0V",
+   "senderName": "Kerry Skinner",
+   "timestamp": "2025-05-21T09:31:19+01:00",
+   "text": "I think just our own books"
+  },
+  {
+   "id": "1747816957.022297",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "UPLWTJJHBHC",
+   "senderName": "Bradley Carr",
+   "timestamp": "2025-05-21T09:42:37+01:00",
+   "text": "FYI the dashboard has a filter for risk flags, saves scrolling"
+  },
+  {
+   "id": "1747818558.732567",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "UPLWTJJHBHC",
+   "senderName": "Bradley Carr",
+   "timestamp": "2025-05-21T10:09:18+01:00",
+   "text": "Yep, split it with me Wanda. You take the risk flagged ones pls"
+  },
+  {
+   "id": "1747820260.781120",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "U11323R5YBX",
+   "senderName": "Wanda Atkins",
+   "timestamp": "2025-05-21T10:37:40+01:00",
+   "text": "Should I use the same filter?"
+  },
+  {
+   "id": "1747832916.990269",
+   "chatId": "DU43BPLV5TS",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-05-21T14:08:36+01:00",
+   "text": "sent the queue screenshot"
+  },
+  {
+   "id": "1747832990.974188",
+   "chatId": "DU43BPLV5TS",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-05-21T14:09:50+01:00",
+   "text": "ta 👍"
+  },
+  {
+   "id": "1747918500.131753",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-05-22T13:55:00+01:00",
+   "text": "afternoon, larkspur booking sorted?"
+  },
+  {
+   "id": "1747918501.160044",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-05-22T13:55:01+01:00",
+   "text": "just saw the larkspur invoice, £4,761"
+  },
+  {
+   "id": "1747918673.477866",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2025-05-22T13:57:53+01:00",
+   "text": "Yes all booked. Did the invoice include the lunch for everyone?"
+  },
+  {
+   "id": "1747925847.181765",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2025-05-22T15:57:27+01:00",
+   "text": "FYI the Larkspur course was quoted at £4,978 originally"
+  },
+  {
+   "id": "1747925848.815301",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-05-22T15:57:28+01:00",
+   "text": "lunch wasn't in the quote though"
+  },
+  {
+   "id": "1747925849.365855",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2025-05-22T15:57:29+01:00",
+   "text": "I think we pay lunch separately"
+  },
+  {
+   "id": "1747996938.421248",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "UA2USUEQB0V",
+   "senderName": "Kerry Skinner",
+   "timestamp": "2025-05-23T11:42:18+01:00",
+   "text": "Thanks, I'll open it now. Can you fix the template before it goes to them?"
+  },
+  {
+   "id": "1747999571.088598",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "UA2USUEQB0V",
+   "senderName": "Kerry Skinner",
+   "timestamp": "2025-05-23T12:26:11+01:00",
+   "text": "Just flagging, someone's mic was muted on the Brindle health review call for five minutes. I'll add a note to the follow-up"
+  },
+  {
+   "id": "1748000211.759498",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "UA2USUEQB0V",
+   "senderName": "Kerry Skinner",
+   "timestamp": "2025-05-23T12:36:51+01:00",
+   "text": "I'll draft the credit reply today"
+  },
+  {
+   "id": "1748515926.171655",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-05-29T11:52:06+01:00",
+   "text": "got it, will have a look"
+  },
+  {
+   "id": "1748879640.298393",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-06-02T16:54:00+01:00",
+   "text": "help centre refresh starts today"
+  },
+  {
+   "id": "1748879641.720450",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-06-02T16:54:01+01:00",
+   "text": "style guide says max title length 70",
+   "replyToId": "1748879640.298393"
+  },
+  {
+   "id": "1748879820.829136",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "U7CKXBE4WLN",
+   "senderName": "Marcus Kirby",
+   "timestamp": "2025-06-02T16:57:00+01:00",
+   "text": "Does that cover article headings too?",
+   "replyToId": "1748879640.298393"
+  },
+  {
+   "id": "1748879884.981333",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-06-02T16:58:04+01:00",
+   "text": "kb audit first tbh, louise says onboarding still sends old links",
+   "replyToId": "1748879640.298393"
+  },
+  {
+   "id": "1748879925.617531",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "B6T7U75L5JX",
+   "senderName": "Calendar",
+   "timestamp": "2025-06-02T16:58:45+01:00",
+   "text": "Calendar: Help centre working session added, with joining details in the event.",
+   "replyToId": "1748879640.298393"
+  },
+  {
+   "id": "1748879931.481403",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "URZJ0D7L5E8",
+   "senderName": "Byron Schofield",
+   "timestamp": "2025-06-02T16:58:51+01:00",
+   "text": "FYI I can start the audit.",
+   "replyToId": "1748879640.298393"
+  },
+  {
+   "id": "1748879942.471104",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "UJNCCCFES5F",
+   "senderName": "Jonathan Crawford",
+   "timestamp": "2025-06-02T16:59:02+01:00",
+   "text": "yeah kb audit at 10:45, some articles are older than the team lol",
+   "replyToId": "1748879640.298393"
+  },
+  {
+   "id": "1748879945.051947",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "U7CKXBE4WLN",
+   "senderName": "Marcus Kirby",
+   "timestamp": "2025-06-02T16:59:05+01:00",
+   "text": "Which articles does the audit cover?",
+   "replyToId": "1748879640.298393"
+  },
+  {
+   "id": "1748879961.739382",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "URZJ0D7L5E8",
+   "senderName": "Byron Schofield",
+   "timestamp": "2025-06-02T16:59:21+01:00",
+   "text": "How many articles are in the KB audit? I need the count to plan my time before eow.",
+   "replyToId": "1748879640.298393"
+  },
+  {
+   "id": "1748887260.650668",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "UJNCCCFES5F",
+   "senderName": "Jonathan Crawford",
+   "timestamp": "2025-06-02T19:01:00+01:00",
+   "text": "lol yep",
+   "replyToId": "1748879640.298393"
+  },
+  {
+   "id": "1748887325.921761",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "U11323R5YBX",
+   "senderName": "Wanda Atkins",
+   "timestamp": "2025-06-02T19:02:05+01:00",
+   "text": "Sorry, small correction on the style guide, I just checked and max title length is 80 not 70. Customers will see the longer titles so worth fixing 😊",
+   "replyToId": "1748879640.298393"
+  },
+  {
+   "id": "1748896018.531683",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "U7CKXBE4WLN",
+   "senderName": "Marcus Kirby",
+   "timestamp": "2025-06-02T21:26:58+01:00",
+   "text": "Style guide confirms max title length is 80. Checked the doc just now",
+   "replyToId": "1748879640.298393"
+  },
+  {
+   "id": "1748896363.363918",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "UJNCCCFES5F",
+   "senderName": "Jonathan Crawford",
+   "timestamp": "2025-06-02T21:32:43+01:00",
+   "text": "yeah on it, maybe after lunch",
+   "replyToId": "1748879640.298393"
+  },
+  {
+   "id": "1748955991.402646",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2025-06-03T14:06:31+01:00",
+   "text": "lol"
+  },
+  {
+   "id": "1749039840.213074",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-06-04T13:24:00+01:00",
+   "text": "brindle want a service review and a credit"
+  },
+  {
+   "id": "1749040086.787246",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "U8SRJG2NVMV",
+   "senderName": "Allan Evans",
+   "timestamp": "2025-06-04T13:28:06+01:00",
+   "text": "FYI, screenshot of the service credit note is in the Brindle folder. It's £5,553 👍",
+   "replyToId": "1749039840.213074"
+  },
+  {
+   "id": "1750335022.870682",
+   "chatId": "CKF8H1ZSR0K",
+   "senderId": "U83E281DECZ",
+   "senderName": "Leslie Rhodes",
+   "timestamp": "2025-06-19T13:10:22+01:00",
+   "text": "does it already include the discount?",
+   "replyToId": "1750333200.219986"
+  },
+  {
+   "id": "1750338599.373589",
+   "chatId": "CKF8H1ZSR0K",
+   "senderId": "BG7UA0LSNF3",
+   "senderName": "Deploybot",
+   "timestamp": "2025-06-19T14:09:59+01:00",
+   "text": "Deploybot: account document sync finished successfully. Brindle files have been indexed and the shared workspace is available to authorised team members. No action is required unless a document is missing from the folder.",
+   "replyToId": "1750333200.219986"
+  },
+  {
+   "id": "1750339630.793668",
+   "chatId": "CKF8H1ZSR0K",
+   "senderId": "U9ZGAUEZ2AM",
+   "senderName": "Samuel Morton",
+   "timestamp": "2025-06-19T14:27:10+01:00",
+   "text": "FYI: the old quote is archived.",
+   "replyToId": "1750333200.219986"
+  },
+  {
+   "id": "1750339807.513427",
+   "chatId": "CKF8H1ZSR0K",
+   "senderId": "U83E281DECZ",
+   "senderName": "Leslie Rhodes",
+   "timestamp": "2025-06-19T14:30:07+01:00",
+   "text": "byron said 25 months for the brindle renewal term in slack, but leon's email says different",
+   "replyToId": "1750333200.219986"
+  },
+  {
+   "id": "1750342140.124948",
+   "chatId": "CKF8H1ZSR0K",
+   "senderId": "UR4UMYEH0HM",
+   "senderName": "Beatrice Swift",
+   "timestamp": "2025-06-19T15:09:00+01:00",
+   "text": "byron and leon in a cage match lol",
+   "replyToId": "1750333200.219986"
+  },
+  {
+   "id": "1750342141.687333",
+   "chatId": "CKF8H1ZSR0K",
+   "senderId": "U83E281DECZ",
+   "senderName": "Leslie Rhodes",
+   "timestamp": "2025-06-19T15:09:01+01:00",
+   "text": "haha",
+   "replyToId": "1750333200.219986"
+  },
+  {
+   "id": "1750409531.068099",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2025-06-20T09:52:11+01:00",
+   "text": "tier 2 all set?",
+   "replyToId": "1750408560.029015"
+  },
+  {
+   "id": "1750409686.663327",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UPLWTJJHBHC",
+   "senderName": "Bradley Carr",
+   "timestamp": "2025-06-20T09:54:46+01:00",
+   "text": "i’ll watch for anything spilling over from customer side",
+   "replyToId": "1750408560.029015"
+  },
+  {
+   "id": "1750411063.768926",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UPLWTJJHBHC",
+   "senderName": "Bradley Carr",
+   "timestamp": "2025-06-20T10:17:43+01:00",
+   "text": "just the last check-in could run long, nothing brewing",
+   "replyToId": "1750408560.029015"
+  },
+  {
+   "id": "1750411186.510985",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2025-06-20T10:19:46+01:00",
+   "text": "tier 2 backup needed?",
+   "replyToId": "1750408560.029015"
+  },
+  {
+   "id": "1750415354.190914",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "U83E281DECZ",
+   "senderName": "Leslie Rhodes",
+   "timestamp": "2025-06-20T11:29:14+01:00",
+   "text": "Was that a good response rate?",
+   "replyToId": "1750414860.524251"
+  },
+  {
+   "id": "1750415402.681046",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "BG7UA0LSNF3",
+   "senderName": "Deploybot",
+   "timestamp": "2025-06-20T11:30:02+01:00",
+   "text": "Deploybot: Wins-thread reminder delivered to customer success channel.",
+   "replyToId": "1750414860.524251"
+  },
+  {
+   "id": "1750415435.518596",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-06-20T11:30:35+01:00",
+   "text": "not sure tbh, but i'd like it out before the Brindle renewal call on Thu 26th",
+   "replyToId": "1750414860.524251"
+  },
+  {
+   "id": "1751101707.709517",
+   "chatId": "C3FDG4MTNXX",
+   "senderId": "UN65604PDFV",
+   "senderName": "Stephanie Hargreaves",
+   "timestamp": "2025-06-28T10:08:27+01:00",
+   "text": "lol",
+   "replyToId": "1751097300.312027"
+  },
+  {
+   "id": "1751107612.030869",
+   "chatId": "C3FDG4MTNXX",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-06-28T11:46:52+01:00",
+   "text": "Export works. Agents get new logins Thu 10th",
+   "replyToId": "1751097300.312027"
+  },
+  {
+   "id": "1751118618.709458",
+   "chatId": "C3FDG4MTNXX",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-06-28T14:50:18+01:00",
+   "text": "Access limited to leads only",
+   "replyToId": "1751097300.312027"
+  },
+  {
+   "id": "1751118619.455601",
+   "chatId": "C3FDG4MTNXX",
+   "senderId": "UN65604PDFV",
+   "senderName": "Stephanie Hargreaves",
+   "timestamp": "2025-06-28T14:50:19+01:00",
+   "text": "so do leads need to ask if an agent wants something from it?",
+   "replyToId": "1751097300.312027"
+  },
+  {
+   "id": "1751302081.521276",
+   "chatId": "CFWQA392WAF",
+   "senderId": "UZWA87H9YYH",
+   "senderName": "Anita Moss",
+   "timestamp": "2025-06-30T17:48:01+01:00",
+   "text": "The six agent roles close Sat 5th",
+   "replyToId": "1751302080.091237"
+  },
+  {
+   "id": "1751306620.287386",
+   "chatId": "CFWQA392WAF",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2025-06-30T19:03:40+01:00",
+   "text": "greywell drama lol",
+   "replyToId": "1751302080.091237"
+  },
+  {
+   "id": "1751309577.448208",
+   "chatId": "CFWQA392WAF",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2025-06-30T19:52:57+01:00",
+   "text": "typing test too?",
+   "replyToId": "1751302080.091237"
+  },
+  {
+   "id": "1751312060.703763",
+   "chatId": "CFWQA392WAF",
+   "senderId": "UCE0AF2NZQ8",
+   "senderName": "Alfred Davison",
+   "timestamp": "2025-06-30T20:34:20+01:00",
+   "text": "yep i brought snacks lol",
+   "replyToId": "1751302080.091237"
+  },
+  {
+   "id": "1751316517.309601",
+   "chatId": "CFWQA392WAF",
+   "senderId": "UZWA87H9YYH",
+   "senderName": "Anita Moss",
+   "timestamp": "2025-06-30T21:48:37+01:00",
+   "text": "Room 4 will not work. Typing test is 40 minutes",
+   "replyToId": "1751302080.091237"
+  },
+  {
+   "id": "1751468695.423889",
+   "chatId": "DB0N39JVE47",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-07-02T16:04:55+01:00",
+   "text": "😂"
+  },
+  {
+   "id": "1751468773.889514",
+   "chatId": "DB0N39JVE47",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-07-02T16:06:13+01:00",
+   "text": "can you grab semi skimmed pls"
+  },
+  {
+   "id": "1751478194.035258",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-07-02T18:43:14+01:00",
+   "text": "Also Beatrice wanted a friendlier subject line on the survey questionnaire invite, so I'll rework that in the draft",
+   "replyToId": "1751476920.345785"
+  },
+  {
+   "id": "1751481085.175920",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "U83E281DECZ",
+   "senderName": "Leslie Rhodes",
+   "timestamp": "2025-07-02T19:31:25+01:00",
+   "text": "FYI the survey questionnaire budget is £27,250. Ella wants an in-app banner as well, so that comes out of it",
+   "replyToId": "1751476920.345785"
+  },
+  {
+   "id": "1751481091.722441",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-07-02T19:31:31+01:00",
+   "text": "✅",
+   "replyToId": "1751476920.345785"
+  },
+  {
+   "id": "1751669403.904727",
+   "chatId": "CFWQA392WAF",
+   "senderId": "UKUHG6QPVMK",
+   "senderName": "Martin Armstrong",
+   "timestamp": "2025-07-04T23:50:03+01:00",
+   "text": "wait who's right then?",
+   "replyToId": "1751663700.680518"
+  },
+  {
+   "id": "1751669404.749163",
+   "chatId": "CFWQA392WAF",
+   "senderId": "UKUHG6QPVMK",
+   "senderName": "Martin Armstrong",
+   "timestamp": "2025-07-04T23:50:04+01:00",
+   "text": "donna's chasing feedback on two cvs from the greywell shortlist",
+   "replyToId": "1751663700.680518"
+  },
+  {
+   "id": "1751669693.238173",
+   "chatId": "CFWQA392WAF",
+   "senderId": "UCE0AF2NZQ8",
+   "senderName": "Alfred Davison",
+   "timestamp": "2025-07-04T23:54:53+01:00",
+   "text": "Donna wants the Greywell shortlist feedback by Sun 13th",
+   "replyToId": "1751663700.680518"
+  },
+  {
+   "id": "1751669765.506970",
+   "chatId": "CFWQA392WAF",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-07-04T23:56:05+01:00",
+   "text": "ok so what did they say alfred? did they name the two cvs",
+   "replyToId": "1751663700.680518"
+  },
+  {
+   "id": "1752247321.061512",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "UKX38786H3G",
+   "senderName": "Ray Shepherd",
+   "timestamp": "2025-07-11T16:22:01+01:00",
+   "text": "Elijah needs the survey questionnaire by 18:30 tonight to build it, so any changes before then would help."
+  },
+  {
+   "id": "1752247496.635613",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-07-11T16:24:56+01:00",
+   "text": "was last year's rate any good?"
+  },
+  {
+   "id": "1752256325.847475",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "UKX38786H3G",
+   "senderName": "Ray Shepherd",
+   "timestamp": "2025-07-11T18:52:05+01:00",
+   "text": "Low is being kind lol"
+  },
+  {
+   "id": "1752751740.045650",
+   "chatId": "C3FDG4MTNXX",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-07-17T12:29:00+01:00",
+   "text": "Morning all. Where are we on the ticket import? I'd like the field mapping sorted before we lock the cutover plan."
+  },
+  {
+   "id": "1752754999.177763",
+   "chatId": "C3FDG4MTNXX",
+   "senderId": "BG7UA0LSNF3",
+   "senderName": "Deploybot",
+   "timestamp": "2025-07-17T13:23:19+01:00",
+   "text": "Deploybot: Change window opened. Please use the migration channel for operational updates; routine support queries remain with the duty queue.",
+   "replyToId": "1752751740.045650"
+  },
+  {
+   "id": "1752755071.355044",
+   "chatId": "C3FDG4MTNXX",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2025-07-17T13:24:31+01:00",
+   "text": "is it the custom fields mostly?",
+   "replyToId": "1752751740.045650"
+  },
+  {
+   "id": "1752766181.591471",
+   "chatId": "C3FDG4MTNXX",
+   "senderId": "UFWLR791K20",
+   "senderName": "Dylan Cook",
+   "timestamp": "2025-07-17T16:29:41+01:00",
+   "text": "dropdowns need remapping then?",
+   "replyToId": "1752751740.045650"
+  },
+  {
+   "id": "1752766515.672139",
+   "chatId": "C3FDG4MTNXX",
+   "senderId": "UFWLR791K20",
+   "senderName": "Dylan Cook",
+   "timestamp": "2025-07-17T16:35:15+01:00",
+   "text": "tbh remapping by hand sounds slow",
+   "replyToId": "1752751740.045650"
+  },
+  {
+   "id": "1752769386.502911",
+   "chatId": "C3FDG4MTNXX",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2025-07-17T17:23:06+01:00",
+   "text": "wait is that confirmed alejandro?",
+   "replyToId": "1752751740.045650"
+  },
+  {
+   "id": "1752772300.593037",
+   "chatId": "C3FDG4MTNXX",
+   "senderId": "UMRUHT82UVU",
+   "senderName": "Alejandro Newman",
+   "timestamp": "2025-07-17T18:11:40+01:00",
+   "text": "Vendor email screenshot attached; see the second paragraph",
+   "replyToId": "1752751740.045650"
+  },
+  {
+   "id": "1753108885.181806",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-07-21T15:41:25+01:00",
+   "text": "is it bad news? lol"
+  },
+  {
+   "id": "1753112010.934113",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UJNCCCFES5F",
+   "senderName": "Jonathan Crawford",
+   "timestamp": "2025-07-21T16:33:30+01:00",
+   "text": "FYI, Corran depot reporting is set for Thu 31st."
+  },
+  {
+   "id": "1753112720.162384",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UH4VF6EQW6D",
+   "senderName": "Clarence Stephens",
+   "timestamp": "2025-07-21T16:45:20+01:00",
+   "text": "👍"
+  },
+  {
+   "id": "1753277629.298689",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-07-23T14:33:49+01:00",
+   "text": "Quick H&P round-up for those catching up: the depot rota means we need to be disciplined about what goes out and when. I've asked Jon to keep the customer-facing notes in one place, while Kerry handles the supervisor queries so nobody gets a different answer by accident. The venue point still needs a final check with H&P before it is repeated beyond this channel. We also have a sensible chance to make the first sessions feel calm if we keep the practical bits short and make sure the people attending know where to find help afterwards.\n\nFor the weekly rhythm, the Harlow & Pike check-in is Thursday 11:00. Please add any questions or risks beforehand, especially anything which would stop an engineer getting started. I'd like clear owners beside each item, then we can leave with actions rather than another long list. The customer survey work is moving separately, so please do not combine its comments with this thread; it makes it very hard to tell who needs to respond. Brad, could you keep the internal handover notes tidy? Clarence, please sense-check the wording once the venue is confirmed. Jon and Kerry, a short update to the customer after the check-in would be helpful. Thank you all."
+  },
+  {
+   "id": "1753693020.196919",
+   "chatId": "DDH9T525SH1",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-07-28T09:57:00+01:00",
+   "text": "Keep it to 8 questions, pls"
+  },
+  {
+   "id": "1753770540.862517",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-07-29T07:29:00+01:00",
+   "text": "morning 🙂 got a min for the customer survey?"
+  },
+  {
+   "id": "1753770541.244737",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-07-29T07:29:01+01:00",
+   "text": "also the cs team just need to update the everyday wins thread by 12:15"
+  },
+  {
+   "id": "1753770679.853129",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "UE9E6507720",
+   "senderName": "Ray Shepherd",
+   "timestamp": "2025-07-29T07:31:19+01:00",
+   "text": "yep go on, which bit? the question list or who gets it"
+  },
+  {
+   "id": "1753770739.688211",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-07-29T07:32:19+01:00",
+   "text": "the look mostly. beatrice wants the survey in the new colours, everyday wins thread style, by Mon 4th"
+  },
+  {
+   "id": "1753770740.451387",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "UE9E6507720",
+   "senderName": "Ray Shepherd",
+   "timestamp": "2025-07-29T07:32:20+01:00",
+   "text": "finally ditching the beige lol"
+  },
+  {
+   "id": "1753770741.533112",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "UE9E6507720",
+   "senderName": "Ray Shepherd",
+   "timestamp": "2025-07-29T07:32:21+01:00",
+   "text": "do we have the colour codes?"
+  },
+  {
+   "id": "1754588263.194154",
+   "chatId": "CH7CRF7MFTW",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-08-07T18:37:43+01:00",
+   "text": "Quick one: CX Leaders next month, 2 nerves already",
+   "replyToId": "1754577660.286305"
+  },
+  {
+   "id": "1754607128.798038",
+   "chatId": "CH7CRF7MFTW",
+   "senderId": "UN65604PDFV",
+   "senderName": "Stephanie Hargreaves",
+   "timestamp": "2025-08-07T23:52:08+01:00",
+   "text": "more time for the handouts",
+   "replyToId": "1754577660.286305"
+  },
+  {
+   "id": "1754607139.571973",
+   "chatId": "CH7CRF7MFTW",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-08-07T23:52:19+01:00",
+   "text": "FYI, the panel flow is now in the deck",
+   "replyToId": "1754577660.286305"
+  },
+  {
+   "id": "1754607141.203925",
+   "chatId": "CH7CRF7MFTW",
+   "senderId": "UAZVMYJC25R",
+   "senderName": "Wayne Chadwick",
+   "timestamp": "2025-08-07T23:52:21+01:00",
+   "text": "yh",
+   "replyToId": "1754577660.286305"
+  },
+  {
+   "id": "1754607169.020092",
+   "chatId": "CH7CRF7MFTW",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-08-07T23:52:49+01:00",
+   "text": "Fair, it sounds like luggage",
+   "replyToId": "1754577660.286305"
+  },
+  {
+   "id": "1755691497.147769",
+   "chatId": "CFWQA392WAF",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-08-20T13:04:57+01:00",
+   "text": "only 10% of the greywell shortlist have their right-to-work checks back",
+   "replyToId": "1755691020.043544"
+  },
+  {
+   "id": "1755691813.712702",
+   "chatId": "CFWQA392WAF",
+   "senderId": "UKUHG6QPVMK",
+   "senderName": "Martin Armstrong",
+   "timestamp": "2025-08-20T13:10:13+01:00",
+   "text": "FYI, Donna chases for feedback on two CVs from the Greywell shortlist. I think she will ring them today, although it may be worth emailing as well.",
+   "replyToId": "1755691020.043544"
+  },
+  {
+   "id": "1755698804.105688",
+   "chatId": "CFWQA392WAF",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-08-20T15:06:44+01:00",
+   "text": "👍",
+   "replyToId": "1755691020.043544"
+  },
+  {
+   "id": "1755700333.615929",
+   "chatId": "CFWQA392WAF",
+   "senderId": "UZWA87H9YYH",
+   "senderName": "Anita Moss",
+   "timestamp": "2025-08-20T15:32:13+01:00",
+   "text": "FYI, 60% of the Greywell shortlist have cleared their checks",
+   "replyToId": "1755691020.043544"
+  },
+  {
+   "id": "1755701654.089971",
+   "chatId": "CFWQA392WAF",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2025-08-20T15:54:14+01:00",
+   "text": "lol",
+   "replyToId": "1755691020.043544"
+  },
+  {
+   "id": "1755710488.644060",
+   "chatId": "CFWQA392WAF",
+   "senderId": "UKUHG6QPVMK",
+   "senderName": "Martin Armstrong",
+   "timestamp": "2025-08-20T18:21:28+01:00",
+   "text": "Does Greywell invoice per placement?",
+   "replyToId": "1755691020.043544"
+  },
+  {
+   "id": "1755710575.148761",
+   "chatId": "CFWQA392WAF",
+   "senderId": "UKUHG6QPVMK",
+   "senderName": "Martin Armstrong",
+   "timestamp": "2025-08-20T18:22:55+01:00",
+   "text": "Is the second invoice due soon?",
+   "replyToId": "1755691020.043544"
+  },
+  {
+   "id": "1755710576.515816",
+   "chatId": "CFWQA392WAF",
+   "senderId": "UCE0AF2NZQ8",
+   "senderName": "Alfred Davison",
+   "timestamp": "2025-08-20T18:22:56+01:00",
+   "text": "FYI, second invoice not received yet",
+   "replyToId": "1755691020.043544"
+  },
+  {
+   "id": "1756480740.428760",
+   "chatId": "CFWQA392WAF",
+   "senderId": "UZWA87H9YYH",
+   "senderName": "Anita Moss",
+   "timestamp": "2025-08-29T16:19:00+01:00",
+   "text": "Greywell shortlist, where are we?"
+  },
+  {
+   "id": "1756495093.305774",
+   "chatId": "CFWQA392WAF",
+   "senderId": "USLZ8P7GQSS",
+   "senderName": "Emily McCarthy",
+   "timestamp": "2025-08-29T20:18:13+01:00",
+   "text": "finalists only works for me",
+   "replyToId": "1756480740.428760"
+  },
+  {
+   "id": "1756710038.974336",
+   "chatId": "CH7CRF7MFTW",
+   "senderId": "UNBYB2R2VUK",
+   "senderName": "Elijah Sims",
+   "timestamp": "2025-09-01T08:00:38+01:00",
+   "text": "slides are loaded here fyi",
+   "replyToId": "1756709880.585812"
+  },
+  {
+   "id": "1756710107.550498",
+   "chatId": "CH7CRF7MFTW",
+   "senderId": "UKX38786H3G",
+   "senderName": "Ray Shepherd",
+   "timestamp": "2025-09-01T08:01:47+01:00",
+   "text": "Screenshot: conference lanyard jokes for the intro",
+   "replyToId": "1756709880.585812"
+  },
+  {
+   "id": "1756710302.684494",
+   "chatId": "CH7CRF7MFTW",
+   "senderId": "UD48117BEXU",
+   "senderName": "Neil Vaughan",
+   "timestamp": "2025-09-01T08:05:02+01:00",
+   "text": "i've got 2 backup jokes too",
+   "replyToId": "1756709880.585812"
+  },
+  {
+   "id": "1756710494.241941",
+   "chatId": "CH7CRF7MFTW",
+   "senderId": "BG7UA0LSNF3",
+   "senderName": "Deploybot",
+   "timestamp": "2025-09-01T08:08:14+01:00",
+   "text": "Deploybot: conference deck check completed successfully.",
+   "replyToId": "1756709880.585812"
+  },
+  {
+   "id": "1756710552.983868",
+   "chatId": "CH7CRF7MFTW",
+   "senderId": "UNBYB2R2VUK",
+   "senderName": "Elijah Sims",
+   "timestamp": "2025-09-01T08:09:12+01:00",
+   "text": "fyi, panel covers tier-2 de-escalation, migration lessons, measuring CSAT, hiring for support and onboarding handoffs",
+   "replyToId": "1756709880.585812"
+  },
+  {
+   "id": "1756714081.010477",
+   "chatId": "CH7CRF7MFTW",
+   "senderId": "UKX38786H3G",
+   "senderName": "Ray Shepherd",
+   "timestamp": "2025-09-01T09:08:01+01:00",
+   "text": "Noted.",
+   "replyToId": "1756709880.585812"
+  },
+  {
+   "id": "1756717713.205901",
+   "chatId": "CH7CRF7MFTW",
+   "senderId": "UNBYB2R2VUK",
+   "senderName": "Elijah Sims",
+   "timestamp": "2025-09-01T10:08:33+01:00",
+   "text": "conference ticket was £398.10",
+   "replyToId": "1756709880.585812"
+  },
+  {
+   "id": "1756717738.878303",
+   "chatId": "CH7CRF7MFTW",
+   "senderId": "U8SRJG2NVMV",
+   "senderName": "Allan Evans",
+   "timestamp": "2025-09-01T10:08:58+01:00",
+   "text": "ta",
+   "replyToId": "1756709880.585812"
+  },
+  {
+   "id": "1756717790.400255",
+   "chatId": "CH7CRF7MFTW",
+   "senderId": "UD48117BEXU",
+   "senderName": "Neil Vaughan",
+   "timestamp": "2025-09-01T10:09:50+01:00",
+   "text": "lanyard jokes are dangerously powerful lol",
+   "replyToId": "1756709880.585812"
+  },
+  {
+   "id": "1756717801.464872",
+   "chatId": "CH7CRF7MFTW",
+   "senderId": "UD48117BEXU",
+   "senderName": "Neil Vaughan",
+   "timestamp": "2025-09-01T10:10:01+01:00",
+   "text": "keep the opener light then get into it",
+   "replyToId": "1756709880.585812"
+  },
+  {
+   "id": "1756717842.185406",
+   "chatId": "CH7CRF7MFTW",
+   "senderId": "UNBYB2R2VUK",
+   "senderName": "Elijah Sims",
+   "timestamp": "2025-09-01T10:10:42+01:00",
+   "text": "looks like lanyards are our biggest risk",
+   "replyToId": "1756709880.585812"
+  },
+  {
+   "id": "1756717851.213756",
+   "chatId": "CH7CRF7MFTW",
+   "senderId": "UD48117BEXU",
+   "senderName": "Neil Vaughan",
+   "timestamp": "2025-09-01T10:10:51+01:00",
+   "text": "10.30 coffee should calm everyone down lol",
+   "replyToId": "1756709880.585812"
+  },
+  {
+   "id": "1756723094.235557",
+   "chatId": "C1685FW3K6W",
+   "senderId": "UBNXWMF9XVT",
+   "senderName": "Brenda Stokes",
+   "timestamp": "2025-09-01T11:38:14+01:00",
+   "text": "Yes, 16:45 biscuits. Sensible decision.",
+   "replyToId": "1756722868.209382"
+  },
+  {
+   "id": "1756726381.454545",
+   "chatId": "C1685FW3K6W",
+   "senderId": "U3TX0RGP3G0",
+   "senderName": "Sarah Turnbull",
+   "timestamp": "2025-09-01T12:33:01+01:00",
+   "text": "I have finished the first pass through the help centre and the pattern is fairly clear. We have articles that still describe screens from two redesigns ago, articles with titles nobody would think to search for, and several near-duplicates that have quietly acquired different instructions. I am separating those needing a rewrite from those we can retire, rather than trying to make every old page survive. Alex's sheet is useful here: please add examples against the article rather than starting parallel lists in the channel. The customer comments are especially helpful when they show the words people actually use. I have also kept a note of anything that belongs in the refreshed style guide, including headings, screenshots and where we need a proper worked example. There are 37 pages left in my first review pile, so I should have a clearer editorial view shortly."
+  },
+  {
+   "id": "1756727333.927452",
+   "chatId": "C1685FW3K6W",
+   "senderId": "U3TX0RGP3G0",
+   "senderName": "Sarah Turnbull",
+   "timestamp": "2025-09-01T12:48:53+01:00",
+   "text": "Stephanie offered to test the search terms customers actually use: 26,659.",
+   "replyToId": "1756726381.454545"
+  },
+  {
+   "id": "1757525567.242609",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UH4VF6EQW6D",
+   "senderName": "Clarence Stephens",
+   "timestamp": "2025-09-10T18:32:47+01:00",
+   "text": "Quick update: still checking the doc",
+   "replyToId": "1757510760.943658"
+  },
+  {
+   "id": "1757544900.597078",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UJNCCCFES5F",
+   "senderName": "Jonathan Crawford",
+   "timestamp": "2025-09-10T23:55:00+01:00",
+   "text": "ostler phase 2 SOW says kickoff 13:45",
+   "replyToId": "1757510760.943658"
+  },
+  {
+   "id": "1757544967.082596",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UJNCCCFES5F",
+   "senderName": "Jonathan Crawford",
+   "timestamp": "2025-09-10T23:56:07+01:00",
+   "text": "phase 2 release is £19,750 in the SOW btw",
+   "replyToId": "1757510760.943658"
+  },
+  {
+   "id": "1757596260.796030",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-09-11T14:11:00+01:00",
+   "text": "hey did larkspur send the tier-2 training outline yet?"
+  },
+  {
+   "id": "1757604721.839673",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UCE0AF2NZQ8",
+   "senderName": "Alfred Davison",
+   "timestamp": "2025-09-11T16:32:01+01:00",
+   "text": "Afternoon. Slack says the Larkspur workshops are in the library meeting room, but the email says elsewhere",
+   "replyToId": "1757604720.476298"
+  },
+  {
+   "id": "1757606913.976625",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-09-11T17:08:33+01:00",
+   "text": "Louise, I'll sort cover, thanks",
+   "replyToId": "1757604720.476298"
+  },
+  {
+   "id": "1757606916.970653",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2025-09-11T17:08:36+01:00",
+   "text": "yh",
+   "replyToId": "1757604720.476298"
+  },
+  {
+   "id": "1757684088.237333",
+   "chatId": "C483MBYP31Q",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-09-12T14:34:48+01:00",
+   "text": "with beans and loads of cheese 😭",
+   "replyToId": "1757681040.217195"
+  },
+  {
+   "id": "1758046636.417142",
+   "chatId": "D0A8LNXT89A",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-09-16T19:17:16+01:00",
+   "text": "That audit is eating the day"
+  },
+  {
+   "id": "1758055003.292252",
+   "chatId": "D0A8LNXT89A",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-09-16T21:36:43+01:00",
+   "text": "That screenshot is useful\n\nI’ll mark those two for the refresh"
+  },
+  {
+   "id": "1758101615.575189",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "UH4VF6EQW6D",
+   "senderName": "Clarence Stephens",
+   "timestamp": "2025-09-17T10:33:35+01:00",
+   "text": "👍"
+  },
+  {
+   "id": "1759149435.233751",
+   "chatId": "GRH9YSB8SRZ",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-09-29T13:37:15+01:00",
+   "text": "phew, no projector drama then 😂"
+  },
+  {
+   "id": "1759497431.915645",
+   "chatId": "D0A8LNXT89A",
+   "senderId": "UMRUHT82UVU",
+   "senderName": "Alejandro Newman",
+   "timestamp": "2025-10-03T14:17:11+01:00",
+   "text": "I’ll add the archive location to the cutover notes, then check it with Wayne at 3.15"
+  },
+  {
+   "id": "1759499811.028674",
+   "chatId": "D0A8LNXT89A",
+   "senderId": "UMRUHT82UVU",
+   "senderName": "Alejandro Newman",
+   "timestamp": "2025-10-03T14:56:51+01:00",
+   "text": "FYI, everyday's new tagging is applying a £40 charge oddly"
+  },
+  {
+   "id": "1759499902.195162",
+   "chatId": "D0A8LNXT89A",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-10-03T14:58:22+01:00",
+   "text": "how many are seeing it? 3?"
+  },
+  {
+   "id": "1759500244.045853",
+   "chatId": "D0A8LNXT89A",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-10-03T15:04:04+01:00",
+   "text": "ta"
+  },
+  {
+   "id": "1759500246.064595",
+   "chatId": "D0A8LNXT89A",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-10-03T15:04:06+01:00",
+   "text": "yh"
+  },
+  {
+   "id": "1759848906.716124",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2025-10-07T15:55:06+01:00",
+   "text": "yep"
+  },
+  {
+   "id": "1759849443.433185",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2025-10-07T16:04:03+01:00",
+   "text": "works for me"
+  },
+  {
+   "id": "1759851403.932089",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-10-07T16:36:43+01:00",
+   "text": "FYI, I’ve added the runbook link to the case"
+  },
+  {
+   "id": "1759851413.022654",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-10-07T16:36:53+01:00",
+   "text": "👍"
+  },
+  {
+   "id": "1760517060.475799",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-10-15T09:31:00+01:00",
+   "text": "tidewater failover test, you got a min?"
+  },
+  {
+   "id": "1760517061.029770",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-10-15T09:31:01+01:00",
+   "text": "fyi it's 4% of traffic 😅"
+  },
+  {
+   "id": "1760517069.738461",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2025-10-15T09:31:09+01:00",
+   "text": "Yep got a min. Was just looking at the dashboard actually"
+  },
+  {
+   "id": "1760517082.690180",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2025-10-15T09:31:22+01:00",
+   "text": "FYI the failover test is Fri 7 Nov, pizza’s ordered for the night shift lol"
+  },
+  {
+   "id": "1760517132.035507",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-10-15T09:32:12+01:00",
+   "text": "pizza, now you're talking 👍"
+  },
+  {
+   "id": "1760517166.514460",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-10-15T09:32:46+01:00",
+   "text": "only four slices of pizza then, failover test night cover is alfred davison, jaime gibbs, toni conway, stephanie hargreaves"
+  },
+  {
+   "id": "1761574224.786565",
+   "chatId": "C1685FW3K6W",
+   "senderId": "UW2QHXV0K32",
+   "senderName": "Ricardo Bates",
+   "timestamp": "2025-10-27T14:10:24+00:00",
+   "text": "yep saw that. which comments are the mixed ones?",
+   "replyToId": "1761574200.857886"
+  },
+  {
+   "id": "1761587058.519271",
+   "chatId": "C1685FW3K6W",
+   "senderId": "UW2QHXV0K32",
+   "senderName": "Ricardo Bates",
+   "timestamp": "2025-10-27T17:44:18+00:00",
+   "text": "found three, sending in a sec",
+   "replyToId": "1761574200.857886"
+  },
+  {
+   "id": "1761760434.554232",
+   "chatId": "D0A8LNXT89A",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-10-29T17:53:54+00:00",
+   "text": "You're right, my bad. Macro library is 341, the 375 had dupes in it"
+  },
+  {
+   "id": "1761908700.615547",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "UKX38786H3G",
+   "senderName": "Ray Shepherd",
+   "timestamp": "2025-10-31T11:05:00+00:00",
+   "text": "Morning Jackie, are you free to go through the Q1 ops budget submission today?"
+  },
+  {
+   "id": "1762163940.167936",
+   "chatId": "GZEPW8C4KZX",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-11-03T09:59:00+00:00",
+   "text": "Jean, who's on the late joiners today?"
+  },
+  {
+   "id": "1762166327.904317",
+   "chatId": "GZEPW8C4KZX",
+   "senderId": "U11323R5YBX",
+   "senderName": "Wanda Atkins",
+   "timestamp": "2025-11-03T10:38:47+00:00",
+   "text": "haha"
+  },
+  {
+   "id": "1762166336.804076",
+   "chatId": "GZEPW8C4KZX",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-11-03T10:38:56+00:00",
+   "text": "Jean, skip print, pdf only"
+  },
+  {
+   "id": "1762255620.713259",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-11-04T11:27:00+00:00",
+   "text": "Jaime, have you had 2 mins to look at Tidewater?"
+  },
+  {
+   "id": "1762255846.389036",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2025-11-04T11:30:46+00:00",
+   "text": "sent you Teddy’s diagram"
+  },
+  {
+   "id": "1762256709.763440",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-11-04T11:45:09+00:00",
+   "text": "The failover test budget is £23,861.55\nPizza included, somehow"
+  },
+  {
+   "id": "1762265458.825267",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2025-11-04T14:10:58+00:00",
+   "text": "teddy's got 07:45 on it"
+  },
+  {
+   "id": "1762266817.609041",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2025-11-04T14:33:37+00:00",
+   "text": "Checking after my 2pm call"
+  },
+  {
+   "id": "1762351440.699296",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "UXWBV0BKD2M",
+   "senderName": "Carter Manning",
+   "timestamp": "2025-11-05T14:04:00+00:00",
+   "text": "Monitoring is stable again. I'm keeping the traces for the next comparison."
+  },
+  {
+   "id": "1762351727.618507",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "U1HZ0W0L46Z",
+   "senderName": "Gilbert Cunningham",
+   "timestamp": "2025-11-05T14:08:47+00:00",
+   "text": "Cloud bills remain impressively weather-like: grey, dense and arriving from nowhere."
+  },
+  {
+   "id": "1762351809.864174",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "U1HZ0W0L46Z",
+   "senderName": "Gilbert Cunningham",
+   "timestamp": "2025-11-05T14:10:09+00:00",
+   "text": "Outage-hours check: half 12"
+  },
+  {
+   "id": "1762356038.140596",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "U1HZ0W0L46Z",
+   "senderName": "Gilbert Cunningham",
+   "timestamp": "2025-11-05T15:20:38+00:00",
+   "text": "budget-sheet.png - the hosting budget ceiling is £113,519; previous tab was stale.",
+   "replyToId": "1762351727.618507"
+  },
+  {
+   "id": "1762356087.843053",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "BHAVTFSCNWV",
+   "senderName": "Statusbot",
+   "timestamp": "2025-11-05T15:21:27+00:00",
+   "text": "Incident update: owner acknowledged; next review pending."
+  },
+  {
+   "id": "1762356498.787780",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "UXWBV0BKD2M",
+   "senderName": "Carter Manning",
+   "timestamp": "2025-11-05T15:28:18+00:00",
+   "text": "£113,519 noted.",
+   "replyToId": "1762351809.864174"
+  },
+  {
+   "id": "1762356529.206852",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "UXWBV0BKD2M",
+   "senderName": "Carter Manning",
+   "timestamp": "2025-11-05T15:28:49+00:00",
+   "text": "The contract term is 25 months. I have checked the working copy against the supplier schedule, and that is the duration being used in the cost model. Nothing needs changing in the operational notes, but it does explain why the totals looked odd beside the annual view."
+  },
+  {
+   "id": "1762356880.196214",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2025-11-05T15:34:40+00:00",
+   "text": "£41,250 invoice is logged 🙂"
+  },
+  {
+   "id": "1762356978.644252",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2025-11-05T15:36:18+00:00",
+   "text": "The outage-hours check is half 6, not lunchtime. That gives the leads time to finish their shifts before replying."
+  },
+  {
+   "id": "1762357107.526862",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2025-11-05T15:38:27+00:00",
+   "text": "Fri 7th is the weather-joke line, apparently."
+  },
+  {
+   "id": "1764243883.542983",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "URZJ0D7L5E8",
+   "senderName": "Byron Schofield",
+   "timestamp": "2025-11-27T11:44:43+00:00",
+   "text": "score looks off to me"
+  },
+  {
+   "id": "1764336212.195021",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "UKX38786H3G",
+   "senderName": "Ray Shepherd",
+   "timestamp": "2025-11-28T13:23:32+00:00",
+   "text": "FYI, Larkspur workshop materials are £82.52. I need to move my one-to-one to Thursday"
+  },
+  {
+   "id": "1765187529.507752",
+   "chatId": "CFWQA392WAF",
+   "senderId": "UKUHG6QPVMK",
+   "senderName": "Martin Armstrong",
+   "timestamp": "2025-12-08T09:52:09+00:00",
+   "text": "Worth noting, the calendar invites from last week are still unanswered by two candidates.",
+   "replyToId": "1765187460.908413"
+  },
+  {
+   "id": "1765187967.354060",
+   "chatId": "CFWQA392WAF",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2025-12-08T09:59:27+00:00",
+   "text": "k",
+   "replyToId": "1765187460.908413"
+  },
+  {
+   "id": "1765188194.998633",
+   "chatId": "CFWQA392WAF",
+   "senderId": "USLZ8P7GQSS",
+   "senderName": "Emily McCarthy",
+   "timestamp": "2025-12-08T10:03:14+00:00",
+   "text": "yep both sent, waiting on replies",
+   "replyToId": "1765187460.908413"
+  },
+  {
+   "id": "1765892536.597986",
+   "chatId": "DC5Y23EDW8D",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2025-12-16T13:42:16+00:00",
+   "text": "lol"
+  },
+  {
+   "id": "1767621703.643957",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2026-01-05T14:01:43+00:00",
+   "text": "war room moved to quiet floor, failover test cost is £16,089 for the room booking"
+  },
+  {
+   "id": "1768381997.268565",
+   "chatId": "CFWQA392WAF",
+   "senderId": "UKUHG6QPVMK",
+   "senderName": "Martin Armstrong",
+   "timestamp": "2026-01-14T09:13:17+00:00",
+   "text": "FYI, folder link's in the channel",
+   "replyToId": "1768381560.173206"
+  },
+  {
+   "id": "1768382874.134920",
+   "chatId": "CFWQA392WAF",
+   "senderId": "USLZ8P7GQSS",
+   "senderName": "Emily McCarthy",
+   "timestamp": "2026-01-14T09:27:54+00:00",
+   "text": "who’s reading them first?",
+   "replyToId": "1768381560.173206"
+  },
+  {
+   "id": "1768385047.611758",
+   "chatId": "CFWQA392WAF",
+   "senderId": "USLZ8P7GQSS",
+   "senderName": "Emily McCarthy",
+   "timestamp": "2026-01-14T10:04:07+00:00",
+   "text": "FYI, CSM panel’s Bradley Carr, Emily McCarthy, Anita Moss, Byron Schofield and Ray Shepherd",
+   "replyToId": "1768381560.173206"
+  },
+  {
+   "id": "1768387910.417006",
+   "chatId": "CFWQA392WAF",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2026-01-14T10:51:50+00:00",
+   "text": "i'd keep a support voice on it tho",
+   "replyToId": "1768381560.173206"
+  },
+  {
+   "id": "1768388745.675772",
+   "chatId": "CFWQA392WAF",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-01-14T11:05:45+00:00",
+   "text": "jaime on it then\n\nemily + anita too",
+   "replyToId": "1768381560.173206"
+  },
+  {
+   "id": "1768507466.840678",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UJAMMCA174E",
+   "senderName": "Jean Chan",
+   "timestamp": "2026-01-15T20:04:26+00:00",
+   "text": "sent the checklist screenshot\npage 2 has the handover bits",
+   "replyToId": "1768500900.663794"
+  },
+  {
+   "id": "1768510219.923035",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UYA43B8C8Z3",
+   "senderName": "Justin Charlton",
+   "timestamp": "2026-01-15T20:50:19+00:00",
+   "text": "The import passed 2 checks\nstill watching dispatch names",
+   "replyToId": "1768500900.663794"
+  },
+  {
+   "id": "1768511120.735278",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UJNCCCFES5F",
+   "senderName": "Jonathan Crawford",
+   "timestamp": "2026-01-15T21:05:20+00:00",
+   "text": "i’ve added the handover docs to the account notes",
+   "replyToId": "1768500900.663794"
+  },
+  {
+   "id": "1768511137.496793",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UJAMMCA174E",
+   "senderName": "Jean Chan",
+   "timestamp": "2026-01-15T21:05:37+00:00",
+   "text": "i'll check the links now",
+   "replyToId": "1768500900.663794"
+  },
+  {
+   "id": "1768521080.142900",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "BRNE187JNDP",
+   "senderName": "PagerAlert",
+   "timestamp": "2026-01-15T23:51:20+00:00",
+   "text": "PagerAlert: Follow-up monitoring is still in progress for the reported workspace delay. The service team has confirmed that existing records remain safe, although new updates can take longer to display while the queue is processed. Please do not resend requests that appear delayed, as duplicate work will make the queue harder to clear. Customer teams should use the incident thread for genuinely time-sensitive examples, including the approximate submission time and a brief description of what they expected to see. Scheduled checks will continue automatically. A further notice will be sent when processing returns to normal or if the service team needs additional information. No individual action is required from this alert.",
+   "replyToId": "1768500900.663794"
+  },
+  {
+   "id": "1768521151.279007",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "BRNE187JNDP",
+   "senderName": "PagerAlert",
+   "timestamp": "2026-01-15T23:52:31+00:00",
+   "text": "PagerAlert: Operations monitoring has opened a priority review after repeated delays were detected in the customer workspace. The affected processing route is being investigated by the on-call team. Some updates may arrive later than normal, but records already created remain visible and should not be recreated. Please avoid repeated submissions, bulk edits and duplicate requests until the service state is stable. If a customer is waiting for a response, add a short note to the incident thread with the time the request was made and the work area involved. The review team will compare those reports against the processing logs. Routine preparation work can continue where it does not depend on a new update appearing immediately. This is an automated notice; no acknowledgement is required. A further status message will be posted when the backlog reduces or when the investigation identifies a customer action. Thank you for keeping communications concise and using the existing incident thread so that the on-call team has one reliable view of reported impact.",
+   "replyToId": "1768500900.663794"
+  },
+  {
+   "id": "1768521386.656945",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UYA43B8C8Z3",
+   "senderName": "Justin Charlton",
+   "timestamp": "2026-01-15T23:56:26+00:00",
+   "text": "This needs 2 coffees, not optimism",
+   "replyToId": "1768500900.663794"
+  },
+  {
+   "id": "1768521388.996223",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UD48117BEXU",
+   "senderName": "Neil Vaughan",
+   "timestamp": "2026-01-15T23:56:28+00:00",
+   "text": "ok",
+   "replyToId": "1768500900.663794"
+  },
+  {
+   "id": "1768521390.478437",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UYA43B8C8Z3",
+   "senderName": "Justin Charlton",
+   "timestamp": "2026-01-15T23:56:30+00:00",
+   "text": "Would 8 clean routes settle it, or is there another snag?",
+   "replyToId": "1768500900.663794"
+  },
+  {
+   "id": "1768993336.360015",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-01-21T11:02:16+00:00",
+   "text": "pilot room booked Wed 11th",
+   "replyToId": "1768992840.886836"
+  },
+  {
+   "id": "1768994483.822627",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-01-21T11:21:23+00:00",
+   "text": "Use both, 2 slots each",
+   "replyToId": "1768992840.886836"
+  },
+  {
+   "id": "1768995774.752326",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-01-21T11:42:54+00:00",
+   "text": "Daniel covers that bit",
+   "replyToId": "1768992840.886836"
+  },
+  {
+   "id": "1768995777.628624",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "U2ZX0PNGAES",
+   "senderName": "Daniel Noble",
+   "timestamp": "2026-01-21T11:42:57+00:00",
+   "text": "👍",
+   "replyToId": "1768992840.886836"
+  },
+  {
+   "id": "1769449488.812376",
+   "chatId": "CFWQA392WAF",
+   "senderId": "UZWA87H9YYH",
+   "senderName": "Anita Moss",
+   "timestamp": "2026-01-26T17:44:48+00:00",
+   "text": "CSM roles total £32,364\n\nLetters out by Friday",
+   "replyToId": "1769449200.128482"
+  },
+  {
+   "id": "1770295380.339234",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2026-02-05T12:43:00+00:00",
+   "text": "Yep, just got in. Bus was late again lol"
+  },
+  {
+   "id": "1770738831.029363",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "UJNCCCFES5F",
+   "senderName": "Jonathan Crawford",
+   "timestamp": "2026-02-10T15:53:51+00:00",
+   "text": "I think that headline is a bit harsh. Some replies read like frustration with the survey, not the platform.",
+   "replyToId": "1770738660.766871"
+  },
+  {
+   "id": "1770738847.024959",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "U7CKXBE4WLN",
+   "senderName": "Marcus Kirby",
+   "timestamp": "2026-02-10T15:54:07+00:00",
+   "text": "deck has NPS at 45\n\ngood tho 🙌",
+   "replyToId": "1770738660.766871"
+  },
+  {
+   "id": "1770754291.140825",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "U7CKXBE4WLN",
+   "senderName": "Marcus Kirby",
+   "timestamp": "2026-02-10T20:11:31+00:00",
+   "text": "haha",
+   "replyToId": "1770738660.766871"
+  },
+  {
+   "id": "1771601802.647631",
+   "chatId": "C1685FW3K6W",
+   "senderId": "UW2QHXV0K32",
+   "senderName": "Ricardo Bates",
+   "timestamp": "2026-02-20T15:36:42+00:00",
+   "text": "haha"
+  },
+  {
+   "id": "1771602914.672847",
+   "chatId": "C1685FW3K6W",
+   "senderId": "UPLWTJJHBHC",
+   "senderName": "Bradley Carr",
+   "timestamp": "2026-02-20T15:55:14+00:00",
+   "text": "new survey’s 11 questions"
+  },
+  {
+   "id": "1771602915.089208",
+   "chatId": "C1685FW3K6W",
+   "senderId": "UW2QHXV0K32",
+   "senderName": "Ricardo Bates",
+   "timestamp": "2026-02-20T15:55:15+00:00",
+   "text": "still feels too long tbh"
+  },
+  {
+   "id": "1771840021.381347",
+   "chatId": "GRGWDZRLQNH",
+   "senderId": "UHSQFS3EFDW",
+   "senderName": "Kristy Field",
+   "timestamp": "2026-02-23T09:47:01+00:00",
+   "text": "ticket history import started 09:15\n\nold system stays read-only a month"
+  },
+  {
+   "id": "1771840584.821033",
+   "chatId": "GRGWDZRLQNH",
+   "senderId": "UHSQFS3EFDW",
+   "senderName": "Kristy Field",
+   "timestamp": "2026-02-23T09:56:24+00:00",
+   "text": "ticket history import till 15:15\nlittle beast lol"
+  },
+  {
+   "id": "1771840601.549768",
+   "chatId": "GRGWDZRLQNH",
+   "senderId": "UMRUHT82UVU",
+   "senderName": "Alejandro Newman",
+   "timestamp": "2026-02-23T09:56:41+00:00",
+   "text": "any blockers showing up yet"
+  },
+  {
+   "id": "1771840615.913728",
+   "chatId": "GRGWDZRLQNH",
+   "senderId": "UHSQFS3EFDW",
+   "senderName": "Kristy Field",
+   "timestamp": "2026-02-23T09:56:55+00:00",
+   "text": "duplicate ticket merges frozen for 30"
+  },
+  {
+   "id": "1771843008.990662",
+   "chatId": "GRGWDZRLQNH",
+   "senderId": "UMRUHT82UVU",
+   "senderName": "Alejandro Newman",
+   "timestamp": "2026-02-23T10:36:48+00:00",
+   "text": "screenshot from the import dashboard"
+  },
+  {
+   "id": "1771844436.974689",
+   "chatId": "GRGWDZRLQNH",
+   "senderId": "UMRUHT82UVU",
+   "senderName": "Alejandro Newman",
+   "timestamp": "2026-02-23T11:00:36+00:00",
+   "text": "looks like it ate breakfast 😅\n\ncutover weekend still Sat 28th?"
+  },
+  {
+   "id": "1771844446.498015",
+   "chatId": "GRGWDZRLQNH",
+   "senderId": "UHSQFS3EFDW",
+   "senderName": "Kristy Field",
+   "timestamp": "2026-02-23T11:00:46+00:00",
+   "text": "yh"
+  },
+  {
+   "id": "1771844515.980381",
+   "chatId": "GRGWDZRLQNH",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-02-23T11:01:55+00:00",
+   "text": "Sat 28th for cutover\n\nKeep the old desk read-only"
+  },
+  {
+   "id": "1771844516.012056",
+   "chatId": "GRGWDZRLQNH",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-02-23T11:01:56+00:00",
+   "text": "Alejandro owns handover. Check at 4pm"
+  },
+  {
+   "id": "1771844517.035364",
+   "chatId": "GRGWDZRLQNH",
+   "senderId": "UMRUHT82UVU",
+   "senderName": "Alejandro Newman",
+   "timestamp": "2026-02-23T11:01:57+00:00",
+   "text": "i’ll draft the handover notes"
+  },
+  {
+   "id": "1771856465.047977",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-02-23T14:21:05+00:00",
+   "text": "emily reminded leads about the review template, probation reviews are 70 days in btw",
+   "replyToId": "1771854840.842028"
+  },
+  {
+   "id": "1771861121.682599",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UPLWTJJHBHC",
+   "senderName": "Bradley Carr",
+   "timestamp": "2026-02-23T15:38:41+00:00",
+   "text": "that feels too early tbh",
+   "replyToId": "1771854840.842028"
+  },
+  {
+   "id": "1771869459.261965",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UPLWTJJHBHC",
+   "senderName": "Bradley Carr",
+   "timestamp": "2026-02-23T17:57:39+00:00",
+   "text": "👍",
+   "replyToId": "1771854840.842028"
+  },
+  {
+   "id": "1771869460.298703",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-02-23T17:57:40+00:00",
+   "text": "bradley is anyone free for earlies?",
+   "replyToId": "1771854840.842028"
+  },
+  {
+   "id": "1772463388.907477",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "BG7UA0LSNF3",
+   "senderName": "Deploybot",
+   "timestamp": "2026-03-02T14:56:28+00:00",
+   "text": "Deploybot: training pack published.",
+   "replyToId": "1772459700.375062"
+  },
+  {
+   "id": "1772470565.695718",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-03-02T16:56:05+00:00",
+   "text": "Also FYI the certification assessment pass mark stays at 60. Nothing changing there",
+   "replyToId": "1772459700.375062"
+  },
+  {
+   "id": "1772470948.881530",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "BRNE187JNDP",
+   "senderName": "PagerAlert",
+   "timestamp": "2026-03-02T17:02:28+00:00",
+   "text": "PagerAlert: training-room capacity check due.",
+   "replyToId": "1772459700.375062"
+  },
+  {
+   "id": "1772471046.570586",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UPLWTJJHBHC",
+   "senderName": "Bradley Carr",
+   "timestamp": "2026-03-02T17:04:06+00:00",
+   "text": "Just to flag, someone needs to book the training room for the de-escalation workshop (it went fast last time)",
+   "replyToId": "1772459700.375062"
+  },
+  {
+   "id": "1772471320.212541",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "B6T7U75L5JX",
+   "senderName": "Calendar",
+   "timestamp": "2026-03-02T17:08:40+00:00",
+   "text": "Calendar photo: room hold placed for the workshop series. Please check access arrangements before the first arrival and leave time after the final exercise for a proper handover.",
+   "replyToId": "1772459700.375062"
+  },
+  {
+   "id": "1772471386.034692",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2026-03-02T17:09:46+00:00",
+   "text": "lol",
+   "replyToId": "1772459700.375062"
+  },
+  {
+   "id": "1772471734.835070",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2026-03-02T17:15:34+00:00",
+   "text": "de-escalation workshop list so far is Stephanie Hargreaves, Tomas Hopkins, Brenda Stokes, Walter Walton, Craig Hill",
+   "replyToId": "1772459700.375062"
+  },
+  {
+   "id": "1772471780.486417",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-03-02T17:16:20+00:00",
+   "text": "Bradley, can you book the room?",
+   "replyToId": "1772459700.375062"
+  },
+  {
+   "id": "1772471871.298098",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UMRUHT82UVU",
+   "senderName": "Alejandro Newman",
+   "timestamp": "2026-03-02T17:17:51+00:00",
+   "text": "last de-escalation workshop session was thu 5th btw",
+   "replyToId": "1772459700.375062"
+  },
+  {
+   "id": "1772471872.022739",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2026-03-02T17:17:52+00:00",
+   "text": "five people only? bit pricey then",
+   "replyToId": "1772459700.375062"
+  },
+  {
+   "id": "1772471873.202806",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UPLWTJJHBHC",
+   "senderName": "Bradley Carr",
+   "timestamp": "2026-03-02T17:17:53+00:00",
+   "text": "Yes, I'll book it today 🙂",
+   "replyToId": "1772459700.375062"
+  },
+  {
+   "id": "1772471874.740223",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-03-02T17:17:54+00:00",
+   "text": "Louise, can you check quotes?",
+   "replyToId": "1772459700.375062"
+  },
+  {
+   "id": "1772471875.155345",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2026-03-02T17:17:55+00:00",
+   "text": "ngl probably cheaper elsewhere",
+   "replyToId": "1772459700.375062"
+  },
+  {
+   "id": "1773143160.859738",
+   "chatId": "D0A8LNXT89A",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-03-10T11:46:00+00:00",
+   "text": "morning, just checking where we are with the helpdesk cutover"
+  },
+  {
+   "id": "1773151762.342710",
+   "chatId": "D0A8LNXT89A",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-03-10T14:09:22+00:00",
+   "text": "ok thanks 🙂"
+  },
+  {
+   "id": "1773151868.558038",
+   "chatId": "D0A8LNXT89A",
+   "senderId": "UMRUHT82UVU",
+   "senderName": "Alejandro Newman",
+   "timestamp": "2026-03-10T14:11:08+00:00",
+   "text": "Checked, will chase them today"
+  },
+  {
+   "id": "1773151914.173003",
+   "chatId": "D0A8LNXT89A",
+   "senderId": "UMRUHT82UVU",
+   "senderName": "Alejandro Newman",
+   "timestamp": "2026-03-10T14:11:54+00:00",
+   "text": "FYI old helpdesk cutover cost is £29,349"
+  },
+  {
+   "id": "1773155670.769785",
+   "chatId": "D0A8LNXT89A",
+   "senderId": "UMRUHT82UVU",
+   "senderName": "Alejandro Newman",
+   "timestamp": "2026-03-10T15:14:30+00:00",
+   "text": "Sending the agent list screenshot"
+  },
+  {
+   "id": "1773156096.065915",
+   "chatId": "D0A8LNXT89A",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-03-10T15:21:36+00:00",
+   "text": "can you open the screenshot again?"
+  },
+  {
+   "id": "1773393898.870422",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "UKX38786H3G",
+   "senderName": "Ray Shepherd",
+   "timestamp": "2026-03-13T09:24:58+00:00",
+   "text": "lol"
+  },
+  {
+   "id": "1773394250.317121",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "UKX38786H3G",
+   "senderName": "Ray Shepherd",
+   "timestamp": "2026-03-13T09:30:50+00:00",
+   "text": "yep results deck is chunky. one customer joked the survey felt like 40 questions"
+  },
+  {
+   "id": "1773394311.422476",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-03-13T09:31:51+00:00",
+   "text": "Ha, fair enough to be honest"
+  },
+  {
+   "id": "1773394385.422176",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-03-13T09:33:05+00:00",
+   "text": "Just thinking the results deck needs cutting. A customer replied with a joke about the survey length"
+  },
+  {
+   "id": "1773394662.521537",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "UKX38786H3G",
+   "senderName": "Ray Shepherd",
+   "timestamp": "2026-03-13T09:37:42+00:00",
+   "text": "yep the survey-method slides can go, Jonathan flagged two angry answers\nneed it sorted by 16:00"
+  },
+  {
+   "id": "1773394664.274848",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "UKX38786H3G",
+   "senderName": "Ray Shepherd",
+   "timestamp": "2026-03-13T09:37:44+00:00",
+   "text": "yep, they're properly cross tbh"
+  },
+  {
+   "id": "1773401319.860604",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-03-13T11:28:39+00:00",
+   "text": "March outage: customers’ polite emails about the downtime are coming in",
+   "replyToId": "1773401040.614506"
+  },
+  {
+   "id": "1773415824.066457",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "BRNE187JNDP",
+   "senderName": "PagerAlert",
+   "timestamp": "2026-03-13T15:30:24+00:00",
+   "text": "PagerAlert: incident monitoring remains active. Add new customer impact reports to the incident thread and avoid duplicate escalations.",
+   "replyToId": "1773401040.614506"
+  },
+  {
+   "id": "1773766638.830283",
+   "chatId": "C3FDG4MTNXX",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-03-17T16:57:18+00:00",
+   "text": "Alejandro, can you pull usage numbers?",
+   "replyToId": "1773736860.286611"
+  },
+  {
+   "id": "1773766641.013536",
+   "chatId": "C3FDG4MTNXX",
+   "senderId": "UUM8905X1UM",
+   "senderName": "Misty Warner",
+   "timestamp": "2026-03-17T16:57:21+00:00",
+   "text": "ta ✨",
+   "replyToId": "1773736860.286611"
+  },
+  {
+   "id": "1773921000.553808",
+   "chatId": "GRGWDZRLQNH",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-03-19T11:50:00+00:00",
+   "text": "Morning both. We need to get the appraisal cycle and the pay review sorted this week, tbh it's been drifting"
+  },
+  {
+   "id": "1774005733.628245",
+   "chatId": "DF7XN522W8U",
+   "senderId": "U3X28YVM1VP",
+   "senderName": "Isabel Gibbons",
+   "timestamp": "2026-03-20T11:22:13+00:00",
+   "text": "keep the decision people"
+  },
+  {
+   "id": "1774006919.588960",
+   "chatId": "DF7XN522W8U",
+   "senderId": "U3X28YVM1VP",
+   "senderName": "Isabel Gibbons",
+   "timestamp": "2026-03-20T11:41:59+00:00",
+   "text": "ta"
+  },
+  {
+   "id": "1774007548.185041",
+   "chatId": "DF7XN522W8U",
+   "senderId": "U3X28YVM1VP",
+   "senderName": "Isabel Gibbons",
+   "timestamp": "2026-03-20T11:52:28+00:00",
+   "text": "released the extra holds"
+  },
+  {
+   "id": "1774007699.935828",
+   "chatId": "DF7XN522W8U",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-03-20T11:54:59+00:00",
+   "text": "👍"
+  },
+  {
+   "id": "1774266481.536777",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "U1XWXWPY45V",
+   "senderName": "Craig Hill",
+   "timestamp": "2026-03-23T11:48:01+00:00",
+   "text": "de-escalation workshop is 9/4, thu 9th",
+   "replyToId": "1774266480.446852"
+  },
+  {
+   "id": "1774268681.075708",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "UDGKTKZFGR2",
+   "senderName": "Connie Hughes",
+   "timestamp": "2026-03-23T12:24:41+00:00",
+   "text": "FYI the room has a projector",
+   "replyToId": "1774266480.446852"
+  },
+  {
+   "id": "1774270445.821222",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "BHAVTFSCNWV",
+   "senderName": "Statusbot",
+   "timestamp": "2026-03-23T12:54:05+00:00",
+   "text": "Statusbot: workshop materials are available for review. Please log any access problems in the support channel before the next session.",
+   "replyToId": "1774266480.446852"
+  },
+  {
+   "id": "1774373157.021455",
+   "chatId": "CFWQA392WAF",
+   "senderId": "USLZ8P7GQSS",
+   "senderName": "Emily McCarthy",
+   "timestamp": "2026-03-24T17:25:57+00:00",
+   "text": "Also, someone wondered about the interview room's air conditioning",
+   "replyToId": "1774365540.634608"
+  },
+  {
+   "id": "1774382228.479956",
+   "chatId": "CFWQA392WAF",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2026-03-24T19:57:08+00:00",
+   "text": "sent a pic of them 😂",
+   "replyToId": "1774365540.634608"
+  },
+  {
+   "id": "1774382230.846034",
+   "chatId": "CFWQA392WAF",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-03-24T19:57:10+00:00",
+   "text": "so what room can we use",
+   "replyToId": "1774365540.634608"
+  },
+  {
+   "id": "1774455823.181256",
+   "chatId": "D0A8LNXT89A",
+   "senderId": "UMRUHT82UVU",
+   "senderName": "Alejandro Newman",
+   "timestamp": "2026-03-25T16:23:43+00:00",
+   "text": "👍"
+  },
+  {
+   "id": "1774623342.003130",
+   "chatId": "C1685FW3K6W",
+   "senderId": "UW2QHXV0K32",
+   "senderName": "Ricardo Bates",
+   "timestamp": "2026-03-27T14:55:42+00:00",
+   "text": "yep they're in. the 2025 survey budget line still says £69,968 tho",
+   "replyToId": "1774623300.605493"
+  },
+  {
+   "id": "1774632417.309187",
+   "chatId": "C1685FW3K6W",
+   "senderId": "BHAVTFSCNWV",
+   "senderName": "Statusbot",
+   "timestamp": "2026-03-27T17:26:57+00:00",
+   "text": "Statusbot: results workspace synchronised.",
+   "replyToId": "1774623300.605493"
+  },
+  {
+   "id": "1774633142.272042",
+   "chatId": "C1685FW3K6W",
+   "senderId": "UN65604PDFV",
+   "senderName": "Stephanie Hargreaves",
+   "timestamp": "2026-03-27T17:39:02+00:00",
+   "text": "yh 👍",
+   "replyToId": "1774623300.605493"
+  },
+  {
+   "id": "1774633180.860697",
+   "chatId": "C1685FW3K6W",
+   "senderId": "U3TX0RGP3G0",
+   "senderName": "Sarah Turnbull",
+   "timestamp": "2026-03-27T17:39:40+00:00",
+   "text": "Could we test it with customers?",
+   "replyToId": "1774623300.605493"
+  },
+  {
+   "id": "1774858264.709213",
+   "chatId": "DDH9T525SH1",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-03-30T09:11:04+01:00",
+   "text": "lol fair. did you cut the free text bit"
+  },
+  {
+   "id": "1774858479.460285",
+   "chatId": "DDH9T525SH1",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-03-30T09:14:39+01:00",
+   "text": "is it shorter than last year"
+  },
+  {
+   "id": "1775141323.209983",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "UBNXWMF9XVT",
+   "senderName": "Brenda Stokes",
+   "timestamp": "2026-04-02T15:48:43+01:00",
+   "text": "Ta, link saved for later",
+   "replyToId": "1775139600.092320"
+  },
+  {
+   "id": "1775152108.981009",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-04-02T18:48:28+01:00",
+   "text": "The de-escalation workshop is at 12, so lunch after.",
+   "replyToId": "1775139600.092320"
+  },
+  {
+   "id": "1776424920.697611",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-04-17T12:22:00+01:00",
+   "text": "Morning Jaime. Just to flag, I'm sorting the second cohort for the de-escalation training today"
+  },
+  {
+   "id": "1776424921.846369",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-04-17T12:22:01+01:00",
+   "text": "Larkspur's invoice came in, total is £8,650 for the trainer. I'll get it approved today 🙂"
+  },
+  {
+   "id": "1776430658.278176",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-04-17T13:57:38+01:00",
+   "text": "Room's booked for the de-escalation workshop. FYI they charge £20 extra for the projector, I've added it 🙂"
+  },
+  {
+   "id": "1776430660.860429",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2026-04-17T13:57:40+01:00",
+   "text": "👍"
+  },
+  {
+   "id": "1776430663.020090",
+   "chatId": "DP5N5ZGZZ4Y",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2026-04-17T13:57:43+01:00",
+   "text": "she wants to demo it live"
+  },
+  {
+   "id": "1776784324.231215",
+   "chatId": "CFWQA392WAF",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-04-21T16:12:04+01:00",
+   "text": "tier 1 backfill, any movement?",
+   "replyToId": "1776783540.473260"
+  },
+  {
+   "id": "1776787687.335501",
+   "chatId": "CFWQA392WAF",
+   "senderId": "UZWA87H9YYH",
+   "senderName": "Anita Moss",
+   "timestamp": "2026-04-21T17:08:07+01:00",
+   "text": "The probation reviews run to 20:30. That is too late for a second reviewer.",
+   "replyToId": "1776783540.473260"
+  },
+  {
+   "id": "1778061076.514643",
+   "chatId": "CKF8H1ZSR0K",
+   "senderId": "UKX38786H3G",
+   "senderName": "Ray Shepherd",
+   "timestamp": "2026-05-06T10:51:16+01:00",
+   "text": "tbh logging it tonight feels late"
+  },
+  {
+   "id": "1779968220.050440",
+   "chatId": "GRGWDZRLQNH",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-05-28T12:37:00+01:00",
+   "text": "Help centre clean-up, where are we"
+  },
+  {
+   "id": "1779979194.111288",
+   "chatId": "GRGWDZRLQNH",
+   "senderId": "UMRUHT82UVU",
+   "senderName": "Alejandro Newman",
+   "timestamp": "2026-05-28T15:39:54+01:00",
+   "text": "Got it. Who tells Sarah?"
+  },
+  {
+   "id": "1780467254.262973",
+   "chatId": "DC5Y23EDW8D",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-06-03T07:14:14+01:00",
+   "text": "what's behind that"
+  },
+  {
+   "id": "1780467535.943248",
+   "chatId": "DC5Y23EDW8D",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2026-06-03T07:18:55+01:00",
+   "text": "Handover stays, pending the notes"
+  },
+  {
+   "id": "1780476121.586983",
+   "chatId": "D0A8LNXT89A",
+   "senderId": "UMRUHT82UVU",
+   "senderName": "Alejandro Newman",
+   "timestamp": "2026-06-03T09:42:01+01:00",
+   "text": "Going ok. Bradley asked about redirects, the article audit is £2,850 so they're covered in that"
+  },
+  {
+   "id": "1780477800.248585",
+   "chatId": "DU43BPLV5TS",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-06-03T10:10:00+01:00",
+   "text": "morning, got a sec to talk greywell backfill?"
+  },
+  {
+   "id": "1780477801.815848",
+   "chatId": "DU43BPLV5TS",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-06-03T10:10:01+01:00",
+   "text": "one candidate withdrew, said the commute was too much. she was pencilled in for Sat 6th"
+  },
+  {
+   "id": "1780663389.933069",
+   "chatId": "C3FDG4MTNXX",
+   "senderId": "UN65604PDFV",
+   "senderName": "Stephanie Hargreaves",
+   "timestamp": "2026-06-05T13:43:09+01:00",
+   "text": "ta",
+   "replyToId": "1780662960.127262"
+  },
+  {
+   "id": "1780664296.294632",
+   "chatId": "C3FDG4MTNXX",
+   "senderId": "UN65604PDFV",
+   "senderName": "Stephanie Hargreaves",
+   "timestamp": "2026-06-05T13:58:16+01:00",
+   "text": "old helpdesk has 93485 tickets archived so far",
+   "replyToId": "1780662960.127262"
+  },
+  {
+   "id": "1780840800.613756",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UYA43B8C8Z3",
+   "senderName": "Justin Charlton",
+   "timestamp": "2026-06-07T15:00:00+01:00",
+   "text": "The top article shows 1,105,140 in a line that looks like a typo."
+  },
+  {
+   "id": "1780840839.486818",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2026-06-07T15:00:39+01:00",
+   "text": "Legacy mobile app setup is on the retired topics list.",
+   "replyToId": "1780840800.613756"
+  },
+  {
+   "id": "1780841515.061088",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-06-07T15:11:55+01:00",
+   "text": "It should be 28."
+  },
+  {
+   "id": "1780841600.773034",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UJNCCCFES5F",
+   "senderName": "Jonathan Crawford",
+   "timestamp": "2026-06-07T15:13:20+01:00",
+   "text": "The retirement count is 85, and I think that gives us a manageable final review if owners keep their notes concise.",
+   "replyToId": "1780841515.061088"
+  },
+  {
+   "id": "1780841612.945091",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UJAMMCA174E",
+   "senderName": "Jean Chan",
+   "timestamp": "2026-06-07T15:13:32+01:00",
+   "text": "420 done?"
+  },
+  {
+   "id": "1780842100.838488",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UH4VF6EQW6D",
+   "senderName": "Clarence Stephens",
+   "timestamp": "2026-06-07T15:21:40+01:00",
+   "text": "Retirement-topics.docx - old SSO guide is included among the topics being retired, with a brief replacement note for anyone who still lands on it from an old bookmark."
+  },
+  {
+   "id": "1780842171.732762",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-06-07T15:22:51+01:00",
+   "text": "Pre-2024 pricing FAQ is also one of the retired topics."
+  },
+  {
+   "id": "1780842402.916868",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-06-07T15:26:42+01:00",
+   "text": "The £4,450 editor invoice is in.",
+   "replyToId": "1780842100.838488"
+  },
+  {
+   "id": "1780842440.199850",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-06-07T15:27:20+01:00",
+   "text": "We have audited 420 articles. The remaining work is to make sure the changes are reflected consistently in the guidance, rather than treating the audit as a finish line on its own. I will keep the next review focused on the pages customers actually use most often."
+  },
+  {
+   "id": "1780911458.151285",
+   "chatId": "CKF8H1ZSR0K",
+   "senderId": "UL6KJ4T4H9F",
+   "senderName": "Jeanne Page",
+   "timestamp": "2026-06-08T10:37:38+01:00",
+   "text": "lol you can't pay in praise toni",
+   "replyToId": "1780911240.985067"
+  },
+  {
+   "id": "1780912622.931565",
+   "chatId": "CKF8H1ZSR0K",
+   "senderId": "UJNSA48N4G8",
+   "senderName": "Toni Conway",
+   "timestamp": "2026-06-08T10:57:02+01:00",
+   "text": "haha yep",
+   "replyToId": "1780911240.985067"
+  },
+  {
+   "id": "1780912624.884059",
+   "chatId": "CKF8H1ZSR0K",
+   "senderId": "UQ4QLFMX7NQ",
+   "senderName": "Armando Donnelly",
+   "timestamp": "2026-06-08T10:57:04+01:00",
+   "text": "👍",
+   "replyToId": "1780911240.985067"
+  },
+  {
+   "id": "1781009880.190755",
+   "chatId": "DC5Y23EDW8D",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2026-06-09T13:58:00+01:00",
+   "text": "morning 🙂 got a sec?"
+  },
+  {
+   "id": "1781010135.217313",
+   "chatId": "DC5Y23EDW8D",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2026-06-09T14:02:15+01:00",
+   "text": "tbh i don't think the new rota works for me"
+  },
+  {
+   "id": "1781520319.885208",
+   "chatId": "GRH9YSB8SRZ",
+   "senderId": "UN6WW30G22X",
+   "senderName": "Rhonda Ball",
+   "timestamp": "2026-06-15T11:45:19+01:00",
+   "text": "Ta"
+  },
+  {
+   "id": "1781597326.736955",
+   "chatId": "DB0N39JVE47",
+   "senderId": "UCE0AF2NZQ8",
+   "senderName": "Alfred Davison",
+   "timestamp": "2026-06-16T09:08:46+01:00",
+   "text": "yh"
+  },
+  {
+   "id": "1781597485.408451",
+   "chatId": "DB0N39JVE47",
+   "senderId": "UCE0AF2NZQ8",
+   "senderName": "Alfred Davison",
+   "timestamp": "2026-06-16T09:11:25+01:00",
+   "text": "still about the escalations?"
+  },
+  {
+   "id": "1781597795.080551",
+   "chatId": "DB0N39JVE47",
+   "senderId": "UCE0AF2NZQ8",
+   "senderName": "Alfred Davison",
+   "timestamp": "2026-06-16T09:16:35+01:00",
+   "text": "haha"
+  },
+  {
+   "id": "1782214320.907185",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "B6T7U75L5JX",
+   "senderName": "Calendar",
+   "timestamp": "2026-06-23T12:32:00+01:00",
+   "text": "Calendar: Tidewater review notes session added for this afternoon."
+  },
+  {
+   "id": "1782214474.845292",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-06-23T12:34:34+01:00",
+   "text": "need Tidewater hosting cost review notes",
+   "replyToId": "1782214320.907185"
+  },
+  {
+   "id": "1782215123.734950",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2026-06-23T12:45:23+01:00",
+   "text": "lol the failover region bill is like weather, nobody can predict it",
+   "replyToId": "1782214320.907185"
+  },
+  {
+   "id": "1782216021.005772",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2026-06-23T13:00:21+01:00",
+   "text": "yh",
+   "replyToId": "1782214320.907185"
+  },
+  {
+   "id": "1782216165.266100",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-06-23T13:02:45+01:00",
+   "text": "no jokes. status stays factual.",
+   "replyToId": "1782214320.907185"
+  },
+  {
+   "id": "1782216166.226262",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2026-06-23T13:02:46+01:00",
+   "text": "fair, i'll keep it plain",
+   "replyToId": "1782214320.907185"
+  },
+  {
+   "id": "1782226281.276548",
+   "chatId": "DF7XN522W8U",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-06-23T15:51:21+01:00",
+   "text": "Yes pls, a sample first"
+  },
+  {
+   "id": "1782388220.597257",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-06-25T12:50:20+01:00",
+   "text": "much better. i can use this"
+  },
+  {
+   "id": "1782406953.233413",
+   "chatId": "CKF8H1ZSR0K",
+   "senderId": "UR4UMYEH0HM",
+   "senderName": "Beatrice Swift",
+   "timestamp": "2026-06-25T18:02:33+01:00",
+   "text": "what’s the talk actually about",
+   "replyToId": "1782400620.925760"
+  },
+  {
+   "id": "1782407406.661686",
+   "chatId": "CKF8H1ZSR0K",
+   "senderId": "BG7UA0LSNF3",
+   "senderName": "Deploybot",
+   "timestamp": "2026-06-25T18:10:06+01:00",
+   "text": "Deploy complete: presentation-assets",
+   "replyToId": "1782400620.925760"
+  },
+  {
+   "id": "1782409432.237645",
+   "chatId": "CKF8H1ZSR0K",
+   "senderId": "UA2USUEQB0V",
+   "senderName": "Kerry Skinner",
+   "timestamp": "2026-06-25T18:43:52+01:00",
+   "text": "i’ve got 2 examples ready",
+   "replyToId": "1782400620.925760"
+  },
+  {
+   "id": "1782409551.647404",
+   "chatId": "CKF8H1ZSR0K",
+   "senderId": "UR4UMYEH0HM",
+   "senderName": "Beatrice Swift",
+   "timestamp": "2026-06-25T18:45:51+01:00",
+   "text": "dropped a 4-panel screenshot mockup here\n[link]",
+   "replyToId": "1782400620.925760"
+  },
+  {
+   "id": "1783436987.199759",
+   "chatId": "DU43BPLV5TS",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-07-07T16:09:47+01:00",
+   "text": "not many, checking the tracker now"
+  },
+  {
+   "id": "1783437013.489807",
+   "chatId": "DU43BPLV5TS",
+   "senderId": "UZWA87H9YYH",
+   "senderName": "Anita Moss",
+   "timestamp": "2026-07-07T16:10:13+01:00",
+   "text": "Fyi Alfred wanted night-shift flexibility for the tier-1 backfill, that's narrowing the pool lol"
+  },
+  {
+   "id": "1783973422.385008",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UMRUHT82UVU",
+   "senderName": "Alejandro Newman",
+   "timestamp": "2026-07-13T21:10:22+01:00",
+   "text": "rota sheet here: [link]",
+   "replyToId": "1783960140.638416"
+  },
+  {
+   "id": "1783974596.927661",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2026-07-13T21:29:56+01:00",
+   "text": "who's doing late inbox?",
+   "replyToId": "1783960140.638416"
+  },
+  {
+   "id": "1783983006.680291",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UCE0AF2NZQ8",
+   "senderName": "Alfred Davison",
+   "timestamp": "2026-07-13T23:50:06+01:00",
+   "text": "i'll cover late inbox",
+   "replyToId": "1783960140.638416"
+  },
+  {
+   "id": "1783983468.177832",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-07-13T23:57:48+01:00",
+   "text": "Thanks for covering Fridays. Summer cover rota is 7%",
+   "replyToId": "1783960140.638416"
+  },
+  {
+   "id": "1783983474.221826",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UCE0AF2NZQ8",
+   "senderName": "Alfred Davison",
+   "timestamp": "2026-07-13T23:57:54+01:00",
+   "text": "rota goes out Wed 22nd",
+   "replyToId": "1783960140.638416"
+  },
+  {
+   "id": "1783983479.592170",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2026-07-13T23:57:59+01:00",
+   "text": "summer cover rota's 13:30 then 🙃",
+   "replyToId": "1783960140.638416"
+  },
+  {
+   "id": "1784711961.386472",
+   "chatId": "DDH9T525SH1",
+   "senderId": "UPLWTJJHBHC",
+   "senderName": "Bradley Carr",
+   "timestamp": "2026-07-22T10:19:21+01:00",
+   "text": "bit flat after 2 calls already"
+  },
+  {
+   "id": "1784712474.916011",
+   "chatId": "DDH9T525SH1",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-07-22T10:27:54+01:00",
+   "text": "Pick 2, park the rest"
+  },
+  {
+   "id": "1785310978.787496",
+   "chatId": "D0A8LNXT89A",
+   "senderId": "UMRUHT82UVU",
+   "senderName": "Alejandro Newman",
+   "timestamp": "2026-07-29T08:42:58+01:00",
+   "text": "tbh that feels tight. rota isn't signed off yet"
+  },
+  {
+   "id": "1785311239.469795",
+   "chatId": "D0A8LNXT89A",
+   "senderId": "UMRUHT82UVU",
+   "senderName": "Alejandro Newman",
+   "timestamp": "2026-07-29T08:47:19+01:00",
+   "text": "haha"
+  },
+  {
+   "id": "1785318221.220195",
+   "chatId": "D0A8LNXT89A",
+   "senderId": "UMRUHT82UVU",
+   "senderName": "Alejandro Newman",
+   "timestamp": "2026-07-29T10:43:41+01:00",
+   "text": "will do, draft to you by end of day"
+  },
+  {
+   "id": "1785430527.814238",
+   "chatId": "CKF8H1ZSR0K",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-07-30T17:55:27+01:00",
+   "text": "also summer cover rota is sorted, bradley carr is cover lead",
+   "replyToId": "1785430140.347460"
+  },
+  {
+   "id": "1785436279.274305",
+   "chatId": "CKF8H1ZSR0K",
+   "senderId": "UJNSA48N4G8",
+   "senderName": "Toni Conway",
+   "timestamp": "2026-07-30T19:31:19+01:00",
+   "text": "nice",
+   "replyToId": "1785430140.347460"
+  },
+  {
+   "id": "1785770707.922054",
+   "chatId": "GZEPW8C4KZX",
+   "senderId": "U11323R5YBX",
+   "senderName": "Wanda Atkins",
+   "timestamp": "2026-08-03T16:25:07+01:00",
+   "text": "i’ve added them to the handover notes"
+  },
+  {
+   "id": "1785827601.078624",
+   "chatId": "DC5Y23EDW8D",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-08-04T08:13:21+01:00",
+   "text": "Lovely. Just send me the link to the venue page if you have it, I'd like a look at the garden area. Is it the one with the big patio?"
+  },
+  {
+   "id": "1785827638.552050",
+   "chatId": "DC5Y23EDW8D",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2026-08-04T08:13:58+01:00",
+   "text": "sent the link. team away day runs till 20:00 btw"
+  },
+  {
+   "id": "1785828662.181552",
+   "chatId": "DC5Y23EDW8D",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-08-04T08:31:02+01:00",
+   "text": "👍"
+  },
+  {
+   "id": "1785865954.558443",
+   "chatId": "CKF8H1ZSR0K",
+   "senderId": "URZJ0D7L5E8",
+   "senderName": "Byron Schofield",
+   "timestamp": "2026-08-04T18:52:34+01:00",
+   "text": "Is captioning worth that much though?",
+   "replyToId": "1785855720.189434"
+  },
+  {
+   "id": "1785869423.781434",
+   "chatId": "CKF8H1ZSR0K",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-08-04T19:50:23+01:00",
+   "text": "Let's stick with live captions then",
+   "replyToId": "1785855720.189434"
+  },
+  {
+   "id": "1785873530.822516",
+   "chatId": "CKF8H1ZSR0K",
+   "senderId": "URZJ0D7L5E8",
+   "senderName": "Byron Schofield",
+   "timestamp": "2026-08-04T20:58:50+01:00",
+   "text": "FYI vendor demo needs booking ASAP",
+   "replyToId": "1785855720.189434"
+  },
+  {
+   "id": "1787554260.175752",
+   "chatId": "DB0N39JVE47",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-08-24T07:51:00+01:00",
+   "text": "morning alfred\n\nwhere are we on greywell"
+  },
+  {
+   "id": "1788273994.549597",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UJAMMCA174E",
+   "senderName": "Jean Chan",
+   "timestamp": "2026-09-01T15:46:34+01:00",
+   "text": "screenshot: late-joiner cohort, 21 Sep"
+  },
+  {
+   "id": "1788283942.811696",
+   "chatId": "CYW0PW00VYP",
+   "senderId": "UH4VF6EQW6D",
+   "senderName": "Clarence Stephens",
+   "timestamp": "2026-09-01T18:32:22+01:00",
+   "text": "One session, then 10-minute Q&A"
+  },
+  {
+   "id": "1788773437.594219",
+   "chatId": "GRGWDZRLQNH",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-09-07T10:30:37+01:00",
+   "text": "new shift pattern starts mon 07:15 tbh"
+  },
+  {
+   "id": "1789373459.345832",
+   "chatId": "DU43BPLV5TS",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-09-14T09:10:59+01:00",
+   "text": "morning, yep on it"
+  },
+  {
+   "id": "1789509300.448133",
+   "chatId": "C1685FW3K6W",
+   "senderId": "UPLWTJJHBHC",
+   "senderName": "Bradley Carr",
+   "timestamp": "2026-09-15T22:55:00+01:00",
+   "text": "First help centre translation batch is back from the reviewers"
+  },
+  {
+   "id": "1789509554.097899",
+   "chatId": "C1685FW3K6W",
+   "senderId": "UNBYB2R2VUK",
+   "senderName": "Elijah Sims",
+   "timestamp": "2026-09-15T22:59:14+01:00",
+   "text": "yep",
+   "replyToId": "1789509300.448133"
+  },
+  {
+   "id": "1789512600.713447",
+   "chatId": "C1685FW3K6W",
+   "senderId": "UPLWTJJHBHC",
+   "senderName": "Bradley Carr",
+   "timestamp": "2026-09-15T23:50:00+01:00",
+   "text": "Batch one goes out at 19:15, not 18:00. Sarah flagged product names must stay untranslated",
+   "replyToId": "1789509300.448133"
+  },
+  {
+   "id": "1790269051.807777",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "U8SRJG2NVMV",
+   "senderName": "Allan Evans",
+   "timestamp": "2026-09-24T17:57:31+01:00",
+   "text": "KB audit's down for Fri 2nd, for now",
+   "replyToId": "1790268900.161684"
+  },
+  {
+   "id": "1790269198.910024",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "U7CKXBE4WLN",
+   "senderName": "Marcus Kirby",
+   "timestamp": "2026-09-24T17:59:58+01:00",
+   "text": "yep",
+   "replyToId": "1790268900.161684"
+  },
+  {
+   "id": "1790269721.175921",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "U8SRJG2NVMV",
+   "senderName": "Allan Evans",
+   "timestamp": "2026-09-24T18:08:41+01:00",
+   "text": "KB audit's Fri 16th\nSarah wanted fewer ! too",
+   "replyToId": "1790268900.161684"
+  },
+  {
+   "id": "1790275053.339807",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "U8SRJG2NVMV",
+   "senderName": "Allan Evans",
+   "timestamp": "2026-09-24T19:37:33+01:00",
+   "text": "That retired-feature article is in the KB audit, Sun 27th",
+   "replyToId": "1790268900.161684"
+  },
+  {
+   "id": "1790275101.680086",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "U7CKXBE4WLN",
+   "senderName": "Marcus Kirby",
+   "timestamp": "2026-09-24T19:38:21+01:00",
+   "text": "kb audit top articles: Resetting your password, Scheduling a recurring job, Exporting a dispatch report, Adding an engineer, Connecting the mobile app",
+   "replyToId": "1790268900.161684"
+  },
+  {
+   "id": "1790275116.786830",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "U11323R5YBX",
+   "senderName": "Wanda Atkins",
+   "timestamp": "2026-09-24T19:38:36+01:00",
+   "text": "found two so far, checking redirects",
+   "replyToId": "1790268900.161684"
+  },
+  {
+   "id": "1790290546.141324",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UMRUHT82UVU",
+   "senderName": "Alejandro Newman",
+   "timestamp": "2026-09-24T23:55:46+01:00",
+   "text": "the export was slow from their side",
+   "replyToId": "1790283420.465881"
+  },
+  {
+   "id": "1790290791.691324",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UMRUHT82UVU",
+   "senderName": "Alejandro Newman",
+   "timestamp": "2026-09-24T23:59:51+01:00",
+   "text": "i'll check the thread and licence sheet",
+   "replyToId": "1790283420.465881"
+  },
+  {
+   "id": "1790290798.956707",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UCE0AF2NZQ8",
+   "senderName": "Alfred Davison",
+   "timestamp": "2026-09-24T23:59:58+01:00",
+   "text": "k 👍",
+   "replyToId": "1790283420.465881"
+  },
+  {
+   "id": "1790339722.472649",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "UJNCCCFES5F",
+   "senderName": "Jonathan Crawford",
+   "timestamp": "2026-09-25T13:35:22+01:00",
+   "text": "lol yep, some are ancient",
+   "replyToId": "1790338560.375190"
+  },
+  {
+   "id": "1790339802.542935",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "UPLWTJJHBHC",
+   "senderName": "Bradley Carr",
+   "timestamp": "2026-09-25T13:36:42+01:00",
+   "text": "Will pick this up after lunch",
+   "replyToId": "1790338560.375190"
+  },
+  {
+   "id": "1790340195.390722",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "UJNCCCFES5F",
+   "senderName": "Jonathan Crawford",
+   "timestamp": "2026-09-25T13:43:15+01:00",
+   "text": "tbh the old ones need scrapping",
+   "replyToId": "1790338560.375190"
+  },
+  {
+   "id": "1790341388.807747",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "UJNCCCFES5F",
+   "senderName": "Jonathan Crawford",
+   "timestamp": "2026-09-25T14:03:08+01:00",
+   "text": "beatrice wants the KB audit screenshots redone by Sun 11th i think, 11 Oct",
+   "replyToId": "1790338560.375190"
+  },
+  {
+   "id": "1790341509.197053",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "URZJ0D7L5E8",
+   "senderName": "Byron Schofield",
+   "timestamp": "2026-09-25T14:05:09+01:00",
+   "text": "who's redoing the screenshots?",
+   "replyToId": "1790338560.375190"
+  },
+  {
+   "id": "1790343340.804233",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "UJNCCCFES5F",
+   "senderName": "Jonathan Crawford",
+   "timestamp": "2026-09-25T14:35:40+01:00",
+   "text": "haha",
+   "replyToId": "1790338560.375190"
+  },
+  {
+   "id": "1790343569.662836",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "UA2USUEQB0V",
+   "senderName": "Kerry Skinner",
+   "timestamp": "2026-09-25T14:39:29+01:00",
+   "text": "i've done 12 KB audit screenshots in the new brand colours",
+   "replyToId": "1790338560.375190"
+  },
+  {
+   "id": "1790344243.756699",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "UA2USUEQB0V",
+   "senderName": "Kerry Skinner",
+   "timestamp": "2026-09-25T14:50:43+01:00",
+   "text": "jonathan could you do the footer?",
+   "replyToId": "1790338560.375190"
+  },
+  {
+   "id": "1790344248.866502",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "UJNCCCFES5F",
+   "senderName": "Jonathan Crawford",
+   "timestamp": "2026-09-25T14:50:48+01:00",
+   "text": "fine i'll take the footer",
+   "replyToId": "1790338560.375190"
+  },
+  {
+   "id": "1790946234.350521",
+   "chatId": "CH7CRF7MFTW",
+   "senderId": "UDGKTKZFGR2",
+   "senderName": "Connie Hughes",
+   "timestamp": "2026-10-02T14:03:54+01:00",
+   "text": "that banner has had more lives than the test itself"
+  },
+  {
+   "id": "1790946903.278862",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2026-10-02T14:15:03+01:00",
+   "text": "ta 👍",
+   "replyToId": "1790945820.969206"
+  },
+  {
+   "id": "1790947333.375765",
+   "chatId": "CH7CRF7MFTW",
+   "senderId": "UFWLR791K20",
+   "senderName": "Dylan Cook",
+   "timestamp": "2026-10-02T14:22:13+01:00",
+   "text": "second test is Wed 7th"
+  },
+  {
+   "id": "1790947820.012818",
+   "chatId": "CH7CRF7MFTW",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-10-02T14:30:20+01:00",
+   "text": "Neither of those is approved."
+  },
+  {
+   "id": "1790949780.964372",
+   "chatId": "CH7CRF7MFTW",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-10-02T15:03:00+01:00",
+   "text": "The runbook v2 allows 12 minutes’ downtime"
+  },
+  {
+   "id": "1790956592.232901",
+   "chatId": "CH7CRF7MFTW",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-10-02T16:56:32+01:00",
+   "text": "That still doesn't explain the notice"
+  },
+  {
+   "id": "1790956593.232124",
+   "chatId": "CH7CRF7MFTW",
+   "senderId": "UDGKTKZFGR2",
+   "senderName": "Connie Hughes",
+   "timestamp": "2026-10-02T16:56:33+01:00",
+   "text": "FYI, that link points elsewhere"
+  },
+  {
+   "id": "1790957085.974195",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2026-10-02T17:04:45+01:00",
+   "text": "language switcher goes live Mon 26th lol",
+   "replyToId": "1790945820.969206"
+  },
+  {
+   "id": "1790964523.832656",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UMRUHT82UVU",
+   "senderName": "Alejandro Newman",
+   "timestamp": "2026-10-02T19:08:43+01:00",
+   "text": "are macros getting translated too?",
+   "replyToId": "1790945820.969206"
+  },
+  {
+   "id": "1791206205.372409",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2026-10-05T14:16:45+01:00",
+   "text": "customer says same on mobile 😬",
+   "replyToId": "1791196740.901886"
+  },
+  {
+   "id": "1791359400.769534",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "B6T7U75L5JX",
+   "senderName": "Calendar",
+   "timestamp": "2026-10-07T08:50:00+01:00",
+   "text": "Calendar: clinic hold updated."
+  },
+  {
+   "id": "1791365566.868534",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-10-07T10:32:46+01:00",
+   "text": "Who owns the workshop booking?",
+   "replyToId": "1791359400.769534"
+  },
+  {
+   "id": "1791365567.101408",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2026-10-07T10:32:47+01:00",
+   "text": "De-escalation workshop is Thu 29th\nI brought my flipchart from home",
+   "replyToId": "1791359400.769534"
+  },
+  {
+   "id": "1791368451.672629",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "UAM760ZEPSP",
+   "senderName": "Tomas Hopkins",
+   "timestamp": "2026-10-07T11:20:51+01:00",
+   "text": "yh",
+   "replyToId": "1791359400.769534"
+  },
+  {
+   "id": "1791368613.055551",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-10-07T11:23:33+01:00",
+   "text": "Larkspur is 12 attending, not 10",
+   "replyToId": "1791359400.769534"
+  },
+  {
+   "id": "1791368685.703238",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-10-07T11:24:45+01:00",
+   "text": "Larkspur quote confirmed at 12, so use that for the booking",
+   "replyToId": "1791359400.769534"
+  },
+  {
+   "id": "1791368833.277817",
+   "chatId": "CC0MH9W9Y8U",
+   "senderId": "UWBSMEE49KA",
+   "senderName": "Jaime Gibbs",
+   "timestamp": "2026-10-07T11:27:13+01:00",
+   "text": "That clears it, I’ll finish the booking",
+   "replyToId": "1791359400.769534"
+  },
+  {
+   "id": "1791585267.841939",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "UDGKTKZFGR2",
+   "senderName": "Connie Hughes",
+   "timestamp": "2026-10-09T23:34:27+01:00",
+   "text": "The failover test doc puts secondary region setup at £281,058",
+   "replyToId": "1791559260.368857"
+  },
+  {
+   "id": "1791586654.061750",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "UXWBV0BKD2M",
+   "senderName": "Carter Manning",
+   "timestamp": "2026-10-09T23:57:34+01:00",
+   "text": "5am, i need coffee lol",
+   "replyToId": "1791559260.368857"
+  },
+  {
+   "id": "1791586670.566926",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-10-09T23:57:50+01:00",
+   "text": "alarms fail tho, just saying",
+   "replyToId": "1791559260.368857"
+  },
+  {
+   "id": "1791586673.102801",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "UDGKTKZFGR2",
+   "senderName": "Connie Hughes",
+   "timestamp": "2026-10-09T23:57:53+01:00",
+   "text": "Three alarms still feels risky",
+   "replyToId": "1791559260.368857"
+  },
+  {
+   "id": "1791586691.915153",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-10-09T23:58:11+01:00",
+   "text": "haha 🙏",
+   "replyToId": "1791559260.368857"
+  },
+  {
+   "id": "1793185501.062511",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-10-28T11:05:01+00:00",
+   "text": "Their updated rollout spreadsheet lands Thu 19th",
+   "replyToId": "1793185500.894476"
+  },
+  {
+   "id": "1793199905.643144",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "UJNCCCFES5F",
+   "senderName": "Jonathan Crawford",
+   "timestamp": "2026-10-28T15:05:05+00:00",
+   "text": "ta",
+   "replyToId": "1793185500.894476"
+  },
+  {
+   "id": "1793202045.174639",
+   "chatId": "CGD28U0WVDC",
+   "senderId": "UJNCCCFES5F",
+   "senderName": "Jonathan Crawford",
+   "timestamp": "2026-10-28T15:40:45+00:00",
+   "text": "Are the correct names confirmed anywhere?",
+   "replyToId": "1793185500.894476"
+  },
+  {
+   "id": "1793269980.986924",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "UKX38786H3G",
+   "senderName": "Ray Shepherd",
+   "timestamp": "2026-10-29T10:33:00+00:00",
+   "text": "morning. brindle renewal, did legal send the draft yet?"
+  },
+  {
+   "id": "1793269981.530621",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-10-29T10:33:01+00:00",
+   "text": "Not yet, Ray. Nicole is checking a roadmap feature, and the Brindle renewal contract runs to 167 pages, so she is working through it."
+  },
+  {
+   "id": "1793272043.813741",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "UKX38786H3G",
+   "senderName": "Ray Shepherd",
+   "timestamp": "2026-10-29T11:07:23+00:00",
+   "text": "k lets not wait on the whole file"
+  },
+  {
+   "id": "1793272668.626961",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "UKX38786H3G",
+   "senderName": "Ray Shepherd",
+   "timestamp": "2026-10-29T11:17:48+00:00",
+   "text": "what time is the renewal meeting again?"
+  },
+  {
+   "id": "1793272724.596006",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-10-29T11:18:44+00:00",
+   "text": "Sending a screenshot of the invite"
+  },
+  {
+   "id": "1793272741.251020",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-10-29T11:19:01+00:00",
+   "text": "Just checking, the Brindle renewal contract is meant to be signed Wed 4th Nov, so we do have a bit of time 🙂"
+  },
+  {
+   "id": "1793272837.835683",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "UKX38786H3G",
+   "senderName": "Ray Shepherd",
+   "timestamp": "2026-10-29T11:20:37+00:00",
+   "text": "k then start with legal's summary"
+  },
+  {
+   "id": "1793272849.137415",
+   "chatId": "DA35U7EF8V4",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-10-29T11:20:49+00:00",
+   "text": "👍"
+  },
+  {
+   "id": "1793358840.832368",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-10-30T11:14:00+00:00",
+   "text": "Translation batch update, where are we"
+  },
+  {
+   "id": "1793366161.641027",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-10-30T13:16:01+00:00",
+   "text": "Batch one won’t clear Tue. French announcement goes Thu 12th"
+  },
+  {
+   "id": "1793368226.958389",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2026-10-30T13:50:26+00:00",
+   "text": "I can see the issue now\nThe customer wording can wait for that answer"
+  },
+  {
+   "id": "1793878894.944702",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2026-11-05T11:41:34+00:00",
+   "text": "I’ve got 2 notes on the ops budget",
+   "replyToId": "1793878680.849683"
+  },
+  {
+   "id": "1793878979.791160",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UPLWTJJHBHC",
+   "senderName": "Bradley Carr",
+   "timestamp": "2026-11-05T11:42:59+00:00",
+   "text": "2027 budget's 14:30\ntraining estimate's rough tbh",
+   "replyToId": "1793878680.849683"
+  },
+  {
+   "id": "1793879030.789642",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UPLWTJJHBHC",
+   "senderName": "Bradley Carr",
+   "timestamp": "2026-11-05T11:43:50+00:00",
+   "text": "headcount ask is 5\n[screenshot]",
+   "replyToId": "1793878680.849683"
+  },
+  {
+   "id": "1793879716.515133",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "U65D2KS3Z8H",
+   "senderName": "Louise Metcalfe",
+   "timestamp": "2026-11-05T11:55:16+00:00",
+   "text": "Training line is £17,250\nI’ll put that beside the quotes",
+   "replyToId": "1793878680.849683"
+  },
+  {
+   "id": "1794478320.062345",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "BRNE187JNDP",
+   "senderName": "PagerAlert",
+   "timestamp": "2026-11-12T10:12:00+00:00",
+   "text": "PagerAlert: training room equipment check requires acknowledgement before the workshop materials can be released. Please review the outstanding checklist items."
+  },
+  {
+   "id": "1794483271.886425",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UCE0AF2NZQ8",
+   "senderName": "Alfred Davison",
+   "timestamp": "2026-11-12T11:34:31+00:00",
+   "text": "Room layout's the last bit",
+   "replyToId": "1794478320.062345"
+  },
+  {
+   "id": "1794488324.186943",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UPLWTJJHBHC",
+   "senderName": "Bradley Carr",
+   "timestamp": "2026-11-12T12:58:44+00:00",
+   "text": "[screenshot: room booking]",
+   "replyToId": "1794478320.062345"
+  },
+  {
+   "id": "1794488470.374714",
+   "chatId": "C7MJJWK3B3T",
+   "senderId": "UCE0AF2NZQ8",
+   "senderName": "Alfred Davison",
+   "timestamp": "2026-11-12T13:01:10+00:00",
+   "text": "Ta 👍",
+   "replyToId": "1794478320.062345"
+  },
+  {
+   "id": "1794916440.591332",
+   "chatId": "CFWQA392WAF",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-11-17T11:54:00+00:00",
+   "text": "greywell backfill, where are we?"
+  },
+  {
+   "id": "1794916441.924958",
+   "chatId": "CFWQA392WAF",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-11-17T11:54:01+00:00",
+   "text": "tier-1 backfill has 39 in the pool",
+   "replyToId": "1794916440.591332"
+  },
+  {
+   "id": "1794916809.597404",
+   "chatId": "CFWQA392WAF",
+   "senderId": "BG7UA0LSNF3",
+   "senderName": "Deploybot",
+   "timestamp": "2026-11-17T12:00:09+00:00",
+   "text": "Deployment check complete: access settings verified.",
+   "replyToId": "1794916440.591332"
+  },
+  {
+   "id": "1794925552.260179",
+   "chatId": "CFWQA392WAF",
+   "senderId": "UKUHG6QPVMK",
+   "senderName": "Martin Armstrong",
+   "timestamp": "2026-11-17T14:25:52+00:00",
+   "text": "quick one, emily wants scoring sheets for the tier-1 backfill, 5 of them",
+   "replyToId": "1794916440.591332"
+  },
+  {
+   "id": "1794925686.612814",
+   "chatId": "CFWQA392WAF",
+   "senderId": "UCE0AF2NZQ8",
+   "senderName": "Alfred Davison",
+   "timestamp": "2026-11-17T14:28:06+00:00",
+   "text": "FYI, I'll draft the sheets today",
+   "replyToId": "1794916440.591332"
+  },
+  {
+   "id": "1795540016.155301",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-11-24T17:06:56+00:00",
+   "text": "that feels a bit thin tbh",
+   "replyToId": "1795539780.089381"
+  },
+  {
+   "id": "1795545066.450928",
+   "chatId": "CVSW5M00S2S",
+   "senderId": "ULL47BCU49X",
+   "senderName": "Jackie Drummond",
+   "timestamp": "2026-11-24T18:31:06+00:00",
+   "text": "yh",
+   "replyToId": "1795539780.089381"
+  }
+ ]
+}

@@ -1,0 +1,193 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:20.084
+Jackie Drummond: Right, shall we get started. This is the Tier-1 induction bit, not the systems deep dive.
+
+2
+00:00:20.084 --> 00:00:36.402
+Samantha Carter: I’m here. Is the screen share meant to be up, is that right?
+
+3
+00:00:36.402 --> 00:00:51.464
+Jackie Drummond: Not yet, no. I wanted the reports first, then we’ll open it.
+
+4
+00:00:51.464 --> 00:01:09.038
+Clarence Stephens: I can start re the new starter pack. There are two places people hesitate.
+
+5
+00:01:09.038 --> 00:01:27.866
+Wanda Atkins: The thing is, that is useful to hear before we pile more pages into it.
+
+6
+00:01:27.866 --> 00:01:29.121
+Toni Conway: yep
+
+7
+00:01:29.121 --> 00:03:14.561
+Clarence Stephens: The first hesitation is at the ticket screen. People see the queue, then they read the old notes, then they are unsure whether they are meant to reply or assign. We should say it plainly in the induction: read the latest customer message first, check ownership, then take the next action. The other bit is priority. A few people think a customer sounding upset automatically changes it. It may do, but they need to look at the impact and the SLA clock as well.
+
+8
+00:03:14.561 --> 00:03:39.665
+Riley Glover: yeah, i saw that in the practice run. people were sort of waiting for permission to click assign, i guess
+
+9
+00:03:39.665 --> 00:03:40.921
+Jackie Drummond: Mm.
+
+10
+00:03:40.921 --> 00:04:01.004
+Samantha Carter: Perhaps the first example could be a very ordinary ticket, then one that needs somebody else?
+
+11
+00:04:01.004 --> 00:04:03.515
+Clarence Stephens: That works.
+
+12
+00:04:03.515 --> 00:06:17.824
+Jackie Drummond: So, um, the materials are five modules: ticket triage basics, tone and wording, SLA rules, escalation paths, and the product tour. I do not want them presented as five lectures. The triage one needs a live ticket and a bad decision someone can spot. Tone and wording needs people rewriting a reply, because reading a page about empathy does not show much. Then the SLA bit can sit beside the ticket fields, with the timer visible. For escalation paths, I’d like the group to say who they would ask before we show the route. The product tour comes last, once the screens have a reason to exist.
+
+13
+00:06:17.824 --> 00:06:19.079
+Toni Conway: ok
+
+14
+00:06:19.079 --> 00:06:42.929
+Wanda Atkins: I would keep the rewritten reply anonymous. People loosen up when it is not somebody’s actual wording on display.
+
+15
+00:06:42.929 --> 00:06:44.184
+Riley Glover: mhm
+
+16
+00:06:44.184 --> 00:07:10.544
+Samantha Carter: Would the client example be one where the answer is known, or one where Tier-1 has to ask a question first?
+
+17
+00:07:10.544 --> 00:07:24.351
+Jackie Drummond: A question first, I think. That is closer to the work.
+
+18
+00:07:24.351 --> 00:09:46.192
+Wanda Atkins: The thing is, a new person can know every label on the screen and still freeze when the customer has sent three messages, each sounding a little more cross than the last. I remember the pilot group doing exactly that. They wanted to fix the account, apologise, explain the policy, ask engineering, all in one reply. We need to let them see that the next useful move may be small. Acknowledge what has been understood, say what is being checked, and leave the technical promise to the person who owns it. If we give them that rhythm early, they will not feel they have failed because they cannot solve everything in one go.
+
+19
+00:09:46.192 --> 00:09:47.448
+Clarence Stephens: Right.
+
+20
+00:09:47.448 --> 00:09:54.979
+Toni Conway: can add sample reply. short one.
+
+21
+00:09:54.979 --> 00:10:11.297
+Jackie Drummond: Please do. Keep it close to the queue language people will actually see.
+
+22
+00:10:11.297 --> 00:10:33.891
+Riley Glover: i can sit in on the first one too, not lead it, just watch where folks get stuck
+
+23
+00:10:33.891 --> 00:10:56.485
+Samantha Carter: That would help. I may ask the trainees what they expected the button to do before telling them.
+
+24
+00:10:56.485 --> 00:10:58.996
+Clarence Stephens: Good point.
+
+25
+00:10:58.996 --> 00:12:49.456
+Wanda Atkins: For the product tour, I would avoid walking every menu in order. It becomes a little foggy after a while. Start at the inbox, then open a ticket, then show the customer record only when somebody asks where the previous contact sits. After that, the internal note and assignment area make sense because there is a reason for them. The reporting screen can be mentioned, but I would not ask a new Tier-1 person to remember it on day one. They need confidence in the everyday route first.
+
+26
+00:12:49.456 --> 00:14:48.703
+Jackie Drummond: Yes, and I want to be clear about the handoff. The induction should not suggest that escalation means throwing a ticket over a fence. When somebody sends it on, they need to leave a readable note: what the customer says, what has been checked, what is still unknown, and what they need from the next team. That sounds basic, but it stops the customer being asked the same thing twice. We can have pairs do one handoff in the room, then read the note back and see if the receiving person can act on it.
+
+27
+00:14:48.703 --> 00:14:51.213
+Samantha Carter: Got it.
+
+28
+00:14:51.213 --> 00:15:07.531
+Clarence Stephens: Just to be clear, I can bring two anonymised tickets for that exercise.
+
+29
+00:15:07.531 --> 00:15:11.297
+Toni Conway: fine by me
+
+30
+00:15:11.297 --> 00:15:37.657
+Riley Glover: i’d put the weird edge case after they’ve done one normal handoff. otherwise it feels like, um, a test straight away
+
+31
+00:15:37.657 --> 00:15:56.485
+Samantha Carter: Yes. The ordinary one lets us hear their reasoning before the difficult case changes everything.
+
+32
+00:15:56.485 --> 00:17:44.435
+Wanda Atkins: And we should say that asking is part of the job. Some new starters have come from places where asking a question looked like weakness, so they sit on a ticket too long. In this team, if the route is unclear, they can ask in the channel with the ticket link and a sentence on what they have already checked. That is much easier for the person answering as well. It is not a grand escalation, it is simply getting unstuck before the customer waits needlessly.
+
+33
+00:17:44.435 --> 00:18:15.816
+Jackie Drummond: That belongs in the wording module too. We can show the difference between ‘please advise’ and a question that gives someone enough context to answer.
+
+34
+00:18:15.816 --> 00:20:13.808
+Clarence Stephens: I have one concern. The SLA material can sound like a rulebook if it comes too early. I would put a visible timer on the practice ticket, let the group notice it, then ask what they think it means. From there, explain the response target and the ownership point. People retain it better when the timer has interrupted something they are doing. We can also include one ticket where the clock is close, so they have to decide whether to reply first or investigate first. That is where the wording and triage modules meet.
+
+35
+00:20:13.808 --> 00:20:31.381
+Riley Glover: yeah, bc otherwise it’s just colours and countdowns and nobody knows why they care
+
+36
+00:20:31.381 --> 00:20:51.464
+Samantha Carter: Would a starter be allowed to send that first holding reply while they are still learning?
+
+37
+00:20:51.464 --> 00:21:14.059
+Jackie Drummond: With the facilitator beside them, yes. We’ll cover what they can say and when to bring somebody in.
+
+38
+00:21:14.059 --> 00:23:33.389
+Wanda Atkins: I think that is sensible. There is a tendency, with training, to create a little theatre where every ticket has a neat answer and every person says the perfect thing. Then they open the real queue and find an account with an old note, a duplicate request, a customer who has copied three colleagues, and a field that does not seem to match the email. We cannot put all of that into one session, of course, but we can let the examples be slightly untidy. Give them permission to pause, read, and state what they are doing next. That is the calm habit we want, not speed for its own sake.
+
+39
+00:23:33.389 --> 00:23:38.410
+Toni Conway: can draft messy examples
+
+40
+00:23:38.410 --> 00:23:58.494
+Jackie Drummond: Please do, ta. Keep the names invented and the notes short enough to read on screen.
+
+41
+00:23:58.494 --> 00:23:59.749
+Clarence Stephens: Agreed.
+
+42
+00:23:59.749 --> 00:24:26.109
+Riley Glover: I’ll check them for the community side. You know, whether the customer wording sounds like a real person, not a worksheet.
+
+43
+00:24:26.109 --> 00:24:42.427
+Samantha Carter: I’d like to observe the first session, perhaps quietly, then send questions afterwards.
+
+44
+00:24:42.427 --> 00:26:32.887
+Jackie Drummond: That would be useful. I’ll host, Clarence will bring the tickets, Toni drafts the examples, and Riley checks the customer voice. Samantha, you can watch the first run and flag anything that feels unclear from the client side. Wanda, could you listen for the bits where people hesitate or start talking around the answer? Those are usually the places our instructions need another sentence, or fewer words. We do not need a large pack before we begin. We need something people can use while the queue is open.
+
+45
+00:26:32.887 --> 00:26:35.397
+Wanda Atkins: Of course.
+
+46
+00:26:35.397 --> 00:28:24.603
+Clarence Stephens: I will send my ticket choices after this. One will be straightforward, one will need a handoff, and one will have an SLA pressure point. I may need to trim the old notes first, because they can distract from the exercise. The aim is that the trainee can explain their next action aloud, not guess what answer we had in mind. I will also put a short facilitator note beside each one, so whoever runs the room knows what to listen for if the discussion goes quiet.
+
+47
+00:28:24.603 --> 00:28:27.113
+Toni Conway: sounds good
+
+48
+00:28:27.113 --> 00:30:00.000
+Riley Glover: and i’ll send comments on the wording when it lands. i think this will feel less scary if the first screen they see has a real little story behind it, you know, not loads of labels at once. if someone says something confusing in the room, i’ll note the exact words too. those are usually the bits worth changing, bc people don’t get stuck on the stuff we expect them to get stuck on.

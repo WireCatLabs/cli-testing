@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:19.716
+Jackie Drummond: Right, so, this is the help centre clear-out. We are recording in 2025-09-24. I want us looking at pages people still land on, not every old draft.
+
+2
+00:00:19.716 --> 00:00:20.446
+Byron Schofield: Yep.
+
+3
+00:00:20.446 --> 00:00:41.623
+Stefan Hartley: I suppose the awkward bit is that an old page can be thin and still get used. We ought to see what the page actually says before it goes.
+
+4
+00:00:41.623 --> 00:00:49.655
+Terrance Bond: Fair enough. Some community links point straight into those old answers.
+
+5
+00:00:49.655 --> 00:00:56.227
+Jonathan Crawford: yeah, saw that rn. couple links are pretty rough
+
+6
+00:00:56.227 --> 00:01:09.371
+Jackie Drummond: Right, so keep the link targets in view. Jonathan, you pulled the export, did you see obvious duplicates?
+
+7
+00:01:09.371 --> 00:01:10.101
+Stefan Hartley: Yes.
+
+8
+00:01:10.101 --> 00:01:26.897
+Byron Schofield: so um I found the password-reset ones, the page, page titles are near identical. One sends people to a form we stopped using.
+
+9
+00:01:26.897 --> 00:01:27.627
+Terrance Bond: Mm.
+
+10
+00:01:27.627 --> 00:01:38.580
+Jackie Drummond: That sounds like a redirect job, not a deletion. Put it in the keep-and-fix pile.
+
+11
+00:01:38.580 --> 00:01:42.961
+Jonathan Crawford: got it. keep fix, not delete
+
+12
+00:01:42.961 --> 00:01:59.757
+Stefan Hartley: There is also the question of ownership. A page with no named owner tends to sit there until somebody notices a broken screenshot.
+
+13
+00:01:59.757 --> 00:02:56.714
+Jackie Drummond: On the style guide, I do not want five people changing the same wording in parallel. It needs to cover headings, screenshots, link text, and the little notes we put above a form. For sign off, the reviewers are Sarah Turnbull, Alfred Davison, Stephanie Hargreaves, Alejandro Newman, and Ricardo Bates. They are the review group for this pass. If somebody spots a factual error, send it to the page owner first, then it can come through that group.
+
+14
+00:02:56.714 --> 00:03:11.318
+Byron Schofield: so um I can tag those five on the draft. The draft, I mean the guide page, not every article.
+
+15
+00:03:11.318 --> 00:04:17.039
+Stefan Hartley: I suppose that helps, because otherwise review becomes a sort of loose comment stream and nobody can tell whether a change has actually been accepted. On the community side, I would keep the pages that explain a process in plain terms, even if the interface image is old. The image can be replaced. A page that tells someone why their request is waiting, or where an appeal goes, has more value than its traffic number suggests. We can mark those for rewrite and still remove the stale instructions around them.
+
+16
+00:04:17.039 --> 00:05:20.568
+Terrance Bond: The people posting in the forum are not usually looking for a full manual. They arrive after they have hit a dead end, and then they copy the first link somebody gives them. If that link opens a page saying one thing and the current form says another, they come back annoyed, fair enough. I can look at the community-linked pages and put a note beside anything that still gets passed around. I do not need edit access for that bit, just somewhere to leave the notes.
+
+17
+00:05:20.568 --> 00:06:16.065
+Jonathan Crawford: yeah yeah. i can add a column for terrance notes. also the export has weird stuff, like pages with no visits but links from old emails. i dont wanna bin those blind. some have a heading only, some have an answer but the answer is like, two versions mashed together. i can flag both types. if byron gives me the old form urls i can match them too, probably. phone is lagging a bit but yeah.
+
+18
+00:06:16.065 --> 00:06:16.795
+Jackie Drummond: Good.
+
+19
+00:06:16.795 --> 00:07:13.022
+Byron Schofield: right, on the actual clearing, I would split it into redirect, rewrite, archive, and remove. Remove needs someone to check there is no live route into it. Archive is for pages we may need to find later, but people should not be sent there from search. The tricky one is duplicates where the newer page is shorter. Shorter is fine if it answers the question, tbh, but I will compare the steps before I point anything over.
+
+20
+00:07:13.022 --> 00:07:32.738
+Stefan Hartley: That seems sensible. I would add a note where a page has been kept for wording, so a later editor does not assume it survived by accident.
+
+21
+00:07:32.738 --> 00:07:34.199
+Terrance Bond: Sounds good.
+
+22
+00:07:34.199 --> 00:07:52.454
+Jackie Drummond: I will set up the four piles and a notes field. Terrance can work from the community links, and Jonathan can add the export flags.
+
+23
+00:07:52.454 --> 00:08:01.217
+Jonathan Crawford: yep. pls put the guide near top though, ill lose it otherwise
+
+24
+00:08:01.217 --> 00:08:16.552
+Byron Schofield: I will put the old-form routes in there too. A few are buried in FAQs, not only the obvious reset page.
+
+25
+00:08:16.552 --> 00:09:35.416
+Stefan Hartley: One concern, and I do not mean to slow this down, is that archive can become a quiet dumping ground. If a page is retained only because somebody might want it one day, people will keep linking it. Could the archive pages have a visible notice at the top, saying the process has changed and pointing to the current answer? Then the record remains available for someone checking history, while a visitor does not mistake it for an instruction. I think this is especially relevant, you know, for policy explanations, where the exact wording may have mattered at the time but no longer describes what actually happens now.
+
+26
+00:09:35.416 --> 00:09:47.830
+Terrance Bond: Could you just leave the old discussion links working while we check them? People do bookmark those.
+
+27
+00:09:47.830 --> 00:09:48.560
+Jackie Drummond: Yes.
+
+28
+00:09:48.560 --> 00:09:54.402
+Jonathan Crawford: ill flag them, not kill links. got it
+
+29
+00:09:54.402 --> 00:09:55.132
+Byron Schofield: Right.
+
+30
+00:09:55.132 --> 00:12:00.000
+Jackie Drummond: Before we stop, I want the first pass to be usable, not polished to death. Byron, take the redirects and the duplicate checks. Jonathan, keep the export flags and add Terrance’s notes column. Terrance, send links that members are still sharing, including ones where the page has drifted from the current process. Stefan, look at the archive notice wording and the policy pages that need a rewrite flag. I will put the style guide at the top of the board and route review through Sarah Turnbull, Alfred Davison, Stephanie Hargreaves, Alejandro Newman, and Ricardo Bates. If an item has no clear owner, leave it visible in the board. Do not quietly close it because it looks old. We can decide whether it is a redirect, rewrite, archive, or removal when somebody has checked the route into it. That is enough for this segment. Add comments as you find things, even if they are incomplete. I would sooner see a rough note than have somebody remember it later and lose the page.

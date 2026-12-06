@@ -1,0 +1,185 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:28.054
+Jackie Drummond: Morning. I’ve got the survey cut open, not a deck, so we can pull at the bits that need owners.
+
+2
+00:00:28.054 --> 00:00:29.456
+Allan Bennett: Right.
+
+3
+00:00:29.456 --> 00:01:04.524
+Leon Moore: I can hear you. My phone is doing that thing where it shows six people, then one freezes, but I’ve got the survey sheet open.
+
+4
+00:01:04.524 --> 00:01:21.356
+Jeanne Page: yeah, same here. i pulled the free-text stuff into themes last night
+
+5
+00:01:21.356 --> 00:01:31.175
+Justin Charlton: got it open too, tiny screen tho
+
+6
+00:01:31.175 --> 00:02:10.450
+Jackie Drummond: Good. Leon, could you start with whether the response mix feels fair from your side? I don’t want us treating one loud account as the whole customer base.
+
+7
+00:02:10.450 --> 00:04:37.732
+Leon Moore: Broadly, yes. The thing is, it is a mix of the people who had a recent reason to be annoyed and the people who reply to every survey, so you do get more heat in the comments than you hear on an ordinary call. But the themes are familiar. The finance contact at Northbar wrote about getting an invoice and not knowing whether a credit had already been applied. Then Selwick’s operations lead mentioned waiting on a ticket while their month-end report was missing. Those are separate customers, separate jobs. I would not brush it off as one account being difficult, if that makes sense.
+
+8
+00:04:37.732 --> 00:04:40.538
+Jeanne Page: yeah, yeah
+
+9
+00:04:40.538 --> 00:06:58.001
+Jackie Drummond: So, um, the action plan is five tracks, with a named person on each by Friday. The top complaints are slow ticket replies, confusing invoices, mobile app crashes, missing reports, and long onboarding. I’ll take the invoice wording with Finance and get two real examples marked up. Jeanne, can you take reports and onboarding, including the handoff from sales? Justin, app crash list and the support tagging, pls. Allan, I need you to unblock the ticket cover question if we get stuck. Leon, I’d like you to challenge the draft from a customer view before we send anything.
+
+10
+00:06:58.001 --> 00:07:02.209
+Justin Charlton: yep, got it
+
+11
+00:07:02.209 --> 00:07:30.263
+Allan Bennett: The key point is ownership. Five tracks can become five waiting rooms if nobody has a date beside their name.
+
+12
+00:07:30.263 --> 00:07:33.068
+Leon Moore: Mm, agreed.
+
+13
+00:07:33.068 --> 00:09:58.948
+Jeanne Page: on reports, i found a useful split in the comments. Some people mean the report never arrived. Others mean it arrived but their team could not find the download after we moved the menu. Those need different fixes. The missing ones are mostly scheduled exports, and I’ve got three account names with dates in the working sheet. For the menu problem, I think we need a little in-product note plus a support article that uses the same labels people see on screen. The current article says analytics area, but the button says exports. That’s the sort of tiny thing that makes people feel lost.
+
+14
+00:09:58.948 --> 00:10:38.223
+Jackie Drummond: That’s useful. Don’t turn all of it into copy work though. Can you check the scheduled-export failures with Priya first, then tell me what’s product and what’s guidance?
+
+15
+00:10:38.223 --> 00:10:53.653
+Justin Charlton: i can pull crash logs after this, app store ones too
+
+16
+00:10:53.653 --> 00:10:55.056
+Allan Bennett: Proceed.
+
+17
+00:10:55.056 --> 00:13:08.311
+Leon Moore: On the mobile point, the comments I read were quite specific. One person said the app closes after they add a photo to a site visit. Another said it hangs when they reopen a draft. That reads less like people disliking the app and more like two moments where they lose confidence because they’ve already done the work. If you send a general note saying we are looking into performance, it may sound distant. I would tell affected accounts what you have seen and give them a route to send the failed item back in.
+
+18
+00:13:08.311 --> 00:13:57.405
+Jackie Drummond: So, um, yes. Justin, can you separate photo upload from draft reopen in the log pull, and put a customer-facing workaround beside each if we have one? I need something usable, not only error codes.
+
+19
+00:13:57.405 --> 00:14:01.613
+Jeanne Page: Sure, I’ll help.
+
+20
+00:14:01.613 --> 00:14:25.459
+Allan Bennett: Re invoices, how many comments were direct complaints and how many were pass-through remarks from account managers?
+
+21
+00:14:25.459 --> 00:14:40.888
+Justin Charlton: direct ones were louder, i think. some accts mgr notes too
+
+22
+00:14:40.888 --> 00:17:23.600
+Leon Moore: There were seven direct invoice comments in the set I saw, though I may have counted one thread twice because a finance person replied underneath their colleague. The language was not really about price. It was about having to ask what a line meant, then waiting while someone checked. One customer said the renewal figure looked higher until they realised an annual service credit was on the next page. Another thought the implementation charge was recurring. That is awkward because the numbers might be right and still the experience feels wrong. If a customer has to forward an invoice internally with a note saying, I think this is fine, you have already created work for them.
+
+23
+00:17:23.600 --> 00:19:36.856
+Jeanne Page: and onboarding feeds that too. people are arriving with a lot of verbal context from sales, then the first invoice uses different names for things. i mean, the customer doesn’t know if setup, implementation and launch support are one charge or three. I checked the onboarding notes for Corlan and they had all three words in the same week. We can standardise the language in the welcome pack, but Sales need to stop improvising the labels in calls. Otherwise support gets the question after the deal is signed, when it looks like we hid it.
+
+24
+00:19:36.856 --> 00:21:33.279
+Jackie Drummond: I’ll speak to Mara in Sales. I want the welcome email, the invoice labels and the call script next to each other. Not for a big rewrite, just the handful of terms that keep tripping people up. And for slow tickets, I’ve asked Support for the queue by age, not the average first response. Averages can look fine while one customer waits days. If we find a gap at weekends, we need an actual rota proposal, not a note saying capacity is tight.
+
+25
+00:21:33.279 --> 00:21:45.903
+Allan Bennett: Good. Bring the aged queue to Thursday’s operating review.
+
+26
+00:21:45.903 --> 00:22:02.735
+Justin Charlton: do we msg the survey people now or after we know fixes
+
+27
+00:22:02.735 --> 00:24:07.575
+Leon Moore: I would not wait for every fix. Some respondents gave permission to be contacted, and silence can feel odd after they took time to write a paragraph. But the note needs to be modest. Say you read their feedback, say who is looking at it, and ask one focused follow-up where their comment needs detail. For the people with a live ticket, their account person should look at the case first. You do not want a survey email landing while they are still chasing the same issue through support.
+
+28
+00:24:07.575 --> 00:24:39.836
+Jeanne Page: yeah, two versions make sense, one for open cases and one for general feedback. no blast until Leon has had a look, though
+
+29
+00:24:39.836 --> 00:26:02.595
+Jackie Drummond: Yes. Keep the open-case version very plain. It should say we saw the feedback and the case owner will update them, then actually give the case owner a deadline. Jeanne, draft both today and send them to me and Leon. Justin, if the app names are in a spreadsheet, use account ID too, otherwise we’ll waste time matching emails.
+
+30
+00:26:02.595 --> 00:26:03.998
+Allan Bennett: Noted.
+
+31
+00:26:03.998 --> 00:26:06.803
+Justin Charlton: yeah yeah
+
+32
+00:26:06.803 --> 00:28:17.253
+Leon Moore: There is one point I do not want lost in the response templates. A few customers are not asking for an apology, they are asking for a person to take responsibility for the next move. The comments about onboarding in particular say things like, we were told to book time, then we were sent a link, then somebody changed. If the reply says we are reviewing the journey, it will sound familiar in the wrong way. Give them one named contact for the next fortnight, even if that person only coordinates the answers.
+
+33
+00:28:17.253 --> 00:28:42.501
+Jeanne Page: that’s fair. i’ll add a named contact field to the draft, not leave it as the support team
+
+34
+00:28:42.501 --> 00:28:43.904
+Allan Bennett: Agreed.
+
+35
+00:28:43.904 --> 00:29:45.622
+Jackie Drummond: I’ll take that contact role for the three onboarding accounts with the longest comments. Jeanne, yeah, flag them in the sheet, then I’ll call once we’ve checked their history. I really don’t want to ring someone and find they’ve already received three different promises.
+
+36
+00:29:45.622 --> 00:32:03.086
+Leon Moore: That helps. And I’d be careful with the report cases too. One of our team spent most of Tuesday recreating figures by hand when their scheduled export did not arrive. They were calm in the survey, but that is not a small inconvenience. If you can identify whether the export ran and where it went, give them that answer. A vague explanation about an intermittent issue leaves them still wondering if next month will fail. The practical question from their side is, can I rely on this at eight in the morning when the board pack is due?
+
+37
+00:32:03.086 --> 00:32:21.321
+Justin Charlton: Hmm, checking whether exports and app crashes share a release, not sure yet.
+
+38
+00:32:21.321 --> 00:32:45.167
+Jeanne Page: they might not, but it’s worth checking. the report ticket tags are a bit messy, heads up
+
+39
+00:32:45.167 --> 00:34:42.992
+Jackie Drummond: On timing, I want the first customer replies out by tomorrow afternoon, with the open cases checked first thing. The draft action plan can go to the leadership group Friday morning. We are not waiting for every technical answer, but every item needs an owner and the next customer contact. Allan, could you read the ticket section before I send it? It’s the place where we could over-promise fastest. Leon, I’ll send you the two reply drafts as soon as Jeanne has them ready.
+
+40
+00:34:42.992 --> 00:34:47.200
+Leon Moore: Fine by me.
+
+41
+00:34:47.200 --> 00:35:05.435
+Allan Bennett: Send it over. I will look at the commitments, not edit the wording.
+
+42
+00:35:05.435 --> 00:35:22.268
+Justin Charlton: wait, i found 14 crash reports tagged upload, not all same version
+
+43
+00:35:22.268 --> 00:35:26.476
+Jeanne Page: oh, that’s helpful
+
+44
+00:35:26.476 --> 00:37:17.288
+Jackie Drummond: Put those 14 in the working sheet with version and last activity, then don’t contact them all from Support. I’ll ask the account leads to check whether anyone has an open conversation. For the remaining ones, we can send a short note after we know the workaround. Jeanne, your drafts can refer to the issue in general terms, no technical detail yet. I’d rather give people a useful next step than a pile of release names they cannot use.
+
+45
+00:37:17.288 --> 00:39:55.792
+Leon Moore: One last thing from the client side. Please let the account leads see the comments before they call. Not every comment needs a call, and some people clearly prefer email, but if they do call it should not be a cold conversation. The useful bit is often in the detail around the complaint. A customer may say the invoice is confusing, then explain they were trying to split it between two cost centres. Or they may say onboarding was slow, then reveal their own approver was away. That does not remove your responsibility, it gives the caller a better place to start. I can review the contact list once it is de-duplicated, ta.
+
+46
+00:39:55.792 --> 00:40:00.000
+Allan Bennett: That is sensible.

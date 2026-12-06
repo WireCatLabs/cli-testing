@@ -1,0 +1,3 @@
+external_id,direction,amount,currency,date,description,counterparty_name,reference,wallet
+5M8A071QTVRVEB7XPF,out,232.00,GBP,2025-07-15,FASTER PAYMENT TO FRANCES GALLAGHER FRANCES GALL A5FBR2,Frances Gallagher,FRANCES GALL A5FBR2,bank-current
+7LY4Z5SZCD6G0D619Q,out,1552.34,GBP,2025-07-15,DIRECT DEBIT CARD REPAYMENT,Card repayment,,bank-current

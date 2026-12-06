@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.634
+Jackie Drummond: Hi Armando, Jackie at Kestrel Works. Thanks for picking up.
+
+2
+00:00:07.634 --> 00:00:19.084
+Armando Mann: Hi Jackie. Yes, sorry, bit of phone noise my end, but I can hear you.
+
+3
+00:00:19.084 --> 00:00:19.847
+Jackie Drummond: Right.
+
+4
+00:00:19.847 --> 00:00:35.878
+Armando Mann: So um, you wanted to talk through the Corvane service side, not a change request on the platform, is that right?
+
+5
+00:00:35.878 --> 00:00:54.198
+Jackie Drummond: Yes. I need to understand what your team can see when the service route gets stuck, and where we need to handle it ourselves.
+
+6
+00:00:54.198 --> 00:02:01.374
+Armando Mann: Okay, so from our side we can look at the service record, the contact history and any messages that have come into Corvane service. We cannot get into Kestrel Works or see the dispatch screen itself. If somebody says an engineer has not arrived, we can establish what they were told and log it, then point them back to the firm using the platform where the next action sits. I mean, we can explain the bank process, but we do not direct the engineer or alter the job.
+
+7
+00:02:01.374 --> 00:02:16.641
+Jackie Drummond: That is useful. The awkward bit is when the person has a bank issue and a visit issue mixed together.
+
+8
+00:02:16.641 --> 00:02:17.405
+Armando Mann: Mm.
+
+9
+00:02:17.405 --> 00:02:26.565
+Jackie Drummond: Could you describe how you would word that handoff, in plain terms?
+
+10
+00:02:26.565 --> 00:03:39.084
+Armando Mann: So um, I would not try to untangle it by guessing. I would say, look, the payment or account question is with Corvane service and we will deal with that part through our process. For the visit, timing, engineer access, work report, any of that, Kestrel Works holds the operational record for the firm using its platform. Then I would ask them to contact the firm directly for the service visit. If they are still upset, we keep the call focused on the part we can actually investigate, otherwise it gets messy very quickly, tbh.
+
+11
+00:03:39.084 --> 00:03:39.847
+Jackie Drummond: Yeah.
+
+12
+00:03:39.847 --> 00:04:01.985
+Armando Mann: The thing I do not want is for a caller to hear that as being passed about. They tend to hear the word process and think nobody owns it.
+
+13
+00:04:01.985 --> 00:04:18.015
+Jackie Drummond: So I can give our operations team wording that says we own the field visit, while Corvane owns the bank query.
+
+14
+00:04:18.015 --> 00:04:37.099
+Armando Mann: Yes, that feels cleaner. And if the two matters arrived on one call, we can note the connection, but each side works its own bit.
+
+15
+00:04:37.099 --> 00:04:39.389
+Jackie Drummond: No, go on.
+
+16
+00:04:39.389 --> 00:05:46.565
+Armando Mann: There is one other wrinkle. If the caller says their bank concern came from something an engineer told them, we should not repeat that back as fact. We can record what they said, but it stays their account of the conversation. Then Corvane service looks at the bank concern, and Kestrel Works can check whatever the engineer recorded in your platform. Those records may line up, they may not. I would avoid either side telling the caller that the other record proves anything until it has been checked.
+
+17
+00:05:46.565 --> 00:05:48.092
+Jackie Drummond: I see.
+
+18
+00:05:48.092 --> 00:08:31.450
+Armando Mann: And, um, I know this sounds a bit cautious, but it saves trouble. A caller might say the engineer promised a banking outcome, or that a field visit was arranged because of an account issue. We cannot treat either statement as settled simply because it was said on a call. On our service record, we would capture their words, what bank matter they want reviewed, and what they say happened during the visit. We would not contact an engineer through your system, and we would not ask Kestrel Works to disclose more than you are able to disclose. Your team can review the scheduling and reporting trail under your own arrangements with the firm. If Corvane needs information for our own case handling, it has to go through the appropriate route, not through an offhand call between us. That may feel slow when somebody is pressing, I know, but it means we do not create a second, conflicting version of events. So the immediate conversation is really about setting expectation: we will look at the Corvane part, Kestrel Works handles the service-operation part, and neither of us tells them an outcome before the records have been looked at. Then, mm, the call can end with a clear next action instead of a vague promise.
+
+19
+00:08:31.450 --> 00:08:32.214
+Jackie Drummond: Okay.
+
+20
+00:08:32.214 --> 00:09:21.069
+Armando Mann: For wording, I would keep it human. Something like, I can see you have two concerns here, and I do not want to blur them. I can take the Corvane concern forward. The visit itself is held by the firm through Kestrel Works, so they are best placed to check the engineer's schedule and report. Not a script, exactly, but that is the direction.
+
+21
+00:09:21.069 --> 00:09:35.573
+Jackie Drummond: That works. We can keep the service language direct and avoid implying that Corvane can see our operational notes.
+
+22
+00:09:35.573 --> 00:09:57.710
+Armando Mann: Uh-huh. And your team can say you will review the platform record, if that is what you plan to do, but not speak for us about the bank side.
+
+23
+00:09:57.710 --> 00:11:04.122
+Armando Mann: One practical point, Jackie. If a person contacts Kestrel Works first and describes a Corvane issue, your team does not need to investigate the bank matter in order to be helpful. They can listen for whether there is also a field-service problem, deal with that within the platform record, and direct the bank part to Corvane service. If there is no service problem at all, then it is simply a Corvane contact. That division is less confusing than trying to build one shared account from the start.
+
+24
+00:11:04.122 --> 00:11:13.282
+Jackie Drummond: Right, and we should not call it a joint case to them.
+
+25
+00:11:13.282 --> 00:11:27.786
+Armando Mann: Yes. Separate concerns that happen to be in the same conversation. That is a fair way of putting it.
+
+26
+00:11:27.786 --> 00:12:31.145
+Armando Mann: I would also keep the staff notes factual and modest. Not, the engineer caused the bank query, because we may not know that. More, caller says the visit and the bank concern are connected. Then your operations side can see why they called, and Corvane service can see the same broad context if it comes to us. The important thing is nobody builds a conclusion into the note before either record has been checked. That is usually where the difficult calls go wrong.
+
+27
+00:12:31.145 --> 00:12:45.649
+Jackie Drummond: So, I mean, we can train around the handoff and the note-taking, then keep any review within our side.
+
+28
+00:12:45.649 --> 00:14:19.542
+Armando Mann: Yes, and if you are drafting internal guidance, I would include the limits as well as the words to use. Kestrel Works should not say Corvane will resolve something by a particular point, because that is ours to assess. Corvane should not say an engineer will attend, change a report, or amend a route, because that belongs with the firm and your platform. If the caller needs both routes, tell them both plainly. They may not love it, but they can understand it when the explanation is simple. Also, if somebody pushes for one person to own everything, the response can be kind but firm: each organisation can only handle the part it holds. That is not evasion. It is the practical boundary.
+
+29
+00:14:19.542 --> 00:14:34.046
+Jackie Drummond: I have what I need. I will keep our side to service operations and frame the Corvane route separately.
+
+30
+00:14:34.046 --> 00:14:50.076
+Armando Mann: Good. If you send over draft wording, pls keep it general and I can say whether it misstates our service process.
+
+31
+00:14:50.076 --> 00:14:51.603
+Jackie Drummond: Fair enough.
+
+32
+00:14:51.603 --> 00:14:57.710
+Armando Mann: Uh. Thanks, Jackie. I will leave it there.
+
+33
+00:14:57.710 --> 00:15:00.000
+Jackie Drummond: Thanks, Armando. Bye.
