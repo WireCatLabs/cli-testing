@@ -183,7 +183,8 @@ The benchmark is built so that anyone can rerun it, on their own memory tool or 
 questions and the keys are at `{{TODO:corpus-link}}`. The harness is
 [wcatbench](https://github.com/WireCatLabs/wcatbench): install it with `task install` (uv sync and the git hooks), add
 a tool as one more row (`ROWS` and the tool line in `src/wcatbench/pipeline/memory_r3.py`, plus its store build and
-sandbox setup, the `qmd-md` row is a worked example), and run one stage per row and set. Each
+sandbox setup, the `qmd-md` row is a worked example). The agent and the judges need model access, and the
+Mem0 and OpenViking rows also call hosted models through an API. Then run one stage per row and set. Each
 stage is built and judged by the same command, here for Basic Memory on heldout-1:
 
 ```sh
