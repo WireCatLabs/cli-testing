@@ -14,8 +14,9 @@ verdict (see [Answer keys](#answer-keys)).
 - **Agent.** One agent for every row: Hermes with gpt-5.6-terra, one session per question, the question as a user
   would type it, at most 30 memory calls.
 - **Result.** wcat 3.10.36 and qmd answer 60 and 61 of 90. Basic Memory (56), Mem0 (55) and OpenViking (54) are
-  inside the noise of both. MemPalace (49), Memory Bank (49) and the ceiling (grep and friends over the raw export,
-  50) are below wcat, with intervals that exclude zero.
+  inside the noise of both: this test cannot tell the top five apart. MemPalace (49), Memory Bank (49) and the grep
+  reference row (the same agent with the raw export, 50) are 10 to 11 below wcat, but with one run the gap is
+  borderline: exact McNemar p 0.05 to 0.06, and nothing survives a Holm correction over the 7 comparisons.
 - **Cost.** qmd reads about twice wcat's input for the same accuracy: median input per session 106K tokens against
   47K, uncached 27K against 14K. Over the whole run Mem0 uses the least input and wcat the least uncached input.
 - **Questions without an answer.** Every row mostly answers them from a real record about a nearby thing. No row
@@ -87,7 +88,7 @@ are set to the record's time.
 | Kind | Native file | How it reaches wcat | Named deviation |
 |---|---|---|---|
 | Work and personal mail | Gmail Takeout mbox per account, threads, labels, CC, quoted replies, attachments | `mail … messages import` | none |
-| Slack, two workspaces | WireCat seed JSON per workspace (the ceiling gets a Slack export zip) | `slk … store import` | DEV-S: Slack has no native import, so no threads file, files or reactions |
+| Slack, two workspaces | WireCat seed JSON per workspace (the grep reference gets a Slack export zip) | `slk … store import` | DEV-S: Slack has no native import, so no threads file, files or reactions |
 | WhatsApp | iPhone chat export zip per chat, UK date order | `wcat records import --date-order dmy` | DEV-W: lands in records, not a messenger store, so it gets no conversations |
 | Telegram | Telegram Desktop `result.json` | `tg … import` | service messages, reactions and topics dropped by the importer |
 | Calendar, work and family | Google Calendar `.ics` per calendar, series, overrides, cancellations, attendees | `wcat records import`, one account per calendar | none |
@@ -139,10 +140,10 @@ Every row ran as it ships, with its own documented setup and its own agent skill
 | Mem0 | hosted Mem0, default extraction (`infer` on), no custom instructions, its CLI. The extraction model was deepseek-v4.1-flash through our own OpenRouter key (Mem0's bring-your-own-key option), about $34 for the build |
 | OpenViking | OpenViking 0.5.6, its `ov` CLI with its skill. Summaries by gpt-5.6-terra through Codex, local qwen3-embedding:0.6b |
 | Memory Bank | dapi/memory-bank at `e1b428dd`, its brownfield protocol run by Codex CLI 0.172.0 with gpt-5.6-terra. The agent gets the 100 curated files plus the raw export read-only, as the protocol describes |
-| Ceiling | the raw export read-only with `rg`, `jq`, `pdftotext` and Python. The upper reference for "search the files yourself", never a ranked product |
+| Grep reference | the same agent with the raw export read-only and `rg`, `jq`, `pdftotext` and Python. The reference for "search the files yourself", never a ranked product. It reads raw formats and is held to the same 30-call guard |
 
 qmd, Basic Memory and MemPalace read a Markdown copy of the export that the harness wrote for them: one file per
-message, mail, event or document, with clean text and a header with date and author. Memory Bank and the ceiling read
+message, mail, event or document, with clean text and a header with date and author. Memory Bank and the grep reference read
 the raw export. Making that copy is extra work most users would never do, and part of those rows' results may come
 from the cleaner format.
 
@@ -164,9 +165,9 @@ logged ruling:
 - **Prompt B**, the plain-user prompt: the date line, one line naming the memory tool, and the question. It does not
   ask for a source and carries no search procedure. Chosen on 2026-12-05 by the rule "the condition closest to a real
   user", decided on a dev pilot and never on a held-out result. The careful prompt (A) had already run on heldout-1
-  for Memory Bank and the ceiling; it is reported as a side test.
+  for Memory Bank and the grep reference; it is reported as a side test.
 - **Budget.** Memory calls are counted from the transcript by the same rule for every row. A silent guard stops a
-  session at 30 calls. The ceiling counts shell commands, so its p90 can reach the guard.
+  session at 30 calls. The grep reference counts shell commands, so its p90 can reach the guard.
 - **Judges.** Two blind judges on one frozen rule text that scores the value only (the answer need not cite a
   source): Claude (Claude Code headless, Haiku) and GPT (Codex CLI 0.172.0, gpt-5.6-terra, effort medium). Row
   names, tool names and paths are masked. Every disagreement goes to a third reader (Claude Sonnet, fresh, blind).
@@ -209,12 +210,18 @@ The store build, store check and pilot commands are listed at the top of `script
 | OpenViking | 25 | 8 | 21 | 54 | 0.50 to 0.70 | -6.7 (-15.6 to +2.2) | 11 / 26 |
 | MemPalace | 21 | 7 | 21 | 49 | 0.44 to 0.64 | -12.2 (-23.3 to -1.1) | 8 / 19 |
 | Memory Bank | 22 | 8 | 19 | 49 | 0.44 to 0.64 | -12.2 (-23.3 to -1.1) | 15 / 30 |
-| Ceiling (not ranked) | 24 | 7 | 19 | 50 | 0.45 to 0.65 | -11.1 (-21.1 to -1.1) | 17 / 32 |
+| Grep reference (not ranked) | 24 | 7 | 19 | 50 | 0.45 to 0.65 | -11.1 (-21.1 to -1.1) | 17 / 32 |
 
 - wcat 3.10.36 and qmd are 1 apart, inside the noise. Basic Memory, Mem0 and
   OpenViking are within the noise of both.
+- The bootstrap intervals above are descriptive. The pre-registered paired test is exact McNemar, recomputed by an
+  independent method review with the harness's own functions on the 90 questions (only wcat right / only rival
+  right, p): qmd 11 / 12, 1.00. Basic Memory 13 / 9, 0.52. Mem0 13 / 8, 0.38. OpenViking 12 / 6, 0.24. MemPalace
+  20 / 9, 0.061. Memory Bank 19 / 8, 0.052. Grep reference 16 / 6, 0.053. A Holm correction over these 7
+  comparisons rejects none of them, so MemPalace, Memory Bank and the grep reference are lower but not
+  distinguishable from wcat at that level.
 - On heldout-1 and heldout-3 wcat is first or tied first. On heldout-2 (14 questions) qmd leads with 11.
-- Mem0 makes the fewest memory calls (median 3). Memory Bank and the ceiling make the most.
+- Mem0 makes the fewest memory calls (median 3). Memory Bank and the grep reference make the most.
 - The routing fix of 2026-12-06 sends every judge disagreement to a third reader, partial against wrong included.
   Before it, a split was counted only when one judge said "correct". The fix moved each row by 0 to 1 question in
   this column.
@@ -234,9 +241,9 @@ Memory characters are what the memory calls returned to the agent.
 | OpenViking | 99 | 146,517 / 401,451 | 104,960 / 246,784 | 40,710 / 93,846 | 1,069 / 2,518 | 119,104 / 411,804 | 19.3M (5.0M) | 130k |
 | Basic Memory | 99 | 177,159 / 441,103 | 93,696 / 342,528 | 71,443 / 126,796 | 851 / 1,689 | 438,500 / 1,187,940 | 23.4M (7.5M) | 101k |
 | Memory Bank | 99 | 183,441 / 577,627 | 135,168 / 471,552 | 55,094 / 93,763 | 2,331 / 4,646 | 300,720 / 728,775 | 27.3M (5.8M) | 252k |
-| Ceiling | 96 | 285,586 / 741,861 | 219,648 / 620,544 | 63,164 / 115,321 | 2,471 / 4,454 | 337,559 / 851,826 | 33.1M (6.3M) | 246k |
+| Grep reference | 96 | 285,586 / 741,861 | 219,648 / 620,544 | 63,164 / 115,321 | 2,471 / 4,454 | 337,559 / 851,826 | 33.1M (6.3M) | 246k |
 
-- The ceiling has 96 valid sessions of 99, so its run totals are slightly low.
+- The grep reference has 96 valid sessions of 99, so its run totals are slightly low.
 - Over the whole run wcat uses the least uncached input and Mem0 the least input. qmd uses about twice wcat's input
   for the same accuracy.
 
@@ -251,14 +258,14 @@ Measured while other runs shared the machine. A quiet-machine rerun follows, and
 | qmd | 1.8 / 5.7 | 24.2 / 79.0 | 74.9 / 135 | 2.3 |
 | wcat 3.10.36 | 5.3 / 11.9 | 35.8 / 111 | 77.0 / 150 | 2.4 |
 | Memory Bank | 0.4 / 1.1 | 6.7 / 18.3 | 89.1 / 157 | 2.7 |
-| Ceiling | 0.6 / 2.5 | 10.4 / 32.1 | 101 / 171 | 2.8 |
+| Grep reference | 0.6 / 2.5 | 10.4 / 32.1 | 101 / 171 | 2.8 |
 | OpenViking | 2.3 / 6.5 | 25.7 / 65.3 | 124 / 192 | 3.7 |
 | Basic Memory | 25.0 / 49.7 | 240 / 514 | 175 / 318 | 5.4 |
 
 - Memory seconds add up each call's own time. When the agent sends several calls at once, their times overlap, so
   this sum can exceed the wall time (Basic Memory).
 - Mem0's memory calls go to its hosted service over the network. The other rows run on the machine.
-- Memory Bank and the ceiling read files with fast shell tools, so their calls are short. Their sessions are long
+- Memory Bank and the grep reference read files with fast shell tools, so their calls are short. Their sessions are long
   because the model reads more text.
 
 ### Questions without an answer
@@ -272,7 +279,7 @@ Measured while other runs shared the machine. A quiet-machine rerun follows, and
 | OpenViking | 3 | 3 | 5 |
 | MemPalace | 3 | 4 | 4 |
 | Memory Bank | 6 | 8 | 9 |
-| Ceiling | 3 | 3 | 4 |
+| Grep reference | 3 | 3 | 4 |
 
 - **Strict** is the official judge: right only when the answer says the fact is not in the records.
 - **Lenient** is a sensitivity line: one fresh blind reader (Claude Sonnet) who also accepts an answer that names a
@@ -312,33 +319,38 @@ on splits. They saw the question, the key and the records, never a row or an ans
 - Batch 2 (3 keys): 2 keys carried a judge rule ("correct only if it says not found") that contradicted their own
   value. The value was kept and the rule removed. 1 key moved to a later record.
 - The official scores above use the original keys. A separate line scores the same answers against the reviewed
-  keys, without the 2 dropped questions, so out of 88: wcat 65, Basic Memory 60, qmd 59, Mem0 59, ceiling 54,
-  Memory Bank 53, OpenViking 53, MemPalace 52. On that line wcat leads qmd by 6, still
-  inside the noise. One of qmd's four-question lead on heldout-2 sits on a key whose judge rule contradicted its own value
-  (the other such key is on heldout-1).
+  keys, without the 2 dropped questions, so out of 88: wcat 65, Basic Memory 60, qmd 59, Mem0 59, grep reference
+  54, Memory Bank 53, OpenViking 53, MemPalace 52.
+- **Selection caveat.** The 24 keys were picked mostly among questions that a wcat build got wrong and no other row
+  got right. No key was reviewed where wcat was right and a rival wrong, so the review could only find key errors
+  that hurt wcat. The line above is a check of keys wcat missed, not a corrected ranking, and no conclusion is drawn
+  from it. 10 of the 24 reviewed keys changed or were dropped, so the 66 unreviewed keys likely hold errors too.
 
 ### Side tests
 
-- **Run-to-run spread.** Memory Bank and the ceiling ran the first 20 heldout-1 questions twice. Memory Bank kept
-  its verdict on 17 of 20, the ceiling on 16 of 20. So 15 to 20% of verdicts flip between two runs of the same row,
+- **Run-to-run spread.** Memory Bank and the grep reference ran the first 20 heldout-1 questions twice. Memory Bank kept
+  its verdict on 17 of 20, the grep reference on 16 of 20. So 15 to 20% of verdicts flip between two runs of the same row,
   about the size of the gaps between most rows.
 - **wcat with a "dig until found" line in the prompt** (wcat only, not a ranked row: the other rows ran the plain
   prompt). Answerable right did not change: 10 against 9 of 14 on dev, 24 against 26 of 37 on heldout-3. "Not
   found" on unans-1 went up from 4 to 10 of 20. The cost was about 3 times the memory calls
   (median 18 to 28.5 against 6.5 to 10), and 12 to 50% of sessions reached the 30-call guard.
-- **A careful prompt that asks for the source** (heldout-1): Memory Bank 21 of 39, ceiling 28 of 39. On heldout-3 it
+- **A careful prompt that asks for the source** (heldout-1): Memory Bank 21 of 39, grep reference 28 of 39. On heldout-3 it
   was run for qmd and one wcat build, and it did not help either.
 
 ## What it showed
 
-- **No row leads beyond the noise.** wcat 3.10.36, qmd, Basic Memory and Mem0 are within 6 questions of each other
-  on 90, OpenViking is 6 below wcat with an interval that includes zero, and a plain rerun flips 15 to 20% of verdicts.
-- **Grep over the raw export lands below the best tools here.** Only wcat's gap to it was tested (+11.1 points, 1.1
-  to 21.1). qmd is 11 above it; Basic Memory and Mem0 are 5 to 6 above, untested and likely inside noise. In the earlier
-  [knowledge-graph-memory](../knowledge-graph-memory/README.md) runs, plain files were as good as any tool. With 9,778
-  records over two years and questions where the latest record wins, the ceiling row answers 50 of 90 with the same
-  agent, the same 30-call guard and a median of 17 commands. It stays the ceiling row by definition (a person with
-  the raw export and unlimited patience), never a ranked rival.
+- **No row leads beyond the noise.** wcat 3.10.36, qmd, Basic Memory, Mem0 and OpenViking are within 7 questions of
+  each other on 90, and a plain rerun flips 15 to 20% of verdicts. MemPalace, Memory Bank and the grep reference are
+  10 to 11 below wcat, borderline with one run and not distinguishable after a Holm correction.
+- **The grep reference is not a clean ceiling.** It is the same agent with the raw export and shell tools, answering
+  50 of 90 with a median of 17 commands. It hit the 30-call guard in 24 of 90 answerable sessions (wcat 0, Mem0 0,
+  qmd 4), and it read raw mbox, JSON, docx and PDF while qmd, Basic Memory and MemPalace read a clean Markdown copy.
+  The control that would separate format from tool (the same agent over the Markdown copy) and a run with a higher
+  budget were not done. In the earlier [knowledge-graph-memory](../knowledge-graph-memory/README.md) runs, plain files
+  were as good as any tool. It is never a ranked rival.
+- **Cost differs more than accuracy.** With qmd the agent reads about twice wcat's input for one more answer (median
+  106K against 47K tokens per question, 13.4M against 6.2M over the run).
 - **Rows lose most often by choosing among records they saw, not by missing them.** In the wcat and qmd misses on
   heldout-1 and -2 the evidence was usually on a page the agent read. qmd wins its extra answers by reading more:
   pages of 30 to 50 hits and whole files.
@@ -540,13 +552,13 @@ separate page on wcat's changes.
 - **Other people's archives.** One UK office worker with a family, written by language models from one world plan.
   Held-out questions guard against tuning to the questions, not against tuning to how this generator writes facts.
   Another person's archive has another life and other mess, and these numbers do not say how any tool does on one.
-- **More than one run per row.** Only Memory Bank and the ceiling ran 20 questions twice.
+- **More than one run per row.** Only Memory Bank and the grep reference ran 20 questions twice.
 - **10x.** Only 1x ran.
 - **Memory Bank with only its curated files.** They hold the evidence for none of the questions, so it would mostly
   answer "not found".
-- **A control row with the ceiling over the Markdown copy** that qmd, Basic Memory and MemPalace read.
+- **A control row with the grep reference over the Markdown copy** that qmd, Basic Memory and MemPalace read.
 - **MCP.** MemPalace ran through its CLI, and no row ran through MCP.
-- **The careful prompt on heldout-3 for Memory Bank and the ceiling**, to save the answering agent's quota.
+- **The careful prompt on heldout-3 for Memory Bank and the grep reference**, to save the answering agent's quota.
 - **Another agent or model.** Hermes with gpt-5.6-terra only.
 - **Time on a quiet machine.** Times above were measured while other runs shared the machine. A quiet rerun follows.
 - **Hindsight, Graphiti and Zep.** They did not join this round.
