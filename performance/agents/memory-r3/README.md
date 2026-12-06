@@ -182,7 +182,8 @@ logged ruling:
 ### Commands
 
 The benchmark is built so that anyone can rerun it, on their own memory tool or their own project. The archive, the
-questions and the keys are at `{{TODO:corpus-link}}`. The harness is
+questions and the keys are in [one archive](https://github.com/WireCatLabs/wcatbench/releases/download/data-memory-r3-v1/memory-r3-data-v1.tar.gz) (CC BY 4.0), and the
+[dataset README](https://github.com/WireCatLabs/wcatbench/blob/main/docs/datasets/memory-r3.md) explains its files. The harness is
 [wcatbench](https://github.com/WireCatLabs/wcatbench): install it with `task install` (uv sync and the git hooks), add
 a tool as one more row (`ROWS` and the tool line in `src/wcatbench/pipeline/memory_r3.py`, plus its store build and
 sandbox setup, the `qmd-md` row is a worked example). The agent and the judges need model access, and the
