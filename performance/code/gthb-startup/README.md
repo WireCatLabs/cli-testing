@@ -33,17 +33,20 @@ The decision it feeds: which fixes go into gthb, cli-core and cli-base now, and 
   `repos branches leemour/brazecli`. Nothing written. Only times are kept.
 - **Method.** [scripts/measure.py](scripts/measure.py) runs every scenario with both builds in turn (before, after,
   before, …), 2 warm-up rounds, then 11 measured rounds, and keeps CPU time (user + system), wall time and peak
-  memory from `/usr/bin/time`. CPU time is the headline: it moves less than wall time on a loaded machine. It is
-  larger than wall time because V8 compiles and collects garbage on other threads.
+  memory from `/usr/bin/time`. CPU time is the headline: it moves less than wall time on a loaded machine. For
+  offline commands it is larger than wall time because V8 compiles and collects garbage on other threads.
 
   ```sh
   python3 scripts/measure.py --build before=/abs/before/dist/bin/gthb.js --build after=/abs/after/dist/bin/gthb.js \
     --runs 11 --warmup 2 --live-profile <profile> --out data/runs.csv
   ```
 
-- **Profiles.** `node --cpu-prof` on `gthb perf --help`, `api repos get`, `api graphql` and `repos branches`, read
-  with [scripts/profile-by-file.mjs](scripts/profile-by-file.mjs) (self time by file) and
-  [scripts/profile-inclusive.mjs](scripts/profile-inclusive.mjs) (time under each function).
+- **Profiles.** `node --cpu-prof --cpu-prof-dir <dir> dist/bin/gthb.js perf --help`, and the same for
+  `api repos get`, `api graphql` and `repos branches`, read with
+  [scripts/profile-by-file.mjs](scripts/profile-by-file.mjs) `<file>.cpuprofile` (self time by file) and
+  [scripts/profile-inclusive.mjs](scripts/profile-inclusive.mjs) `<file>.cpuprofile <function>` (time under each
+  function whose name matches).
+  The profile files are not kept here: they name local paths. Rerun them to check the table below.
 - **Package.** `npm pack --dry-run --json --ignore-scripts` in the github-cli checkout.
 - **Data.** [data/runs.csv](data/runs.csv), one row per run.
 
@@ -91,7 +94,8 @@ Median of 11 runs; CPU and wall time in seconds, peak memory in MB.
 
 1. **Most of a short command is cli-core loading, not gthb working.** About 330 ms of the 714 ms `--help` is
    compiling and running cli-core's one 9.9 MB chunk, which holds the store, Drizzle, search, psl and every entity
-   schema whether a command needs them or not. gthb's own code is a few milliseconds.
+   schema whether a command needs them or not. gthb's own code, apart from building its command tree, is a few
+   milliseconds.
 2. **Leaving the `api` group out of gthb's own commands saves about 0.14 s of CPU, but it did not ship.** With it,
    `status` and the `repos branches` summary were 0.14 s of CPU and 17 to 21 MB lighter. `--help`, `doctor`,
    `commands`, `api` and an MCP server still built the whole tree, so they did not change; their differences here (up

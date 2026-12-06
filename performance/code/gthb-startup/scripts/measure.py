@@ -1,4 +1,4 @@
-"""gthb's start-up: CPU and wall time of short commands, before and after, interleaved; package size.
+"""gthb's start-up: CPU time, wall time and peak memory of short commands, before and after, interleaved.
 
 usage: python3 measure.py --build before=/abs/a/dist/bin/gthb.js --build after=/abs/b/dist/bin/gthb.js \
          [--runs 5] [--warmup 2] [--live-profile <profile>] [--live-repo owner/name] [--out runs.csv]
