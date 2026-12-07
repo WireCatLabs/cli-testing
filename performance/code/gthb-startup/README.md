@@ -150,12 +150,54 @@ What it showed:
    faster in both runs; `doctor` and `status` were faster in one run and level in the other. #3790 and #835 each save
    about 20 ms, which this machine's load hides.
 3. **The two live commands cost 0.06 to 0.09 s more CPU in both runs.** Their wall time is within the noise. The
-   cause is not known: these builds differ by two cli-core releases, not only the three fixes. It is on
-   [cli-core#3734](https://github.com/WireCatLabs/cli-core/issues/3734) to profile.
+   cause was a second full garbage collection; see [the api group built only when
+   named](#the-api-group-built-only-when-named), finding 3.
+
+## The api group built only when named
+
+Run 2026-12-07, to check [cli-core#3815](https://github.com/WireCatLabs/cli-core/pull/3815) on a built gthb before
+gthb adopts it. Finding 2 above could not ship in gthb alone; #3815 does it in cli-core's `run()`: a group mounted
+with `lazyCommand` is built only when the typed words name it (help, `commands`, completion, MCP, the skill and the
+guide still build everything), and a profile's `api.*` permission keys are checked against the group's declared
+paths without building it. It also builds psl's public suffix table at the first lookup instead of at load.
+
+- **Builds.** `before` is github-cli `main` at 5c3b65a on cli-core 3.16.1. `after` is the adoption branch
+  ([github-cli#65](https://github.com/WireCatLabs/github-cli/pull/65)) on a local build of #3815 (cli-core 3.16.2
+  plus #3815). Each runs from its own checkout.
+- **Same machine and method** as above: [scripts/measure.py](scripts/measure.py), 2 warm-up rounds and 11 measured,
+  load average 12 to 22. Data: [data/runs-lazy.csv](data/runs-lazy.csv).
+
+Median CPU and wall time in seconds, peak memory in MB.
+
+| Scenario | CPU before | CPU after | Wall before | Wall after | MB before | MB after |
+| --- | --- | --- | --- | --- | --- | --- |
+| `perf --help` | 0.75 | 0.68 | 0.55 | 0.50 | 193 | 186 |
+| `perf doctor` | 0.69 | **0.54** | 0.51 | **0.42** | 198 | **178** |
+| `commands --json` | 1.04 | 1.00 | 0.70 | 0.70 | 233 | 231 |
+| `perf status --json` (offline) | 0.76 | **0.57** | 0.54 | **0.44** | 203 | **178** |
+| `perf api repos get` (offline) | 0.79 | 0.76 | 0.56 | 0.57 | 216 | 210 |
+| `api graphql` one query (live) | 0.97 | **0.86** | 1.06 | 1.01 | 237 | 232 |
+| `repos branches` summary (live) | 0.89 | **0.71** | 1.26 | **1.17** | 233 | **213** |
+
+What it showed:
+
+1. **A command of gthb's own starts 0.15 to 0.19 s of CPU and 20 MB lighter.** `doctor`, `status` and the
+   `repos branches` summary no longer build the 598 `api` commands. This is the 0.14 s finding 2 measured, now
+   without the permission bug.
+2. **`help`, `commands` and an `api` call change little, as designed.** They still build the whole group; what they
+   gain is psl's table (0.03 to 0.07 s here, within this machine's noise).
+3. **The live commands' extra CPU since cli-core 3.15.6 is gone.** It was garbage collection, not code: with
+   `node --trace-gc`, `api graphql` and `repos branches` ran one full collection on 3.15.4 and two on 3.15.6 and
+   3.16.1 (the second near the end, with about 49 MB live, marked on helper threads), so CPU rose while wall time
+   did not. The main thread's CPU profile showed 3.15.6 spending 27 ms less in cli-core's code than 3.15.4. With
+   #3815 both commands run one full collection again. The three-build run that showed it: 2026-12-07, median of 11,
+   load 9 to 16, `api graphql` 0.83 / 0.89 / 0.92 s and `repos branches` 0.82 / 0.86 / 0.90 s of CPU on 3.15.4 /
+   3.15.6 / 3.16.1, wall time and memory level ([data/runs-gc.csv](data/runs-gc.csv)).
 
 ## What was not measured
 
-- Where the live commands' extra CPU in cli-core 3.15.6 goes: no profile was taken of the after build.
 - A cold start (first run after install, empty compile cache), and a machine without other load.
-- Splitting cli-core's `index` chunk, which is the biggest part left. It is on cli-core#3734 with these numbers.
+- Splitting cli-core's `index` chunk, which is the biggest part left:
+  [cli-core#3820](https://github.com/WireCatLabs/cli-core/issues/3820). Snapshotting shared commands lazily (about
+  40 ms of `--help`): [cli-base#839](https://github.com/WireCatLabs/cli-base/issues/839).
 - `gh` again: its numbers are on the [summary commands page](../gthb-summaries/README.md).
