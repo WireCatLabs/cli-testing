@@ -13,6 +13,12 @@ Measurements of the SQLite store that tg-cli, max-cli, memo and drive share thro
   [tracker-sync](lock-hold/tracker-sync/README.md): a synthetic 30,000-row tracker sync against the wcat timer's
   steps. Write bodies took at most 35 ms and drained nothing, the long parts were `COMMIT` (up to 1.9 s on a loaded
   machine), and the second process was never refused, so the fix went to the timer's side (2026-12-05).
+  [drop-gone](lock-hold/drop-gone/README.md): the embed step's sweep of gone messages held the lock 13.8 s on the
+  owner's store in one write; in pages read without the lock and writes of 500 it holds 26 to 51 ms per write on
+  300,000 synthetic chunks, where the old sweep held 0.5 to 0.6 s (2026-12-07).
+  [commit-under-lock](lock-hold/commit-under-lock/README.md): with `synchronous = FULL` a commit syncs the WAL under
+  the lock; on a slow disk that held it 2.7 s and kept a second process waiting 4.4 s, with `NORMAL` 123 ms. On a fast
+  disk the difference was gone (2026-12-07).
 - [lock-gap](lock-gap/README.md) — how big a gap between a writer's transactions lets another process's write in:
   none fails even a 1 ms retry, 2 ms lets in both kinds of wait (2026-10-31).
 - [table-sizes](table-sizes/README.md) — row counts, table sizes and integrity checks for the desktop app's Storage
