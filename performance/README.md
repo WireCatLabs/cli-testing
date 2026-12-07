@@ -33,6 +33,7 @@
 - [calendar](calendar/README.md): gcal and cli-core's calendar engine — start, offline reads on a large store, sync
   cost without the network, MCP.
 - [ci](ci/README.md): how long the pull-request checks take, and where the time goes.
+- [docs-site](docs-site/README.md): building wirecat.dev — where `next build`'s memory went, and what fixed it.
 - [crm](crm/README.md): CRM data across b24 and memo — relationships, deal parts, money and group locks, end to end.
 - [memory](memory/README.md): facts that change over time — whether search marks a replaced fact (design).
 - [memo](memo/README.md): memo's own lists — paging past 500 rows, what a brief answer saves, and `people list` with kinds kept in the store.
