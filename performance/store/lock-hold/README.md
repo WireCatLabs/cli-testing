@@ -1,7 +1,9 @@
 # How long mail saves hold the store's write lock
 
 A later study of a large tracker sync against the `wcat sync` timer is in
-[tracker-sync](tracker-sync/README.md) (2026-12-05, cli-core#3742).
+[tracker-sync](tracker-sync/README.md) (2026-12-05, cli-core#3742). The embed step's sweep of gone messages is in
+[drop-gone](drop-gone/README.md), and the WAL sync inside a commit in [commit-under-lock](commit-under-lock/README.md)
+(both 2026-12-07).
 
 ## Why it was run
 
