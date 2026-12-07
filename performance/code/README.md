@@ -31,5 +31,6 @@ hosts) and of gthb, the WireCat CLI for GitHub that fills it.
   cli-core's one 9.9 MB chunk, 110 ms building every command) and the first cuts: github-cli#57 cuts the package from
   20.3 to 9.0 MB unpacked; skipping the `api` group's 598 commands saved `status` 0.14 s of CPU but broke `api.*`
   permission keys, so it waits for cli-core (2026-12-06). After cli-core 3.15.6 and cli-base 3.2.11, an `api` operation
-  uses 0.25 to 0.32 s less CPU and 75 MB less memory; the two live commands use 0.06 to 0.09 s more, cause not yet
-  found (2026-12-06).
+  uses 0.25 to 0.32 s less CPU and 75 MB less memory; the two live commands use 0.06 to 0.09 s more (2026-12-06), a
+  second full garbage collection. With the `api` group built only when named (cli-core#3815), gthb's own commands
+  use 0.15 to 0.19 s less CPU and 20 MB less memory, and the live commands' extra CPU is gone (2026-12-07).
