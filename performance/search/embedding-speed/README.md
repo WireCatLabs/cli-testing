@@ -16,7 +16,9 @@ Questions:
 3. How much does the load on the machine explain?
 
 Decision fed: what cli-core ships ([cli-core#3841](https://github.com/WireCatLabs/cli-core/pull/3841), merged), and
-whether the GPU is worth its own work.
+whether the GPU is worth its own work. After the owner chose the GPU (2026-12-08), a fourth question: is the GPU's
+GGUF file at least as close to the full model as today's file, and does search find as many records with it? That
+fed whether cli-core ships it.
 
 ## Setup
 
@@ -144,6 +146,48 @@ model file, not the GPU. A store embedded this way needs its own vector key, and
 Which of the two files is closer to the full-precision model was not measured. One Vulkan run under strace made no
 `connect`, `sendto` or `sendmsg` call.
 
+### Which file is closer to the full model, and does search change? (2026-12-08)
+
+Before cli-core moves to the GGUF file, two checks the owner's lead asked for, local and small, scripts in
+[quality/](quality/) (`prepare.mjs` makes the sets, `run.sh` embeds them, `analyse.mjs` compares):
+
+- **Closeness.** 1,000 synthetic passages from the round-3 memory corpus (500 of 60-250 characters, 500 cut at about
+  500) and the 45 dev questions that have key records, embedded with the full-precision EmbeddingGemma
+  (`onnx-community/embeddinggemma-300m-ONNX` `onnx/model.onnx`, fp32, same commit as cli-core's), with cli-core's
+  4-bit file, and with the 8-bit GGUF on Vulkan. Cosine of each to the full model's vector of the same text.
+- **Search.** A slice of the corpus: every dev key record found in it (85 of 86; one is missing for all files alike)
+  and 2,000 other records, cut into 3,136 chunks of 1,200 characters. Each question ranks records by its best chunk;
+  counted are questions with any key record in the top 10, with all of them, key records found of all, and a key
+  record first. No agent, no judge.
+
+| Against the full model | passages lowest / 5th percentile / mean | questions lowest / mean |
+| --- | --- | --- |
+| cli-core's ONNX 4-bit (`model_q4.onnx`) | 0.9418 / 0.9554 / 0.9658 | 0.9620 / 0.9722 |
+| GGUF 8-bit (`Q8_0`), Vulkan | 0.9993 / 0.9997 / 0.99975 | 0.9997 / 0.99978 |
+
+| 45 dev questions, 85 key records | any key in top 10 | all keys in top 10 | key records in top 10 | key first |
+| --- | --- | --- | --- | --- |
+| ONNX 4-bit | 40 | 26 | 0.688 | 26 |
+| GGUF 8-bit, Vulkan | 41 | 27 | 0.699 | 27 |
+| Full precision (fp32) | 39 | 25 | 0.688 | 28 |
+
+The GGUF file is far closer to the full model than the 4-bit ONNX file, and finds as many key records: the
+differences are one or two questions of 45, which is noise at this size. The 4-bit file's 0.94-0.97 is the
+quantization, not the runtime. Speed in the same runs, 6 CPU threads at load 9-38: chunks 40 a second on Vulkan,
+8.1 with the 4-bit file and 9.7 with the full model; short passages 57, 20 and 22. On the CPU the full model is no
+slower than the 4-bit file, but it is a 1.2 GB download.
+
+### cli-core's GGUF path
+
+cli-core added the model as `embeddinggemma-gpu`
+([cli-core#3842](https://github.com/WireCatLabs/cli-core/pull/3842); opt-in, its own vector key), with node-llama-cpp installed as an
+engine on first use and no install script run. `quality/e2e-gguf.mjs` runs cli-core's built embedder in a throwaway
+`WIRECAT_STATE_DIR`: the engine installed (about 90 MB on Linux x64, no CUDA), and 50 passages gave vectors equal to
+the direct llama.cpp run above (lowest cosine 1.000000) at 73-75 a second. With Vulkan hidden
+(`VK_ICD_FILENAMES` pointing nowhere), node-llama-cpp fell back to its CPU build: 26.9 a second, lowest cosine 0.9997
+to the Vulkan vectors. Under `strace -f -e trace=connect,openat`: no `connect`; the only files written outside the
+state folder were the Mesa driver's shader caches in `~/.cache`.
+
 ### Network and telemetry
 
 Two runs under `strace -f -e trace=connect,sendto,sendmsg,socket,openat` inside the network-less jail, each with
@@ -156,6 +200,19 @@ Both load the runtime through cli-core, which sets `ORT_DISABLE_TELEMETRY=1` bef
 The folder's database did change on this laptop at 23:27-23:30 and at 01:08, when no traced run was going. Other
 sessions were running ONNX Runtime at those times (Python 1.32 in benchmark virtual environments among them). They
 were not traced, so which program wrote it is not verified.
+
+A direct check on 2026-12-08 with Python `onnxruntime` 1.32.0 from a benchmark virtual environment, one
+`InferenceSession` on a tiny model under `strace -f -e trace=openat,connect`:
+
+| How telemetry was switched off | opened `onnxruntime.db` and its journal |
+| --- | --- |
+| not at all | yes (5 opens, created for writing) |
+| `onnxruntime.disable_telemetry_events()` before the session | yes, the same |
+| `ORT_DISABLE_TELEMETRY=1` in the environment | no |
+
+So Python ONNX Runtime writes that database by default, and the Python call does not stop it; only the environment
+variable does. No `connect` happened in any of the three. A benchmark script that relies on the call keeps writing
+there.
 
 ## What it showed
 
@@ -181,6 +238,9 @@ were not traced, so which program wrote it is not verified.
   `feat/batched-passage-embedding`) measured Microsoft's WebGPU plugin with the same ONNX file at 18.2 passages a
   second, lowest cosine 0.9969, and it needs a native binding cli-core would build itself. Either way the stores
   re-embed or the bar changes: that is the owner's decision.
+- **The GGUF file is the better copy of the model, not a worse one.** Against the full-precision model it scores
+  0.9997 where cli-core's 4-bit ONNX file scores 0.966, and search finds as many key records. The owner chose the GPU
+  path; cli-core ships it as an opt-in model with its own vectors, so no store mixes the two.
 
 ## Not measured
 
@@ -190,5 +250,7 @@ were not traced, so which program wrote it is not verified.
 - A whole sync or rebuild with a built CLI: the end-to-end runs call cli-core's embedder directly.
 - Memory per run with 32 rows a call (capped at 8,192 tokens a call in cli-core).
 - Other systems (macOS, Windows, WebAssembly), and GPU batches (llama.cpp ran one text a call).
-- Which file, ONNX 4-bit or GGUF 8-bit, is closer to the full-precision model, and search quality on GGUF vectors.
-- Search quality: the vectors are the same within 0.99999, so it was not rerun.
+- Search quality of the batching change: the vectors are the same within 0.99999, so it was not rerun.
+- Search quality beyond 45 dev questions on one slice: a difference of a few questions would need a larger set, and
+  the full corpus with an agent was not run.
+- The GGUF path on macOS (Metal), on Windows, and on NVIDIA GPUs (no CUDA build is installed; Vulkan covers them).
