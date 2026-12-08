@@ -17,7 +17,8 @@
 - [events](events/README.md): how processes that share the store learn about each other's changes — polling
   against file watching.
 - [agents](agents/README.md): what the CLIs cost the AI agent that reads their answers — output size and meeting workflows.
-- [mcp](mcp/README.md): what the CLIs' MCP servers send to an agent — the size of `tools_search` answers.
+- [mcp](mcp/README.md): what the CLIs' MCP servers send to an agent — the size of `tools_search` answers, and
+  whether an MCP call behaves as the same command in the terminal.
 - [tracker](tracker/README.md): issue trackers — linear-cli against its rivals on the same questions.
 - [tasks](tasks/README.md): tasks found in messages — duplicate detection.
 - [classifiers](classifiers/README.md): message labels (spam, bot, worth remembering) with small local models
