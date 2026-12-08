@@ -25,6 +25,11 @@ contacts a messenger. The public CLI/MCP search defaults are unchanged. Explicit
 The [ONNX Runtime telemetry check](onnx-telemetry/README.md) shows what the native meaning runtime wrote and tried
 to send to Microsoft on a search, and that cli-core's switch stops it under Node and Bun.
 
+[Local embedding speed](embedding-speed/README.md) (7 December) asks why a 1M-message archive would take a day and a
+half to embed. Mostly the load on the machine: EmbeddingGemma ran 17.8 chunks a second at load 6 and 1.8 at load 50.
+More threads or sessions did not help; texts of one token count in one call did, 1.2-1.7x with the same vectors, and
+cli-core now does that for EmbeddingGemma. e5-small's 8-bit file drifts even then, so it stays one text a call.
+
 The [tool review](TOOL-RESEARCH.md) examines QMD, Meilisearch and Typesense. The
 [lightweight matrix](matrix/README.md) records 23 tested approaches, fresh held-out results and
 small-model resource measurements.
