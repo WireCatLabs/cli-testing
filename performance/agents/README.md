@@ -105,7 +105,7 @@ A test on the owner's real data follows [Testing agents on real data](../../docs
   page.
 
 - [memory-r3](memory-r3/README.md): round 3 on a synthetic English archive of one UK persona (9,778 records, every
-  kind through its own import), Hermes with gpt-5.6-terra, 90 answerable held-out questions in three sets plus 20
+  kind through its own import), Hermes with gpt-5.6-terra, 90 answerable held-out questions in three sets plus 18
   without an answer. wcat 3.10.36 60 of 90 and qmd 61, inside the noise of each other, Basic Memory 56 and Mem0 55;
   MemPalace and Memory Bank 49, grep over the raw export 50 (the ceiling, not ranked). Every row mostly answers a
   question without an answer from a nearby record; a rerun flips 15 to 20% of verdicts (2026-12-06).
