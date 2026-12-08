@@ -13,8 +13,11 @@ Every entry says what changed as a caller sees it, why, and what to watch for â€
 - **The contract and install sandboxes set the tools' new `WC` folder variables.** tg, max, wa, zm and drive read
   only `WCTG_*`, `WCMAX_*`, `WCWA_*`, `WCZM_*` and `WCDRIVE_*` from their next release (cli-base WC-CMD-35), and
   wcat reads `WCAT_*`, not `MEMO_*`. The contract run now sets `WCTG_CONFIG_DIR`, `WCTG_NO_UPDATE_CHECK=1` and the
-  like inside its temporary folder; the install suite does the same for its folders. A CLI from before the rename
-  still stays inside the sandbox through `HOME` and the `XDG_*` folders, but checks for updates there.
+  like inside its temporary folder; the install suite does the same for its folders. Both sandboxes also set the old
+  names (`TG_CONFIG_DIR`, `MEMO_STATE_DIR`â€¦) to the same folders, because an upgrade contract runs the build from
+  before the rename and the one after in one sandbox: with only the new names, the old zm wrote where the new one did
+  not read, and zoom-cli's upgrade contract failed 8 cases. The folders keep their old names (`ZM/CONFIG`), so a
+  contract fixture that names one still finds it.
 
 ### Fixed
 
