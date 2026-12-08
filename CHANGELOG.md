@@ -8,6 +8,14 @@ Every entry says what changed as a caller sees it, why, and what to watch for â€
 
 ## Unreleased
 
+### Changed
+
+- **The contract and install sandboxes set the tools' new `WC` folder variables.** tg, max, wa, zm and drive read
+  only `WCTG_*`, `WCMAX_*`, `WCWA_*`, `WCZM_*` and `WCDRIVE_*` from their next release (cli-base WC-CMD-35), and
+  wcat reads `WCAT_*`, not `MEMO_*`. The contract run now sets `WCTG_CONFIG_DIR`, `WCTG_NO_UPDATE_CHECK=1` and the
+  like inside its temporary folder; the install suite does the same for its folders. A CLI from before the rename
+  still stays inside the sandbox through `HOME` and the `XDG_*` folders, but checks for updates there.
+
 ### Fixed
 
 - **The search replay gate no longer reuses a local wcat build's pages after its cli-core changed.** A local wcat
