@@ -100,8 +100,21 @@ function environment(home: string, bin: string): NodeJS.ProcessEnv {
   }
   for (const key of ["OS", "SystemRoot", "WINDIR", "ComSpec", "PATHEXT", "TEMP", "TMP", "TMPDIR"])
     if (process.env[key]) env[key] = process.env[key]
-  for (const prefix of ["WCMAX", "WCTG", "WCWA", "WCAT", "WCZM", "WCDRIVE", "CLI_MESSAGING"])
-    for (const kind of ["CONFIG", "STATE", "CACHE"]) env[`${prefix}_${kind}_DIR`] = join(home, prefix, kind)
+  // The old name of each folder too (MEMO for wcat), at the same place: a suite may install a build from before the WC
+  // rename.
+  for (const [prefix, old] of [
+    ["WCMAX", "MAX"],
+    ["WCTG", "TG"],
+    ["WCWA", "WA"],
+    ["WCAT", "MEMO"],
+    ["WCZM", "ZM"],
+    ["WCDRIVE", "DRIVE"],
+    ["CLI_MESSAGING", "CLI_MESSAGING"],
+  ] as const)
+    for (const kind of ["CONFIG", "STATE", "CACHE"]) {
+      env[`${prefix}_${kind}_DIR`] = join(home, old, kind)
+      env[`${old}_${kind}_DIR`] = join(home, old, kind)
+    }
   writeFileSync(env.NPM_CONFIG_USERCONFIG as string, "")
   writeFileSync(env.NPM_CONFIG_GLOBALCONFIG as string, "")
   return env

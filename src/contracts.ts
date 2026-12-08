@@ -252,9 +252,20 @@ export const runContracts = async (plan: ContractPlan, deps: ContractDependencie
     NODE_NO_WARNINGS: "1",
     WIRECAT_CONTRACT_DENIED: marker,
   }
-  for (const app of ["WCMAX", "WCTG", "WCWA", "WCZM"]) {
-    for (const directory of ["CONFIG", "STATE", "CACHE"]) env[`${app}_${directory}_DIR`] = join(root, app, directory)
+  // An upgrade contract runs the build from before the WC rename and the one after in one sandbox, so both names of a
+  // tool's folder point at the same place. The folder keeps the old name, which the CLIs' fixtures name (ZM/CONFIG).
+  for (const [app, old] of [
+    ["WCMAX", "MAX"],
+    ["WCTG", "TG"],
+    ["WCWA", "WA"],
+    ["WCZM", "ZM"],
+  ] as const) {
+    for (const directory of ["CONFIG", "STATE", "CACHE"]) {
+      env[`${app}_${directory}_DIR`] = join(root, old, directory)
+      env[`${old}_${directory}_DIR`] = join(root, old, directory)
+    }
     env[`${app}_NO_UPDATE_CHECK`] = "1"
+    env[`${old}_NO_UPDATE_CHECK`] = "1"
   }
   const invocation: ContractProcess = {
     command: plan.command,
