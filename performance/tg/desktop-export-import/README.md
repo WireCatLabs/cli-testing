@@ -14,11 +14,14 @@ store as the old path? The answer fed the decision to ship the streaming import.
 - Machine: AMD Ryzen AI 9 HX 370, 59 GB RAM, NVMe disk, Linux 7.0, Node 24.19.0. Other jobs shared the
   machine during the runs.
 - Old path: tg-cli 0.144.9 (`main` at `f1ef68a4`). New path: the branch `fix/stream-desktop-export` at `89fef392`
-  (tg-cli #980), with `@streamparser/json` 0.0.26. Both on `@wirecat/cli-core` 3.17.5.
+  (tg-cli #980), with `@streamparser/json` 0.0.26. Both ran on `@wirecat/cli-core` 3.17.5-dev, the development build of 3.17.5
+  that tg-cli's `pnpm-workspace.yaml` override pins for its own builds and tests. The override is not published:
+  tg 0.144.10 on npm depends on cli-core 3.17.5.
 - The new path reads the file twice. A check pass reads it once and counts chats and messages. The import pass then
   parses one message at a time (`keepStack: false`) and saves batches of 1000 through the same import code as
-  before. `import` is a long command in cli-core (`runsLong`): its default limit is 5 minutes, and `--timeout 30m`
-  gives a full archive more time.
+  before. `import` is a long command in cli-core (`runsLong`). In tg 0.144.10 its default limit was 5 minutes, so a
+  full archive needed `--timeout 30m`. Since tg 0.144.11 (cli-core 3.17.7, `runsLong(command, { limitMs })`)
+  `import` declares its own 60 minutes, and a first import of a full archive needs no flag.
 - Data: synthetic only, written from scratch, deterministic. [`gen-export.mjs`](gen-export.mjs) writes a Telegram
   Desktop JSON export with 13 chats and 923,050 messages: a 290,000-message public supergroup, saved messages, a
   personal chat whose last message comes from a channel, a basic group, a bot chat, two private supergroups (their
