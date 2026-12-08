@@ -182,7 +182,7 @@ logged ruling:
 ### Commands
 
 The benchmark is built so that anyone can rerun it, on their own memory tool or their own project. The archive, the
-questions and the keys are in [one archive](https://github.com/WireCatLabs/wcatbench/releases/download/data-memory-r3-v1/memory-r3-data-v1.tar.gz) (CC BY 4.0), and the
+questions and the keys are in [one archive](https://github.com/WireCatLabs/wcatbench/releases/download/data-memory-r3-v2/memory-r3-data-v2.tar.gz) (CC BY 4.0), and the
 [dataset README](https://github.com/WireCatLabs/wcatbench/blob/main/docs/datasets/memory-r3.md) explains its files. The harness is
 [wcatbench](https://github.com/WireCatLabs/wcatbench): install it with `task install` (uv sync and the git hooks), add
 a tool as one more row (`ROWS` and the tool line in `src/wcatbench/pipeline/memory_r3.py`, plus its store build and
@@ -358,7 +358,7 @@ on splits. They saw the question, the key and the records, never a row or an ans
   pages of 30 to 50 hits and whole files.
 - **Questions without an answer are the weak spot of every row.** All rows offer a near record far more often than
   they say "not found". Telling the agent to dig raises honest "not found" answers for wcat but does not add right
-  answers and costs 3 times the calls.
+  answers and costs almost 3 times the calls.
 - **Memory Bank's curated files are a map**, not a memory: every right answer came from searching the raw export.
 - **wcat moved during the round**, see the next section.
 
