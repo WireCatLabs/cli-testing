@@ -1,0 +1,10 @@
+{"build":"old","file":"part1.json","code":0,"seconds":105.33,"maxRssMb":1289,"progressLines":0}
+{"build":"old","file":"part2.json","code":0,"seconds":74.195,"maxRssMb":1620,"progressLines":0}
+{"build":"old","file":"part3.json","code":0,"seconds":57.913,"maxRssMb":1620,"progressLines":0}
+{"build":"old","file":"part4.json","code":0,"seconds":131.752,"maxRssMb":1760,"progressLines":0}
+{"build":"new-before-runsLong","file":"part1.json","code":9,"seconds":30.367,"maxRssMb":450,"progressLines":1}
+{"build":"new-before-runsLong","file":"part2.json","code":9,"seconds":30.266,"maxRssMb":510,"progressLines":1}
+{"build":"new-before-runsLong","file":"part3.json","code":9,"seconds":30.246,"maxRssMb":567,"progressLines":1}
+{"build":"new-before-runsLong","file":"part4.json","code":9,"seconds":30.244,"maxRssMb":574,"progressLines":1}
+{"build":"new","file":"whole.json","code":0,"seconds":364.102,"maxRssMb":574,"progressLines":34,"chats":{"new":12,"known":0,"left":2},"messages":{"new":875905,"unchanged":0},"skipped":{"service_message":46802,"migrated_group_message":293,"chat_type_unknown":1}}
+{"build":"new","file":"whole.json","code":0,"seconds":238.248,"maxRssMb":575,"progressLines":22,"chats":{"new":0,"known":12,"left":0},"messages":{"new":0,"unchanged":875905},"skipped":{"service_message":46802,"migrated_group_message":293,"chat_type_unknown":1}}

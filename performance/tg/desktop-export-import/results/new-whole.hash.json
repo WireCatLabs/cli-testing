@@ -1,0 +1,54 @@
+{
+ "chats": {
+  "rows": 12,
+  "sha256": "cec11379310cbae9"
+ },
+ "messages": {
+  "rows": 875905,
+  "sha256": "3e40c4aea7ce8d8d"
+ },
+ "attachments": {
+  "rows": 129001,
+  "sha256": "5a9136e89b2b6e10"
+ },
+ "identities": {
+  "rows": 177,
+  "sha256": "a9638578947e8be0"
+ },
+ "chat_revisions": {
+  "rows": 0,
+  "sha256": "e3b0c44298fc1c14"
+ },
+ "counts": {
+  "account_identities": 177,
+  "accounts": 1,
+  "attachment_name_words": 62936,
+  "attachment_names_fts": 129001,
+  "attachments": 129001,
+  "bots": 2,
+  "chats": 12,
+  "chats_fts": 12,
+  "identities": 177,
+  "identities_fts": 177,
+  "identity_link_events": 177,
+  "identity_links": 177,
+  "involvements": 777323,
+  "mention_pending": 429935,
+  "mentions": 80043,
+  "message_stems": 476500,
+  "message_stems_pending": 399405,
+  "message_words": 875905,
+  "message_words_vocab": 454,
+  "messages": 875905,
+  "messages_fts": 875905,
+  "person_names_fts": 178,
+  "persons": 178,
+  "pipeline_stages": 5,
+  "pipelines": 1,
+  "schema_migrations": 90,
+  "search_index_state": 10,
+  "search_term_trigrams": 315,
+  "search_terms": 266,
+  "store_settings": 5
+ }
+}

@@ -26,7 +26,8 @@
       "!performance/documents/ocr-ru-en/results",
       "!performance/documents/ocr-ru-en/real/results",
       "!performance/documents/ocr-ru-en/real/selection.json",
-      "!performance/memory/stale-facts/results"
+      "!performance/memory/stale-facts/results",
+      "!performance/tg/desktop-export-import/results"
     ],
     "maxSize": 16777216
   },
