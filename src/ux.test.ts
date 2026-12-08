@@ -69,8 +69,8 @@ describe("packed install suite", () => {
       ).toBe(true)
       expect(input.env.HOME).toContain(output)
       expect(input.env.MESSAGING_STORE).toContain(output)
-      expect(input.env.MAX_PROFILE).toBeUndefined()
-      expect(input.env.TG_API_HASH).toBeUndefined()
+      expect(input.env.WCMAX_PROFILE).toBeUndefined()
+      expect(input.env.WCTG_API_HASH).toBeUndefined()
       expect(input.env.NPM_CONFIG_USERCONFIG).toContain(output)
     }
     expect(JSON.parse(readFileSync(join(output, "install.json"), "utf8")).passed).toBe(true)
@@ -164,14 +164,14 @@ it("handles Windows prefix launchers and rejects shell expansion", () => {
   vi.stubGlobal("process", {
     ...process,
     platform: "win32",
-    env: { ...process.env, OS: "Windows_NT", TG_API_HASH: "do-not-inherit" },
+    env: { ...process.env, OS: "Windows_NT", WCTG_API_HASH: "do-not-inherit" },
   })
   const { plan, output } = fixture()
   expect(
     runInstallSuite(plan, output, {
       run: (input) => {
         expect(input.env.OS).toBe("Windows_NT")
-        expect(input.env.TG_API_HASH).toBeUndefined()
+        expect(input.env.WCTG_API_HASH).toBeUndefined()
         return success(input)
       },
     }).passed,

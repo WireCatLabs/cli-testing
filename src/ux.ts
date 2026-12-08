@@ -100,7 +100,7 @@ function environment(home: string, bin: string): NodeJS.ProcessEnv {
   }
   for (const key of ["OS", "SystemRoot", "WINDIR", "ComSpec", "PATHEXT", "TEMP", "TMP", "TMPDIR"])
     if (process.env[key]) env[key] = process.env[key]
-  for (const prefix of ["MAX", "TG", "WA", "MEMO", "ZM", "DRIVE", "CLI_MESSAGING"])
+  for (const prefix of ["WCMAX", "WCTG", "WCWA", "WCAT", "WCZM", "WCDRIVE", "CLI_MESSAGING"])
     for (const kind of ["CONFIG", "STATE", "CACHE"]) env[`${prefix}_${kind}_DIR`] = join(home, prefix, kind)
   writeFileSync(env.NPM_CONFIG_USERCONFIG as string, "")
   writeFileSync(env.NPM_CONFIG_GLOBALCONFIG as string, "")
