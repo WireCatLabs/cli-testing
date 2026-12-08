@@ -188,6 +188,45 @@ the direct llama.cpp run above (lowest cosine 1.000000) at 73-75 a second. With 
 to the Vulkan vectors. Under `strace -f -e trace=connect,openat`: no `connect`; the only files written outside the
 state folder were the Mesa driver's shader caches in `~/.cache`.
 
+### Old vectors with the new query model, and other systems (2026-12-08)
+
+The owner asked to make the GGUF file the default if it works on other systems, and whether stores must be embedded
+again at once. Two checks answered that.
+
+**Mixed spaces.** The same slice and 45 questions as above, with questions embedded by one file and chunks by the
+other, and a store where half the chunks (every other one) have each file's vectors. `quality/analyse.mjs` prints
+these rows.
+
+| Chunks | Questions | any key in top 10 | all keys in top 10 | key records in top 10 | key first |
+| --- | --- | --- | --- | --- | --- |
+| ONNX 4-bit | ONNX 4-bit | 40 | 26 | 0.688 | 26 |
+| GGUF 8-bit | GGUF 8-bit | 41 | 27 | 0.699 | 27 |
+| ONNX 4-bit | GGUF 8-bit | 40 | 26 | 0.699 | 25 |
+| GGUF 8-bit | ONNX 4-bit | 40 | 25 | 0.688 | 27 |
+| half and half | GGUF 8-bit | 40 | 26 | 0.688 | 26 |
+| half and half | ONNX 4-bit | 40 | 27 | 0.699 | 26 |
+
+A question embedded with either file finds as many key records among the other file's vectors: every row is within
+one or two questions of 45. So old vectors keep working with the new query model on this set. cli-core still waits
+until every text has a new vector before it switches, because 45 questions cannot show a small loss.
+
+**Other systems.** cli-core's workflow `gguf.yml`
+([cli-core#3846](https://github.com/WireCatLabs/cli-core/pull/3846), scripts `check-gguf.ts` and `compare-gguf.ts`)
+downloads `embeddinggemma-gpu` through cli-core on GitHub's runners, embeds six texts in English, Russian and Spanish,
+and compares the vectors to Linux x64. The runners have no GPU, so this is llama.cpp's CPU build everywhere but the
+Mac, where Metal ran.
+
+| System | llama.cpp download | unpacked | model file | lowest cosine to Linux x64 | Node | Bun |
+| --- | --- | --- | --- | --- | --- | --- |
+| Linux x64 | 88.6 MB | 195.4 MB | 333.6 MB | 1.0 | passed | passed |
+| Linux arm64 | 47.4 MB | 71.6 MB | 333.6 MB | 0.999731 | passed | passed |
+| macOS arm64 (Metal) | 45.7 MB | 70.0 MB | 333.6 MB | 0.999702 | passed | passed |
+| Windows x64 | 80.4 MB | 172.2 MB | 333.6 MB | 0.999725 | passed | passed |
+
+Linux x64 downloads more because node-llama-cpp's arm64 and armv7l packages list x64 among their CPUs, so the
+engine install takes them too. Every run printed download progress (126-129 lines). The Intel Mac runner was dropped:
+pnpm could not install itself there from the lockfile, so that system is not checked.
+
 ### Network and telemetry
 
 Two runs under `strace -f -e trace=connect,sendto,sendmsg,socket,openat` inside the network-less jail, each with
@@ -241,6 +280,10 @@ there.
 - **The GGUF file is the better copy of the model, not a worse one.** Against the full-precision model it scores
   0.9997 where cli-core's 4-bit ONNX file scores 0.966, and search finds as many key records. The owner chose the GPU
   path; cli-core ships it as an opt-in model with its own vectors, so no store mixes the two.
+- **It works on Linux, macOS arm64 and Windows, and old vectors stay usable.** The vectors match across systems
+  within 0.9997, and questions embedded with one file find as many records among the other's vectors. cli-core makes
+  it the default and moves each store a part per sync, reading the old vectors until every text has a new one
+  ([cli-core#3846](https://github.com/WireCatLabs/cli-core/pull/3846)).
 
 ## Not measured
 
@@ -249,8 +292,10 @@ there.
 - A quiet machine: no run had a load average below 6, and most were at 11-54.
 - A whole sync or rebuild with a built CLI: the end-to-end runs call cli-core's embedder directly.
 - Memory per run with 32 rows a call (capped at 8,192 tokens a call in cli-core).
-- Other systems (macOS, Windows, WebAssembly), and GPU batches (llama.cpp ran one text a call).
+- Speed on other systems, WebAssembly, and GPU batches (llama.cpp ran one text a call).
 - Search quality of the batching change: the vectors are the same within 0.99999, so it was not rerun.
 - Search quality beyond 45 dev questions on one slice: a difference of a few questions would need a larger set, and
   the full corpus with an agent was not run.
-- The GGUF path on macOS (Metal), on Windows, and on NVIDIA GPUs (no CUDA build is installed; Vulkan covers them).
+- The GGUF path on a real GPU other than this laptop's Radeon: the CI runners have none but the Mac's, so Windows and
+  Linux arm64 ran on the CPU. NVIDIA GPUs were not tried (no CUDA build is installed; Vulkan covers them). Intel Macs
+  were not checked.

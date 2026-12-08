@@ -40,12 +40,29 @@ for (const set of ["quality", "queries"]) {
 
 const { records } = JSON.parse(readFileSync(join(here, "sets/chunks.json"), "utf8"))
 const { queries } = JSON.parse(readFileSync(join(here, "sets/queries.json"), "utf8"))
+// A store half re-embedded: every other record's chunks from the GGUF file, the rest still 4-bit ONNX.
+const half = (() => {
+  const a = read("chunks-q4")
+  const b = read("chunks-q8-vulkan")
+  if (!a || !b) return undefined
+  const order = [...new Set(records)]
+  const odd = new Set(order.filter((_, at) => at % 2 === 1))
+  const mixed = new Float32Array(a.length)
+  records.forEach((record, c) => {
+    mixed.set((odd.has(record) ? b : a).subarray(c * dims, (c + 1) * dims), c * dims)
+  })
+  return mixed
+})()
 for (const [file, queryFile] of [
   ["q4", "q4"],
   ["q8-vulkan", "q8-vulkan"],
   ["fp32", "fp32"],
+  ["q4", "q8-vulkan"],
+  ["q8-vulkan", "q4"],
+  ["half", "q8-vulkan"],
+  ["half", "q4"],
 ]) {
-  const chunks = read(`chunks-${file}`)
+  const chunks = file === "half" ? half : read(`chunks-${file}`)
   const asked = read(`queries-${queryFile}`)
   if (!chunks || !asked) continue
   let any10 = 0
@@ -69,7 +86,8 @@ for (const [file, queryFile] of [
     keys += query.sources.length
   })
   out({
-    file,
+    chunks: file,
+    queries: queryFile,
     questions: queries.length,
     anyKeyAt10: any10,
     allKeysAt10: all10,
