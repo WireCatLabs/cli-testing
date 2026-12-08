@@ -8,7 +8,7 @@ Every entry says what changed as a caller sees it, why, and what to watch for â€
 
 ## Unreleased
 
-### Changed
+### Changed â€” may break callers
 
 - **The contract and install sandboxes set the tools' new `WC` folder variables.** tg, max, wa, zm and drive read
   only `WCTG_*`, `WCMAX_*`, `WCWA_*`, `WCZM_*` and `WCDRIVE_*` from their next release (cli-base WC-CMD-35), and
