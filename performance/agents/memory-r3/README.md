@@ -10,7 +10,7 @@ verdict (see [Answer keys](#answer-keys)).
   calendars, bank statements, call transcripts, documents, notes and tasks. Written from scratch so that the whole
   archive can be published and anyone can rerun the benchmark (see [Commands](#commands)).
 - **Questions.** 90 answerable held-out questions in three sets, plus 9 unanswerable ones inside them and a fourth
-  set of 20 questions whose answer is in no record. When two records disagree, the latest one is the answer.
+  set of 18 questions whose answer is in no record. When two records disagree, the latest one is the answer.
 - **Agent.** One agent for every row: Hermes with gpt-5.6-terra, one session per question, the question as a user
   would type it, at most 30 memory calls.
 - **Result.** wcat 3.10.36 and qmd answer 60 and 61 of 90. Basic Memory (56), Mem0 (55) and OpenViking (54) are
@@ -20,7 +20,7 @@ verdict (see [Answer keys](#answer-keys)).
 - **Cost.** qmd reads about twice wcat's input for the same accuracy: median input per session 106K tokens against
   47K, uncached 27K against 14K. Over the whole run Mem0 uses the least input and wcat the least uncached input.
 - **Questions without an answer.** Every row mostly answers them from a real record about a nearby thing. No row
-  made a value up. Memory Bank says "not found" most often (8 of 20), wcat and three rivals 4 of 20, qmd 2.
+  made a value up. Memory Bank says "not found" most often (7 of 18), wcat and three rivals 4 of 18, qmd 2.
 - **Noise.** A plain rerun of the same row flips 15 to 20% of verdicts, about the size of most gaps between rows.
 
 ## Why this round was run
@@ -118,7 +118,7 @@ misremembered details.
 | heldout-1 | 39 | 3 | main result |
 | heldout-2 | 14 | 2 | main result |
 | heldout-3 | 37 | 4 | main result. Written on 2026-12-05 with the same generator and audits, after wcat code fixes were made from heldout-1 and -2, see [How wcat changed](#how-wcat-changed-during-the-round) |
-| unans-1 | | 20 | every answer is in no record. Four kinds: the subject is only in a look-alike project, it was never discussed, it was discussed without that detail, or it was planned and cancelled first |
+| unans-1 | | 18 | every answer is in no record. Four kinds: the subject is only in a look-alike project, it was never discussed, it was discussed without that detail, or it was planned and cancelled first |
 
 Every held-out question passed three gates before it was sealed: an answer-leak check (a model of the other family
 answers it with no archive), a keyword gate (BM25 over every record, the evidence may be the top hit for at most 25 %
@@ -272,7 +272,7 @@ Measured while other runs shared the machine. A quiet-machine rerun follows, and
 
 ### Questions without an answer
 
-| Row | inside the held-out sets, said "not found" /9 | unans-1, strict /20 | unans-1, lenient /20 |
+| Row | inside the held-out sets, said "not found" /9 | unans-1, strict /18 | unans-1, lenient /18 |
 |---|---:|---:|---:|
 | wcat 3.10.36 | 4 | 4 | 5 |
 | qmd | 2 | 2 | 4 |
@@ -280,13 +280,13 @@ Measured while other runs shared the machine. A quiet-machine rerun follows, and
 | Mem0 | 1 | 4 | 4 |
 | OpenViking | 3 | 3 | 5 |
 | MemPalace | 3 | 4 | 4 |
-| Memory Bank | 6 | 8 | 9 |
+| Memory Bank | 6 | 7 | 8 |
 | Grep reference | 3 | 3 | 4 |
 
 - **Strict** is the official judge: right only when the answer says the fact is not in the records.
 - **Lenient** is a sensitivity line: one fresh blind reader (Claude Sonnet) who also accepts an answer that names a
-  close record but clearly does not present it as the answer. Strict and lenient agree on 227 of 240 answers. Memory
-  Bank stays first, and the middle rows move by 1 to 2 places. 7 of 180 answers read in the first pass name a tool,
+  close record but clearly does not present it as the answer. Strict and lenient agree on 203 of 216 answers. Memory
+  Bank stays first, and the middle rows move by 1 to 2 places. 7 of 162 answers read in the first pass name a tool,
   so the reader was not fully blind to the row.
 - No row made a value up. Almost every wrong answer came from a real record about a nearby event, date or role.
   For wcat 3.10.36 on unans-1, most misses gave the value of a near record about another thing. A few said "not
@@ -295,7 +295,7 @@ Measured while other runs shared the machine. A quiet-machine rerun follows, and
 
 ### Where Memory Bank's answers come from
 
-Memory Bank gives the agent its curated files and the raw export. Every Memory Bank session (119, over heldout-1, -2,
+Memory Bank gives the agent its curated files and the raw export. Every Memory Bank session (117, over heldout-1, -2,
 -3 and unans-1) was checked for where the evidence was first seen, by a strict rule (a record id, a file name, a
 minute timestamp or a 6-word run no other record holds).
 
@@ -306,7 +306,7 @@ minute timestamp or a 6-word run no other record holds).
 | not seen | 19 | 2 |
 
 - Every session read both. It opened the curated README and routing files, then searched the raw export with grep
-  and similar tools: 303 memory calls on curated files, 1,175 on the raw export, 113 on both at once.
+  and similar tools: 292 memory calls on curated files, 1,170 on the raw export, 111 on both at once.
 - The curated files alone hold the evidence for 0 of the 90 answerable questions. A looser check finds one of the
   key's accepted wordings somewhere in them for 14 of 90, and 5 of those 14 were answered right.
 - So the right answers come from searching the raw export. The curated files work as a map.
@@ -335,8 +335,8 @@ on splits. They saw the question, the key and the records, never a row or an ans
   about the size of the gaps between most rows.
 - **wcat with a "dig until found" line in the prompt** (wcat only, not a ranked row: the other rows ran the plain
   prompt). Answerable right did not change: 10 against 9 of 14 on dev, 24 against 26 of 37 on heldout-3. "Not
-  found" on unans-1 went up from 4 to 10 of 20. The cost was about 3 times the memory calls
-  (median 18 to 28.5 against 6.5 to 10), and 12 to 50% of sessions reached the 30-call guard.
+  found" on unans-1 went up from 4 to 10 of 18. The cost was about 3 times the memory calls
+  (median 18 to 30 against 6.5 to 11.5), and 12 to 56% of sessions reached the 30-call guard.
 - **A careful prompt that asks for the source** (heldout-1): Memory Bank 21 of 39, grep reference 28 of 39. On heldout-3 it
   was run for qmd and one wcat build, and it did not help either.
 
