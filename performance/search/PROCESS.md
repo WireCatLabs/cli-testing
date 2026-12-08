@@ -549,3 +549,13 @@ written before the first run. The broken build fails it (person cards on 3 → 1
 fails it too, for two real losses (cli-core 3.15.1-dev, the same fix as the released 3.15.1), one of them cli-core
 #3779
 ([replay-gate](replay-gate/README.md), 2026-12-06).
+
+## How fast local embedding runs
+
+A benchmark pilot embedded 4.4 conversation chunks a second, which scales to a day and a half for a 1M-message
+archive. The load on the shared laptop explained most of it: 17.8 a second at load 6, 1.8 at load 50, same code.
+More threads, more sessions and spinning off did not help. Padded batches moved short texts' vectors below cosine
+0.9999, as in November; rows of one token count did not (0.99999), and gave about 1.2-1.4x at load 11-22 and
+1.6-1.7x at load 45-54 once sync hands the model 128 texts a call. cli-core does this for EmbeddingGemma only: e5-small's 8-bit file
+quantizes a call's texts together and drifts to 0.9927 even with same-length rows
+([embedding-speed](embedding-speed/README.md), 2026-12-07).
