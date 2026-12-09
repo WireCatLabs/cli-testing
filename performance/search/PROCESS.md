@@ -559,3 +559,13 @@ More threads, more sessions and spinning off did not help. Padded batches moved 
 1.6-1.7x at load 45-54 once sync hands the model 128 texts a call. cli-core does this for EmbeddingGemma only: e5-small's 8-bit file
 quantizes a call's texts together and drifts to 0.9927 even with same-length rows
 ([embedding-speed](embedding-speed/README.md), 2026-12-07).
+
+## The person lane on a Telegram archive
+
+One `wcat search` on a 954,000-message Telegram archive took 9.7 s, 15.7 s for a long question. Most of it was the
+person lane: one contacts query per name-like word at 1.5 s, which found nobody, because no Telegram path records a
+private chat's members. A private chat is now read as its partner's by id, the query leads by the member index
+(1.72 s → 21 ms a word), and the GGUF model stays in the warm worker (2.9 s load, 15 ms a query). On a synthetic
+store with 22,000 contacts `search all` went 6.0 → 1.4 s for short questions and 14.1 → 1.9 s for long ones; pages
+that name no Telegram contact stayed hit for hit the same
+([person-lane-latency](person-lane-latency/README.md), 2026-12-09).

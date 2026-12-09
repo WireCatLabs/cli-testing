@@ -279,3 +279,9 @@ word and widened to garbled spellings (store version 29), on a copy of one perso
 [Word starts](word-starts/README.md) (29 November): a word of 3 letters or more finds the words it begins in every
 engine, and a 1–2 letter query matches word starts. On 100,000 synthetic messages a 3-letter start cost a few ms more
 (median 3.7 → 12.6 ms); a 1-letter start took 141 ms, so a typing mode needs a cap; `--exact` did not change.
+
+[Search all on a Telegram archive](person-lane-latency/README.md) (9 December, cli-core #3900): no Telegram path
+records who is in a private chat, so the person lane found nobody, and its contacts query read every chat of the
+account per contact (1.7 s a word). The fix reads a private chat by its partner's id and leads by the member index
+(21 ms), and the GGUF model stays in the warm worker. Synthetic store with 22,000 contacts: 6.0 → 1.4 s short,
+14.1 → 1.9 s long.

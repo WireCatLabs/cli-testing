@@ -68,6 +68,7 @@
         "performance/search/substring-notes/**",
         "performance/search/search-all-meaning/**",
         "performance/search/search-all-cold/**",
+        "performance/search/person-lane-latency/**",
         "performance/projects/evidence/**",
         "performance/projects/review/**",
         "performance/projects/fixture.ts",
