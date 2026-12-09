@@ -1,0 +1,6 @@
+Run Time: real 0.011 user 0.009093 sys 0.000204
+old|0
+Run Time: real 16.739 user 16.611158 sys 0.034999
+Run Time: real 0.000 user 0.000205 sys 0.000000
+new|11
+Run Time: real 0.015 user 0.009246 sys 0.002002

@@ -1,0 +1,13 @@
+# sender_is_me: me · 2025-03-26…2026-11-13 · Europe/Madrid
+event:324 · event · 2026-02-02 22:30 +01:00 · Dentist appointment · Late-afternoon slot. Home
+msg:email/jackie.drummond%40kestrelworks.example/13964934308421902630/13964934308421902630 · mail · 2025-03-26 08:46 +01:00 · Bank holiday cover and pager arrangements · to Alfred Davison · Alfred, please can you sort the out-of-hours cover rota for Easter and the May bank holiday. Before you start, FYI there's a swap request between two of the agents over a dentist appointment. One of them has it booked on the Saturday of Easter weekend and wants to trade shifts with the other. I'm happy to allow it if the cover still works, so pls check that when you build the rota and tell me what you decide. Ta, Jackie Ta, Jackie -- Jackie Drummond Head of Customer Operations, Kestrel Works
+  later: msg:email/jackie.drummond%40kestrelworks.example/13964934308421902630/9582382764095780924 · 2025-03-26 19:18 +01:00 · Re: Bank holiday cover and pager arrangements hi Jackie, Alfred, thanks both, that all makes sense and i'm glad the rota is settled. i'll keep the cover sheet empty on the pager line until Alfred send
+event:320 · event · 2025-11-01 18:30 +01:00 · Dentist appointment – 7.15 · Home
+event:156 · event · 2026-10-18 17:00 +02:00 · Dentist appointment — Tue 3rd · Dentist appointment - Tue 3rd Dental surgery
+event:555 · event · 2026-02-02 01:00 +01:00 · Dentist appointment – Fri 20th · Home
+event:542 · event · 2026-06-28 02:00 +02:00 · Dentist slot · Appointment is on Tue 21st. Clinic
+event:512 · event · 2026-06-24 02:00 +02:00 · Dentist slot · Appointment is at half 6. Clinic
+event:483 · event · 2025-09-25 13:30 +02:00 · Dentist appointment — quarter to 2 · Dentist appointment - quarter to 2 Home
+event:370 · event · 2026-11-13 16:30 +01:00 · Dentist appointment - 10% discount · Bring the reminder card. Clinic room
+event:141 · event · 2025-12-24 19:30 +01:00 · Dentist appointment · Morning slot. Home
+# more: change the words

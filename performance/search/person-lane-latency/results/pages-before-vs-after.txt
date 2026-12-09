@@ -1,0 +1,28 @@
+l0: 10 -> 10 hits; new 2, gone 2; telegram in top 3: 0
+   + msg:telegram/6375537326/5074830477/3589
+   + msg:telegram/6375537326/5074830477/3608
+   - msg:import/whatsapp/whatsapp%3A5320202010f5f7ac32b3adcae279a178/whatsapp%3A9027abce1482aa131900ef7ff4bcfe24
+   - msg:telegram/6375537326/5074830477/3617
+l1: 10 -> 10 hits; new 3, gone 3; telegram in top 3: 0
+   + msg:telegram/6375537326/4911995727/4042
+   + msg:telegram/6375537326/4911995727/4011
+   + msg:telegram/6375537326/4911995727/3997
+   - msg:import/whatsapp/whatsapp%3A535ea8af02cf6c5cb22f2e6b5eb07a80/whatsapp%3A611a58dd4f8fd8c8ebfac67be15222be
+   - msg:import/whatsapp/whatsapp%3A45736243cb004bd1423823e75f4c3b2e/whatsapp%3A0a377ee682b6f52580653bc164c37043
+   - msg:import/whatsapp/whatsapp%3A535ea8af02cf6c5cb22f2e6b5eb07a80/whatsapp%3A8797c06c09ecbe0599e229ba3434cc9d
+l2: 10 -> 10 hits; new 3, gone 3; telegram in top 3: 3
+   + msg:telegram/6375537326/2262585338/3662
+   + msg:telegram/6375537326/2262585338/3677
+   + msg:telegram/6375537326/2262585338/3666
+   - msg:telegram/6375537326/2262585338/3663
+   - msg:telegram/6375537326/-1009069153051/3569
+   - transaction:364
+s6: 10 -> 10 hits; new 2, gone 2; telegram in top 3: 0
+   + msg:telegram/6375537326/4911995727/4033
+   + msg:telegram/6375537326/4911995727/4017
+   - meeting:134/165
+   - msg:telegram/6375537326/4911995727/3971
+s7: 10 -> 10 hits; new 2, gone 0; telegram in top 3: 3
+   + msg:telegram/6375537326/2262585338/3666
+   + msg:telegram/6375537326/2262585338/3660
+identical pages: 21
