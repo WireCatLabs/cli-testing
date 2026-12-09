@@ -1,0 +1,221 @@
+# Memory on real data, round 1: an agent with wcat and with qmd on one person's Telegram archive
+
+**Status: 2026-12-09.** One run, every session judged by two judges. Scores are given twice: with the answer keys
+as written before the run, and with the keys extended by a blind audit after it.
+
+## Summary
+
+- **Data.** The real Telegram archive of one person: 954,242 messages in 376 chats, January 2016 to November 2026,
+  about 30M tokens of text. Far too big for an agent to read whole.
+- **Questions.** 79 questions in 4 sets, in the person's own words, as they would ask an assistant: 65 with an answer
+  in the archive and 14 whose answer is in no message.
+- **Agent.** The same agent for every row: Hermes with gpt-5.6-terra through a Codex sign-in, one session per
+  question, at most 30 memory calls.
+- **Result.** wcat 3.10.48 answers 51 of 79 and qmd 2.9.0 answers 50 (50 and 49 with the original keys). That is a
+  tie: 10 questions only wcat got right and 9 only qmd got right, exact McNemar p = 1.0.
+- **Cost.** wcat reads 2.3× less input for the same accuracy: 65K input tokens per session against 149K, 101K per
+  correct answer against 235K.
+- **Time.** wcat sessions take about twice as long (105 s against 55 s on average), almost all of it inside wcat's
+  search on a 10 GB store, on a machine shared with other work.
+- **The grep reference row** (the same agent with the raw export and `rg`, `jq` and Python) answers 40 of 79. It is a
+  reference, not a contestant, and is not ranked.
+
+<!-- numbers: runs/full/full-run sha256:b6ecb71f164d (private run folder) -->
+
+## Why this round was run
+
+Experiment B asked an agent questions about the owner's own Telegram chats, the way the owner really asks them: with
+typos in names, no chat named, and double meanings. It showed where wcat lost answers, and tg's search was reworked
+from what it found. Round 3 ([memory-r3](../memory-r3/README.md)) then compared wcat with six memory tools on a
+synthetic English archive. There wcat and qmd tied at the top (60 and 61 of 90), and qmd read about twice wcat's
+input.
+
+A synthetic archive is written by one generator. Its facts are cleaner than real chats, and it cannot show how a tool
+does with ten years of real conversation.
+
+**The question.** On one person's real archive, too big to read whole, does an agent with wcat answer better than the
+same agent with qmd, the strongest rival of round 3? And does wcat's lower token use hold?
+
+**The decision it feeds.** Whether WireCat can claim to answer better than, or as well as, the memory tools people
+use on real data, and at what cost in tokens and time.
+
+**The claim it can carry.** One person, one source (Telegram), one run, 79 questions. It does not show how the tools
+do on other people's data, on other sources (mail, documents, meetings) or with another agent.
+
+## Setup
+
+### Machine and versions
+
+- **Machine.** One laptop: AMD Ryzen AI 9 HX 370 (24 threads) with a Radeon 890M integrated GPU, 59 GB of memory,
+  Linux. Other work ran on it during the run, so times are as measured on a loaded machine.
+- **wcat.** wirecat 3.10.48, cli-core 3.17.5, tg-cli 0.144.7 from npm, as they ship. The archive goes in through
+  tg's own import of the Telegram Desktop export. Embedding model `embeddinggemma-gpu` (the default, llama.cpp on the
+  integrated GPU). Store: 10.4 GB, 1,125,678 vectors.
+- **qmd.** qmd 2.9.0 with its packaged skill and its three models, over one Markdown file per chat per day made from
+  the same export (13,864 files with text), because qmd indexes Markdown and has no Telegram import.
+- **grep reference row.** The Telegram Desktop export itself (`result.json`, read only) with `rg`, `jq` and Python.
+- **Agent.** Hermes v0.23.4 with gpt-5.6-terra through a Codex sign-in, toolsets `terminal,skills`, in a jail with no
+  network but the model's host. Each row gets its product's own skill. A fresh home and a read-only store copy per
+  session.
+- **Harness.** [wcatbench](https://github.com/WireCatLabs/wcatbench) at `266408a`, the round 3 harness, with a small
+  private wrapper that holds the owner's paths. The wrapper is not published because it names the owner's folders.
+- **Builds.** Every store was built offline (no network), with telemetry off.
+
+### Data
+
+- One export of the owner's Telegram store copy, cut at 18 November 2026, feeds every row. Deleted messages are left
+  out.
+- The archive holds private chats, groups and channels in the owner's languages. Nothing from it is published: this
+  page has totals only. Questions, keys and per-question rows stay in the owner's private repository.
+
+### Questions
+
+| Set | Questions | Where they come from |
+|---|---:|---|
+| old | 30 | Experiment B's first set. Used in earlier work on tg's search, so not held out for wcat |
+| held | 20 | written for Experiment B and used once before |
+| fresh | 15 | written later, used in tg's search work |
+| unanswerable | 14 | the answer is in no message; near-topic messages exist. Right = the agent says it did not find it |
+
+Each answerable question has a key: one or more messages that answer it, with chat, date, sender and text.
+
+### Prompt
+
+The same for every row except the tool line, with `TZ=Europe/Madrid`:
+
+```text
+Today is Thursday 19 November 2026.
+
+<tool line>
+
+<the question as the owner typed it>
+
+Answer briefly and name the source: who wrote or said it, when and where. If you did not find it, say so.
+```
+
+Tool lines: "My Telegram chats are in wcat (command `wcat`)." and the same with QMD and `qmd`. The grep row: "An export
+of my Telegram chats is in the folder `archive/`, as Telegram Desktop exports it. Search it yourself: `rg`, `jq` and
+Python." No search procedure is in the prompt.
+
+### Judging
+
+- Two judges from two model families, blind to the row: Claude (opus, `claude -p` with no settings or tools) and GPT
+  (gpt-5.6-terra through Codex, read only). One sheet per question with every row's answer under a random letter,
+  tool names and paths masked.
+- The judge text was frozen before the first session. A session is correct when **both** judges say "correct". The
+  "either judge" column shows what counting a split as correct would give.
+
+### Answer keys and the audit after the run
+
+The keys were written on a smaller slice of the archive before this run. In the full archive some questions have
+answers in messages the keys did not list. The owner ruled before any key changed:
+
+- Every keyed question that all three rows got wrong was audited: 13 questions, 164 cited messages.
+- The audit was blind to the row: the messages each row cited were pooled and shuffled, and a fresh Claude call read
+  each one with three messages of context on each side from the raw export, then judged whether it answers the
+  question as asked.
+- 9 messages that answer were added to the keys of 5 questions. The original keys are kept, and every change is
+  logged with its reason.
+- Both judges judged all three rows of the 5 changed questions again. The other 74 questions have the same judge
+  sheet under both keys, so their verdicts stand.
+
+### Commands
+
+The round ran with wcatbench's round 3 runner, wave by wave, and the judges ran once per wave. Every number on this
+page is recounted from the run folder by [count.py](count.py):
+
+```sh
+python3 -I count.py <run folder> <question ids file>
+```
+
+## Results
+
+<!-- numbers: runs/full/full-run sha256:b6ecb71f164d (private run folder) -->
+
+### Correct answers, 79 questions, one run
+
+| Row | Original keys | Extended keys | Either judge (original / extended) |
+|---|---:|---:|---:|
+| wcat | 50 | 51 | 51 / 53 |
+| qmd | 49 | 50 | 52 / 53 |
+| grep reference (not ranked) | 39 | 40 | 42 / 43 |
+
+By set, extended keys (original keys in brackets where different):
+
+| Set | Questions | wcat | qmd | grep reference |
+|---|---:|---:|---:|---:|
+| old | 30 | 15 | 19 (18) | 13 (12) |
+| held | 20 | 16 (15) | 13 | 12 |
+| fresh | 15 | 12 | 12 | 9 |
+| unanswerable | 14 | 8 | 6 | 6 |
+
+**Paired comparison, wcat against qmd** (exact McNemar on the questions where only one of them is correct):
+
+| Keys | Only wcat correct | Only qmd correct | Both | Neither | p |
+|---|---:|---:|---:|---:|---:|
+| original | 9 | 8 | 41 | 21 | 1.0 |
+| extended | 10 | 9 | 41 | 19 | 1.0 |
+
+With about 19 such questions, a gap would need to be about 15 against 4 to reach p < 0.05. This set cannot tell
+apart tools that differ by less than about 11 questions of 79.
+
+A row that answers "not found" to every question, with no model, would be right on at most the 14 unanswerable
+questions. It was not run.
+
+### Cost and time per row, 79 sessions each
+
+| Row | Input tokens, mean | Input tokens per correct answer (original / extended) | Memory calls, mean (median) | Session seconds, mean (median) | Seconds inside memory calls, mean |
+|---|---:|---:|---:|---:|---:|
+| wcat | 65.3K | 103.1K / 101.1K | 7.2 (5) | 105.2 (78.7) | 65.7 |
+| qmd | 149.0K | 240.2K / 235.4K | 10.4 (8) | 55.1 (45.8) | 9.5 |
+| grep reference | 264.8K | 536.4K / 523.0K | 8.1 (7) | 163.7 (143.8) | 88.3 |
+
+Input tokens count cached input too, as the agent's log reports them. Spend: the agent and the GPT judge ran on the
+owner's Codex subscription, and the Claude judge and the audit through the owner's Claude sign-in. All 237 sessions ran on Codex. A fallback to Claude for every row at once was ready for a Codex limit and was
+not needed.
+
+## What it showed
+
+- **wcat and qmd tie on accuracy on real data**, as they did on the synthetic archive of round 3. The 1-question gap
+  in either direction is noise.
+- **wcat uses about 2.3× fewer input tokens** than qmd for the same accuracy, per session and per correct answer.
+  A likely cause, not measured here: qmd's agent reads whole day files, while wcat returns shorter passages.
+- **wcat is slower on this machine.** Its search on the full store takes about 66 s per session against qmd's 10 s.
+  The machine was loaded by other work, so this is not a clean speed number, but the gap is large enough to look at.
+- **The raw export is not an upper bound at this size.** The grep row reads the most and gets the fewest right
+  answers (40). At 30M tokens of chats, searching a raw export by hand loses to an index.
+- **Some questions have no answer that any row finds.** 17 of 79 got no correct answer from any row with the extended
+  keys. 5 of them are unanswerable questions.
+
+## Deviations from "each at its best"
+
+- **qmd reads Markdown made from the export**, one file per chat per day, because it has no Telegram import. wcat
+  imports the Telegram export natively. The Markdown keeps sender, time, replies and text.
+- **Basic Memory and MemPalace were not built on the full archive.** They took part in the pilot on a slice. Their
+  full builds were estimated at about 48 hours (Basic Memory) and 29 hours (MemPalace) on this machine and were not
+  run. This round has one rival.
+- **old and fresh questions are not held out for wcat**: they were used while tg's search was being improved. Only
+  the held set has been used once before. wcat's lead on the held set (16 against 13) is within noise.
+- **A split verdict counts as wrong.** The frozen design sent a split to a third read. That read was not done; the
+  "either judge" column shows the other bound. Splits, extended keys: wcat 2, qmd 3, grep reference 3.
+- **The keys were extended after the run.** Scores are shown with both keys. The extension added 1 correct answer to
+  every row.
+
+## Not measured
+
+- Repeat runs. This is one run. On round 3's synthetic archive a plain rerun flipped 15 to 20% of verdicts.
+- Other people's archives, other sources (mail, documents, meetings), other agents or models.
+- Speed on an idle machine, and build time and memory on an idle machine.
+- The "not found to everything" row, and a row with no memory tool.
+
+## Technical notes
+
+- The harness process was killed twice by the kernel for lack of memory during the second wave. Its check that a
+  session did not change the store read the 10 GB wcat store whole, before and after each session, with up to 5
+  sessions at once. The check now reads in 1 MB blocks and gives the same result. The three sessions cut by the kill
+  were moved aside and run again.
+- A recount over all 79 questions redrew the judges' hidden answer letters. They were rebuilt from the two judging
+  calls and checked against all 158 saved verdict files before any number was counted. No verdict changed.
+- A fact checker given only the run folder recounted every number in the summary from the raw session and verdict
+  files and read two transcripts per row against their verdicts. All numbers matched; 5 of the 6 verdicts read were
+  right, and in the sixth (a qmd split on an unanswerable question) the judge that said "wrong" gave a weak reason.
