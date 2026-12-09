@@ -1,7 +1,11 @@
 # Memory on real data, round 1: an agent with wcat and with qmd on one person's Telegram archive
 
-**Status: 2026-12-09.** One run, every session judged by two judges. Scores are given twice: with the answer keys
-as written before the run, and with the keys extended by a blind audit after it.
+**Status: 2026-12-09, rescored the same evening.** One run, every session judged by two judges. Scores are given
+twice: with the answer keys as written before the run, and with the keys extended by a blind audit after it.
+
+**Rescored:** a bug in the key fix kept audited answers out of the judges' scoring rule, and a second bug kept some
+of wcat's cited messages out of the audit. Both were fixed, the audit and the judges ran again on the questions they
+touched, and the extended-key totals below are the corrected ones.
 
 ## Summary
 
@@ -11,16 +15,16 @@ as written before the run, and with the keys extended by a blind audit after it.
   in the archive and 14 whose answer is in no message.
 - **Agent.** The same agent for every row: Hermes with gpt-5.6-terra through a Codex sign-in, one session per
   question, at most 30 memory calls.
-- **Result.** wcat 3.10.48 answers 51 of 79 and qmd 2.9.0 answers 50 (50 and 49 with the original keys). That is a
-  tie: 10 questions only wcat got right and 9 only qmd got right, exact McNemar p = 1.0.
-- **Cost.** wcat reads 2.3× less input for the same accuracy: 65K input tokens per session against 149K, 101K per
-  correct answer against 235K.
+- **Result.** wcat 3.10.48 answers 56 of 79 and qmd 2.9.0 answers 51 (50 and 49 with the original keys). The gap is
+  not significant: 12 questions only wcat got right and 7 only qmd got right, exact McNemar p = 0.36.
+- **Cost.** wcat reads 2.3× less input per session: 65K input tokens against 149K, 92K per correct answer against
+  231K.
 - **Time.** wcat sessions take about twice as long (105 s against 55 s on average), almost all of it inside wcat's
   search on a 10 GB store, on a machine shared with other work.
-- **The grep reference row** (the same agent with the raw export and `rg`, `jq` and Python) answers 40 of 79. It is a
+- **The grep reference row** (the same agent with the raw export and `rg`, `jq` and Python) answers 41 of 79. It is a
   reference, not a contestant, and is not ranked.
 
-<!-- numbers: runs/full/full-run sha256:b6ecb71f164d (private run folder) -->
+<!-- numbers: runs/full/full-run sha256:c59bb144a59c (private run folder) -->
 
 ## Why this round was run
 
@@ -116,8 +120,13 @@ answers in messages the keys did not list. The owner ruled before any key change
   question as asked.
 - 9 messages that answer were added to the keys of 5 questions. The original keys are kept, and every change is
   logged with its reason.
-- Both judges judged all three rows of the 5 changed questions again. The other 74 questions have the same judge
-  sheet under both keys, so their verdicts stand.
+- Rescoring the same evening fixed two bugs. The added messages reached the judges' list of key messages but not the
+  scoring rule they read, so on one question an added answer could not count. And the audit compared message ids of
+  two types, so 10 of the 16 messages wcat cited outside the keys never reached it. The audit ran again on the 7
+  questions that bug touched and on 2 questions it had skipped because qmd had answered them. A message judged an
+  answer in either audit stays in the key. In all, 16 messages were added to the keys of 7 questions.
+- Both judges judged all three rows of the 7 changed questions again. The other 72 questions have the same judge
+  sheet content under both keys, so their verdicts stand.
 
 ### Commands
 
@@ -130,23 +139,25 @@ python3 -I count.py <run folder> <question ids file>
 
 ## Results
 
-<!-- numbers: runs/full/full-run sha256:b6ecb71f164d (private run folder) -->
+<!-- numbers: runs/full/full-run sha256:c59bb144a59c (private run folder) -->
 
 ### Correct answers, 79 questions, one run
 
 | Row | Original keys | Extended keys | Either judge (original / extended) |
 |---|---:|---:|---:|
-| wcat | 50 | 51 | 51 / 53 |
-| qmd | 49 | 50 | 52 / 53 |
-| grep reference (not ranked) | 39 | 40 | 42 / 43 |
+| wcat | 50 | 56 | 51 / 57 |
+| qmd | 49 | 51 | 52 / 55 |
+| grep reference (not ranked) | 39 | 41 | 42 / 44 |
+
+Before the rescoring the extended keys gave 51, 50 and 40.
 
 By set, extended keys (original keys in brackets where different):
 
 | Set | Questions | wcat | qmd | grep reference |
 |---|---:|---:|---:|---:|
-| old | 30 | 15 | 19 (18) | 13 (12) |
-| held | 20 | 16 (15) | 13 | 12 |
-| fresh | 15 | 12 | 12 | 9 |
+| old | 30 | 18 (15) | 20 (18) | 13 (12) |
+| held | 20 | 17 (15) | 13 | 13 (12) |
+| fresh | 15 | 13 (12) | 12 | 9 |
 | unanswerable | 14 | 8 | 6 | 6 |
 
 **Paired comparison, wcat against qmd** (exact McNemar on the questions where only one of them is correct):
@@ -154,7 +165,7 @@ By set, extended keys (original keys in brackets where different):
 | Keys | Only wcat correct | Only qmd correct | Both | Neither | p |
 |---|---:|---:|---:|---:|---:|
 | original | 9 | 8 | 41 | 21 | 1.0 |
-| extended | 10 | 9 | 41 | 19 | 1.0 |
+| extended | 12 | 7 | 44 | 16 | 0.36 |
 
 With about 19 such questions, a gap would need to be about 15 against 4 to reach p < 0.05. This set cannot tell
 apart tools that differ by less than about 11 questions of 79.
@@ -166,9 +177,9 @@ questions. It was not run.
 
 | Row | Input tokens, mean | Input tokens per correct answer (original / extended) | Memory calls, mean (median) | Session seconds, mean (median) | Seconds inside memory calls, mean |
 |---|---:|---:|---:|---:|---:|
-| wcat | 65.3K | 103.1K / 101.1K | 7.2 (5) | 105.2 (78.7) | 65.7 |
-| qmd | 149.0K | 240.2K / 235.4K | 10.4 (8) | 55.1 (45.8) | 9.5 |
-| grep reference | 264.8K | 536.4K / 523.0K | 8.1 (7) | 163.7 (143.8) | 88.3 |
+| wcat | 65.3K | 103.1K / 92.1K | 7.2 (5) | 105.2 (78.7) | 65.7 |
+| qmd | 149.0K | 240.2K / 230.7K | 10.4 (8) | 55.1 (45.8) | 9.5 |
+| grep reference | 264.8K | 536.4K / 510.3K | 8.1 (7) | 163.7 (143.8) | 88.3 |
 
 Input tokens count cached input too, as the agent's log reports them. Spend: the agent and the GPT judge ran on the
 owner's Codex subscription, and the Claude judge and the audit through the owner's Claude sign-in. All 237 sessions ran on Codex. A fallback to Claude for every row at once was ready for a Codex limit and was
@@ -176,15 +187,15 @@ not needed.
 
 ## What it showed
 
-- **wcat and qmd tie on accuracy on real data**, as they did on the synthetic archive of round 3. The 1-question gap
-  in either direction is noise.
-- **wcat uses about 2.3× fewer input tokens** than qmd for the same accuracy, per session and per correct answer.
+- **wcat is ahead of qmd on real data, but not significantly.** 56 against 51 is a 5-question gap, and 79 questions
+  cannot tell it from noise (p = 0.36). On the synthetic archive of round 3 they tied.
+- **wcat uses about 2.3× fewer input tokens** than qmd per session, and 2.5× fewer per correct answer.
   A likely cause, not measured here: qmd's agent reads whole day files, while wcat returns shorter passages.
 - **wcat is slower on this machine.** Its search on the full store takes about 66 s per session against qmd's 10 s.
   The machine was loaded by other work, so this is not a clean speed number, but the gap is large enough to look at.
 - **The raw export is not an upper bound at this size.** The grep row reads the most and gets the fewest right
-  answers (40). At 30M tokens of chats, searching a raw export by hand loses to an index.
-- **Some questions have no answer that any row finds.** 17 of 79 got no correct answer from any row with the extended
+  answers (41). At 30M tokens of chats, searching a raw export by hand loses to an index.
+- **Some questions have no answer that any row finds.** 13 of 79 got no correct answer from any row with the extended
   keys. 5 of them are unanswerable questions.
 
 ## Deviations from "each at its best"
@@ -195,11 +206,13 @@ not needed.
   full builds were estimated at about 48 hours (Basic Memory) and 29 hours (MemPalace) on this machine and were not
   run. This round has one rival.
 - **old and fresh questions are not held out for wcat**: they were used while tg's search was being improved. Only
-  the held set has been used once before. wcat's lead on the held set (16 against 13) is within noise.
+  the held set has been used once before. wcat's lead on the held set (17 against 13) is within noise.
 - **A split verdict counts as wrong.** The frozen design sent a split to a third read. That read was not done; the
-  "either judge" column shows the other bound. Splits, extended keys: wcat 2, qmd 3, grep reference 3.
-- **The keys were extended after the run.** Scores are shown with both keys. The extension added 1 correct answer to
-  every row.
+  "either judge" column shows the other bound. Splits, extended keys: wcat 1, qmd 4, grep reference 3.
+- **The keys were extended after the run.** Scores are shown with both keys. The extension added 6 correct answers
+  to wcat, 2 to qmd and 2 to the grep reference. One of wcat's 6 rests on an audit verdict I doubt: on a question
+  about the asker's own visit, the audit accepted a message about another person's visit to the same office.
+  Without it wcat has 55.
 
 ## Not measured
 
