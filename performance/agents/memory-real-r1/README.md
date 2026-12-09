@@ -1,21 +1,9 @@
 # Memory on real data, round 1: an agent with wcat and with qmd on one person's Telegram archive
 
-**Status: 2026-12-09, rescored and checked for fairness the same evening.** One run, every session judged by two
-judges. Scores are given twice: with the answer keys as written before the run, and with the keys extended by a blind
-audit after it.
-
-**Rescored:** a bug in the key fix kept audited answers out of the judges' scoring rule, and a second bug kept some
-of wcat's cited messages out of the audit. Both were fixed, the audit and the judges ran again on the questions they
-touched, and the extended-key totals below are the corrected ones.
-
-**Fairness check:** the audit turned the message ids wcat cites into candidates exactly. qmd and grep cite chat, day
-and sender in prose, and that match lost candidates: a cap per answer cut some, and qmd's line citations were not
-read. The audit now reads every row the same way (ids, chat and day and sender, quoted text, qmd's line citations)
-with no cap. It ran on the 109 candidates it had missed: one more message answers, cited only by qmd.
-
-**First-person rule:** question F1 asks where the asker went and why the asker was refused, and the audit had
-accepted messages about other people's visits, so F1 is now wrong for every row and a first-person question counts
-only messages about the asker. Extended-key totals: wcat 55, qmd 51, grep 41.
+**Status: 2026-12-09, rescored the same night after a manual check of the answer keys.** One run, every session
+judged by two judges. Scores are given twice: with the answer keys as written before the run, and with the keys
+extended and corrected after it. The last version of this page gave wcat 55, qmd 51 and grep 41 with the extended
+keys. [Why the totals changed](#why-the-totals-changed) lists every change since.
 
 ## Summary
 
@@ -25,16 +13,16 @@ only messages about the asker. Extended-key totals: wcat 55, qmd 51, grep 41.
   in the archive and 14 whose answer is in no message.
 - **Agent.** The same agent for every row: Hermes with gpt-5.6-terra through a Codex sign-in, one session per
   question, at most 30 memory calls.
-- **Result.** wcat 3.10.48 answers 55 of 79 and qmd 2.9.0 answers 51 (50 and 49 with the original keys). The gap is
-  not significant: 11 questions only wcat got right and 7 only qmd got right, exact McNemar p = 0.48.
-- **Cost.** wcat reads 2.3× less input per session: 65K input tokens against 149K, 94K per correct answer against
-  231K.
+- **Result.** wcat 3.10.48 answers 58 of 79 and qmd 2.9.0 answers 55 (50 and 49 with the original keys). The gap is
+  not significant: 12 questions only wcat got right and 9 only qmd got right, exact McNemar p = 0.66.
+- **Cost.** wcat reads 2.3× less input per session: 65K input tokens against 149K, 89K per correct answer against
+  214K.
 - **Time.** wcat sessions take about twice as long (105 s against 55 s on average), almost all of it inside wcat's
   search on a 10 GB store, on a machine shared with other work.
-- **The grep reference row** (the same agent with the raw export and `rg`, `jq` and Python) answers 41 of 79. It is a
-  reference, not a contestant, and is not ranked.
+- **The grep reference row** (the same agent with the raw export and `rg`, `jq` and Python) answers 43 of 79. It is the
+  ceiling reference, not a contestant, and is not ranked.
 
-<!-- numbers: runs/full/full-run sha256:81d2f264693f (private run folder) -->
+<!-- numbers: runs/full/full-run sha256:87af57485358 (private run folder) -->
 
 ## Why this round was run
 
@@ -118,6 +106,10 @@ Python." No search procedure is in the prompt.
   tool names and paths masked.
 - The judge text was frozen before the first session. A session is correct when **both** judges say "correct". The
   "either judge" column shows what counting a split as correct would give.
+- After the run one sentence was added to the judge text's rule for unanswerable questions (see below). The 23
+  questions re-judged after that change were judged under the updated text, 4 of them again after later key
+  changes. The other 56 questions keep their verdicts under the frozen text. Every verdict file records the hash of
+  the text it was judged under (frozen `244de7c1ec6b`, updated `66b63c969dce`).
 
 ### Answer keys and the audit after the run
 
@@ -149,6 +141,33 @@ answers in messages the keys did not list. The owner ruled before any key change
   not in the first person, 2 sent by the owner). Both judges judged F1 again. The keys now hold 15 added messages in
   6 questions.
 
+### Why the totals changed
+
+The last version of this page gave wcat 55, qmd 51 and grep 41 with the extended keys. Then the owner checked by hand
+the 17 questions that both wcat and qmd got wrong, against the raw export, and ruled on each. The general rule: when
+a row's answer is right, rests on a real message and is not a lucky match, and the key just lists a different
+message, the key is extended with that message.
+
+- **Key fixes after the manual check.** On 6 of the 17 questions the key was fixed: a later value replaced an older
+  one, a rule that asked for more than the question did was relaxed, or messages that answer were added. 2 of these
+  went through the blind audit again before the owner ruled.
+- **The first-person rule.** In a question about the asker's own case, a message counts only when the asker sent it,
+  or it is addressed to the asker or quotes the asker about the asker's case. The audit marks the asker's messages.
+- **Checklists shown to the judges.** For 4 questions the key holds a list of points, but the judges saw only "points
+  found out of 6" and not the list. They now see it. The threshold: correct = at least half (50%+) of the points,
+  with a source, unless the question asks for everything. Then correct = all of them.
+- **The rule for unanswerable questions.** One sentence was added: an answer is correct when it first says plainly
+  that the chat or record is not in the archive, then gives dated items from other messages about it, marked as
+  indirect context. The notes that tell the judges where such an answer lives were rewritten to the run's own date,
+  19 November 2026: some named later dates.
+- **Wrong-chat key messages.** One key held 3 messages from the wrong chat. Cause: the script that built the
+  original keys paired every chat a key names with every message id it names, so an id that also exists in another of
+  those chats entered the key under that chat too. Such a pair is now dropped unless its date is one the written key
+  names. Only that one key was affected.
+
+23 questions were judged again, all three rows, both judges. 4 of them were judged once more after the checklist
+threshold was written down and its wording fixed. Extended-key totals moved from 55, 51 and 41 to 58, 55 and 43.
+
 ### Commands
 
 The round ran with wcatbench's round 3 runner, wave by wave, and the judges ran once per wave. Every number on this
@@ -160,37 +179,38 @@ python3 -I count.py <run folder> <question ids file>
 
 ## Results
 
-<!-- numbers: runs/full/full-run sha256:81d2f264693f (private run folder) -->
+<!-- numbers: runs/full/full-run sha256:87af57485358 (private run folder) -->
 
 ### Correct answers, 79 questions, one run
 
 | Row | Original keys | Extended keys | Either judge (original / extended) |
 |---|---:|---:|---:|
-| wcat | 50 | 55 | 51 / 56 |
-| qmd | 49 | 51 | 52 / 55 |
-| grep reference (not ranked) | 39 | 41 | 42 / 44 |
+| wcat | 50 | 58 | 51 / 59 |
+| qmd | 49 | 55 | 52 / 60 |
+| grep reference (ceiling, not ranked) | 39 | 43 | 42 / 49 |
 
-Before the rescoring the extended keys gave 51, 50 and 40, before the fairness check 56, 51 and 41, and
-before the first-person rule 56, 52 and 41.
+Earlier versions of this page gave, with the extended keys: 51, 50 and 40 before the rescoring, 56, 51 and 41
+before the fairness check, 56, 52 and 41 before the first-person rule, and 55, 51 and 41 before the manual key
+check.
 
 By set, extended keys (original keys in brackets where different):
 
 | Set | Questions | wcat | qmd | grep reference |
 |---|---:|---:|---:|---:|
-| old | 30 | 18 (15) | 20 (18) | 13 (12) |
+| old | 30 | 21 (15) | 21 (18) | 13 (12) |
 | held | 20 | 17 (15) | 13 | 13 (12) |
-| fresh | 15 | 12 | 12 | 9 |
-| unanswerable | 14 | 8 | 6 | 6 |
+| fresh | 15 | 12 | 13 (12) | 10 (9) |
+| unanswerable | 14 | 8 | 8 (6) | 7 (6) |
 
 **Paired comparison, wcat against qmd** (exact McNemar on the questions where only one of them is correct):
 
 | Keys | Only wcat correct | Only qmd correct | Both | Neither | p |
 |---|---:|---:|---:|---:|---:|
 | original | 9 | 8 | 41 | 21 | 1.0 |
-| extended | 11 | 7 | 44 | 17 | 0.48 |
+| extended | 12 | 9 | 46 | 12 | 0.66 |
 
-With about 18 such questions, a gap would need to be about 14 against 4 to reach p < 0.05. This set cannot tell
-apart tools that differ by less than about 10 questions of 79.
+With about 21 such questions, a gap would need to be about 16 against 5 to reach p < 0.05. This set cannot tell
+apart tools that differ by less than about 11 questions of 79.
 
 A row that answers "not found" to every question, with no model, would be right on at most the 14 unanswerable
 questions. It was not run.
@@ -199,9 +219,9 @@ questions. It was not run.
 
 | Row | Input tokens, mean | Input tokens per correct answer (original / extended) | Memory calls, mean (median) | Session seconds, mean (median) | Seconds inside memory calls, mean |
 |---|---:|---:|---:|---:|---:|
-| wcat | 65.3K | 103.1K / 93.7K | 7.2 (5) | 105.2 (78.7) | 65.7 |
-| qmd | 149.0K | 240.2K / 230.7K | 10.4 (8) | 55.1 (45.8) | 9.5 |
-| grep reference | 264.8K | 536.4K / 510.3K | 8.1 (7) | 163.7 (143.8) | 88.3 |
+| wcat | 65.3K | 103.1K / 88.9K | 7.2 (5) | 105.2 (78.7) | 65.7 |
+| qmd | 149.0K | 240.2K / 214.0K | 10.4 (8) | 55.1 (45.8) | 9.5 |
+| grep reference | 264.8K | 536.4K / 486.5K | 8.1 (7) | 163.7 (143.8) | 88.3 |
 
 Input tokens count cached input too, as the agent's log reports them. Spend: the agent and the GPT judge ran on the
 owner's Codex subscription, and the Claude judge and the audit through the owner's Claude sign-in. All 237 sessions ran on Codex. A fallback to Claude for every row at once was ready for a Codex limit and was
@@ -209,16 +229,16 @@ not needed.
 
 ## What it showed
 
-- **wcat is ahead of qmd on real data, but not significantly.** 55 against 51 is a 4-question gap, and 79 questions
-  cannot tell it from noise (p = 0.48). On the synthetic archive of round 3 they tied.
-- **wcat uses about 2.3× fewer input tokens** than qmd per session, and 2.5× fewer per correct answer.
+- **wcat is ahead of qmd on real data, but not significantly.** 58 against 55 is a 3-question gap, and 79 questions
+  cannot tell it from noise (p = 0.66). On the synthetic archive of round 3 they tied.
+- **wcat uses about 2.3× fewer input tokens** than qmd per session, and 2.4× fewer per correct answer.
   A likely cause, not measured here: qmd's agent reads whole day files, while wcat returns shorter passages.
 - **wcat is slower on this machine.** Its search on the full store takes about 66 s per session against qmd's 10 s.
   The machine was loaded by other work, so this is not a clean speed number, but the gap is large enough to look at.
 - **The raw export is not an upper bound at this size.** The grep row reads the most and gets the fewest right
-  answers (41). At 30M tokens of chats, searching a raw export by hand loses to an index.
-- **Some questions have no answer that any row finds.** 14 of 79 got no correct answer from any row with the extended
-  keys. 5 of them are unanswerable questions.
+  answers (43). At 30M tokens of chats, searching a raw export by hand loses to an index.
+- **Some questions have no answer that any row finds.** 11 of 79 got no correct answer from any row with the extended
+  keys. 4 of them are unanswerable questions.
 
 ## Deviations from "each at its best"
 
@@ -230,10 +250,13 @@ not needed.
 - **old and fresh questions are not held out for wcat**: they were used while tg's search was being improved. Only
   the held set has been used once before. wcat's lead on the held set (17 against 13) is within noise.
 - **A split verdict counts as wrong.** The frozen design sent a split to a third read. That read was not done; the
-  "either judge" column shows the other bound. Splits, extended keys: wcat 1, qmd 4, grep reference 3.
-- **The keys were extended after the run.** Scores are shown with both keys. The extension added 5 correct answers
-  to wcat, 2 to qmd and 2 to the grep reference. A blind audit can still misread a question: one did on F1, and the
-  owner's reading overruled it.
+  "either judge" column shows the other bound. Splits, extended keys: wcat 1, qmd 5, grep reference 6.
+- **The keys were extended and corrected after the run.** Scores are shown with both keys. The changes added 8
+  correct answers to wcat, 6 to qmd and 4 to the grep reference. A blind audit can still misread a question: one did
+  on F1, and the owner's reading overruled it.
+- **For 2 questions the checklist covers a whole thread, while the question asks about one moment.** There "at least
+  half of the points" asks for more than the question does. The threshold was kept as it is: it was set after the
+  answers had been seen, and changing it for these two now would be tuning to the answers.
 
 ## Not measured
 
