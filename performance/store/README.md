@@ -19,6 +19,9 @@ Measurements of the SQLite store that tg-cli, max-cli, memo and drive share thro
   [commit-under-lock](lock-hold/commit-under-lock/README.md): with `synchronous = FULL` a commit syncs the WAL under
   the lock; on a slow disk that held it 2.7 s and kept a second process waiting 4.4 s, with `NORMAL` 123 ms. On a fast
   disk the difference was gone (2026-12-07).
+  [people-kinds](lock-hold/people-kinds/README.md): the people kinds pass held the lock 18.9 s on the owner's store in
+  one write. Worked out without the lock and kept in writes of at most 500 people and about 5,000 rows, its longest
+  write on 60,000 synthetic people fell from 0.6 to 2.2 s to 27 to 327 ms (2026-12-09).
 - [lock-gap](lock-gap/README.md) — how big a gap between a writer's transactions lets another process's write in:
   none fails even a 1 ms retry, 2 ms lets in both kinds of wait (2026-10-31).
 - [table-sizes](table-sizes/README.md) — row counts, table sizes and integrity checks for the desktop app's Storage
