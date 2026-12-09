@@ -75,3 +75,50 @@ above), and the next embed or sweep redoes them.
   runs 2 and 3, so the size of the gain there is the owner's next log, not this page.
 - A power loss itself.
 - Writes larger than 100 rows per commit.
+
+## Follow-up: does the automatic checkpoint hold the lock (2026-12-09)
+
+### Why it was run
+
+The owner's next log (`WIRECAT_LOCK_SLOW_MS=1000`, cli-core 3.16.4 to 3.18.1, 2026-12-07 to 12-09) still showed saves
+of message vectors with a body of a few ms and a commit part of 1 to 11.4 s, although those saves already commit with
+`NORMAL`. One reading was that SQLite's automatic checkpoint runs inside the `COMMIT` call while the write lock is still
+held, so the fix would be to move checkpoints out of the lock. SQLite's documentation says the opposite: the WAL hook
+that runs the checkpoint "is invoked by SQLite after the commit has taken place and the associated write-lock on the
+database released" ([wal_hook](https://www.sqlite.org/c3ref/wal_hook.html)), and the automatic checkpoint is PASSIVE
+([wal_autocheckpoint](https://www.sqlite.org/c3ref/wal_autocheckpoint.html)). This run checks that on a real file.
+
+### Setup
+
+- Same machine, Node 24.19.0 (`node:sqlite`, SQLite 3.53.3), the root NVMe disk (86% full). Synthetic rows only.
+- [`checkpoint.mjs`](checkpoint.mjs): process A writes a 400 MB WAL with the automatic checkpoint off
+  (100,747 frames), then sets `wal_autocheckpoint = 1000` and commits one tiny row with `NORMAL`, so that one `COMMIT`
+  call runs a checkpoint of the whole WAL. Process B writes a tiny row (`BEGIN IMMEDIATE`, `INSERT`, `COMMIT`) every
+  millisecond with no busy wait, with `NORMAL` or `FULL`, and records each success.
+
+```sh
+PROBE_SYNC=NORMAL WAL_MB=400 node checkpoint.mjs <folder on the disk to measure>
+```
+
+### Results
+
+Raw lines: [`checkpoint-results.jsonl`](checkpoint-results.jsonl).
+
+| B commits with | A's `COMMIT` with the checkpoint | frames copied | B's writes during it | B's longest gap | B's slowest write |
+|---|---|---|---|---|---|
+| NORMAL | 284 ms | 101,200 | 261 | 4.8 ms | 0.6 ms |
+| FULL | 239 ms | 100,966 | 145 | 40.9 ms | 85.6 ms |
+
+### What it showed
+
+- The automatic checkpoint does not keep another process from the write lock. B committed hundreds of writes while A's
+  `COMMIT` call was still copying the WAL.
+- It does load the disk: with `FULL`, B's own sync took up to 86 ms while the checkpoint wrote.
+- So a long commit part of a `NORMAL` save in the log is mostly the checkpoint, after the lock. cli-core now prints that
+  part apart (`checkpoint after the lock N ms`) so the log stops counting it as a hold. The writes that do hold the lock
+  in their commit are `FULL` ones, through the sync measured above.
+
+### Not measured
+
+- The owner's disk, and a checkpoint that competes with other programs' writes there.
+- Bun, and SQLite versions before 3.51.0.
