@@ -1,6 +1,7 @@
 -- Shapes a copy of the synthetic LifeBench 1x store like a Telegram archive: each private chat named by its partner's
--- user id (as Telegram Desktop exports and a sync save it), no members recorded, and 22,000 contacts with 3,000
--- private chats, the size of the archive perf5 measured.
+-- user id (as Telegram Desktop exports and a sync save it), no members recorded, and 22,000 contacts, 300 of them
+-- with a private chat: enough chats that the old contacts query costs about what it cost on the archive in
+-- cli-core #3900 (1.5 s a word).
 PRAGMA foreign_keys = OFF;
 BEGIN;
 UPDATE chats SET external_id = (
@@ -21,14 +22,14 @@ FROM n, firsts, lasts;
 
 INSERT INTO account_identities (account_id, identity_id, created_at, updated_at)
 SELECT a.id, i.id, 1796476625265, 1796476625265 FROM identities i, accounts a
-WHERE a.provider = 'telegram' AND i.provider = 'telegram' AND i.external_id >= '7000000000'
-  AND CAST(i.external_id AS INTEGER) >= 7000000000;
+WHERE a.provider = 'telegram' AND i.provider = 'telegram'
+  AND CAST(i.external_id AS INTEGER) BETWEEN 7000000000 AND 7000021999;
 
 INSERT INTO chats (account_id, external_id, kind, title, last_message_at, updated_at, created_at)
 SELECT a.id, i.external_id, 'dialog', i.name, 1760000000000 + (CAST(i.external_id AS INTEGER) - 7000000000) * 3600000,
   1796476625265, 1796476625265
 FROM identities i, accounts a
-WHERE a.provider = 'telegram' AND i.provider = 'telegram' AND CAST(i.external_id AS INTEGER) BETWEEN 7000000000 AND 7000002999;
+WHERE a.provider = 'telegram' AND i.provider = 'telegram' AND CAST(i.external_id AS INTEGER) BETWEEN 7000000000 AND 7000000299;
 COMMIT;
 SELECT 'identities', count(*) FROM identities;
 SELECT 'telegram dialogs', count(*) FROM chats c JOIN accounts a ON a.id = c.account_id WHERE a.provider = 'telegram' AND c.kind = 'dialog';

@@ -55,7 +55,8 @@ const knn = (chat, k) => {
 knn(undefined, 100)
 for (let i = 0; i < 3; i++) {
   const all = knn(undefined, 100)
-  const one = knn(7, 12)
+  // cli-core's searchIndex asks vec0 for at least 100 rows, a person's chat (3 hits) too.
+  const one = knn(7, 100)
   console.log(`all chats: ${all.ms.toFixed(0)} ms (${all.rows}); one chat: ${one.ms.toFixed(0)} ms (${one.rows})`)
 }
 db.close()

@@ -1,0 +1,34 @@
+QUERY PLAN
+|--SEARCH ai USING INDEX sqlite_autoindex_account_identities_1 (account_id=?)
+|--SEARCH i USING INTEGER PRIMARY KEY (rowid=?)
+|--CORRELATED SCALAR SUBQUERY 1
+|  |--SEARCH chats USING INDEX chats_by_recency (account_id=?)
+|  `--SEARCH chat_members USING COVERING INDEX sqlite_autoindex_chat_members_1 (chat_id=? AND identity_id=?)
+|--LIST SUBQUERY 2
+|  `--SCAN identities_fts VIRTUAL TABLE INDEX 0:M2
+|--CORRELATED SCALAR SUBQUERY 3
+|  `--SEARCH ca USING INDEX aliases_by_account_id (account_id=?)
+|--SEARCH a USING INDEX aliases_by_account_id (account_id=?) LEFT-JOIN
+`--USE TEMP B-TREE FOR ORDER BY
+Run Time: real 0.007 user 0.005563 sys 0.001189
+old|0
+Run Time: real 1.842 user 1.837463 sys 0.002202
+QUERY PLAN
+|--SEARCH ai USING INDEX sqlite_autoindex_account_identities_1 (account_id=?)
+|--SEARCH i USING INTEGER PRIMARY KEY (rowid=?)
+|--CORRELATED SCALAR SUBQUERY 1
+|  |--SEARCH chat_members USING INDEX chat_members_by_identity_id (identity_id=?)
+|  `--SEARCH chats USING INTEGER PRIMARY KEY (rowid=?)
+|--CORRELATED SCALAR SUBQUERY 3
+|  |--SEARCH d USING INDEX sqlite_autoindex_chats_1 (account_id=? AND external_id=?)
+|  `--CORRELATED SCALAR SUBQUERY 2
+|     `--SEARCH dm USING COVERING INDEX sqlite_autoindex_chat_members_1 (chat_id=?)
+|--LIST SUBQUERY 4
+|  `--SCAN identities_fts VIRTUAL TABLE INDEX 0:M2
+|--CORRELATED SCALAR SUBQUERY 5
+|  `--SEARCH ca USING INDEX aliases_by_aliasable_type_aliasable_id (aliasable_type=? AND aliasable_id=?)
+|--SEARCH a USING INDEX aliases_by_aliasable_type_aliasable_id (aliasable_type=? AND aliasable_id=?) LEFT-JOIN
+`--USE TEMP B-TREE FOR ORDER BY
+Run Time: real 0.000 user 0.000246 sys 0.000000
+new|4
+Run Time: real 0.011 user 0.010514 sys 0.000000

@@ -1,0 +1,8 @@
+before: rss 86 MiB, gtt 136 MiB, vram 901 MiB
+gpu vulkan, load 2965 ms
+loaded: rss 549 MiB, gtt 145 MiB, vram 1225 MiB
+first query 25 ms
+second query 9 ms
+after two queries: rss 554 MiB, gtt 146 MiB, vram 1226 MiB
+idle 5 s: rss 554 MiB, gtt 146 MiB, vram 1226 MiB
+disposed: rss 350 MiB, gtt 137 MiB, vram 902 MiB

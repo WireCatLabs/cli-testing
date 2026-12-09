@@ -1,0 +1,6 @@
+22.5 ms Маша Yakovlev, Маша Borisov <- когда Маша говорила про отпуск в Испании
+20.3 ms Sergey Yakovlev, Sergey Borisov <- what did Sergey say about the apartment rent increase last spring
+21.1 ms Федор Ivanov, Борис Ivanov Work <- Ivanov contract signed
+80.0 ms  <- где мы договорились встретиться с Петровым в субботу вечером после работы
+16.1 ms Victoria Yakovlev, Victoria Borisov Work <- Victoria birthday present ideas
+statements over 5 ms: 10

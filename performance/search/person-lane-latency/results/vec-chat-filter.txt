@@ -1,0 +1,9 @@
+inserted 50000
+inserted 100000
+inserted 150000
+inserted 200000
+inserted 250000
+inserted 300000
+all chats: 414 ms (100); one chat: 121 ms (100)
+all chats: 351 ms (100); one chat: 109 ms (100)
+all chats: 307 ms (100); one chat: 113 ms (100)

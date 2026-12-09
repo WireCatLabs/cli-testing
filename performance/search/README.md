@@ -282,6 +282,6 @@ engine, and a 1–2 letter query matches word starts. On 100,000 synthetic messa
 
 [Search all on a Telegram archive](person-lane-latency/README.md) (9 December, cli-core #3900): no Telegram path
 records who is in a private chat, so the person lane found nobody, and its contacts query read every chat of the
-account per contact (1.7 s a word). The fix reads a private chat by its partner's id and leads by the member index
-(21 ms), and the GGUF model stays in the warm worker. Synthetic store with 22,000 contacts: 6.0 → 1.4 s short,
+account per contact (1.8 s a word). The fix reads a private chat by its partner's id and leads by the member index
+(11 ms), and the GGUF model stays in the warm worker. Synthetic store with 22,000 contacts: 6.0 → 1.4 s short,
 14.1 → 1.9 s long.

@@ -7,7 +7,7 @@ import os
 import re
 import sys
 
-OUT = "/var/tmp/claude/claude-1000/s/616923935944/scratchpad/m/out"
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", "pages")
 REF = re.compile(r"^(\S+:\S+) · ")
 
 
