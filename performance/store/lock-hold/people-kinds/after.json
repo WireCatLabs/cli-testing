@@ -1,0 +1,71 @@
+{
+  "persons": 60002,
+  "newsletterBots": 6667,
+  "messages": 120000,
+  "emails": 200000,
+  "rounds": [
+    {
+      "round": "first pass over everyone",
+      "staleLeft": 0,
+      "passSeconds": 6.8,
+      "kindWrites": 155,
+      "kindHeldMsTotal": 3988,
+      "longestKindWriteMs": 124,
+      "longestKindWriteRows": 5652
+    },
+    {
+      "round": "nothing changed",
+      "staleLeft": 0,
+      "passSeconds": 0.1,
+      "kindWrites": 0,
+      "kindHeldMsTotal": 0,
+      "longestKindWriteMs": 0,
+      "longestKindWriteRows": 0
+    },
+    {
+      "round": "new mail from 100 newsletter bots",
+      "staleLeft": 0,
+      "passSeconds": 0.1,
+      "kindWrites": 1,
+      "kindHeldMsTotal": 2,
+      "longestKindWriteMs": 2,
+      "longestKindWriteRows": 1
+    },
+    {
+      "round": "import of 5000 new list senders, 20 mails each",
+      "staleLeft": 0,
+      "passSeconds": 5.4,
+      "kindWrites": 32,
+      "kindHeldMsTotal": 3611,
+      "longestKindWriteMs": 522,
+      "longestKindWriteRows": 4782
+    },
+    {
+      "round": "4900 people stale",
+      "staleLeft": 0,
+      "passSeconds": 1.7,
+      "kindWrites": 8,
+      "kindHeldMsTotal": 419,
+      "longestKindWriteMs": 104,
+      "longestKindWriteRows": 473
+    },
+    {
+      "round": "30000 people stale",
+      "staleLeft": 0,
+      "passSeconds": 4.9,
+      "kindWrites": 50,
+      "kindHeldMsTotal": 1341,
+      "longestKindWriteMs": 83,
+      "longestKindWriteRows": 500
+    },
+    {
+      "round": "60000 people stale",
+      "staleLeft": 0,
+      "passSeconds": 7.7,
+      "kindWrites": 99,
+      "kindHeldMsTotal": 4033,
+      "longestKindWriteMs": 127,
+      "longestKindWriteRows": 500
+    }
+  ]
+}
