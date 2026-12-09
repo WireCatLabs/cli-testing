@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-09",
+  "store": "1,600 message chunks, 1,500 with an EmbeddingGemma vector, migrated to store version 91 with a ready bit index (new-make.mjs)",
+  "olderBuild": {
+    "package": "@wirecat/cli-core@3.20.1",
+    "searchesByMeaning": 5,
+    "resultsEach": [10, 10, 10, 10, 10],
+    "vectorsWritten": 100,
+    "health": { "checked": "quick", "ok": true },
+    "rowAfter": { "ready": 2, "format": "bit", "building": null }
+  },
+  "newBuildAfter": {
+    "counts": { "ready": true, "indexed": 1600, "expected": 1600, "missing": 0, "extra": 0 },
+    "sameAsScan": "5/5"
+  }
+}

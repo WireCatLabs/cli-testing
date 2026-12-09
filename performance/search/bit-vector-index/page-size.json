@@ -1,0 +1,23 @@
+{
+  "index": {
+    "table": "vector_index_1_bit",
+    "dims": 768,
+    "ready": true,
+    "format": "bit"
+  },
+  "accounts": 4,
+  "results": [
+    {
+      "pageSize": 4096,
+      "bytes": 138543104,
+      "vacuumMs": 556,
+      "searchMedianMs": 5.817649000000529
+    },
+    {
+      "pageSize": 16384,
+      "bytes": 135790592,
+      "vacuumMs": 485,
+      "searchMedianMs": 5.55959299999995
+    }
+  ]
+}
