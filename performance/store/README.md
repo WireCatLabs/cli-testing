@@ -54,3 +54,6 @@ Measurements of the SQLite store that tg-cli, max-cli, memo and drive share thro
   thread-link scan per message, now one per page (2026-11-25).
 - [commit-cost](commit-cost/README.md) — one store commit with WAL and synchronous FULL costs 3 to 5 ms, or 140 to
   225 ms while other programs write to the disk; NORMAL costs 0.1 to 0.25 ms either way (2026-11-26).
+- [message-vector-scan](message-vector-scan/README.md) — finding the messages that need a vector: a scan of every
+  message took 37 s per run on 300,000 synthetic messages, reading only new and edited ones 3 s; a 100,000-message
+  chat takes 126 s to rebuild (2026-12-09).
