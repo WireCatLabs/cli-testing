@@ -7,6 +7,12 @@ twice: with the answer keys as written before the run, and with the keys extende
 of wcat's cited messages out of the audit. Both were fixed, the audit and the judges ran again on the questions they
 touched, and the extended-key totals below are the corrected ones.
 
+**Under check:** the extended-key totals below (wcat 56, qmd 51, grep 41) are not final. The key audit turned wcat's
+cited message ids into candidates exactly. qmd and grep cite chat, day and sender in prose, and that match lost
+candidates: a cap on candidates per answer cut some, and qmd's line citations were not read. The audit now runs on
+the candidates it missed, for every row, and the totals will be replaced here. The original-key totals are not
+affected.
+
 ## Summary
 
 - **Data.** The real Telegram archive of one person: 954,242 messages in 376 chats, January 2016 to November 2026,
