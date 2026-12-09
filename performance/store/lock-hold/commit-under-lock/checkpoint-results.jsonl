@@ -1,0 +1,2 @@
+{"walMb":400,"probeSync":"NORMAL","walBefore":[0,100747,0],"walAfter":[0,101463,101200],"commitMs":284.5,"probeWritesDuringCommit":261,"probeWrites":28095,"probeLongestGapMs":4.8,"probeWriteMaxMs":0.6}
+{"walMb":400,"probeSync":"FULL","walBefore":[0,100747,0],"walAfter":[0,101115,100966],"commitMs":238.5,"probeWritesDuringCommit":145,"probeWrites":17918,"probeLongestGapMs":40.9,"probeWriteMaxMs":85.6}
