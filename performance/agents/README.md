@@ -114,7 +114,8 @@ A test on the owner's real data follows [Testing agents on real data](../../docs
   messages, 376 chats, totals only), 79 questions in the owner's words, 14 of them without an answer. wcat 3.10.48 56
   of 79 and qmd 2.9.0 51, not a significant gap (McNemar p = 0.36); wcat reads 2.5× less input per correct answer and
   its sessions take about twice as long; grep over the raw export 41 (not ranked). One run (2026-12-09, rescored the
-  same day after a fix to the answer keys' scoring rule).
+  same day after a fix to the answer keys' scoring rule). The extended-key totals are under check: the key audit
+  read the citations of qmd and grep less completely than those of wcat.
 
 - [agent-memory-trials](agent-memory-trials/README.md): Danil Pismenny's agent memory design on synthetic Russian
   rules, Hermes with gpt-5.6-terra: with one frozen top-5 search memo applies 30 of 78 known rules (Mem0 and
