@@ -111,11 +111,11 @@ A test on the owner's real data follows [Testing agents on real data](../../docs
   question without an answer from a nearby record; a rerun flips 15 to 20% of verdicts (2026-12-06).
 
 - [memory-real-r1](memory-real-r1/README.md): the same agent on one person's real Telegram archive (954,242
-  messages, 376 chats, totals only), 79 questions in the owner's words, 14 of them without an answer. wcat 3.10.48 56
-  of 79 and qmd 2.9.0 52, not a significant gap (McNemar p = 0.48); wcat reads 2.5× less input per correct answer and
+  messages, 376 chats, totals only), 79 questions in the owner's words, 14 of them without an answer. wcat 3.10.48 55
+  of 79 and qmd 2.9.0 51, not a significant gap (McNemar p = 0.48); wcat reads 2.5× less input per correct answer and
   its sessions take about twice as long; grep over the raw export 41 (not ranked). One run (2026-12-09, rescored the
   same day after a fix to the answer keys' scoring rule and a check that the key audit read every row's citations
-  the same way).
+  the same way, then a first-person rule in that audit).
 
 - [agent-memory-trials](agent-memory-trials/README.md): Danil Pismenny's agent memory design on synthetic Russian
   rules, Hermes with gpt-5.6-terra: with one frozen top-5 search memo applies 30 of 78 known rules (Mem0 and

@@ -11,8 +11,11 @@ touched, and the extended-key totals below are the corrected ones.
 **Fairness check:** the audit turned the message ids wcat cites into candidates exactly. qmd and grep cite chat, day
 and sender in prose, and that match lost candidates: a cap per answer cut some, and qmd's line citations were not
 read. The audit now reads every row the same way (ids, chat and day and sender, quoted text, qmd's line citations)
-with no cap. It ran on the 109 candidates it had missed: one more message answers, cited only by qmd. qmd gains one
-question, so the extended-key totals are now wcat 56, qmd 52, grep 41.
+with no cap. It ran on the 109 candidates it had missed: one more message answers, cited only by qmd.
+
+**First-person rule:** question F1 asks where the asker went and why the asker was refused, and the audit had
+accepted messages about other people's visits, so F1 is now wrong for every row and a first-person question counts
+only messages about the asker. Extended-key totals: wcat 55, qmd 51, grep 41.
 
 ## Summary
 
@@ -22,16 +25,16 @@ question, so the extended-key totals are now wcat 56, qmd 52, grep 41.
   in the archive and 14 whose answer is in no message.
 - **Agent.** The same agent for every row: Hermes with gpt-5.6-terra through a Codex sign-in, one session per
   question, at most 30 memory calls.
-- **Result.** wcat 3.10.48 answers 56 of 79 and qmd 2.9.0 answers 52 (50 and 49 with the original keys). The gap is
+- **Result.** wcat 3.10.48 answers 55 of 79 and qmd 2.9.0 answers 51 (50 and 49 with the original keys). The gap is
   not significant: 11 questions only wcat got right and 7 only qmd got right, exact McNemar p = 0.48.
-- **Cost.** wcat reads 2.3× less input per session: 65K input tokens against 149K, 92K per correct answer against
-  226K.
+- **Cost.** wcat reads 2.3× less input per session: 65K input tokens against 149K, 94K per correct answer against
+  231K.
 - **Time.** wcat sessions take about twice as long (105 s against 55 s on average), almost all of it inside wcat's
   search on a 10 GB store, on a machine shared with other work.
 - **The grep reference row** (the same agent with the raw export and `rg`, `jq` and Python) answers 41 of 79. It is a
   reference, not a contestant, and is not ranked.
 
-<!-- numbers: runs/full/full-run sha256:d3141072902f (private run folder) -->
+<!-- numbers: runs/full/full-run sha256:81d2f264693f (private run folder) -->
 
 ## Why this round was run
 
@@ -139,6 +142,12 @@ answers in messages the keys did not list. The owner ruled before any key change
   (wcat 43, qmd 67, grep 8, some cited by more than one row). One message was judged an answer, cited only by qmd.
   Both judges judged all three rows of that question again. In all, 17 messages were added to the keys of 7
   questions.
+- The owner then read F1: it asks about the asker's own visit, and its 2 added messages tell other people's. They
+  were removed, and the audit now gives the auditor the owner's name and marks the owner's messages. In a first-person
+  question a message counts only when the owner sent it, or it is addressed to the owner or quotes the owner about
+  the owner's own case. Every added message was checked again under this rule: the other 15 stay (13 in questions
+  not in the first person, 2 sent by the owner). Both judges judged F1 again. The keys now hold 15 added messages in
+  6 questions.
 
 ### Commands
 
@@ -151,17 +160,18 @@ python3 -I count.py <run folder> <question ids file>
 
 ## Results
 
-<!-- numbers: runs/full/full-run sha256:d3141072902f (private run folder) -->
+<!-- numbers: runs/full/full-run sha256:81d2f264693f (private run folder) -->
 
 ### Correct answers, 79 questions, one run
 
 | Row | Original keys | Extended keys | Either judge (original / extended) |
 |---|---:|---:|---:|
-| wcat | 50 | 56 | 51 / 57 |
-| qmd | 49 | 52 | 52 / 56 |
+| wcat | 50 | 55 | 51 / 56 |
+| qmd | 49 | 51 | 52 / 55 |
 | grep reference (not ranked) | 39 | 41 | 42 / 44 |
 
-Before the rescoring the extended keys gave 51, 50 and 40, and before the fairness check 56, 51 and 41.
+Before the rescoring the extended keys gave 51, 50 and 40, before the fairness check 56, 51 and 41, and
+before the first-person rule 56, 52 and 41.
 
 By set, extended keys (original keys in brackets where different):
 
@@ -169,7 +179,7 @@ By set, extended keys (original keys in brackets where different):
 |---|---:|---:|---:|---:|
 | old | 30 | 18 (15) | 20 (18) | 13 (12) |
 | held | 20 | 17 (15) | 13 | 13 (12) |
-| fresh | 15 | 13 (12) | 13 (12) | 9 |
+| fresh | 15 | 12 | 12 | 9 |
 | unanswerable | 14 | 8 | 6 | 6 |
 
 **Paired comparison, wcat against qmd** (exact McNemar on the questions where only one of them is correct):
@@ -177,7 +187,7 @@ By set, extended keys (original keys in brackets where different):
 | Keys | Only wcat correct | Only qmd correct | Both | Neither | p |
 |---|---:|---:|---:|---:|---:|
 | original | 9 | 8 | 41 | 21 | 1.0 |
-| extended | 11 | 7 | 45 | 16 | 0.48 |
+| extended | 11 | 7 | 44 | 17 | 0.48 |
 
 With about 18 such questions, a gap would need to be about 14 against 4 to reach p < 0.05. This set cannot tell
 apart tools that differ by less than about 10 questions of 79.
@@ -189,8 +199,8 @@ questions. It was not run.
 
 | Row | Input tokens, mean | Input tokens per correct answer (original / extended) | Memory calls, mean (median) | Session seconds, mean (median) | Seconds inside memory calls, mean |
 |---|---:|---:|---:|---:|---:|
-| wcat | 65.3K | 103.1K / 92.1K | 7.2 (5) | 105.2 (78.7) | 65.7 |
-| qmd | 149.0K | 240.2K / 226.3K | 10.4 (8) | 55.1 (45.8) | 9.5 |
+| wcat | 65.3K | 103.1K / 93.7K | 7.2 (5) | 105.2 (78.7) | 65.7 |
+| qmd | 149.0K | 240.2K / 230.7K | 10.4 (8) | 55.1 (45.8) | 9.5 |
 | grep reference | 264.8K | 536.4K / 510.3K | 8.1 (7) | 163.7 (143.8) | 88.3 |
 
 Input tokens count cached input too, as the agent's log reports them. Spend: the agent and the GPT judge ran on the
@@ -199,7 +209,7 @@ not needed.
 
 ## What it showed
 
-- **wcat is ahead of qmd on real data, but not significantly.** 56 against 52 is a 4-question gap, and 79 questions
+- **wcat is ahead of qmd on real data, but not significantly.** 55 against 51 is a 4-question gap, and 79 questions
   cannot tell it from noise (p = 0.48). On the synthetic archive of round 3 they tied.
 - **wcat uses about 2.3× fewer input tokens** than qmd per session, and 2.5× fewer per correct answer.
   A likely cause, not measured here: qmd's agent reads whole day files, while wcat returns shorter passages.
@@ -207,7 +217,7 @@ not needed.
   The machine was loaded by other work, so this is not a clean speed number, but the gap is large enough to look at.
 - **The raw export is not an upper bound at this size.** The grep row reads the most and gets the fewest right
   answers (41). At 30M tokens of chats, searching a raw export by hand loses to an index.
-- **Some questions have no answer that any row finds.** 13 of 79 got no correct answer from any row with the extended
+- **Some questions have no answer that any row finds.** 14 of 79 got no correct answer from any row with the extended
   keys. 5 of them are unanswerable questions.
 
 ## Deviations from "each at its best"
@@ -221,10 +231,9 @@ not needed.
   the held set has been used once before. wcat's lead on the held set (17 against 13) is within noise.
 - **A split verdict counts as wrong.** The frozen design sent a split to a third read. That read was not done; the
   "either judge" column shows the other bound. Splits, extended keys: wcat 1, qmd 4, grep reference 3.
-- **The keys were extended after the run.** Scores are shown with both keys. The extension added 6 correct answers
-  to wcat, 3 to qmd and 2 to the grep reference. One question in both wcat's 6 and qmd's 3 rests on audit verdicts I
-  doubt: on a question about the asker's own visit, the audit accepted messages about other people's visits to the
-  same office. Without that question wcat has 55 and qmd 51.
+- **The keys were extended after the run.** Scores are shown with both keys. The extension added 5 correct answers
+  to wcat, 2 to qmd and 2 to the grep reference. A blind audit can still misread a question: one did on F1, and the
+  owner's reading overruled it.
 
 ## Not measured
 
