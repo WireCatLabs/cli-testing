@@ -605,3 +605,16 @@ Through cli-core's own code on synthetic vectors it kept recall@10 1.000 at ever
 3.8× smaller and warm time equal; the fill runs about 45,000 vectors a second, 2 s per writable open, while the float
 index keeps serving. cli-core 3.21.0 searches (by scan), writes and checks a migrated store
 ([int8-vector-index](int8-vector-index/README.md), 2026-12-11).
+
+## A vector index in its own file
+
+The owner then asked for a separate index file next to SQLite. On 454,842 Telegram vectors and 40 new questions,
+LanceDB 0.42 with IVF_PQ, its prefilter and `refineFactor(100)` at nprobes 100 kept recall@10 0.99–1.00 with no
+filter, the last 30 days, one chat in the last 30 days and one big group, at about 0.1 s on a cold index (37–55 MB
+read) against 1.1–1.4 s for int8 in SQLite; in a fresh process with its 241 MB library also cold, 0.54 s against
+1.09 s. Its defaults reach only 0.16–0.44. It
+costs a 241 MB native package per platform (none for Intel Macs), its own 1.4 GB copy of the vectors and a change log
+to keep it in step; adding 1,000 vectors took 20 ms plus 0.1 s to reindex, and it made no network call. A usearch HNSW
+file with a SQLite planner (exact below 20,000 rows, HNSW above) never reached 0.99, found 73 % for the big group,
+cannot change a mapped file, and read most of the file cold with a filter. int8 (shipped above) stays the
+no-dependency option; LanceDB is the owner's call ([vector-index-file](vector-index-file/README.md), 2026-12-11).
