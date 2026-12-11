@@ -569,3 +569,12 @@ query leads by the member index (1.8 s → 11 ms a word on a synthetic copy), an
 store with 22,000 contacts `search all` went 6.0 → 1.4 s for short questions and 14.1 → 1.9 s for long ones; pages
 that name no Telegram contact stayed hit for hit the same
 ([person-lane-latency](person-lane-latency/README.md), 2026-12-09).
+
+## Coverage notes that can change the answer
+
+On the owner's store every dated `wcat search all --compact` printed about 14 `# missing: coverage:` lines, a quarter
+of the output, for accounts no hit came from, accounts never synced, and a Telegram account wrongly said to start
+after the period asked (one chat synced in part reached back a week). Notes are now kept only for the hits' accounts
+and the ones `--source` names, and for every account on an answer where no word was found. Dated queries got 33-37 %
+shorter; `# more:` now prints the `--page 2` command instead of "change the words"
+([coverage-notes](coverage-notes/README.md), 2026-12-11).
