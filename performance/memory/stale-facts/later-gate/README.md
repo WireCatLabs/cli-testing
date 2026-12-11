@@ -2,6 +2,11 @@
 
 Run 2026-12-11. It follows [later](../later/README.md), which put `later` under the first `search all` hits.
 
+**Where it ended.** The owner chose ruling C for groups whose member count is unknown: size the group by the senders
+of its last 20 messages up to the hit. See [Ruling C](#ruling-c-size-a-group-by-its-recent-senders). It loses no
+answer on any set, shows the small group's unmarked correction, still gates a big job group, and its query costs
+about 0.01 ms. The rest of this page is the first round, which gated every group of unknown size.
+
 ## Why it was run
 
 Under each of the first 5 hits, `wcat search all --compact` prints the next newer message of the hit's chat as a
@@ -44,7 +49,9 @@ A next message is shown when:
     order.
   - [r3_keys.py](r3_keys.py) and [sf_keys.py](sf_keys.py) map a set's evidence to store refs.
   - [fixture.ts](fixture.ts) and [fixture-questions.json](fixture-questions.json) build the job-group fixture and
-    hold its 5 queries.
+    hold its 5 queries. `--no-count` builds the group with no member count, for ruling C.
+  - [size_cost.py](size_cost.py) times ruling C's size query on a store (read-only) and prints totals only.
+  - [paired_time.py](paired_time.py) times two builds' searches, paired per question.
 - **Builds.** "Before" is wcat on cli-core #3918's head (`3c26f87`), the page agents get now. "After" is the same
   install with cli-core's `dist` replaced by the `feat/later-gate` build (`0e878e4`, based on `3c26f87`).
 - **Query.** The question as written, `wcat search all '<question>' --compact`, default page (20 hits). Agents type
@@ -133,8 +140,10 @@ store:
 
 None of these rules lost an answer-only line.
 
-A line the gate hides can still read like a correction. In memory-r3's trail-running group, "Parking is £37" is
-followed by another member's "Wasn't it 35?", with no reply mark. No question needed it, but the gate hides that kind
+A line the gate hides can still read like a correction. In memory-r3's trail-running group, another member's
+"Wasn't it 35?" comes with no reply mark. **Correction (2026-12-11):** an earlier version said it follows "Parking is
+£37". On the page it sits under "Sounds like a calf strain to me." (question qdd78b0f0); "Parking is £37" comes two
+messages later. No question needed it, but the gate hides that kind
 of line in any group of unknown size.
 
 The first 99-page run with the gate build was disturbed by the other benchmark on the machine:
@@ -182,7 +191,7 @@ where that hit is in the top 5.
      itself (`groupMembersCount` in `src/telegram/map.ts`). A basic group carries it. A supergroup usually does not; only
      its full info does. So a small basic group would be known and kept, and a big public supergroup would mostly be
      unknown and gated. A small supergroup would be gated too.
-   - **Which way to go is the owner's call.**
+   - **The owner chose C**: estimate the size from the store. See [Ruling C](#ruling-c-size-a-group-by-its-recent-senders).
 
 ## What was not measured
 
@@ -190,11 +199,127 @@ where that hit is in the top 5.
   agent uses it.
 - **Few positive cases.** The owner's benchmark has 7 questions whose answer is only in a later line, and the
   synthetic sets have 1. Zero loss on 8 is not a rate.
-- **A correction from another member without a reply mark.** In a group of unknown or large size, the gate hides it.
-  No benchmark question needed one, but they exist (see "Wasn't it 35?" above).
+- **A correction from another member without a reply mark.** In a large group, the gate hides it. No benchmark
+  question needed one, but they exist (see "Wasn't it 35?" above). Under ruling C a group of unknown size with few
+  recent senders shows it.
 - **Agents' own queries.** Every page was searched with the question as written.
 - **memory-r2.** Its store was not kept, so it was not rerun.
 - **Big real groups with replies.** The owner's benchmark has no question about a big public group. The job-group
   fixture is synthetic, written for this check.
 - **Rare-word `later:` lines.** These can be noise in big groups too. They were left alone, because they carry the
   corrections the first `later` check was built for.
+
+## Ruling C: size a group by its recent senders
+
+Run 2026-12-11, after the owner's ruling. The first round gated every group of unknown size. That hides a member's
+correction without a reply mark in a small supergroup, and Telegram supergroups usually have no stored member count.
+The owner chose C: when the member count is unknown, estimate the size from the store.
+
+### The rule, written before the measurement
+
+Written before any window count was read on the owner's store or around a benchmark hit. Already seen at that point:
+the senders among the latest 20, 50, 100 and 200 messages of each memory-r3 group (the trail-running group: 6, 11,
+21, 35).
+
+The next message in the hit's chat stays when any of these holds:
+1. the chat is a dialog or the owner's saved messages;
+2. the chat is a group with a stored member count of at most 10;
+3. the chat is a group with no stored member count, and its last N messages up to the hit come from at most 10
+   senders. The size is read once per chat per page, at that chat's best-ranked hit;
+4. it replies to the hit, comes from the hit's sender, or comes from the owner.
+
+Channels and chats of unknown kind keep rule 4 only. A channel's posts all have one sender, so a sender count would
+call every channel small.
+
+- **Fixed in advance:** the threshold is 10, the member-count threshold, not tuned. N is 20, 30 or 50 messages. A
+  window in days was not a candidate, because its cost grows with the group's traffic.
+- **Gates, all must hold:**
+  - G1: no lost "answer only in a later line" on every set;
+  - G2: memory-r3's "Wasn't it 35?" is shown;
+  - G3: the job group with no member count stays gated;
+  - G4: the query costs at most 1 ms, and search time is not noticeably worse.
+- **Pick:** the largest N that passes, because it is closest to the group's real size.
+
+### The pick: N = 20
+
+| N | senders at the "Wasn't it 35?" hit | G2 |
+| ---: | ---: | --- |
+| 20 | 8 | shown |
+| 30 | 11 | hidden |
+| 50 | 14 | hidden |
+
+So 20 is the only candidate that passes G2. The margin is 2 senders.
+
+### Results with N = 20
+
+**Lines hidden.** A next message is hidden only when rules 1 to 4 all fail. Computed with [gate.py](gate.py)
+`--window`:
+
+| Set | next-message lines | hidden, first round | hidden, C | of page bytes, C | answer-only lines | lost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Owner's 65 pages (#3918, `3c26f87`) | 294 | 148 | 43 | 1.3% | 9 | 0 |
+| Owner's 1,276 saved pages of every build | 5,748 | 2,897 | 828 | 2.0% | 167 | 0 |
+| memory-r3 held-out, 99 pages (`3c26f87`) | 100 | 40 | 2 | 0.0% | 1 | 0 |
+| Replaced-facts pilot, 10 pages | 21 | 7 | 0 | 0% | 0 | 0 |
+
+With N = 30 the owner's 65 pages would hide 84 lines (2.7%), and with N = 50, 114 lines (3.6%).
+
+**Observed with the C build.** These pages were run with the C build and with #3918's current head (`8f4d9fa`):
+
+| Set | pages | `later:` lines, base | C | bytes change | same hits in order | answer-only lines lost |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| Owner's 65 questions, real store | 65 | 298 | 255 | -1.3% | 65 of 65 | 0 of 9 |
+| memory-r3 held-out | 99 | 99 | 98 | -0.0% | 99 of 99 | 0 of 0 |
+| Job group with no member count | 5 | 25 | 5 | -15.7% | 5 of 5 | - |
+
+- **Owner's pages.** The C pages hid exactly the 43 lines (10,321 bytes) the computation predicted.
+- **memory-r3.** Same 99 questions, but the hits differ from the first round's pages on most of them. The base build,
+  the store copy or the models could each explain that; the cause was not checked. So both columns here are from this
+  round. The C build hid 1 line, as predicted, in a group whose last 20 messages had 11 senders. "Wasn't it 35?" is a
+  `later:` line under "Sounds like a calf strain to me." on the C page.
+- **Job group.** The group has no member count. Its last 20 messages have about 20 senders, so it is gated as in the
+  first round. Under the five queries, `later:` lines dropped from 25 to 5. The one line left on each page is the 1:1
+  chat's answer.
+
+**Why no answer can be lost by construction.** For each hit, C shows the next message or hides it. So each hit's
+`later:` list is either the list without any gate or the first round's list. Neither lost an answer-only line.
+
+### Cost
+
+- **The query.** It is one SELECT on the `messages_by_time (chat_id, sent_at desc)` index. It reads at most 20 index
+  rows and runs only when a next message fails rule 4 in a group with no member count. On the owner's store copy,
+  [size_cost.py](size_cost.py) timed it for the 258 top-5 hits in such groups on the 65 pages. The first call took
+  0.013 ms median and 0.047 ms at most. Warm calls took 0.007 ms median. A page runs it at most 5 times.
+- **Search time.** It was not noticeably worse. Each of the first 20 owner questions ran #3918's head, C, C and
+  #3918's head back to back. Each run was in its own jail: the store copy through a throwaway overlay, and no network.
+  - A page took 7.20 s median with #3918's head.
+  - C minus base: -0.017 s median, +0.021 s mean.
+  - The same build twice: +0.006 s median, -0.153 s mean. So the difference is inside the noise.
+
+  The four passes of all 65 questions first ran one after another, and C looked 0.68 s slower. The base build run
+  last was also slower than the base build run first. The machine's load rose from about 3 to 7 during those passes,
+  so the paired run above is the one to read. The harness scripts stay with the owner's data, because they hold its
+  paths. On the synthetic memory-r3 store, [paired_time.py](paired_time.py) over 10 questions gave +0.006 s with
+  `later` on and -0.034 s with `--no-later`.
+
+### What C showed
+
+1. **C keeps more and loses nothing.** On the owner's pages it hides 43 next-message lines instead of 148: 1.3% of the
+   page instead of 4.7%. The trade is about 3.4% more page bytes for showing more group talk.
+2. **The small-group correction is back.** "Wasn't it 35?" is shown, with a margin of 2 senders under the threshold.
+3. **A big public group is still gated with no member count.** In the job group, the last 20 messages have about 20
+   senders.
+4. **The window is short on purpose.** The trail-running group has 53 senders over its whole history. Any window
+   long enough to see that also hides the correction. So C sizes the talk around the hit, not the whole group.
+
+### What C did not measure
+
+- **A big group with a quiet stretch.** A big group where only a few people posted just before the hit counts as
+  small, and its next message is shown. That costs bytes, not answers.
+- **Senders not stored.** A message with no stored sender does not count as a sender, so such a group can look small.
+  This is also a byte cost.
+- **A live supergroup.** The owner's benchmark store has no member counts, and the synthetic groups are invented. No
+  live tg-cli store was checked.
+- **Two hits in one group.** The size is read at the group's best-ranked hit and reused for its other hits on the
+  page. A later hit in a different stretch of the same group could get a different verdict.
+

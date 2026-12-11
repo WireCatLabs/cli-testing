@@ -1,13 +1,15 @@
 // A big public job group for the `later:` gate: job posts, each followed by an advert from someone else, a few
 // replies and a poster going on, and one private chat where the next message is the answer.
 //
-//   node fixture.ts <cli-core dir with dist/> <store.db>
+//   node fixture.ts <cli-core dir with dist/> <store.db> [--no-count]
 //
 // Every name, handle and text is invented. Nothing here reads a real account or store.
 import { join } from "node:path"
 
-const [root, path] = process.argv.slice(2)
-if (!root || !path) throw new Error("usage: node fixture.ts <cli-core dir> <store.db>")
+const [root, path, count] = process.argv.slice(2)
+if (!root || !path) throw new Error("usage: node fixture.ts <cli-core dir> <store.db> [--no-count]")
+// A supergroup's member count is mostly not stored: `--no-count` builds the group as one.
+const unsized = count === "--no-count"
 const { openStore } = await import(join(root, "dist/store/index.js"))
 
 const account = { provider: "telegram", account: "100" }
@@ -70,7 +72,7 @@ await store.chats.saveChats(account, [
     kind: "group",
     unreadCount: 0,
     lastMessageAt: null,
-    participantsCount: 48_000,
+    participantsCount: unsized ? null : 48_000,
   },
   { id: "42", title: "Аня", kind: "dialog", unreadCount: 0, lastMessageAt: null, participantsCount: 2 },
 ])
