@@ -1,0 +1,40 @@
+{
+  "machine": {
+    "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+    "threads": 24,
+    "memoryGb": 59
+  },
+  "os": "linux 7.0.0-48-generic",
+  "node": "v24.19.0",
+  "results": [
+    {
+      "shape": "uniform",
+      "dims": 768,
+      "vectors": 100000,
+      "queries": 50,
+      "depth": 200,
+      "saveMs": 25166.561781,
+      "int8": {
+        "recall": 1,
+        "warmMedianMs": 92.9199110000045,
+        "byDepth": {
+          "100": 1,
+          "200": 1,
+          "400": 1,
+          "1000": 1
+        },
+        "indexBytes": 82604032,
+        "fillMs": 2106.537532000002
+      },
+      "float": {
+        "recall": 1,
+        "warmMedianMs": 90.8369939999975,
+        "indexBytes": 314134528,
+        "dropMs": 46.994444999989355,
+        "bytesAfterDrop": 28672
+      },
+      "embeddingsBytes": 410615808,
+      "fileBytes": 859369472
+    }
+  ]
+}
