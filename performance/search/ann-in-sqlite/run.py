@@ -23,9 +23,25 @@ VECTORLITE = Path(__file__).with_name("vectorlite.ts")
 USEARCH = Path(__file__).with_name("usearch.ts")
 
 
+# The separate-index study (../vector-index-file): <db> is "<sqlite file>,<index file>,<options>" for hybrid and
+# "<lance folder>,<options>" for lance.
+HYBRID = Path(__file__).parent.parent / "vector-index-file" / "hybrid.ts"
+LANCE = Path(__file__).parent.parent / "vector-index-file" / "lance.ts"
+
+
+def files(db: str) -> list[str]:
+  found = []
+  for part in db.split(","):
+    if os.path.isdir(part):
+      found += [os.path.join(root, name) for root, _, names in os.walk(part) for name in names]
+    else:
+      found += [part + suffix for suffix in ("", "-wal", "-shm")]
+  return found
+
+
 def evict(db: str) -> None:
-  for path in [part + suffix for part in db.split(",") for suffix in ("", "-wal", "-shm")]:
-    if not os.path.exists(path):
+  for path in files(db):
+    if not os.path.isfile(path):
       continue
     fd = os.open(path, os.O_RDONLY)
     try:
@@ -37,7 +53,11 @@ def evict(db: str) -> None:
 
 def bench(family: str, db: str, queries: str, depth: int, filter_: dict, first: int, last: int, passes: int) -> dict:
   tail = [queries, str(depth), json.dumps(filter_), str(first), str(last), str(passes)]
-  if family == "usearch":
+  if family == "hybrid":
+    args = ["node", str(HYBRID), "query", db, *tail]
+  elif family == "lance":
+    args = ["node", str(LANCE), "query", db, *tail]
+  elif family == "usearch":
     args = ["node", str(USEARCH), "query", db, *tail]
   elif family == "vectorlite":
     args = ["node", str(VECTORLITE), "query", *db.split(","), *tail]
@@ -60,7 +80,7 @@ def main() -> None:
   count = len(truth["none"]["top"])
   out = csv.writer(sys.stdout)
   out.writerow(["family", "depth", "filter", "filter_rows", "mode", "recall10", "recall50", "median_ms", "p90_ms",
-                "open_ms", "read_mb_median", "max_rss_mb", "load1"])
+                "open_ms", "read_mb_median", "max_rss_mb", "load1", "rss_anon_mb", "rss_file_mb", "extra"])
   detail = open(detail_path, "a", newline="") if detail_path else None
   detail_out = csv.writer(detail) if detail else None
   for name in names.split(","):
@@ -68,10 +88,12 @@ def main() -> None:
     for depth in [int(d) for d in depths.split(",")]:
       for mode in modes.split(","):
         load = os.getloadavg()[0]
+        anon, mapped = 0.0, 0.0
         if mode == "warm":
           result = bench(family, db, queries, depth, filters[name], 0, count - 1, 2)
           rows = [row for row in result["rows"] if row["pass"] == 2]
           reads, rss, opens = [result["readBytes"] / 1e6], result["maxRssKb"] / 1024, [result["openMs"]]
+          anon, mapped = result.get("rssAnonKb", 0) / 1024, result.get("rssFileKb", 0) / 1024
         else:
           rows, reads, rss, opens = [], [], 0.0, []
           for q in range(count):
@@ -81,12 +103,21 @@ def main() -> None:
             reads.append(result["readBytes"] / 1e6)
             opens.append(result["openMs"])
             rss = max(rss, result["maxRssKb"] / 1024)
+            anon = max(anon, result.get("rssAnonKb", 0) / 1024)
+            mapped = max(mapped, result.get("rssFileKb", 0) / 1024)
+        # Per-query notes a variant reports (which path the planner took, how many candidates it pulled, short
+        # answers), as counts per value.
+        notes: dict[str, int] = {}
+        for r in rows:
+          for key, value in r.get("note", {}).items():
+            notes[f"{key}={value}"] = notes.get(f"{key}={value}", 0) + 1
         recall10 = statistics.mean(len(set(r["ids"][:10]) & set(top[r["q"]][:10])) / max(1, min(10, len(top[r["q"]]))) for r in rows)
         recall50 = statistics.mean(len(set(r["ids"][:50]) & set(top[r["q"]][:50])) / max(1, len(top[r["q"]])) for r in rows)
         ms = [r["ms"] for r in rows]
         out.writerow([family, depth, name, truth[name]["size"], mode, f"{recall10:.4f}", f"{recall50:.4f}",
                       f"{statistics.median(ms):.1f}", f"{quantile(ms, 0.9):.1f}", f"{statistics.median(opens):.1f}",
-                      f"{statistics.median(reads):.1f}", f"{rss:.0f}", f"{load:.1f}"])
+                      f"{statistics.median(reads):.1f}", f"{rss:.0f}", f"{load:.1f}", f"{anon:.0f}", f"{mapped:.0f}",
+                      " ".join(f"{k}:{v}" for k, v in sorted(notes.items()))])
         sys.stdout.flush()
         if detail_out:
           for r in rows:

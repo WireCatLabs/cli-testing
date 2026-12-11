@@ -11,13 +11,14 @@ from pathlib import Path
 
 def main() -> None:
   folder = Path(sys.argv[1])
-  print("| Variant | Depth | Filter | Mode | Recall@10 | Recall@50 | Median ms | p90 ms | Read MB | RSS MB | Load |")
-  print("|---|---|---|---|---|---|---|---|---|---|---|")
+  print("| Variant | Depth | Filter | Mode | Recall@10 | Recall@50 | Median ms | p90 ms | Read MB | RSS MB | Load | "
+        "Heap MB | Mapped MB | Notes |")
+  print("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
   for path in sorted(folder.glob("*.warm.csv")) + sorted(folder.glob("*.cold.csv")):
     for row in csv.DictReader(path.open()):
       print(f"| {path.name.split('.')[0]} | {row['depth']} | {row['filter']} | {row['mode']} | {row['recall10']} | "
             f"{row['recall50']} | {row['median_ms']} | {row['p90_ms']} | {row['read_mb_median']} | {row['max_rss_mb']} | "
-            f"{row['load1']} |")
+            f"{row['load1']} | {row.get('rss_anon_mb', '')} | {row.get('rss_file_mb', '')} | {row.get('extra', '')} |")
   print()
   print("| Variant | Vectors | Build s | Index MB | Side tables MB | Insert 1,000 ms | Delete 1,000 ms |")
   print("|---|---|---|---|---|---|---|")

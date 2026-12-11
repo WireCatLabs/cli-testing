@@ -52,6 +52,13 @@ const readQueries = (path: string) => {
   return Array.from({ length: all.length / DIMS }, (_, n) => all.slice(n * DIMS, (n + 1) * DIMS))
 }
 
+// maxRSS counts memory-mapped file pages with the heap; the split shows what a mapped index really costs.
+export const residentKb = () => {
+  const status = readFileSync("/proc/self/status", "utf8")
+  const field = (name: string) => Number(new RegExp(`${name}:\\s+(\\d+)`).exec(status)?.[1] ?? 0)
+  return { rssAnonKb: field("RssAnon"), rssFileKb: field("RssFile") }
+}
+
 const blob = (vector: Float32Array | Int8Array) => new Uint8Array(vector.buffer, vector.byteOffset, vector.byteLength)
 
 // Each vector scaled by its own largest value: cosine does not change with a vector's length, so this keeps the most
@@ -261,8 +268,11 @@ const query = (
       rows.push({ q, pass, ms: performance.now() - started, ids })
     }
   const usage = process.resourceUsage()
+  const memory = residentKb()
   database.close()
-  process.stdout.write(`${JSON.stringify({ openMs, readBytes: usage.fsRead * 512, maxRssKb: usage.maxRSS, rows })}\n`)
+  process.stdout.write(
+    `${JSON.stringify({ openMs, readBytes: usage.fsRead * 512, maxRssKb: usage.maxRSS, ...memory, rows })}\n`,
+  )
 }
 
 const truth = (prefix: string, queriesPath: string, filtersPath: string, out: string, count?: number) => {
