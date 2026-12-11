@@ -12,6 +12,10 @@ A test on the owner's real data follows [Testing agents on real data](../../docs
   included; correct 25 of 28 (Claude) and 28 of 28 (Codex, same Claude judge); gcal-cli and files-cli were
   unreleased builds of main (2026-12-03).
 
+- [provider-tier](provider-tier/README.md) — design, not run: Claude Code, Codex CLI, Antigravity CLI and opencode
+  with Kimi, several model tiers each, the same local wcat build on memory-r3's synthetic archive, 24 questions drawn
+  by a fixed rule, 2 runs per cell; the sandbox for Gemini and Kimi, cost and the owner's decisions (2026-12-11).
+
 - [output-size](output-size/README.md) — bytes and tokens of one answer under `--json`, `--json=<fields>`,
   `--jsonl`, `--brief` and the default text (2026-10-15). `messages list --brief` now trims listed messages: 863
   to 491 bytes per message on a synthetic job group (2026-12-11).
