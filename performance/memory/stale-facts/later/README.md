@@ -116,4 +116,5 @@ note excerpts: most hits here are notes (interpretation, not measured apart).
   showed no `later` in 3.8.0; it prints each later record as an indented line under its hit since the release in
   [person](../person/README.md).
 - **No real data.** How often `later` brings noise on a real store, with long chats and many notes, is not known.
+  [later-gate](../later-gate/README.md) (2026-12-11) counts it for the chat's next message on the owner's benchmark.
 - **Corrections older than 30 days**, or written in words that share no rare term with the old fact, are not found.

@@ -13,7 +13,8 @@ A test on the owner's real data follows [Testing agents on real data](../../docs
   unreleased builds of main (2026-12-03).
 
 - [output-size](output-size/README.md) — bytes and tokens of one answer under `--json`, `--json=<fields>`,
-  `--jsonl`, `--brief` and the default text (2026-10-15).
+  `--jsonl`, `--brief` and the default text (2026-10-15). `messages list --brief` now trims listed messages: 863
+  to 491 bytes per message on a synthetic job group (2026-12-11).
 
 - [meeting-workflows](meeting-workflows/README.md) — full meeting searches, alias pagination and cited passage reads: process count, time, output and retained evidence, plus reviewed Zoom/Memo findings acceptance.
 

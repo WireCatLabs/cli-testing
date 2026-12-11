@@ -81,3 +81,85 @@ searches, `ref,timestamp,text` for `messages list`, `ref,title` for `chats list`
 - Time. Output options change bytes, not the work of the query; speed was not timed.
 - MAX (`max`) and other CLIs. They share cli-core, but their answers were not run.
 - Whether an agent does the task as well with the trimmed fields. That needs an agent run, not a byte count.
+
+## `messages list --brief` trims listed messages (2026-12-11)
+
+### Why it was run
+
+In an outreach test on the owner's store (tg 0.147.1), agents read big public Telegram groups to find people who
+need a service ("ищу дизайнера"). They used `tg <profile> messages list <chat> --brief` in a pipe. Every message
+still came back whole: `provider_metadata` (views, forwards, the reply graph), `reactions`, `edited_at`, `outgoing`,
+`provider`, `account`, `chat_id`, and each attachment's size and dimensions. The table above had already shown that
+`--brief` changed nothing on tg.
+
+**The question.** Is that intended? If not, what should `--brief` keep for a listed message, and how many bytes does
+it save?
+
+**The decision it fed.** The fix in cli-core [#3935](https://github.com/WireCatLabs/cli-core/pull/3935).
+`--brief` was built for found messages. cli-core's `atDetail` cut only a hit with an `excerpt`, and a listed
+message has none, so it passed through whole. This was a gap, not a rule. No handbook rule covers `--brief`. The
+fix follows these:
+- WC-OUT-23: the default answer and `--json` stay whole.
+- WC-OUT-21: the envelope stays.
+- WC-OUT-24: `--compact` still refuses `--brief`.
+- WC-OUT-11: one shape for every messenger CLI, because the fix is in cli-core.
+
+### What `--brief` keeps
+
+The owner's rule is that accuracy beats tokens, so `--brief` keeps everything that can hold an answer or the next
+step:
+- `ref`, `id` and the time;
+- the sender, and how to reach them (`sender_id`, `sender_name`, `sender_username`, and `sender_is_me` when true);
+- the whole `text`, and `transcript`;
+- the replied and forwarded message (id, sender, text), `reply_to_id` and `thread_id`;
+- each attachment's `kind`, `url`, `name`, `title`, `local_path`, `contact` and `buttons`;
+- a mail's subject and people;
+- the message's public link (`provider_metadata.link`).
+
+It drops:
+- `provider`, `account` and `chat_id`, which are all in `ref`;
+- `edited_at`, `outgoing`, `reactions`, `mentions` and `delivery`;
+- the rest of `provider_metadata`;
+- attachment mime, size and dimensions.
+
+### Setup
+
+- [`brief-list.ts`](brief-list.ts) runs cli-core's own shared `messages list` command on its fake adapter, piped
+  (`tty: false`). The input is 50 invented messages of a big job group, shaped as tg 0.147 maps a Telegram message:
+  - every fifth message is a job post, the rest are adverts;
+  - every fourth is a reply with its quoted text;
+  - reactions on every third, an edit on every fifth;
+  - a photo or a PDF on every tenth;
+  - views, forwards, link and reply graph on every message.
+
+  The texts are Russian, so most letters take 2 bytes.
+- cli-core builds: the fix branch (on main 3.21.0), and for "before" a build on #3918's head `3c26f87`, which does
+  not have the fix. Node v24, AMD Ryzen AI 9 HX 470. Run:
+  `node brief-list.ts <cli-core dir>`. Each run gives the same bytes.
+
+### Results
+
+| Build | Output | bytes | messages | bytes per message | vs default |
+| --- | --- | ---: | ---: | ---: | ---: |
+| before the fix (on `3c26f87`) | piped, default | 43,163 | 50 | 863 | - |
+| before the fix | `--brief` | 43,163 | 50 | 863 | 0% |
+| with the fix (#3935 branch) | piped, default | 43,164 | 50 | 863 | - |
+| with the fix | `--brief` | 24,546 | 50 | 491 | -43% |
+| with the fix | `--json=items.ref,items.timestamp,items.text` | 12,875 | 50 | 258 | -70% |
+
+The two default rows differ by one byte. It is likely a field about the run itself, since the messages are the same
+(not checked).
+
+### What it showed
+
+- `--brief` now cuts a listed message by 43% and keeps the sender, the reply and the links an outreach step needs.
+- `--json=<fields>` is still the smallest. It also drops the sender and the reply, so it suits a scan, not a step
+  that writes to someone.
+
+### Not measured
+
+- **Real messages.** Real group messages are longer and carry more attachments. The share saved depends on the text
+  length.
+- **Tokens.** Only bytes were counted.
+- **`--compact`.** It was not compared here. It is the form the wcat skill tells agents to use.
+- **Agent outcomes.** No agent run checked whether answers stay as good with `--brief`.
