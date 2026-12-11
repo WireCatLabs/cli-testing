@@ -589,6 +589,14 @@ cli-core #3933: the organizations member count (1.03 → 0.01 s) and the mail th
 longest threads, same pieces). Unrelated hits for a one-word query came from meaning search; EmbeddingGemma has no floor, no
 Gemma floor was ever measured, and e5-small's runs found none that kept the answers, so nothing changed ([search-all-real-store](search-all-real-store/README.md), 2026-12-11).
 
+With the int8 index (store version 95) a cold search still read about 880 MB in 15–21 s. No index was missing: 500 MB
+is the brute-force vector scan, and the store's pages are scattered (2.57 GB free pages; the int8 vector partition read
+4–7× faster from a compact copy), so the cold read ran at 40–120 MB/s. Four statements read more than their answers
+needed and are fixed in cli-core #3940: the messages words statement read whole rows for a sender id and walked every
+message attachment (2.3 → 0.45 s cold), the note links scanned the table per note (0.5 → 0.03 s), and meaning inside a
+notes filter checked liveness per chunk (1.0 → 0.3 s warm). Compacting the store is the owner's decision
+([search-all-cold-reads](search-all-cold-reads/README.md), 2026-12-11).
+
 ## Search by meaning without reading every vector
 
 sqlite-vec's `vec0` is brute force: a search reads every vector of its partition, and the chat and date filters are
