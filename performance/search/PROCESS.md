@@ -599,3 +599,9 @@ the index by 1 GB. sqlite-vec 0.1.10-alpha.4's DiskANN read 12 MB (0.19 s) but r
 partition keys and metadata, silently ignores `rowid IN`, and took 272 s to delete 1,000 rows; its built-in rescore
 keeps a second float copy and adds nothing over int8. A month partition key helps dated searches only. Recommended:
 int8 in cli-core, a draft first ([ann-in-sqlite](ann-in-sqlite/README.md), 2026-12-11).
+
+cli-core ships it as store version 95: an `int8` table per model, rescored on 200 candidates by the float vectors.
+Through cli-core's own code on synthetic vectors it kept recall@10 1.000 at every model width (384–3,072), the index
+3.8× smaller and warm time equal; the fill runs about 45,000 vectors a second, 2 s per writable open, while the float
+index keeps serving. cli-core 3.21.0 searches (by scan), writes and checks a migrated store
+([int8-vector-index](int8-vector-index/README.md), 2026-12-11).

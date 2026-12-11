@@ -1,0 +1,38 @@
+{
+  "oldVersion": "3.21.0",
+  "made": {
+    "index": {
+      "table": "vector_index_int8_1",
+      "dims": 768,
+      "ready": true,
+      "format": "int8"
+    }
+  },
+  "old": {
+    "answers": [10, 10, 10, 10, 10],
+    "healthOk": true,
+    "row": {
+      "ready": 2,
+      "format": "int8",
+      "building": null
+    },
+    "floatRows": 0
+  },
+  "new": {
+    "counts": [
+      {
+        "model": "local:synthetic:768",
+        "dims": 768,
+        "ready": true,
+        "indexed": 1600,
+        "expected": 1600,
+        "missing": 0,
+        "extra": 0
+      }
+    ],
+    "sameAsOld": true,
+    "scanSameAsOld": true,
+    "keptOfScan": 50,
+    "keptOfOld": 50
+  }
+}

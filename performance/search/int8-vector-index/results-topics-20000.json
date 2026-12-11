@@ -1,0 +1,127 @@
+{
+  "machine": {
+    "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+    "threads": 24,
+    "memoryGb": 59
+  },
+  "os": "linux 7.0.0-48-generic",
+  "node": "v24.19.0",
+  "results": [
+    {
+      "shape": "topics",
+      "dims": 384,
+      "vectors": 20000,
+      "queries": 50,
+      "depth": 200,
+      "saveMs": 4136.703738,
+      "int8": {
+        "recall": 1,
+        "warmMedianMs": 12.45231000000058,
+        "byDepth": {
+          "100": 1,
+          "200": 1,
+          "400": 1,
+          "1000": 1
+        },
+        "indexBytes": 8970240,
+        "fillMs": 357.96300599999995
+      },
+      "float": {
+        "recall": 1,
+        "warmMedianMs": 11.291416000000027,
+        "indexBytes": 32591872,
+        "dropMs": 11.992835999999443,
+        "bytesAfterDrop": 28672
+      },
+      "embeddingsBytes": 41058304,
+      "fileBytes": 96104448
+    },
+    {
+      "shape": "topics",
+      "dims": 1024,
+      "vectors": 20000,
+      "queries": 50,
+      "depth": 200,
+      "saveMs": 5111.113728,
+      "int8": {
+        "recall": 1,
+        "warmMedianMs": 26.707540999999765,
+        "byDepth": {
+          "100": 1,
+          "200": 1,
+          "400": 1,
+          "1000": 1
+        },
+        "indexBytes": 22093824,
+        "fillMs": 456.20543700000053
+      },
+      "float": {
+        "recall": 1,
+        "warmMedianMs": 27.710747999997693,
+        "indexBytes": 85073920,
+        "dropMs": 25.65910900000017,
+        "bytesAfterDrop": 28672
+      },
+      "embeddingsBytes": 92188672,
+      "fileBytes": 214196224
+    },
+    {
+      "shape": "topics",
+      "dims": 1536,
+      "vectors": 20000,
+      "queries": 50,
+      "depth": 200,
+      "saveMs": 6408.8723119999995,
+      "int8": {
+        "recall": 1,
+        "warmMedianMs": 36.850226000002294,
+        "byDepth": {
+          "100": 1,
+          "200": 1,
+          "400": 1,
+          "1000": 1
+        },
+        "indexBytes": 32591872,
+        "fillMs": 499.8366270000115
+      },
+      "float": {
+        "recall": 1,
+        "warmMedianMs": 40.56421200001205,
+        "indexBytes": 127086592,
+        "dropMs": 22.623258999999962,
+        "bytesAfterDrop": 28672
+      },
+      "embeddingsBytes": 164032512,
+      "fileBytes": 339599360
+    },
+    {
+      "shape": "topics",
+      "dims": 3072,
+      "vectors": 20000,
+      "queries": 50,
+      "depth": 200,
+      "saveMs": 10171.970430000001,
+      "int8": {
+        "recall": 1,
+        "warmMedianMs": 73.00257100000454,
+        "byDepth": {
+          "100": 1,
+          "200": 1,
+          "400": 1,
+          "1000": 1
+        },
+        "indexBytes": 64090112,
+        "fillMs": 1739.585659000004
+      },
+      "float": {
+        "recall": 1,
+        "warmMedianMs": 80.01667300000554,
+        "indexBytes": 253009920,
+        "dropMs": 41.72692900002585,
+        "bytesAfterDrop": 28672
+      },
+      "embeddingsBytes": 256028672,
+      "fileBytes": 592166912
+    }
+  ]
+}
