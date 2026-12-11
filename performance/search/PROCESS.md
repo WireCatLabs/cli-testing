@@ -588,3 +588,14 @@ name-like word on the contacts query that cli-core 3.20.5 already fixed. Two war
 cli-core #3933: the organizations member count (1.03 → 0.01 s) and the mail thread cut (6.1 → 0.7 s on the 200
 longest threads, same pieces). Unrelated hits for a one-word query came from meaning search; EmbeddingGemma has no floor, no
 Gemma floor was ever measured, and e5-small's runs found none that kept the answers, so nothing changed ([search-all-real-store](search-all-real-store/README.md), 2026-12-11).
+
+## Search by meaning without reading every vector
+
+sqlite-vec's `vec0` is brute force: a search reads every vector of its partition, and the chat and date filters are
+checked during that scan, so they do not cut the bytes (1,438 MB read cold with or without "one chat, last 30 days").
+On the owner's 438,892 Telegram message vectors, an `int8[768]` index on today's sqlite-vec 0.1.9, quantized in SQL
+and rescored on 100 candidates, kept recall@10 1.000 with every filter, cut a cold search 3.1 → 1.3 s (426 MB) and
+the index by 1 GB. sqlite-vec 0.1.10-alpha.4's DiskANN read 12 MB (0.19 s) but reached recall@10 0.96, refuses
+partition keys and metadata, silently ignores `rowid IN`, and took 272 s to delete 1,000 rows; its built-in rescore
+keeps a second float copy and adds nothing over int8. A month partition key helps dated searches only. Recommended:
+int8 in cli-core, a draft first ([ann-in-sqlite](ann-in-sqlite/README.md), 2026-12-11).
