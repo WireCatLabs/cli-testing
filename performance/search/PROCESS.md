@@ -578,3 +578,13 @@ after the period asked (one chat synced in part reached back a week). Notes are 
 and the ones `--source` names, and for every account on an answer where no word was found. Dated queries got 33-37 %
 shorter; `# more:` now prints the `--page 2` command instead of "change the words"
 ([coverage-notes](coverage-notes/README.md), 2026-12-11).
+
+## Search all on the owner's store
+
+On the owner's 10 GB store a `search all` read 2.1–2.9 GB from disk when the file cache was cold (19–60 s): meaning
+search scans every vector of a partition, and the Telegram message partition alone is 1.36 GB. Running the lanes at
+once would not help, since `node:sqlite` reads on one thread. Warm, the installed wcat 3.12.2 spent 4.4–7.2 s per
+name-like word on the contacts query that cli-core 3.20.5 already fixed. Two warm costs left after it are fixed in
+cli-core #3933: the organizations member count (1.03 → 0.01 s) and the mail thread cut (6.1 → 0.7 s on the 200
+longest threads, same pieces). Unrelated hits for a one-word query came from meaning search; EmbeddingGemma has no floor, no
+Gemma floor was ever measured, and e5-small's runs found none that kept the answers, so nothing changed ([search-all-real-store](search-all-real-store/README.md), 2026-12-11).
