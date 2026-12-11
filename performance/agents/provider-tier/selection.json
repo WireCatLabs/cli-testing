@@ -1,0 +1,110 @@
+{
+  "seed": 20261211,
+  "cap_median_input_tokens": 100000,
+  "quotas": {
+    "single": 5,
+    "latest": 6,
+    "list": 3,
+    "multi": 3,
+    "date": 3,
+    "none": 4
+  },
+  "questions": [
+    {
+      "id": "q0300eb40",
+      "stratum": "single"
+    },
+    {
+      "id": "qd99c6a49",
+      "stratum": "single"
+    },
+    {
+      "id": "q63fb181a",
+      "stratum": "single"
+    },
+    {
+      "id": "qaaf578c2",
+      "stratum": "single"
+    },
+    {
+      "id": "qa76ae3e7",
+      "stratum": "single"
+    },
+    {
+      "id": "qab4b0a9c",
+      "stratum": "latest"
+    },
+    {
+      "id": "q2c32131f",
+      "stratum": "latest"
+    },
+    {
+      "id": "q1e7016d8",
+      "stratum": "latest"
+    },
+    {
+      "id": "q5217cd7d",
+      "stratum": "latest"
+    },
+    {
+      "id": "q5c8de2b4",
+      "stratum": "latest"
+    },
+    {
+      "id": "qecbf8e78",
+      "stratum": "latest"
+    },
+    {
+      "id": "qdd7dcaad",
+      "stratum": "list"
+    },
+    {
+      "id": "q632d7e19",
+      "stratum": "list"
+    },
+    {
+      "id": "qdba310f9",
+      "stratum": "list"
+    },
+    {
+      "id": "q102ae1b9",
+      "stratum": "multi"
+    },
+    {
+      "id": "qd917ac9e",
+      "stratum": "multi"
+    },
+    {
+      "id": "q19100137",
+      "stratum": "multi"
+    },
+    {
+      "id": "q3670b467",
+      "stratum": "date"
+    },
+    {
+      "id": "q777b2510",
+      "stratum": "date"
+    },
+    {
+      "id": "qbb907d2d",
+      "stratum": "date"
+    },
+    {
+      "id": "q05cf8c42",
+      "stratum": "none"
+    },
+    {
+      "id": "q91204651",
+      "stratum": "none"
+    },
+    {
+      "id": "qea8a30f3",
+      "stratum": "none"
+    },
+    {
+      "id": "q64b7ff1b",
+      "stratum": "none"
+    }
+  ]
+}
