@@ -626,3 +626,11 @@ to keep it in step; adding 1,000 vectors took 20 ms plus 0.1 s to reindex, and i
 file with a SQLite planner (exact below 20,000 rows, HNSW above) never reached 0.99, found 73 % for the big group,
 cannot change a mapped file, and read most of the file cold with a filter. int8 (shipped above) stays the
 no-dependency option; LanceDB is the owner's call ([vector-index-file](vector-index-file/README.md), 2026-12-11).
+
+The owner chose LanceDB as an option (`vector_backend: lancedb`), int8 staying the default. Through cli-core's own code
+on 200,000 synthetic vectors, asked for int8's 200 candidates, it was no faster cold: `refineFactor(100)` read 20,000
+full vectors. Asked for four times the limit it keeps recall@10 ≥ 0.99 under all four filters and is 3–4× faster than
+int8 warm, 3× cold with its library cached (0.26 against 0.81 s) and 1.2× with the library cold too. Catch-up of
+10,000 new vectors takes 0.27 s, after a fix the run prompted (one id list made SQLite walk every embedding: 158 s for
+5,000 ids)
+([lancedb-backend](lancedb-backend/README.md), 2026-12-11).

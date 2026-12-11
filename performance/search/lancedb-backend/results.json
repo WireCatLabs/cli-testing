@@ -1,0 +1,772 @@
+{
+  "build": {
+    "step": "build",
+    "environment": {
+      "node": "v24.19.0",
+      "platform": "linux 7.0.0-48-generic",
+      "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+      "cores": 24,
+      "memoryGb": 59
+    },
+    "vectors": 200000,
+    "dims": 768,
+    "filterRows": {
+      "none": 200000,
+      "broad": 66422,
+      "selective": 702,
+      "medium": 17967
+    },
+    "saveMs": 119864,
+    "buildMs": 20548,
+    "buildSteps": [
+      {
+        "ms": 156,
+        "line": "copying the vectors of local:synthetic:768 into <store folder>/vectors.lance/…"
+      },
+      {
+        "ms": 4297,
+        "line": "indexing 200000 vectors of local:synthetic:768 (IVF_PQ, 25 partitions)"
+      }
+    ],
+    "status": [
+      {
+        "model": "local:synthetic:768",
+        "folder": "<store folder>/vectors.lance/local_synthetic_768-550f4de4",
+        "bytes": 1267285770,
+        "rows": 200000,
+        "state": "ready",
+        "behind": 0,
+        "partitions": 25
+      }
+    ],
+    "bytes": {
+      "store": 1090314240,
+      "lance": 1267285770
+    }
+  },
+  "byDepth": {
+    "200 (the int8 depth)": {
+      "warm": {
+        "step": "warm",
+        "results": {
+          "lancedb": {
+            "none": {
+              "recall": 1,
+              "warmMedianMs": 106
+            },
+            "broad": {
+              "recall": 1,
+              "warmMedianMs": 102.3
+            },
+            "selective": {
+              "recall": 1,
+              "warmMedianMs": 23.3
+            },
+            "medium": {
+              "recall": 1,
+              "warmMedianMs": 107.7
+            }
+          },
+          "sqlite": {
+            "none": {
+              "recall": 1,
+              "warmMedianMs": 236.5
+            },
+            "broad": {
+              "recall": 1,
+              "warmMedianMs": 186.1
+            },
+            "selective": {
+              "recall": 1,
+              "warmMedianMs": 26
+            },
+            "medium": {
+              "recall": 1,
+              "warmMedianMs": 92.3
+            }
+          }
+        }
+      },
+      "cold": {
+        "step": "cold",
+        "libraryDropped": true,
+        "queriesPerFilter": 5,
+        "load": "6.79 8.21 6.66 2/3588 1534595",
+        "results": {
+          "lancedb": {
+            "none": {
+              "processMedianMs": 1406,
+              "searchMedianMs": 1155,
+              "readMedianMb": 228.8,
+              "recall": 1
+            },
+            "broad": {
+              "processMedianMs": 1424,
+              "searchMedianMs": 1153,
+              "readMedianMb": 229.6,
+              "recall": 1
+            },
+            "selective": {
+              "processMedianMs": 834,
+              "searchMedianMs": 608,
+              "readMedianMb": 112.5,
+              "recall": 1
+            },
+            "medium": {
+              "processMedianMs": 1297,
+              "searchMedianMs": 1063,
+              "readMedianMb": 216.5,
+              "recall": 1
+            }
+          },
+          "sqlite": {
+            "none": {
+              "processMedianMs": 1065,
+              "searchMedianMs": 839,
+              "readMedianMb": 201.5,
+              "recall": 1
+            },
+            "broad": {
+              "processMedianMs": 1067,
+              "searchMedianMs": 830,
+              "readMedianMb": 204.4,
+              "recall": 1
+            },
+            "selective": {
+              "processMedianMs": 937,
+              "searchMedianMs": 701,
+              "readMedianMb": 204.4,
+              "recall": 1
+            },
+            "medium": {
+              "processMedianMs": 929,
+              "searchMedianMs": 722,
+              "readMedianMb": 203.1,
+              "recall": 1
+            }
+          }
+        }
+      },
+      "coldDataOnly": {
+        "step": "cold",
+        "libraryDropped": false,
+        "queriesPerFilter": 5,
+        "load": "5.27 7.66 6.54 5/3642 1538809",
+        "results": {
+          "lancedb": {
+            "none": {
+              "processMedianMs": 1052,
+              "searchMedianMs": 818,
+              "readMedianMb": 142.4,
+              "recall": 1
+            },
+            "broad": {
+              "processMedianMs": 1041,
+              "searchMedianMs": 814,
+              "readMedianMb": 143.2,
+              "recall": 1
+            },
+            "selective": {
+              "processMedianMs": 523,
+              "searchMedianMs": 302,
+              "readMedianMb": 26.1,
+              "recall": 1
+            },
+            "medium": {
+              "processMedianMs": 971,
+              "searchMedianMs": 764,
+              "readMedianMb": 130.1,
+              "recall": 1
+            }
+          },
+          "sqlite": {
+            "none": {
+              "processMedianMs": 1011,
+              "searchMedianMs": 796,
+              "readMedianMb": 201.5,
+              "recall": 1
+            },
+            "broad": {
+              "processMedianMs": 980,
+              "searchMedianMs": 770,
+              "readMedianMb": 204.4,
+              "recall": 1
+            },
+            "selective": {
+              "processMedianMs": 950,
+              "searchMedianMs": 690,
+              "readMedianMb": 204.4,
+              "recall": 1
+            },
+            "medium": {
+              "processMedianMs": 1013,
+              "searchMedianMs": 761,
+              "readMedianMb": 203.1,
+              "recall": 1
+            }
+          }
+        }
+      }
+    },
+    "2x limit": {
+      "warm": {
+        "step": "warm",
+        "results": {
+          "lancedb": {
+            "none": {
+              "recall": 1,
+              "warmMedianMs": 29.5
+            },
+            "broad": {
+              "recall": 0.99,
+              "warmMedianMs": 30.4
+            },
+            "selective": {
+              "recall": 1,
+              "warmMedianMs": 15.3
+            },
+            "medium": {
+              "recall": 0.9625,
+              "warmMedianMs": 27.7
+            }
+          },
+          "sqlite": {
+            "none": {
+              "recall": 1,
+              "warmMedianMs": 152.8
+            },
+            "broad": {
+              "recall": 1,
+              "warmMedianMs": 135.1
+            },
+            "selective": {
+              "recall": 1,
+              "warmMedianMs": 18.1
+            },
+            "medium": {
+              "recall": 1,
+              "warmMedianMs": 79.1
+            }
+          }
+        }
+      },
+      "cold": {
+        "step": "cold",
+        "libraryDropped": true,
+        "queriesPerFilter": 5,
+        "load": "2.18 4.54 5.50 2/3585 1561810",
+        "results": {
+          "lancedb": {
+            "none": {
+              "processMedianMs": 716,
+              "searchMedianMs": 515,
+              "readMedianMb": 113.3,
+              "recall": 1
+            },
+            "broad": {
+              "processMedianMs": 730,
+              "searchMedianMs": 507,
+              "readMedianMb": 114.3,
+              "recall": 1
+            },
+            "selective": {
+              "processMedianMs": 731,
+              "searchMedianMs": 476,
+              "readMedianMb": 106.3,
+              "recall": 1
+            },
+            "medium": {
+              "processMedianMs": 791,
+              "searchMedianMs": 517,
+              "readMedianMb": 113.6,
+              "recall": 0.96
+            }
+          },
+          "sqlite": {
+            "none": {
+              "processMedianMs": 1004,
+              "searchMedianMs": 808,
+              "readMedianMb": 201.5,
+              "recall": 1
+            },
+            "broad": {
+              "processMedianMs": 991,
+              "searchMedianMs": 785,
+              "readMedianMb": 204.4,
+              "recall": 1
+            },
+            "selective": {
+              "processMedianMs": 909,
+              "searchMedianMs": 686,
+              "readMedianMb": 204.4,
+              "recall": 1
+            },
+            "medium": {
+              "processMedianMs": 961,
+              "searchMedianMs": 730,
+              "readMedianMb": 203.1,
+              "recall": 1
+            }
+          }
+        }
+      },
+      "coldDataOnly": {
+        "step": "cold",
+        "libraryDropped": false,
+        "queriesPerFilter": 5,
+        "load": "2.38 4.36 5.41 2/3600 1566153",
+        "results": {
+          "lancedb": {
+            "none": {
+              "processMedianMs": 400,
+              "searchMedianMs": 187,
+              "readMedianMb": 27.3,
+              "recall": 1
+            },
+            "broad": {
+              "processMedianMs": 403,
+              "searchMedianMs": 192,
+              "readMedianMb": 28.2,
+              "recall": 1
+            },
+            "selective": {
+              "processMedianMs": 347,
+              "searchMedianMs": 141,
+              "readMedianMb": 20.1,
+              "recall": 1
+            },
+            "medium": {
+              "processMedianMs": 411,
+              "searchMedianMs": 192,
+              "readMedianMb": 27.4,
+              "recall": 0.96
+            }
+          },
+          "sqlite": {
+            "none": {
+              "processMedianMs": 1042,
+              "searchMedianMs": 808,
+              "readMedianMb": 201.5,
+              "recall": 1
+            },
+            "broad": {
+              "processMedianMs": 1092,
+              "searchMedianMs": 875,
+              "readMedianMb": 204.4,
+              "recall": 1
+            },
+            "selective": {
+              "processMedianMs": 915,
+              "searchMedianMs": 689,
+              "readMedianMb": 204.4,
+              "recall": 1
+            },
+            "medium": {
+              "processMedianMs": 944,
+              "searchMedianMs": 738,
+              "readMedianMb": 203.1,
+              "recall": 1
+            }
+          }
+        }
+      }
+    },
+    "4x limit (shipped)": {
+      "warm": {
+        "step": "warm",
+        "results": {
+          "lancedb": {
+            "none": {
+              "recall": 1,
+              "warmMedianMs": 45.4
+            },
+            "broad": {
+              "recall": 0.9925,
+              "warmMedianMs": 43.7
+            },
+            "selective": {
+              "recall": 1,
+              "warmMedianMs": 15.7
+            },
+            "medium": {
+              "recall": 0.995,
+              "warmMedianMs": 43.6
+            }
+          },
+          "sqlite": {
+            "none": {
+              "recall": 1,
+              "warmMedianMs": 169
+            },
+            "broad": {
+              "recall": 1,
+              "warmMedianMs": 136.7
+            },
+            "selective": {
+              "recall": 1,
+              "warmMedianMs": 16.9
+            },
+            "medium": {
+              "recall": 1,
+              "warmMedianMs": 81.1
+            }
+          }
+        }
+      },
+      "cold": {
+        "step": "cold",
+        "libraryDropped": true,
+        "queriesPerFilter": 5,
+        "load": "3.19 3.72 4.75 1/3551 1609908",
+        "results": {
+          "lancedb": {
+            "none": {
+              "processMedianMs": 829,
+              "searchMedianMs": 582,
+              "readMedianMb": 126.2,
+              "recall": 1
+            },
+            "broad": {
+              "processMedianMs": 792,
+              "searchMedianMs": 576,
+              "readMedianMb": 127.3,
+              "recall": 1
+            },
+            "selective": {
+              "processMedianMs": 732,
+              "searchMedianMs": 482,
+              "readMedianMb": 107.1,
+              "recall": 1
+            },
+            "medium": {
+              "processMedianMs": 786,
+              "searchMedianMs": 576,
+              "readMedianMb": 126.5,
+              "recall": 1
+            }
+          },
+          "sqlite": {
+            "none": {
+              "processMedianMs": 1011,
+              "searchMedianMs": 808,
+              "readMedianMb": 201.5,
+              "recall": 1
+            },
+            "broad": {
+              "processMedianMs": 1012,
+              "searchMedianMs": 794,
+              "readMedianMb": 204.4,
+              "recall": 1
+            },
+            "selective": {
+              "processMedianMs": 891,
+              "searchMedianMs": 684,
+              "readMedianMb": 204.4,
+              "recall": 1
+            },
+            "medium": {
+              "processMedianMs": 960,
+              "searchMedianMs": 740,
+              "readMedianMb": 203.1,
+              "recall": 1
+            }
+          }
+        }
+      },
+      "coldDataOnly": {
+        "step": "cold",
+        "libraryDropped": false,
+        "queriesPerFilter": 5,
+        "load": "2.60 3.52 4.65 1/3526 1613282",
+        "results": {
+          "lancedb": {
+            "none": {
+              "processMedianMs": 458,
+              "searchMedianMs": 259,
+              "readMedianMb": 40.1,
+              "recall": 1
+            },
+            "broad": {
+              "processMedianMs": 466,
+              "searchMedianMs": 258,
+              "readMedianMb": 41,
+              "recall": 1
+            },
+            "selective": {
+              "processMedianMs": 369,
+              "searchMedianMs": 167,
+              "readMedianMb": 21,
+              "recall": 1
+            },
+            "medium": {
+              "processMedianMs": 470,
+              "searchMedianMs": 255,
+              "readMedianMb": 40.4,
+              "recall": 1
+            }
+          },
+          "sqlite": {
+            "none": {
+              "processMedianMs": 1014,
+              "searchMedianMs": 808,
+              "readMedianMb": 201.5,
+              "recall": 1
+            },
+            "broad": {
+              "processMedianMs": 1009,
+              "searchMedianMs": 793,
+              "readMedianMb": 204.4,
+              "recall": 1
+            },
+            "selective": {
+              "processMedianMs": 941,
+              "searchMedianMs": 694,
+              "readMedianMb": 204.4,
+              "recall": 1
+            },
+            "medium": {
+              "processMedianMs": 1023,
+              "searchMedianMs": 768,
+              "readMedianMb": 203.1,
+              "recall": 1
+            }
+          }
+        }
+      }
+    },
+    "10x limit": {
+      "warm": {
+        "step": "warm",
+        "results": {
+          "lancedb": {
+            "none": {
+              "recall": 1,
+              "warmMedianMs": 65.5
+            },
+            "broad": {
+              "recall": 1,
+              "warmMedianMs": 73.3
+            },
+            "selective": {
+              "recall": 1,
+              "warmMedianMs": 17.1
+            },
+            "medium": {
+              "recall": 1,
+              "warmMedianMs": 64.8
+            }
+          },
+          "sqlite": {
+            "none": {
+              "recall": 1,
+              "warmMedianMs": 163.6
+            },
+            "broad": {
+              "recall": 1,
+              "warmMedianMs": 140.2
+            },
+            "selective": {
+              "recall": 1,
+              "warmMedianMs": 19.1
+            },
+            "medium": {
+              "recall": 1,
+              "warmMedianMs": 84
+            }
+          }
+        }
+      },
+      "cold": {
+        "step": "cold",
+        "libraryDropped": true,
+        "queriesPerFilter": 5,
+        "load": "2.34 3.80 4.94 1/3746 1595282",
+        "results": {
+          "lancedb": {
+            "none": {
+              "processMedianMs": 1057,
+              "searchMedianMs": 801,
+              "readMedianMb": 164.5,
+              "recall": 1
+            },
+            "broad": {
+              "processMedianMs": 1080,
+              "searchMedianMs": 818,
+              "readMedianMb": 165.7,
+              "recall": 1
+            },
+            "selective": {
+              "processMedianMs": 832,
+              "searchMedianMs": 564,
+              "readMedianMb": 109.2,
+              "recall": 1
+            },
+            "medium": {
+              "processMedianMs": 1085,
+              "searchMedianMs": 803,
+              "readMedianMb": 164.7,
+              "recall": 1
+            }
+          },
+          "sqlite": {
+            "none": {
+              "processMedianMs": 1014,
+              "searchMedianMs": 807,
+              "readMedianMb": 201.5,
+              "recall": 1
+            },
+            "broad": {
+              "processMedianMs": 986,
+              "searchMedianMs": 785,
+              "readMedianMb": 204.4,
+              "recall": 1
+            },
+            "selective": {
+              "processMedianMs": 952,
+              "searchMedianMs": 694,
+              "readMedianMb": 204.4,
+              "recall": 1
+            },
+            "medium": {
+              "processMedianMs": 1020,
+              "searchMedianMs": 768,
+              "readMedianMb": 203.1,
+              "recall": 1
+            }
+          }
+        }
+      },
+      "coldDataOnly": {
+        "step": "cold",
+        "libraryDropped": false,
+        "queriesPerFilter": 5,
+        "load": "2.93 3.82 4.91 4/3737 1598904",
+        "results": {
+          "lancedb": {
+            "none": {
+              "processMedianMs": 732,
+              "searchMedianMs": 476,
+              "readMedianMb": 78.5,
+              "recall": 1
+            },
+            "broad": {
+              "processMedianMs": 757,
+              "searchMedianMs": 489,
+              "readMedianMb": 79.3,
+              "recall": 1
+            },
+            "selective": {
+              "processMedianMs": 429,
+              "searchMedianMs": 219,
+              "readMedianMb": 23,
+              "recall": 1
+            },
+            "medium": {
+              "processMedianMs": 670,
+              "searchMedianMs": 462,
+              "readMedianMb": 78.6,
+              "recall": 1
+            }
+          },
+          "sqlite": {
+            "none": {
+              "processMedianMs": 1014,
+              "searchMedianMs": 810,
+              "readMedianMb": 201.5,
+              "recall": 1
+            },
+            "broad": {
+              "processMedianMs": 1021,
+              "searchMedianMs": 789,
+              "readMedianMb": 204.4,
+              "recall": 1
+            },
+            "selective": {
+              "processMedianMs": 932,
+              "searchMedianMs": 697,
+              "readMedianMb": 204.4,
+              "recall": 1
+            },
+            "medium": {
+              "processMedianMs": 1095,
+              "searchMedianMs": 767,
+              "readMedianMb": 203.1,
+              "recall": 1
+            }
+          }
+        }
+      }
+    },
+    "20x limit": {
+      "warm": {
+        "lancedb": {
+          "none": {
+            "recall": 1,
+            "warmMedianMs": 104.9
+          },
+          "broad": {
+            "recall": 1,
+            "warmMedianMs": 102.5
+          },
+          "selective": {
+            "recall": 1,
+            "warmMedianMs": 19.8
+          },
+          "medium": {
+            "recall": 1,
+            "warmMedianMs": 98.3
+          }
+        }
+      }
+    }
+  },
+  "catchup": {
+    "step": "catchup",
+    "rows": [
+      {
+        "added": 100,
+        "journalEntries": 100,
+        "insertAndEmbedMs": 108,
+        "catchUpMs": 97,
+        "done": true,
+        "deleteMs": 251,
+        "catchUpDeleteMs": 12,
+        "deletedDone": true,
+        "lanceBytes": 1267606043
+      },
+      {
+        "added": 1000,
+        "journalEntries": 1000,
+        "insertAndEmbedMs": 415,
+        "catchUpMs": 44,
+        "done": true,
+        "deleteMs": 35,
+        "catchUpDeleteMs": 18,
+        "deletedDone": true,
+        "lanceBytes": 1270735484
+      },
+      {
+        "added": 10000,
+        "journalEntries": 10000,
+        "insertAndEmbedMs": 4111,
+        "catchUpMs": 266,
+        "done": true,
+        "deleteMs": 151,
+        "catchUpDeleteMs": 83,
+        "deletedDone": true,
+        "lanceBytes": 1301912648
+      }
+    ]
+  },
+  "settled": {
+    "step": "settled",
+    "bytesBefore": 1301912648,
+    "bytesAfter": 633706902
+  },
+  "catchUpBeforeFix": {
+    "ids": 5000,
+    "vectors": 200000,
+    "ms": 157596,
+    "note": "one derive query with k.id IN (list): SQLite walked every embedding of the model first"
+  }
+}
