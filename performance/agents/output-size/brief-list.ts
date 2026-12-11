@@ -109,7 +109,19 @@ const list = async (...flags: string[]): Promise<{ bytes: number; items: number 
     {
       streams,
       tty: false,
-      env: { TGX_PROFILE: "bench", TGX_STATE_DIR: join(home, "state"), TGX_CONFIG_DIR: join(home, "config") },
+      // The shared WireCat store is found by its own WIRECAT_* folders, not the tool's: without them the fixture's
+      // messages landed in the owner's real store (2026-12-11).
+      env: {
+        TGX_PROFILE: "bench",
+        TGX_STATE_DIR: join(home, "state"),
+        TGX_CONFIG_DIR: join(home, "config"),
+        WIRECAT_STATE_DIR: join(home, "wirecat-state"),
+        WIRECAT_CONFIG_DIR: join(home, "wirecat-config"),
+        HOME: home,
+        XDG_DATA_HOME: join(home, ".local/share"),
+        XDG_STATE_HOME: join(home, ".local/state"),
+        XDG_CONFIG_HOME: join(home, ".config"),
+      },
     },
   )
   if (code !== 0) throw new Error(`exit ${code}: ${streams.stderr.join("")}`)
