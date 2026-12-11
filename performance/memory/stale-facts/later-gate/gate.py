@@ -23,6 +23,7 @@ REF = re.compile(r"^(msg:([^/\s]+)/([^/\s]+)/([^/\s]+)/(\S+))")
 LATER = re.compile(r"^\s+later: (msg:([^/\s]+)/([^/\s]+)/([^/\s]+)/(\S+))")
 GAPS = (5, 15, 60)
 SIZES = (3, 5, 10, 20, 50)
+SMALL = 10
 
 
 def ref_of(m: re.Match):
@@ -73,6 +74,15 @@ class Store:
     ).fetchall()
     return sum(1 for (i,) in ids if i not in skip)
 
+  def window_senders(self, chat: int, until: int, n: int) -> int:
+    """The same SELECT as cli-core's `LaterIndex.senders`: people who sent the last n messages up to the hit."""
+    return self.db.execute(
+      "SELECT count(DISTINCT sender) FROM (SELECT coalesce(CAST(sender_identity_id AS TEXT), 'chat:' || "
+      "sender_chat_external_id) AS sender FROM messages WHERE chat_id = ? AND sent_at <= ? AND deleted_at IS NULL "
+      "ORDER BY sent_at DESC LIMIT ?)",
+      (chat, until, n),
+    ).fetchone()[0]
+
   def distinct_senders(self, chat: int) -> int:
     if chat not in self.senders:
       self.senders[chat] = self.db.execute(
@@ -82,10 +92,16 @@ class Store:
     return self.senders[chat]
 
 
-def rules():
+def rules(windows: list[int]):
   """Each rule says whether a next-in-chat line stays."""
   base = lambda r: r["dialog"] or r["reply"] or r["same_sender"] or r["owner"]  # noqa: E731
   out = {"always (today)": lambda r: True, "dialog or (a)(b)(c)": base}
+  for n in windows:
+    # Ruling C: a group with no member count is sized by the senders of its last n messages up to the hit.
+    out[f"C: dialog or group <= {SMALL} (count, else senders of last {n}) or (a)(b)(c)"] = (
+      lambda r, n=n: base(r) or (r["kind"] == "group" and r["members"] is None and r["window"][str(n)] <= SMALL)
+      or (r["kind"] == "group" and r["members"] is not None and r["members"] <= SMALL)
+    )
   for n in GAPS:
     out[f"dialog or (a)(b)(c) or (d) {n} min"] = lambda r, n=n: base(r) or r["gap_min"] <= n
   for k in SIZES:
@@ -105,6 +121,9 @@ def main() -> None:
   ap.add_argument("--out", required=True)
   ap.add_argument("--size", choices=["participants", "senders"], default="participants",
                   help="group size: the stored member count, or distinct senders stored when the count is unknown")
+  ap.add_argument("--window", type=int, action="append", default=[],
+                  help="also a ruling-C rule: a group with no count is sized by the senders of its last N messages "
+                  "up to the hit, read once per chat per page at its best-ranked hit, as cli-core does (repeatable)")
   ap.add_argument("pages", nargs="+")
   args = ap.parse_args()
   store = Store(args.store)
@@ -119,6 +138,7 @@ def main() -> None:
       hits, laters = parse(run["stdout"])
       hit_keys = {(h[3], h[4]) for h in hits}
       skip = {row[0] for h in hits if (row := store.message(h))}
+      sized = {}
       for hit, later, size in laters:
         h, l = store.message(hit), store.message(later)
         row = {"pages": folder, "qid": qid, "bytes": size, "source": "other",
@@ -127,7 +147,12 @@ def main() -> None:
           count = h[7] if h[7] is not None else (store.distinct_senders(h[1]) if args.size == "senders" else None)
           row |= {"source": "next", "kind": h[6], "dialog": h[6] in ("dialog", "private", "saved"),
                   "reply": l[3] is not None and str(l[3]) == hit[4], "same_sender": l[4] is not None and l[4] == h[4],
-                  "owner": bool(l[5]), "gap_min": (l[2] - h[2]) / 60_000, "size": count}
+                  "owner": bool(l[5]), "gap_min": (l[2] - h[2]) / 60_000, "size": count, "members": h[7]}
+          passes = row["dialog"] or row["reply"] or row["same_sender"] or row["owner"]
+          if args.window and h[6] == "group" and h[7] is None and not passes:
+            if h[1] not in sized:
+              sized[h[1]] = {str(n): store.window_senders(h[1], h[2], n) for n in args.window}
+            row["window"] = sized[h[1]]
         rows.append(row)
   out = Path(args.out)
   out.write_text(json.dumps(rows, indent=1))
@@ -142,7 +167,7 @@ def main() -> None:
   print("next-in-chat lines by chat kind:", dict(sorted(kinds.items())))
   print("| rule | next lines hidden | bytes hidden | % of page bytes | key-only cases lost |")
   print("| --- | ---: | ---: | ---: | ---: |")
-  for name, keep in rules().items():
+  for name, keep in rules(args.window).items():
     hidden = [r for r in nexts if not keep(r)]
     lost = sum(r["key_only_here"] for r in hidden)
     saved = sum(r["bytes"] for r in hidden)

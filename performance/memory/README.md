@@ -12,9 +12,11 @@ Measurements of what WireCat hands an agent about facts that change over time.
 - [stale-facts/later](stale-facts/later/README.md): `later` under the first `search all` hits, the newer records that
   may correct each one. Agent 2 of 3 replaced facts without it, 3 of 3 with it; at most 12 SQL statements, +1 to 4 ms,
   output +0 to 25%. Shipped on by default (2026-11-30).
-- [stale-facts/later-gate](stale-facts/later-gate/README.md): when to show a chat's next message under a hit. "1:1, or
-  a reply to the hit, its sender or the owner" lost none of the 7 answers found only in a later line on the owner's
-  benchmark, hid 4.7% of those pages and 14% to 37% of a synthetic job-group page (2026-12-11).
+- [stale-facts/later-gate](stale-facts/later-gate/README.md): when to show a chat's next message under a hit. "1:1, a
+  small group, or a reply to the hit, its sender or the owner" lost none of the 7 answers found only in a later line on
+  the owner's benchmark. A group with no member count is small when its last 20 messages have at most 10 senders
+  (ruling C). It hid 1.3% of those pages and 13% to 37% of a synthetic job-group page; the size query costs about
+  0.01 ms (2026-12-11).
 - [stale-facts/person](stale-facts/person/README.md): a person named in the question puts the first hits of their
   private chat on top. The 4 questions whose fact and correction were not in the top 50 now show both at rank 1 or 2;
   about 170 to 290 more SQL statements and up to 160 ms per named person (2026-11-30). Follow-ups cut a search all
