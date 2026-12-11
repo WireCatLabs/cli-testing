@@ -24,6 +24,9 @@ keys. [Why the totals changed](#why-the-totals-changed) lists every change since
 
 <!-- numbers: runs/full/full-run sha256:87af57485358 (private run folder) -->
 
+A later rerun of the wcat row alone, on a build whose search page shows 20 hits in rank order, is on
+[search-page-shape](../search-page-shape/README.md): 63 of 79 against this page's 58, not significant (p = 0.30).
+
 ## Why this round was run
 
 Experiment B asked an agent questions about the owner's own Telegram chats, the way the owner really asks them: with
