@@ -184,6 +184,7 @@ archive copy, and released `memo search all` 6.6 s → 1.4 s with identical resu
 | [full-name-query/](full-name-query/README.md) | A full name taken out of the meaning query: u01 gains, questions about a person's own messages lose, both variants fail the rule, not built (2026-12-04) |
 | [replay-gate/](replay-gate/README.md) | A release gate: the agents' saved `search all` calls replayed with no model on a 2,000-record synthetic slice; fails wcat 3.10.33 (person cards on 3 → 144 of 293 pages) and the fix too, on a lost correction (cli-core #3779) (2026-12-06) |
 | [full-name-dual-score/](full-name-dual-score/README.md) | The query with and without a full name, each hit at its better cosine: almost no change, u01 stays #12, fails the rule, not built (2026-12-04) |
+| [coverage-notes/](coverage-notes/README.md) | `wcat search all --compact` on the owner's store copy: coverage notes cut to those that can change the answer, 33-37 % fewer bytes on dated queries; `# more:` gives the `--page 2` command (2026-12-11) |
 | [everywhere/](everywhere/README.md) | Latency of a bare word that also looks in transcripts, file names and file text (2026-10-13) |
 | [envelope-s4/](envelope-s4/README.md) | Ranking before and after search moved onto the list envelope: identical (2026-10-14) |
 | [bit-vector-index/](bit-vector-index/README.md) | A `bit[768]` index rescored by the full vectors: saves 41 % of vector storage, but recall@10 ≥ 0.99 on questions needs depth 2,000–4,096, slower than the float index; not shipped (2026-12-09) |
