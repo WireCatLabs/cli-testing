@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Sign the Antigravity CLI (agy) into a benchmark folder of its own, for the provider-tier round.
+
+agy keeps its sign-in in the system keyring and falls back to a file when the keyring is out of reach. The benchmark
+jail has no keyring (D-Bus is off there), so the round needs the file. This script runs `agy login --no-browser` with
+HOME set to the benchmark folder and D-Bus off, so the token lands in SIGNIN_HOME's file and nowhere else. Your own
+~/.gemini and keyring entry are not read or changed. Nothing secret is printed: only "signed in: yes" or "no".
+
+Run it, open the URL it prints, sign in with the Google account the round may use, paste the code back.
+"""
+
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+AGY = Path(os.environ["WCATBENCH_PT_TOOLS"]) / "bin/agy-1.5.29"
+SIGNIN_HOME = Path(os.environ["PT_DIR"]) / "signin/agy-home"
+TOKEN_FILE = SIGNIN_HOME / ".gemini" / "antigravity-cli" / "antigravity-oauth-token"
+
+
+def environment() -> dict[str, str]:
+    return {
+        "PATH": "/usr/bin:/bin",
+        "LANG": "C.UTF-8",
+        "TERM": os.environ.get("TERM", "xterm"),
+        "HOME": str(SIGNIN_HOME),
+        "DBUS_SESSION_BUS_ADDRESS": "disabled:",
+    }
+
+
+def signed_in() -> bool:
+    status = subprocess.run(
+        [str(AGY), "login", "--status"], env=environment(), cwd=SIGNIN_HOME, capture_output=True, check=False
+    )
+    return status.returncode == 0
+
+
+def main() -> int:
+    if not AGY.exists():
+        print(f"agy is not at {AGY}. Ask the benchmark agent.")
+        return 1
+    for folder in (SIGNIN_HOME.parent, SIGNIN_HOME):
+        folder.mkdir(mode=0o700, parents=True, exist_ok=True)
+        folder.chmod(0o700)
+    if signed_in():
+        print("signed in: yes (already)")
+        return 0
+    subprocess.run([str(AGY), "login", "--no-browser"], env=environment(), cwd=SIGNIN_HOME, check=False)
+    ok = signed_in() and TOKEN_FILE.exists()
+    if TOKEN_FILE.exists():
+        TOKEN_FILE.chmod(0o600)
+    print(f"signed in: {'yes' if ok else 'no'}")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -62,8 +62,9 @@ do on other people's data, on other sources (mail, documents, meetings) or with 
 - **Agent.** Hermes v0.23.4 with gpt-5.6-terra through a Codex sign-in, toolsets `terminal,skills`, in a jail with no
   network but the model's host. Each row gets its product's own skill. A fresh home and a read-only store copy per
   session.
-- **Harness.** [wcatbench](https://github.com/WireCatLabs/wcatbench) at `266408a`, the round 3 harness, with a small
-  private wrapper that holds the owner's paths. The wrapper is not published because it names the owner's folders.
+- **Harness.** [wcatbench](https://github.com/WireCatLabs/wcatbench) at `266408a`, the round 3 harness, with a
+  wrapper for the owner's data: [harness/](harness/README.md), with the owner's paths moved to environment variables
+  (published 2026-12-13).
 - **Builds.** Every store was built offline (no network), with telemetry off.
 
 ### Data
