@@ -12,6 +12,12 @@ A test on the owner's real data follows [Testing agents on real data](../../docs
   included; correct 25 of 28 (Claude) and 28 of 28 (Codex, same Claude judge); gcal-cli and files-cli were
   unreleased builds of main (2026-12-03).
 
+- [provider-tier](provider-tier/README.md) — Claude Code (Opus, Sonnet, Haiku 5.5) and Codex CLI (gpt-6.2-astra,
+  gpt-6.2-sol, gpt-6-luna) on memory-r3's synthetic archive with wcat 3.13.1, 24 questions, 2 runs each, blind joint
+  judging, interim until the Kimi rows finish. Right on 20 answerable: Opus 16.5, astra 16, sol 16, Sonnet 14.5, luna 14.5, Haiku 12.5; top minus small
+  tier +13.8 points (interval +3.8 to +23.8); Opus and astra within 1 question. Kimi rows wait for the plan's quota
+  window; Gemini not run (2026-12-13).
+
 - [output-size](output-size/README.md) — bytes and tokens of one answer under `--json`, `--json=<fields>`,
   `--jsonl`, `--brief` and the default text (2026-10-15). `messages list --brief` now trims listed messages: 863
   to 491 bytes per message on a synthetic job group (2026-12-11).
