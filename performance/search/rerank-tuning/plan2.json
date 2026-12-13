@@ -1,0 +1,7 @@
+[
+  ["mprot3-page", "page", { "STAGE": "merged", "PROTECT": "3:10" }],
+  ["prot3d30-page", "page", { "PROTECT": "3:10", "DEPTH": "30" }],
+  ["prot5-page", "page", { "PROTECT": "5:10" }],
+  ["mrrf05-page", "page", { "STAGE": "merged", "FUSION": "rrf:0.5" }],
+  ["prot3-msgs", "msgs", { "PROTECT": "3:10" }]
+]

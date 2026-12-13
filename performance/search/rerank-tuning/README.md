@@ -1,0 +1,129 @@
+# Reranker in `search all`: why it lost answers, and how fast it can be
+
+## Why this was run
+
+Core's `search all` got the mMARCO reranker behind an experiment switch (`WIRECAT_EXPERIMENT_RERANK=1`, local
+branch, not released). In a paired agent run on 26 questions it raised "both judges correct" from 19 to 22, but it
+also lost two answers: one reply that stood third went off the page, and one first answer became second. It also
+added about 2 s to a one-shot call. The owner asked two questions before anything ships: can it be faster, and can
+it stop making those errors? The answers decide which variant goes to the next paid agent round.
+
+## Setup
+
+- Machine: 24 threads (AMD Ryzen AI 9 HX 370, AVX-512 VNNI), Linux, Node 24, native ONNX Runtime 1.30.0. Other
+  benchmarks ran on the machine at the same time (load average 2–12), so wall times are medians, not lab numbers.
+- Data: the owner's real Telegram store, 65 questions with known answer messages. Only totals are published here;
+  per-question rows stay private.
+- Build: cli-core 3.21.4 plus the experiment and the study's knobs (local commits `1d025fa`, `62c349a` on
+  `feat/search-all-rerank`), wirecat 3.13.1 and tg-cli 0.147.2 tarballs. Knobs, read only under the switch:
+  `_DEPTH` (hits reranked), `_FUSION` (`mix:<w>` min-max mix, or `rrf:<w>` rank mix), `_PROTECT <top>:<within>`
+  (the original first hits end no lower than a place), `_SHORT <beta>:<words>` (bonus for short messages),
+  `_STAGE=merged` (rerank after the cross-lane merge), `_DUMP` (write each call's pairs and scores).
+- Page check: `wcat search all '<question>' --compact`, the page an agent reads, in a sandbox with no network and a
+  throwaway copy of the store ([pages.py](pages.py), [queue.py](queue.py)); scored by the page scorer with the
+  one-chat grouped-page fix ([table.py](table.py)). No model calls, no agent.
+- Speed: Core's own `openReranker` in the same sandbox, one process, the model loaded once, on the build's own 61×50
+  pairs taken from the dumps ([score.mjs](score.mjs), [rr2.py](rr2.py), [speed.py](speed.py)). One-shot timing: 20
+  questions per arm, one call at a time.
+
+## Results
+
+### What broke: the reranker's order did not survive the merge
+
+`search all` reranks inside the messages lane, then merges every lane by cosine similarity. A hit found only by
+words has no cosine of its own and takes the cosine of the hit above it in its lane. Dumps of the reranker's input
+and output ([dumps.py](dumps.py)) on 61 questions:
+
+- Of the reranker's own first 10 messages, on average **5 of 10** were still in the final first 10.
+- The lost reply was found by words only. Lane place 9 → reranker place 14 → final place 69: under its new
+  neighbours it inherited a low cosine and the merge sank it. Without the reranker the same rule had lifted it to 3.
+- With `_STAGE=merged` (rerank after the merge) the reranker's first 10 survive **10 of 10**.
+
+So the "short message" loss was not the model under-scoring a short reply. A length bonus did not help (below).
+
+### Rounds 1–3: page check (65 keyed questions, the agent's page)
+
+Rows are arms; "on page" = a key message is on the 20-hit page as a hit or a later line; "first" = it is the first
+hit; "lost" / "gained" count questions on the page in one arm and not the other, against switch off.
+Round 2 refined the best of round 1; round 3 tested a fix for the cause found in the dumps.
+
+| Arm | Round | On page | First | In first 10 | Page gained / lost | First gained / lost | One-shot median s (2 at once) |
+|---|---|---:|---:|---:|---|---|---:|
+| switch off | — | 55 | 21 | 48 | — | — | 5.4 |
+| current experiment (top 50, mix 0.7) | — | 55 | 29 | 50 | +1 / −1 | +11 / −3 | 7.6 |
+| top 30 | 1 | 55 | 28 | 48 | 0 / 0 | +10 / −3 | 7.2 |
+| keep original top 3 within 10 | 1 | **56** | **29** | **51** | +1 / **0** | +11 / −3 | 7.5 |
+| rank mix (RRF) 0.5 | 1 | 54 | 28 | 49 | 0 / −1 | +8 / −1 | 7.1 |
+| short-message bonus (2 logits under 15 words) | 1 | 54 | 26 | 47 | +1 / −2 | +11 / −6 | 7.0 |
+| rerank after the merge | 1 | 55 | 27 | 49 | +2 / −2 | +10 / −4 | 6.9 |
+| keep top 3 within 10, top 30 | 2 | 55 | 28 | 48 | 0 / 0 | +10 / −3 | 6.2 |
+| keep original top 5 within 10 | 2 | **56** | **29** | **51** | +1 / **0** | +11 / −3 | 6.6 |
+| after the merge + keep top 3 | 2 | 55 | 27 | 50 | +2 / −2 | +10 / −4 | 6.4 |
+| after the merge + RRF 0.5 | 2 | 55 | 26 | 49 | +2 / −2 | +7 / −2 | 6.4 |
+| carry cosines in reranked order | 3 | **56** | **29** | 50 | +2 / −1 | +11 / −3 | 6.4 |
+| carry cosines + keep top 3 | 3 | 56 | 29 | 48 | +2 / −1 | +11 / −3 | 6.4 |
+| carry cosines + keep top 3, top 30 | 3 | 54 | 28 | 48 | 0 / −1 | +10 / −3 | 6.3 |
+
+- Keeping the original top 3 (or top 5) within the first 10 is the only change with no page loss and the most
+  first places. Top 3 and top 5 give the same totals.
+- Reranking after the merge keeps the reranker's order, but at depth 50 one answer that the switch-off page shows
+  first sits 81st in the merged list, so the reranker never reads it and it falls off. Its gains are real, its losses
+  too; it needs a deeper or lane-aware candidate list before it can win.
+- Keeping the top 3 fixes the lost reply only by side effect: the protected hits changed which neighbour the reply
+  inherits its cosine from (lane 9 → reranker 14 → final 9 instead of 69). Round 3 fixes the cause instead
+  (`_STAGE=cosine`, commit `ac1bbba`): after the rerank, the lane's cosines are handed back sorted high to low in the
+  reranker's order, so the merge keeps that order (9.9 of the reranker's first 10 survive) while messages keep the
+  same set of cosines against other lanes. It shows as many answers (56) and first places (29) as keeping the top 3;
+  it trades one answer that was a later line under a hit for another.
+- No variant kept the "first place became second" answer first: the reranker puts that message second in every arm.
+
+### Speed (warm, one process, the build's own pairs, 61 questions × 50)
+
+| Model / setting | Load | 50 pairs median / p90 | 30 pairs median / p90 | Agreement with L12 (Spearman / top-10 overlap) | Key first / in first 10 in the reranked list (of 56) |
+|---|---:|---:|---:|---:|---:|
+| mMARCO L12, AVX2 file, 8 threads (current) | 0.60 s | 0.59 / 0.82 s | 0.36 / 0.50 s | 1.000 / 10.0 | 31 / 49 |
+| same, WebAssembly | 0.95 s | 1.46 / 1.92 s | 0.91 / 1.18 s | 0.979 / 9.1 | 28 / 50 |
+| same, 4 threads | 0.66 s | 0.76 / 1.19 s | 0.48 / 0.74 s | 1.000 / 10.0 | 31 / 49 |
+| same, 12 threads | 0.55 s | 0.57 / 0.75 s | 0.35 / 0.47 s | 1.000 / 10.0 | 31 / 49 |
+| L12, VNNI file (`model_qint8_avx512_vnni.onnx`) | 0.56 s | 0.49 / 0.66 s | 0.30 / 0.41 s | 0.972 / 9.0 | 27 / 49 |
+| L12, max 256 tokens | 0.58 s | 0.59 / 0.76 s | 0.37 / 0.48 s | 0.965 / 9.4 | 31 / 51 |
+| mMARCO L6 (`nreimers/…-L6-H384-v1`, own int8 export) | 0.50 s | 0.33 / 0.47 s | 0.21 / 0.29 s | 0.415 / 4.0 | 8 / 41 |
+| L6, VNNI export | 0.51 s | 0.27 / 0.37 s | 0.16 / 0.22 s | 0.429 / 4.0 | 6 / 40 |
+
+One-shot `search all` page, one call at a time, 20 questions per arm: switch off **4.5 s** median, keep-top-3 at
+depth 50 **5.9 s** (+1.4 s), keep-top-3 at depth 30 **5.5 s** (+1.0 s).
+
+### Fine-tuning cost on this machine
+
+No usable GPU for training (integrated Radeon only). One training step of the L12 cross-encoder (batch 16, 256
+tokens, synthetic Cyrillic text, AdamW) takes **2.7–3.0 s** on 8–12 CPU threads ([ft_speed.py](ft_speed.py)).
+
+## What it showed
+
+- **The main error was integration, not the model.** Reranking inside the lane and then merging by inherited cosine
+  scrambled half of the reranker's top 10 and sank a words-only answer. Two variants fix it on these 65 questions:
+  keeping the original top 3 in the first 10 (56 shown, 29 first, no page lost), and carrying the cosines in the
+  reranked order (56 shown, 29 first, one later line lost, one gained), which makes the page follow the reranker.
+- **Speed: most of the 2 s is not scoring.** Warm native scoring of 50 pairs is ~0.6 s (0.36 s for 30). The rest is
+  loading (0.6–1.0 s, gone in the MCP server that keeps the model warm since Core 3.21.5) and the deeper lane read.
+  Threads past 8 do not help; 4 is slower here.
+- **Smaller models cost answers.** The only multilingual L6 mMARCO agrees poorly with L12 (Spearman 0.42) and puts
+  the answer first in 8 of 56 against 31; [l6_check.py](l6_check.py) shows its fp32 logits already separate weakly
+  and int8 hurts it more. The VNNI file is 17% faster but moves first places (27 vs 31). Cutting input to 256 tokens
+  (the model was trained at 250) changed no total and saved little, because the median pair is short.
+- **Length bias was not the cause here.** A bonus for short messages lost two answers and three first places.
+
+## Not measured
+
+- An agent on these variants (the next paid round decides).
+- The MCP server's warm path end to end; warm numbers here are one process scoring in a loop.
+- Other rerankers the research found (Horizon-Labs multilingual-reranker-small, ru-reranker-edge-150m): larger
+  than L12 per token, so not faster.
+- Fine-tuning quality: no training data was built. The 65 questions are the test set and must stay out of training.
+- Tuning was done on the same 65 questions it is reported on; the grid was kept coarse (three rounds, thirteen arms).
+
+## Reproduce
+
+`python3 -I pages.py <label> page '<env json>'`, or `python3 -I queue.py plan1.json`, then
+`python3 -I table.py off-page <labels…>`; speed: `python3 -I rr2.py score <label> pairs-cur <model> [threads]` and
+`python3 -I speed.py s-l12-t8 <labels…>`. The scripts expect the private store copy and paths of the owner's machine.

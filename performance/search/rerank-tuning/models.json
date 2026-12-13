@@ -1,0 +1,14 @@
+{
+  "mmarco-vnni": [
+    "/var/tmp/claude/claude-1000/s/110858546077/scratchpad/rr2/models/mmarco-vnni",
+    "onnx/model_qint8_avx512_vnni.onnx",
+    512
+  ],
+  "mmarco-256": ["/var/tmp/wcat-audit/stores/w1x/wirecat-state/models/text/mmarco", "onnx/model_quint8_avx2.onnx", 256],
+  "l6": ["/var/tmp/claude/claude-1000/s/110858546077/scratchpad/rr2/models/l6-avx2", "model_quantized.onnx", 512],
+  "l6-vnni": [
+    "/var/tmp/claude/claude-1000/s/110858546077/scratchpad/rr2/models/l6-avx512_vnni",
+    "model_quantized.onnx",
+    512
+  ]
+}
