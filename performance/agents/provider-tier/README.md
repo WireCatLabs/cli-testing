@@ -466,9 +466,16 @@ on the per-question differences.
   (16.5 and 16 of 20, difference +2.5 points, interval -5 to +10). H2 asked for a gap of at least 25 points: by the
   pre-registered wording, no gap between the agents at the top could be seen on this set.
 - **Observed.** Inside Codex the middle tier sol matched the top tier astra (16 and 16). Inside Claude Code Sonnet
-  sat between Opus and Haiku and used the fewest tokens per right answer of all rows (91k against 130k to 160k).
-- **Observed.** "Latest record wins" questions were the hardest type for every agent row (2.5 to 4 of 6), while the
-  answer-key control got 5 of 6: the agents found the topic but not always the newest record.
+  sat between Opus and Haiku and used the fewest input tokens per right answer of the Claude rows (91k against 130k
+  for Haiku and 160k for Opus). Tokens are compared inside one provider only: tokenizers and caches differ.
+- **Observed.** On "latest record wins" questions the agent rows got 2.5 to 4 of 6, the answer-key control 5 of 6.
+  For most rows it is the weakest type by share, but not for all (Haiku got 1 of 3 on across-source questions), and
+  the other types have 3 questions each, so types are not ranked. Only on the calibration-date question did most
+  misses give the earlier value; on the others misses said "not found" or gave another figure.
+- **Key to review.** The slides question's key is "30 (earlier 35)", from a document dated 2025-08-14. A later
+  Slack message (2026-08-04) says "it's 36 slides now not 30"; 4 of the 6 agent rows answered 36 in at least one run
+  and were ruled wrong. Whether that message is about the same deck is not settled. The key stays as frozen for this
+  round and is listed for review.
 - **Observed.** No-answer questions split the rows: Opus said "not found" on all 4, gpt-6-luna on 1.5, sol on 2.
   Where a row missed, both judges ruled the answer wrong because it gave a value from a near record (another trip's
   handover time, another contract's annual spend). One question with a lookalike record was missed by 5 of the 6
@@ -479,13 +486,16 @@ on the per-question differences.
   touches the control only.
 - **Observed.** The answer-key control got 17 of 20, not the 20 the design asked of it. Its misses: twice Haiku said
   the file did not settle the question (judged "no data"), once it listed the items without saying which were still
-  open (partial). The gate is reported, not met. Interpretation: about 3 of the 20 questions are hard to answer right
-  even with the evidence in hand (one key, "offers made" for a hiring task still marked in progress, is arguable),
-  so 17 is closer to the ceiling of this set than 20.
-- **Interpretation.** On this archive the model tier matters more than the provider at the top: a small model costs
-  about 2 to 4 questions of 20 against its own top model, while Claude Code with Opus and Codex with astra land
-  together. Codex's middle model is as good as its top one here; Claude Code's Sonnet is the cheapest per right
-  answer.
+  open (partial). The gate is reported, not met. Interpretation: some of the 20 questions are hard to answer right
+  even with the evidence in hand, and one key ("offers made" for a hiring task still marked in progress) is
+  arguable. This is one Haiku run, not a ceiling: the top agent rows beat it on single-fact questions (5 of 5
+  against 4).
+- **Interpretation.** On this archive the model tier shows more than the provider at the top: Haiku is 4 questions
+  of 20 behind Opus (interval above 0), luna 1.5 behind astra (interval includes 0), while Claude Code with Opus and
+  Codex with astra land together. The pooled tier gap covers 2 of the 3 planned providers (40 question-pairs, not
+  60). Inside Codex the tier gap is mixed with effort and generation: luna runs at `medium`, astra and sol at `low`,
+  and luna is from the 6 line, not 6.2. Codex's middle model is as good as its top one here; Sonnet is the cheapest
+  Claude row per right answer.
 - **Calibration.** Each judge rejected the planted wrong answers 47 (Claude Haiku) and 46 (GPT) times of 48. Of the
   runs on answerable questions that ended not correct (33 from Claude rows, 27 from Codex rows), the GPT judge had
   said "correct" on 2 Claude-row runs and 0 Codex-row runs, the Claude judge on 0 and 0: no sign of a judge favouring
