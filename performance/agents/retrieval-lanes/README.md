@@ -172,7 +172,8 @@ them with `python3 -I`; the ones that read vectors need numpy.
 - [idea6.py](idea6.py): `prep` resolves the keys to store rows; `run <label>` runs one build's pass in the jail with
   [idea6_inner.py](idea6_inner.py) (one wcat command per question, a status CSV, resumable) or
   [idea6_embed.mjs](idea6_embed.mjs) (the query vector, terms and stems as the build makes them); `lanes` scores the
-  raw lanes; `report` prints section 1's raw rows.
+  raw lanes; `report` prints section 1's raw rows; `selftest` checks the page scorer on synthetic pages, including
+  the one-chat layout that the first scorer missed (fixed 2026-12-13; no number on this page changed).
 - [idea7_report.py](idea7_report.py): section 2, any builds side by side.
 - [idea7_sim.py](idea7_sim.py), [idea8_sim.py](idea8_sim.py): offline fusions of the raw lists, used to choose which
   variants to build.
