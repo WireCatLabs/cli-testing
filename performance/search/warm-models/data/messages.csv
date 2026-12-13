@@ -1,0 +1,21 @@
+external_id,kind,direction,thread,subject,body,sent_at,sender,recipients
+m-1,linkedin,in,conv-1,Harbour project,Could we review the gangway drawings before Friday?,2026-11-20T09:00:00Z,p-mira,p-tomas
+m-2,linkedin,out,conv-1,Harbour project,Yes. I will send the revised gangway drawings on Thursday.,2026-11-20T10:00:00Z,p-tomas,p-mira
+m-3,linkedin,in,conv-1,Harbour project,The steel supplier raised the price of the railings by ten percent.,2026-11-21T08:30:00Z,p-mira,p-tomas
+m-4,linkedin,out,conv-1,Harbour project,Then let us ask the second supplier for a quote on the railings.,2026-11-21T09:15:00Z,p-tomas,p-mira
+m-5,linkedin,in,conv-2,Office move,The new office lease starts on the first of January.,2026-11-22T11:00:00Z,p-lena,p-tomas
+m-6,linkedin,out,conv-2,Office move,Who packs the archive boxes before the move?,2026-11-22T11:20:00Z,p-tomas,p-lena
+m-7,linkedin,in,conv-2,Office move,The movers come on the twenty-eighth; I booked the van.,2026-11-23T07:45:00Z,p-lena,p-tomas
+m-8,linkedin,in,conv-3,Budget,The quarterly budget is short by twelve thousand euros.,2026-11-24T13:00:00Z,p-lena,p-tomas
+m-9,linkedin,out,conv-3,Budget,Can we postpone the marketing campaign to the spring?,2026-11-24T13:30:00Z,p-tomas,p-lena
+m-10,linkedin,in,conv-3,Budget,Finance agreed to move the campaign to March.,2026-11-25T09:00:00Z,p-lena,p-tomas
+m-11,linkedin,in,conv-4,Holiday,I will be on holiday in the mountains from the fifth to the twelfth.,2026-11-26T16:00:00Z,p-mira,p-tomas
+m-12,linkedin,out,conv-4,Holiday,Enjoy the skiing. Who covers the site inspections while you are away?,2026-11-26T16:10:00Z,p-tomas,p-mira
+m-13,linkedin,in,conv-4,Holiday,Lena covers the inspections; she has the keys to the site office.,2026-11-26T16:30:00Z,p-mira,p-tomas
+m-14,linkedin,in,conv-5,Crane,The tower crane failed its safety check on Monday.,2026-11-27T08:00:00Z,p-mira,p-tomas
+m-15,linkedin,out,conv-5,Crane,Book the repair team and tell the inspector when it is fixed.,2026-11-27T08:20:00Z,p-tomas,p-mira
+m-16,linkedin,in,conv-5,Crane,The repair team fixed the brake; the inspector signs off tomorrow.,2026-11-28T15:00:00Z,p-mira,p-tomas
+m-17,linkedin,in,conv-6,Hiring,We have three candidates for the junior engineer role.,2026-11-29T10:00:00Z,p-lena,p-tomas
+m-18,linkedin,out,conv-6,Hiring,Let us interview all three next week.,2026-11-29T10:30:00Z,p-tomas,p-lena
+m-19,linkedin,in,conv-6,Hiring,The second candidate accepted the offer and starts in February.,2026-12-03T12:00:00Z,p-lena,p-tomas
+m-20,linkedin,in,conv-7,Coffee,The coffee machine in the kitchen leaks again.,2026-12-04T09:00:00Z,p-lena,p-tomas
