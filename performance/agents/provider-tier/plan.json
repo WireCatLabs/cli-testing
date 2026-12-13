@@ -1,0 +1,141 @@
+{
+  "lanes": { "claude": 1, "codex": 2, "kimi": 1 },
+  "pilot": ["q0348a024", "q035fb3af"],
+  "stage5": ["qa807116a", "qd287d617", "qd5672e54", "qbb907d2d", "q534f8e92"],
+  "sets": {
+    "heldout-1": {
+      "keys": "reviewed",
+      "questions": ["qa807116a", "qbd7447dd", "q0300eb40", "q09f36597", "qdd7dcaad", "q102ae1b9"]
+    },
+    "heldout-2": { "keys": "reviewed", "questions": ["qa6583d3b", "qdd78b0f0", "q2c32131f", "q64db7357", "q534f8e92"] },
+    "heldout-3": {
+      "keys": "reviewed",
+      "questions": [
+        "qd287d617",
+        "q72279e1b",
+        "q0e81ca9a",
+        "qb8ac67d2",
+        "q57fdb19e",
+        "qd5672e54",
+        "qed98b21a",
+        "qcf17a7d5",
+        "qbb907d2d",
+        "q3670b467",
+        "q5b36df28"
+      ]
+    },
+    "unans-1": { "keys": "", "questions": ["qf21ecedc", "qfb0841de"] }
+  },
+  "cells": {
+    "cc-opus": {
+      "lane": "claude",
+      "family": "claude",
+      "agent": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "stages": { "1": "cc-opus-r1", "2": "cc-opus-r2" }
+    },
+    "cc-sonnet": {
+      "lane": "claude",
+      "family": "claude",
+      "agent": "claude",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "stages": { "1": "cc-sonnet-r1", "2": "cc-sonnet-r2" }
+    },
+    "cc-haiku": {
+      "lane": "claude",
+      "family": "claude",
+      "agent": "claude",
+      "model": "claude-haiku-5-5",
+      "effort": "medium",
+      "stages": { "1": "cc-haiku-r1", "2": "cc-haiku-r2" }
+    },
+    "cx-astra": {
+      "lane": "codex",
+      "family": "gpt",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "effort": "",
+      "stages": { "1": "cx-astra-r1", "2": "cx-astra-r2" }
+    },
+    "cx-sol": {
+      "lane": "codex",
+      "family": "gpt",
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "",
+      "stages": { "1": "cx-sol-r1", "2": "cx-sol-r2" }
+    },
+    "cx-luna": {
+      "lane": "codex",
+      "family": "gpt",
+      "agent": "codex",
+      "model": "gpt-6-luna",
+      "effort": "",
+      "stages": { "1": "cx-luna-r1", "2": "cx-luna-r2" }
+    },
+    "oc-k31pro": {
+      "lane": "kimi",
+      "family": "kimi",
+      "agent": "opencode",
+      "model": "k3.1-pro",
+      "effort": "",
+      "stages": { "1": "oc-k31pro-r1", "2": "oc-k31pro-r2" }
+    },
+    "oc-k3": {
+      "lane": "kimi",
+      "family": "kimi",
+      "agent": "opencode",
+      "model": "k3",
+      "effort": "",
+      "stages": { "1": "oc-k3-r1", "2": "oc-k3-r2" }
+    },
+    "ctl-key": {
+      "lane": "claude",
+      "family": "control",
+      "control": true,
+      "row": "gate-key",
+      "agent": "claude",
+      "model": "claude-haiku-5-5",
+      "effort": "medium",
+      "runs": ["1"],
+      "stages": { "1": "ctl-key-r1" }
+    },
+    "ctl-none": {
+      "lane": "claude",
+      "family": "control",
+      "control": true,
+      "row": "gate-none",
+      "agent": "claude",
+      "model": "claude-haiku-5-5",
+      "effort": "medium",
+      "runs": ["1"],
+      "stages": { "1": "ctl-none-r1" }
+    },
+    "ctl-idk": {
+      "lane": "claude",
+      "family": "control",
+      "control": true,
+      "row": "trivial-idk",
+      "agent": "claude",
+      "model": "claude-haiku-5-5",
+      "effort": "medium",
+      "runs": ["1"],
+      "stages": { "1": "ctl-idk-r1" }
+    }
+  },
+  "pairs": [
+    ["cc-opus", "cc-sonnet"],
+    ["cc-opus", "cc-haiku"],
+    ["cc-sonnet", "cc-haiku"],
+    ["cx-astra", "cx-sol"],
+    ["cx-astra", "cx-luna"],
+    ["cx-sol", "cx-luna"],
+    ["oc-k31pro", "oc-k3"],
+    ["cc-opus", "cx-astra"],
+    ["cc-opus", "oc-k31pro"],
+    ["cx-astra", "oc-k31pro"]
+  ],
+  "pooled": { "top minus small": [["cc-opus", "cc-haiku"], ["cx-astra", "cx-luna"], ["oc-k31pro", "oc-k3"]] }
+}

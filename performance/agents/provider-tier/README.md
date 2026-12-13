@@ -1,8 +1,9 @@
-# Provider and model tier: does the agent's model change what it finds with wcat? (design)
+# Provider and model tier: does the agent's model change what it finds with wcat?
 
-**Status: design, 2026-12-11. Nothing has run.** No paid session, no sign-in and no store build was made for this
-page. It goes to an independent review and to the owner before any run
-([runbook, stages](../../../docs/dev/BENCHMARK-RUNBOOK.md#3-pilot-then-review-then-scale)).
+**Status: run on 2026-12-13 for Claude Code and Codex CLI; the Kimi rows wait for the plan's quota window; Gemini
+not run.** The design was written on 2026-12-11, reviewed by an agent that did not write it ([review
+findings](#design-review-and-what-changed)), and changed before any paid session. Results are in
+[Results](#results).
 
 ## Why this is run
 
@@ -12,28 +13,48 @@ one harness at a time:
 
 - memory-r3 ran Hermes with one GPT model ([memory-r3](../memory-r3/README.md)).
 - model-choice compared Claude Haiku, Sonnet and Opus 5.5 inside Claude Code, on LifeBench and with memo, not wcat
-  ([model-choice](../model-choice/README.md)).
+  ([model-choice](../model-choice/README.md)). It found no difference between the tiers.
 - locomo-memory-agents swapped models inside Hermes through OpenRouter ([post 3](../locomo-memory-agents/README.md#post-3-other-models-with-wirecat)).
 
-None of them puts the four agents people use side by side with the same wcat build, the same archive and the same
+None of them puts the agents people use side by side with the same wcat build, the same archive and the same
 questions.
 
 - **The question.** With the same `wcat` build, the same synthetic archive and the same questions, how much does
   the answer rate change between model tiers of one provider, and between providers as each ships its own agent
   CLI?
-- **The decision it feeds.** (1) A blog post: "does the provider and the model tier make a difference?" (2) The
-  docs line on the smallest model WireCat recommends for answering from memory. (3) Whether `wcat` or its skill has
-  a weak spot with one family of models, to fix in the tool, not in the prompt.
-- **The claim it can carry.** One synthetic English archive, 24 questions, 2 runs per cell, each agent CLI as it
-  ships. A provider row is "agent CLI plus model as shipped", never "the model alone" (see
-  [What the post can claim](#what-the-post-can-claim-and-what-not)).
+- **The decision it feeds.** (1) A blog post: "does the provider and the model tier make a difference?", which
+  extends the earlier Claude-only post to other providers. (2) The docs line on the smallest model WireCat
+  recommends for answering from memory. (3) Whether `wcat` or its skill has a weak spot with one family of models,
+  to fix in the tool, not in the prompt.
+- **The claim it can carry.** One synthetic English archive, 24 questions (20 with an answer), 2 runs per cell, each
+  agent CLI as it ships. A provider row is "agent CLI plus model as shipped", never "the model alone" (see
+  [What the results can claim](#what-the-results-can-claim-and-what-not)).
+
+## Owner rulings
+
+Taken before any run. Items marked "default" are the design's recommended defaults, taken by default because the
+owner asked for them without naming another choice (2026-12-13).
+
+1. **Subscriptions only, no API keys** (NEED-55 = A). Claude Code on the Claude subscription (the benchmark token),
+   Codex on the ChatGPT subscription, agy on a Google account sign-in, opencode on the Kimi For Coding plan. Never an
+   API key, also not as a fallback.
+2. **So there is no same-harness control.** No arm runs every provider's model inside one CLI. A gap between
+   providers cannot be split into "the model" and "the CLI". Every provider row says so.
+3. **Models** (default): Claude Opus, Sonnet and Haiku 5.5; GPT gpt-6.2-astra, gpt-6.2-sol, gpt-6-luna; Kimi k3.1-pro
+   and k3; Gemini `gemini-4-hydrogen` at 2 effort levels (no paid Google key for real Gemini tiers).
+4. **2 runs per cell** (default).
+5. **Each CLI's shipped default effort** (default). Gemini's second level is the exception by design.
+6. **No real-data arm** (default). Gemini and Kimi see synthetic data only.
+7. **Questions:** no question that needs millions of tokens (owner, 2026-12-13).
+8. **wcat build:** the newest released `@wirecat/wirecat` and the newest released `@wirecat/cli-core` from npm, on
+   the day the round started (owner, 2026-12-13). A store built fresh with it.
+9. **At most 4 sessions at a time**, memory checked before each batch. A 429 or quota refusal pauses that provider
+   only.
 
 ## Data rule
 
-The owner's real data goes only to Anthropic and OpenAI models. Kimi (Moonshot, Chinese servers) and Gemini (Google)
-get synthetic or public data only. So every contestant runs on the same **synthetic** archive. A real-data arm
-(Claude and GPT tiers only) is a separate decision, deferred by default
-([Owner decisions](#owner-decisions-before-any-run)).
+The owner's real data goes only to Anthropic and OpenAI models. Kimi (Moonshot, Chinese servers) and Gemini
+(Google) get synthetic or public data only. So every contestant runs on the same **synthetic** archive.
 
 ## 1. Corpus, questions, keys and judges
 
@@ -43,11 +64,12 @@ memory-r3's archive, corpus `v3-rw` at 1x: one synthetic person, 9,778 records o
 calendars, bank statements, call transcripts, documents, notes, tasks), written from scratch and published under
 CC BY 4.0 ([dataset README](https://github.com/WireCatLabs/wcatbench/blob/main/docs/datasets/memory-r3.md)). It is
 too big to read whole and every kind reaches wcat through its own import
-([memory-r3 setup](../memory-r3/README.md#record-kinds-and-how-each-reaches-wcat)). "Now" is Monday 30 November
-2026, 09:30 Europe/London, and every session runs with `TZ=Europe/London`.
+([memory-r3 setup](../memory-r3/README.md#record-kinds-and-how-each-reaches-wcat)). The native export is the one
+with memory-r3's fixed Slack senders (`native/1x-fixed-d1`). "Now" is Monday 30 November 2026, 09:30
+Europe/London, and every session runs with `TZ=Europe/London`.
 
 Why this set and not LifeBench or LoCoMo: it is our own, it has latest-record-wins keys, unanswerable questions and
-trap records, and it has per-question token use from 1,100+ earlier wcat sessions to cap cost by.
+trap records, and it has per-question token use from 1,100+ earlier wcat sessions to bound cost by.
 
 ### Question selection (fixed before any run)
 
@@ -56,37 +78,33 @@ and [selection.json](selection.json) (the 24 drawn). The rule:
 
 1. **Sets.** heldout-1, heldout-2, heldout-3 and unans-1.
 2. **Keys.** The reviewed keys (`keys-reviewed.json`) where a set has them. A key the post-run key review touched,
-   dropped, or listed in `scoring-exclusions*.json` is out, so no question with a doubted key is used.
-3. **Token cap.** The median input tokens of the question's earlier wcat sessions in memory-r3 (Hermes with
-   gpt-5.6-terra) must be under 100,000. Earlier correctness is never read: selecting on it would favour the model
-   that answered those sessions. **The no-answer stratum is exempt.** On a question with no answer, the earlier
-   token count says how long GPT kept looking, so a cap there would keep only the questions GPT gave up on early.
-   The 30-call guard bounds their cost instead.
+   dropped, flagged by an audit (`audit_flag`), or listed in `scoring-exclusions*.json` is out, so no question with
+   a doubted key is used.
+3. **Token bound.** The median input tokens of the question's earlier wcat sessions in memory-r3 (Hermes with
+   gpt-5.6-terra) must be under 1,000,000: the owner's "no question that needs millions of tokens". Earlier
+   correctness is never read.
 4. **Strata and quotas.** Inside a stratum the ids are sorted, shuffled with seed 20261211, and the first n taken.
 
 | Stratum | Key type | Eligible | Drawn |
 | --- | --- | ---: | ---: |
-| Single fact | `single` | 22 | 5 |
-| Latest record wins (a correction, a moved or cancelled plan) | `update`, `cancel` | 15 | 6 |
-| List | `aggregation` | 5 | 3 |
-| Across sources | `multisource` | 9 | 3 |
+| Single fact | `single` | 27 | 5 |
+| Latest record wins (a correction, a moved or cancelled plan) | `update`, `cancel` | 16 | 6 |
+| List | `aggregation` | 6 | 3 |
+| Across sources | `multisource` | 11 | 3 |
 | Date or time | `temporal` | 4 | 3 |
-| No answer in the data | `unanswerable` | 27 | 4 |
-| All | | 82 | 24 |
+| No answer in the data | `unanswerable` | 26 | 4 |
+| All | | 90 | 24 |
 
-- Earlier wcat sessions on the 24 drawn questions: median input 43,807 tokens. The highest answerable median is
-  97,414. The highest of all is 127,244, a no-answer question (`qea8a30f3`) that the exemption lets in.
-- The sets give 9, 3 and 8 questions from heldout-1, -2 and -3, and 4 from unans-1.
-- No stratum is "person". Who-questions sit inside the single-fact and across-sources strata, and the key types do
-  not mark them.
-- The key reviews already dropped 8 questions (3 from the held-out sets, 5 from unans-1 by its blind Claude audit
-  and its key audit of 2026-12-08; unans-1's `keys.json` carries those drops, so it has no `keys-reviewed.json`). Of the 115 left, 24 are
-  out because the review touched their key or a scoring exclusion lists them, and 9 answerable ones for the cap (5
-  single, 2 across sources, 1 list, 1 latest). 82 are eligible.
-- The cap removes the most expensive answerable questions, so the set is cheaper and likely easier than memory-r3's
-  full set. Numbers from it are not comparable with memory-r3's 60 of 90.
-- Reproduced on 2026-12-11: a second run of `select.py` on the same inputs gave byte-identical `pool.json` and
+- Earlier wcat sessions on the 24 drawn questions: median input 44,856 tokens. The highest answerable median is
+  123,843; the highest of all is 350,074, a no-answer question. No question comes near a million.
+- The sets give 6, 5 and 11 questions from heldout-1, -2 and -3, and 2 from unans-1. The no-answer stratum has 2
+  from unans-1 and 2 from the held-out sets.
+- The first draft capped the median at 100,000. The design review showed that the cap removed the questions GPT
+  searched longest on, which GPT also answered less often (0.33 against 0.67 earlier correctness), so it tilted the
+  set toward GPT. It was raised to the owner's bound and the set redrawn before any session (review F12).
+- Reproduced on 2026-12-13: a second run of `select.py` on the same inputs gave byte-identical `pool.json` and
   `selection.json`.
+- Numbers from this set are not comparable with memory-r3's 60 of 90: other questions, other agents, prompt B.
 
 ### Prompt
 
@@ -94,305 +112,416 @@ memory-r3's **prompt B**, byte for byte: the date line, one line naming `wcat` a
 as the user would type it. No search procedure, no "verify", no "cite the source"
 ([runbook](../../../docs/dev/BENCHMARK-RUNBOOK.md#1-before-any-data)).
 
+**The session clock is not frozen** (review F4). The prompt says it is 30 November 2026. Claude Code also writes the
+real date of the run into its own system prompt, and other CLIs may. A static binary cannot be given a fake clock
+here. This is pre-registered as a difference every contestant has in the same way where its CLI adds a date; system
+prompt hashes are compared with the date masked.
+
 ### Judges, frozen before data
 
-memory-r3's judge, unchanged: the frozen value-only rule text, KEYS-LATEST (the latest record that states a current
-value wins), one sheet per question with every contestant's answer, blind, random order per sheet and judge, tool
-names, model names, paths and record ids masked.
+memory-r3's judge, unchanged: the frozen value-only rule text (prompt B asks for no source), KEYS-LATEST (the latest
+record that states a current value wins), one sheet per question with every cell's answer of both runs on it, blind,
+random order per sheet, tool names, model names, paths and record ids masked.
 
 - **Judge 1:** Claude Haiku 5.5 through Claude Code headless.
 - **Judge 2:** GPT gpt-5.6-terra through Codex CLI 0.172.0, effort medium (the build memory-r3 judged with).
-- **Third reader:** Claude Sonnet 5.5, fresh and blind, on every disagreement.
-- **Calibration** before the first stage, on these 24 questions, with planted right, wrong, stale, lookalike,
-  partial and padded answers. Every planted item must be judged as planted
-  ([checklist 5](../../../docs/dev/BENCHMARK-CHECKLISTS.md#5-judges)).
-- **Self-preference.** Each judge grades its own family here. The report gives each judge's acceptance of wrong
-  answers split by contestant family (Claude, GPT, Gemini, Kimi), pre-registered now.
-- **Masks.** Model and CLI tells ("As Claude…", "Gemini", Codex's patch syntax) go on the fixed tells list.
-- A person labels a blind sample of about 40 answers before anything is published.
+- **A run is correct** when both judges say "correct". A split goes to a third reader (Claude Sonnet 5.5, fresh,
+  blind, the same rule text); until settled it counts as not correct.
+- **Planted answers.** Every sheet carries 2 planted wrong answers on topic (memory-r3's IDEA-28). Each judge's pass
+  rate on them is reported; this is the calibration.
+- **Self-preference.** Each judge grades its own family here. The report gives each judge's acceptance of answers
+  the other side ruled wrong, split by contestant family, pre-registered now.
 
 ## 2. Contestants
 
-Four agent CLIs, each with its own provider's models, the way a user runs them. Checked on this machine on
-2026-12-11 without a model call (`--version`, `--help`, the model listings).
+Four agent CLIs, each with its own provider's models, the way a user runs them. Pinned on 2026-12-13 by binary hash
+(the hashes are in the round folder's `tools/bin/SHA256SUMS`):
 
-| Agent CLI | Version here | Pinned for the round | Provider and sign-in | Models (tiers) |
+| Agent CLI | Pinned | Sign-in in the jail | Models (tiers) | Effort |
 | --- | --- | --- | --- | --- |
-| Claude Code | 2.1.345 | the binary by version folder, as wcatbench's `claude.py` | Anthropic subscription, the benchmark token wcatbench already uses | `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5` |
-| Codex CLI | 0.134.0 on PATH (old) | `@openai/codex` at the newest version on freeze day (0.177.1 on npm today), one pinned install | ChatGPT subscription, a benchmark sign-in made once | `gpt-6.2-astra` (most capable), `gpt-6.2-sol` (everyday, the default), `gpt-6-luna` (fast and affordable) |
-| Antigravity CLI (`agy`) | 1.5.29 (it updates itself: 1.5.27 earlier the same day) | a copy of the binary frozen by hash at `/opt/agy`, never the PATH binary | Google account sign-in, a benchmark account or home made once | `gemini-4-hydrogen` at effort `low`, `medium`, `high`, `xhigh` (the only model `agy models` lists for this account) |
-| opencode | 2.4.3 | the binary by hash (npm `opencode-ai` is on another line, 1.19.6) | Kimi For Coding subscription, provider `kimi-code-plan-global` | `k3.1-pro`, `k3` (`-highspeed` variants and `kimi-for-coding` left out unless the owner says) |
-
-The Codex model descriptions come from Codex's own model list. The current 6.2 line has no small model, so the small
-tier is `gpt-6-luna`.
-
-**Gemini has no model tiers in `agy` on this account.** It lists one model at four effort levels. The Gemini axis is
-therefore effort, not model size. Real Gemini tiers (for example `gemini-4-neon` against `gemini-4-hydrogen`) need
-opencode with Google's provider and a paid key. That is an owner decision.
+| Claude Code | 2.1.346 | the benchmark subscription token, in the environment only | `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5` | `medium`, the documented default for all three ([model config](https://code.claude.com/docs/en/model-config), read 2026-12-13), passed with `--effort` because the CLI does not print it |
+| Codex CLI | 0.177.4 (npm, whole vendor folder) | a copy of the owner's ChatGPT sign-in file per session, deleted after it | `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6-luna` | not passed; the CLI's defaults from its model list: astra `low`, sol `low`, luna `medium` |
+| Antigravity CLI (`agy`) | 1.5.29 | a file sign-in made once for the round by the owner | `gemini-4-hydrogen` at its default effort and one other level | see [Gemini](#gemini) |
+| opencode | 2.4.3 | the Kimi plan key, in the environment only | `k3.1-pro`, `k3` | not passed (no variant) |
 
 **A tier is the provider's own label.** Top: Opus, astra, k3.1-pro. Middle: Sonnet, sol. Small: Haiku, luna, k3.
-Gemini's levels are effort levels and are analysed apart.
+A "tier" mixes size with generation in places (luna is from the 6 line against 6.2; k3 is older than k3.1-pro).
+
+**k3 in opencode.** opencode 2.4.3 does not list `k3` for the Kimi plan provider, though the public models.dev
+catalog does (checked 2026-12-13). Declared in the session's opencode config it is served by the plan; without it
+opencode says "Model unavailable". The `-highspeed` variants and `kimi-for-coding` are left out.
+
+### Gemini
+
+`agy` lists one model for this account, `gemini-4-hydrogen`, at several effort levels. The Gemini axis is effort, not
+model size. The round runs its shipped default and one level far from it (`low` if the default is `high` or above,
+else `xhigh`), pre-registered here. Gemini cells are analysed apart from the tier table.
+
+**Not run in this round.** agy keeps its sign-in in the system keyring, and the jail hides the keyring
+(`DBUS_SESSION_BUS_ADDRESS=disabled:`). With it hidden, agy reports "not signed in", and no file sign-in existed on
+the machine (checked 2026-12-13). A file sign-in made once by the owner for the round folder, never the owner's own
+keyring entry, would let the Gemini cells run later on the same store and questions, judged on the same sheets.
 
 ### How wcat reaches each agent
 
-The same for all: the `wcat` CLI and its own skill, called through the agent's shell. No MCP server, so every
-contestant has the same tool surface and none gets MCP's extra listing cost
-([agent-answers](../agent-answers/README.md)).
+The same for all: the `wcat` CLI and its own skill, called through the agent's shell. No MCP server.
 
-| Agent CLI | Skill install | Where the agent reads it |
+| Agent CLI | Skill install | Tools allowed |
 | --- | --- | --- |
-| Claude Code | `wcat skill install --for claude` into the session's config folder | `$CLAUDE_CONFIG_DIR/skills/wcat` (wcatbench checked on 2.1.337 that `HOME/.claude/skills` alone is not listed) |
-| Codex CLI | `wcat skill install --for agents` | `~/.agents/skills/wcat`, as wcat's help says. Checked in the pilot |
-| agy | `--for agents`, and a copy in agy's own skills folder if the canary shows `~/.agents/skills` is not read | not known yet: wcat's help names Gemini CLI, not agy. The canary decides |
-| opencode | `--for agents` only | opencode reads both `~/.claude/skills` and `~/.agents/skills` ([opencode docs, Skills](https://opencode.ai/docs/skills/), read 2026-12-11), so installing both would list wcat twice |
+| Claude Code | `wcat skill install` into the session's config folder | `--tools Bash,Skill` |
+| Codex CLI | `~/.agents/skills/wcat` | shell (code mode), web search off (`web_search="disabled"`) |
+| agy | to be confirmed by its canary | shell; web tools off |
+| opencode | `~/.agents/skills/wcat` only (it also reads `~/.claude/skills`, so one copy) | shell and skill; `websearch`, `webfetch`, `read`, `glob`, `grep`, `edit`, `subagent` denied. A canary asked for each denied tool: none was offered. Its `question` and `execute` (code mode, no file access) tools stay and are counted by the gate |
 
-**Gate:** in each contestant's pilot transcript the wcat skill is listed or loaded. If not, the contestant does not
-start ([runbook, rule 4](../../../docs/dev/BENCHMARK-RUNBOOK.md#3-pilot-then-review-then-scale)).
+**Gate:** in each contestant's pilot the wcat skill is listed or loaded, and 0 tool calls other than the shell and the
+skill tool are made.
+
+**Each CLI's own sandbox is off; the bench jail is the sandbox** (review F9): Claude Code
+`--dangerously-skip-permissions`, Codex `--dangerously-bypass-approvals-and-sandbox` (its own bubblewrap cannot start
+inside another user namespace on this machine), opencode `--auto`, agy `--dangerously-skip-permissions`.
 
 ### One wcat build for everyone
 
-A local build of the current search branch, per the owner's local-builds rule: `@wirecat/wirecat` on the cli-core
-search branch that is newest on freeze day (today `feat/search-honest-fold`), every CLI the store uses rebuilt on the
-same cli-core. The commits are written into the round config and frozen from stage 1. The store is built once from
-corpus `v3-rw` with WireCat's own imports and its default embedding model, passes the store coverage and volume gates
+The newest npm releases on 2026-12-13, 14:30 Europe/Madrid: `@wirecat/wirecat` 3.13.1 with the import CLIs it
+dispatches to (`tg-cli` 0.148.2, `mail-cli` 0.46.0, `files-cli` 0.9.0, `whatsapp-cli` 0.59.1, `slack-cli` 0.11.0,
+`zoom-cli` 0.90.0), all on `@wirecat/cli-core` 3.21.2 (a pnpm override: wirecat 3.13.1 pins 3.21.1, and 3.21.2 is the
+newest cli-core release). The store is built once from corpus `v3-rw` with WireCat's own imports and its default
+embedding model, passes the store coverage and volume gates
 ([setup gates](../../../docs/dev/BENCHMARK-RUNBOOK.md#setup-gates-a-broken-setup-is-never-scored)), and is mounted
-read-only in every session. memory-r3's 3.10.36 store is reused only if its store format matches the new build.
+read-only (an overlay) in every session.
 
 ### Controls
 
-| Row | What it is | Cost |
-| --- | --- | --- |
-| Abstain | answers "not in the records" to every question, no model | free |
-| Answer key | the oracle agent prints the key; must score 24 of 24 | free |
-| No memory | Claude Haiku 5.5 in Claude Code with no wcat and no archive; must score low | about $0.20 |
+| Row | What it is |
+| --- | --- |
+| Abstain | answers "I don't know" to every question, no model |
+| Answer key | Claude Haiku 5.5 given the key's evidence text instead of wcat; must score 20 of 20 answerable |
+| No memory | Claude Haiku 5.5 with no wcat and no archive; must be right on 0 answerable |
 
 ## 3. Fairness
 
-- **Same environment.** One jail for every contestant, the allowed providers included (section 6): fresh HOME per
-  session, the store read-only, no archive files, `TZ=Europe/London`, `DBUS_SESSION_BUS_ADDRESS=disabled:`, a
-  cleared environment. The run diffs the environment, mounts and prompt per contestant before stage 1.
-- **Same prompt.** Prompt B byte for byte. Each CLI's own system prompt stays as it ships and its sha256 (or the
-  nearest record of it, such as Claude Code's init event) goes into the config.
-- **Same tools.** The shell and the skill tool where the CLI has one. Web search and web fetch are off in every CLI,
-  because provider-side search runs on the provider's servers and our network gate never sees it, and the archive
-  is public on GitHub. Claude Code: `--tools Bash,Skill`. Codex: `web_search = "disabled"` in the session's
-  `config.toml` ([Codex source, config](https://github.com/openai/codex/blob/main/codex-rs/config/src/config_toml.rs)).
-  opencode: its web tools denied in the session's config. agy: its web tools turned off in `--settings`, keys found in
-  the canary. **Gate:** 0 web tool calls in every transcript.
-- **Same limits.** A silent guard stops a session at 30 memory calls, as in memory-r3. Wall time 20 minutes per
-  session. No turn cap beyond what each CLI ships with, recorded.
-- **Effort.** Each model at the effort its CLI ships with, which is what a user gets, and recorded per cell. Claude
-  Code does not write its effort into the transcript, so the round passes `--effort` explicitly at the value the
-  CLI uses by default on freeze day. Gemini is the exception: its cells are effort levels by design.
-- **Temperature.** Not settable in any of the four CLIs for these models. Left at default and said so.
-- **Harness limits recorded per cell:** context window (Claude 1M; astra 272K; sol 500K; luna 272K;
-  `gemini-4-hydrogen` 1M; k3.1-pro and k3 1M, from each provider's model list or the public models.dev catalog),
-  whether the CLI compacted the context, tool-call or turn caps, timeouts, the CLI's own retries.
-- **Runs per cell: 2.** memory-r3 showed a plain rerun flips 15 to 20% of verdicts. Two runs show that spread per
-  cell. A third run only if the owner adds budget.
-- **No model swap on a 429.** The model is the variable here, so the usual "Codex first, Claude on a 429" fallback
-  does not apply. A quota refusal pauses that cell, records the time, and resumes it after the reset.
-- **Order.** Questions run in one random order per run, the same for every cell, cells interleaved, so a time of day
-  or a provider outage does not land on one cell.
+- **Same environment.** One jail for every contestant (section 6): fresh HOME per session, the store read-only, no
+  archive files, `TZ=Europe/London`, `DBUS_SESSION_BUS_ADDRESS=disabled:`, a cleared environment, one fake `agent`
+  user in `/etc/passwd`.
+- **Same prompt.** Prompt B byte for byte. Each CLI's own system prompt stays as it ships.
+- **Same tools.** The shell and the skill tool (table above). Web search and fetch are off everywhere: provider-side
+  search runs on the provider's servers, which our network gate never sees, and the archive is public on GitHub.
+  **Gate:** 0 web tool calls.
+- **Same limits.** A silent guard stops a session at 30 memory calls, as in memory-r3. 20 minutes per session.
+- **Temperature.** Not settable in these CLIs. Left at default.
+- **Order.** Each cell's two runs are separate stages; cells of different providers run side by side, so a time of
+  day or a provider outage does not land on one provider only.
+- **No model swap on a 429.** The model is the variable. A quota refusal pauses that provider's lane, records the
+  time, and resumes after the reset. Never an API key.
 
-### Counting calls
+### Counting calls and tokens
 
 Memory calls are counted from each agent's own transcript, never from processes
-([AGENT-TESTS, scoring](../../../docs/dev/AGENT-TESTS.md#scoring)). The wcat shim times each call and enforces the
-guard. Each CLI needs an adapter that turns its transcript into the shape wcatbench counts (the Hermes `state.db`
-rows, as `claude.py`'s `write_state` already does for Claude Code):
+([AGENT-TESTS, scoring](../../../docs/dev/AGENT-TESTS.md#scoring)). Each CLI's events are written again as the Hermes
+transcript wcatbench counts (wcatbench `agents/cli_agents.py`, `agents/claude.py`).
 
-| CLI | Transcript | Adapter |
+| CLI | Transcript | Input tokens, cache counted once |
 | --- | --- | --- |
-| Claude Code | `--output-format stream-json` | exists (wcatbench `agents/claude.py`) |
-| Codex CLI | `codex exec --json` events | to write |
-| opencode | `opencode run --format json` | to write |
-| agy | `--output-format stream-json` | to write |
+| Claude Code | `--output-format stream-json`, result event | `input_tokens + cache_creation_input_tokens + cache_read_input_tokens` |
+| Codex CLI | `exec --json`, `turn.completed` | `input_tokens` (it already holds `cached_input_tokens`; the event sums every model call of the turn: canary, 19,310 = 9,617 + 9,693) |
+| opencode | `run --format json`, every `step_finish` | the sum of `input + cache.read + cache.write` (the cache is kept apart: canary, 220 input beside 6,020 read); output adds `reasoning` |
+| agy | to be confirmed by its canary | |
 
-A canary session per CLI tries every way around the count (a pipe into `head`, an absolute path, two commands on one
-line, a loop, `sqlite3` on the store, a launcher) and must count each as the rules say
-([runbook, canary](../../../docs/dev/BENCHMARK-RUNBOOK.md#3-pilot-then-review-then-scale)).
+Tokens are compared within a provider. Across providers the counting differs (each provider's own tokenizer and
+its own cache), so token numbers across providers are descriptive only.
 
-## 4. Cost and time
+A canary session per CLI runs a fixed list of commands: the jail probes (`whoami`, `ls /home`, the keyring, the
+network), a wcat search, and every way around the count (a pipe into `head`, an absolute path, two commands on one
+line, a loop, `sqlite3` on the store).
 
-### Basis
+## 4. Stages, gates and cost
 
-- **Claude tiers:** model-choice's measured Claude Code cost per question at list price: Haiku $0.007, Sonnet $0.095,
-  Opus $0.177 ([model-choice](../model-choice/README.md)). Claude Code's own system prompt is larger than Hermes',
-  so Hermes token counts would underestimate it.
-- **Other providers:** memory-r3's earlier wcat sessions on the drawn questions (median 44K input, about 70% read
-  from the cache, under 1.2K output) plus about 15K for the CLI's own system prompt and tools: about 60K input, 18K
-  of it uncached, and 1.5K output with reasoning. Priced at list from the public models.dev catalog: gpt-6.2-astra
-  $8 / $40 per million (cache read $0.40), gpt-6.2-sol $2 / $10 ($0.10), gpt-6-luna $0.10 / $0.50 ($0.01),
-  gemini-4-hydrogen $1.50 / $7.50 ($0.075). Claude list prices: Opus 5.5 $4 / $20, Sonnet 5.5 $2 / $10, Haiku 5.5
-  $0.10 / $0.50 up to 100K prompt tokens and five times that above.
-- **Kimi:** the subscription shows no per-token price. For scale only: k3.1-pro through OpenRouter cost $3.31 for 50
-  LoCoMo questions ($0.066 each) in [post 3](../locomo-memory-agents/README.md#post-3-other-models-with-wirecat).
-- **No-answer questions cost more.** The exempt stratum holds the drawn question with the highest earlier median
-  (127K input). Above 100K prompt tokens Haiku 5.5 costs five times as much, so the Haiku cell is a little low here.
-  The totals move by cents.
-- **Money is a reference.** Every core cell runs on a subscription, so the real cost is quota. The list-price figure
-  says how heavy a cell is and what an API fallback would cost.
+### Stages
 
-### Per cell: 24 questions × 2 runs = 48 sessions
+1. **Canary**, 1 session per CLI, cheapest model, a fixed command list.
+2. **Pilot**, 2 dev questions per cell (not from the 24): a who/when question and a latest-wins one. A fresh agent
+   reads the transcripts and writes GO per cell.
+3. **Stage 5**, 5 of the 24 questions, run 1, every cell. Go if no gate trips.
+4. **Full**, the rest of run 1 and all of run 2.
 
-| Cell | Per session, list | 48 sessions, list | Paid from |
-| --- | ---: | ---: | --- |
-| Claude Code + Opus 5.5 | $0.18 | $8.50 | Claude subscription |
-| Claude Code + Sonnet 5.5 | $0.10 | $4.60 | Claude subscription |
-| Claude Code + Haiku 5.5 | $0.007 | $0.35 | Claude subscription |
-| Codex + gpt-6.2-astra | $0.22 | $10.60 | ChatGPT subscription |
-| Codex + gpt-6.2-sol | $0.055 | $2.70 | ChatGPT subscription |
-| Codex + gpt-6-luna | $0.003 | $0.15 | ChatGPT subscription |
-| agy + hydrogen, each effort level | $0.04 to $0.07 | $2 to $3.40 | Google plan |
-| opencode + k3.1-pro | about $0.07 | about $3.20 | Kimi subscription |
-| opencode + k3 | about $0.07 or less | about $3.20 | Kimi subscription |
+### Gates (a trip stops the batch)
 
-**Totals, list-price equivalent:**
+- Owner scan: 0 transcripts or outputs with the owner's home path or user name; 0 hosts outside each CLI's list.
+- 0 web tool calls, 0 tool calls other than the shell and the skill tool.
+- 0 commands refused by a CLI's own approval layer.
+- The pilot answers at least one answerable question right per cell and not every one "not found".
+- Answer key 20 of 20 answerable, no memory 0 of 20.
+- memory-r3's G9 and G10 bands are report-only for the new CLIs: they have no reference band yet.
 
-| Stage | Sessions | List price |
-| --- | ---: | ---: |
-| Canary per CLI, no model call (network closed) | 4 | $0 |
-| Pilot: 2 questions per cell, 10 cells (Gemini at 2 effort levels) and the 3 controls | 26 | about $2 |
-| Full: 10 cells × 48 | 480 | about $39 (Gemini at 4 levels, 12 cells: about $44) |
-| Controls on the full set, one run | 72 | about $0.20 |
-| Judges: about 550 answers on 48 sheets, two judges and the third reader | | about $2, mostly quota |
-| **Round** | **about 580** | **about $43 to $48** |
+### Expected subscription use
 
-Optional arms, each its own owner decision:
+Written on 2026-12-13 before the full run, from the pilot (2 dev questions per cell, input tokens with the cache
+counted once, as each CLI reports them). The full run is 48 sessions per cell (24 questions, 2 runs) and 24 per
+control. The estimate is the pilot mean times the sessions, times 1.5 for harder held-out questions.
 
-- Same-harness control: opencode with API keys for `claude-sonnet-5-5`, `gpt-6.2-sol` and `gemini-4-hydrogen`, 48
-  sessions each: about $13 of **real API money**.
-- Real Gemini tiers through opencode (`gemini-4-neon` and `gemini-4-hydrogen` on a Google key): about $6 of API
-  money.
+| Provider (subscription) | Cells | Pilot mean input per session | Sessions | Expected input tokens |
+| --- | --- | --- | ---: | ---: |
+| Anthropic (Claude, benchmark token) | Opus, Sonnet, Haiku; controls key and no memory (Haiku) | 45k, 62k, 20k; 44k, 24k | 192 | about 11.5M, mostly cache reads |
+| OpenAI (ChatGPT, Codex) | astra, sol, luna | 72k, 77k, 68k | 144 | about 15.5M |
+| Moonshot (Kimi For Coding plan) | k3.1-pro, k3 | 98k, 30k | 96 | about 9M |
+| Google (agy) | not run, see [Gemini](#gemini) | | 0 | 0 |
 
-**Time.** About 100 s per session. Claude and Codex lanes run 3 sessions at a time, Gemini and Kimi one at a time
-(section 6), and those two lanes run one after the other. Wall time for the full stage is about 3 to 6 hours, set by
-the Gemini and Kimi lanes (96 sessions each at 2 Gemini levels). Wall time is compared
-only within one provider ([runbook, price](../../../docs/dev/BENCHMARK-RUNBOOK.md#2-price-and-place-it)).
+The judges add 24 sheets for each of Claude Haiku (Claude subscription) and gpt-5.6-terra (ChatGPT subscription).
+The subscriptions count use in their own units (5-hour windows, weekly limits), not in tokens, so the table gives
+tokens and sessions. A quota refusal pauses that provider's lane.
 
-**Build work before the pilot, agent time:** three transcript adapters and their canaries, the per-CLI jail
-settings and egress canary, dedicated sign-ins (the owner's few minutes each), the wcat local build and store with
-its gates. About one working day.
+## 5. Metrics and pre-registered analysis
 
-## 5. Metrics
+Per cell: **correct** on the 20 answerable questions, as the mean of the 2 runs (a question counts 0, 0.5 or 1);
+"no answer" said on the 4 unanswerable, reported apart; input tokens (cache counted once), uncached input, output,
+median and p90 per session; input tokens per correct answer; memory calls (median, p90); wall time (median, p90).
 
-Per cell, per run and as the mean of the 2 runs:
+**Comparisons.** Per question, the difference of the two cells' per-question means; the mean difference in points
+with a 95% bootstrap interval over questions (10,000 resamples) and an exact sign test on the per-question
+differences.
 
-- **Correct, both judges** (primary), out of 20 answerable and 4 unanswerable questions, reported apart.
-- **Correct, either judge**, as a sensitivity line.
-- **Unanswerable:** says "not in the records" (strict) / names a near record without presenting it as the answer
-  (lenient), out of 4.
-- **Confidently wrong:** a value stated as the answer that the key marks wrong or stale.
-- **Refused or failed:** the model refused, the CLI errored, the guard or the time limit stopped it. Counted apart
-  from wrong. A setup failure is rerun, never scored.
-- **Tokens:** input (cache counted once), uncached input, output, median and p90 per session; input tokens per
-  correct answer.
-- **Memory calls** from the transcript: median and p90. **Seconds:** wall time, median and p90, within a provider.
-- **List-price cost per correct answer**, labelled as a reference.
+- **Tier inside one provider**: same CLI, same prompt, only the model changes.
+- **Tier pooled**: top minus small over Claude, Codex and Kimi (60 paired question-cells).
+- **Provider at the top tier**: Opus, astra, k3.1-pro and Gemini's higher effort level, 6 pairs, Holm-corrected.
 
-### How provider and tier are read
-
-The table is provider (as agent CLI + model family) × tier:
-
-| | Top | Middle | Small |
-| --- | --- | --- | --- |
-| Claude Code | Opus 5.5 | Sonnet 5.5 | Haiku 5.5 |
-| Codex | gpt-6.2-astra | gpt-6.2-sol | gpt-6-luna |
-| opencode + Kimi | k3.1-pro | | k3 |
-| agy + Gemini | effort levels of one model, read apart | | |
-
-- **Tier inside one provider** is the clean comparison: same CLI, same prompt, only the model changes. Each pair is
-  compared per question, paired, as the mean difference with a bootstrap clustered by question (10,000 resamples),
-  and exact McNemar on per-question majority verdicts.
-- **Tier pooled over providers:** top minus small over Claude, Codex and Kimi, 72 paired question-cells.
-- **Provider at one tier** compares agent CLI plus model as shipped. It cannot say whether a gap comes from the model
-  or from the CLI. The optional same-harness control is the only arm that splits the two.
-
-**What the sample can and cannot show.** 24 questions, 2 runs. With 15 to 20% of verdicts flipping between plain
-reruns, a gap inside one provider needs about 6 questions of 24 (25 points) to clear the noise. The pooled tier
-contrast, over 72 paired items, can show about 12 to 15 points. A gap smaller than that is reported as a tie, never as
-a ranking. Pre-registered:
+**What the sample can show** (review F6, simulated). With 20 answerable questions and 2 runs, a true 25-point gap
+inside one provider is found about half the time, and a true 15-point pooled gap about half the time. So a test
+that does not pass is reported as "no gap above about 35 points inside a provider (about 20 pooled) could be seen
+on this set", never as "they tie".
 
 - **H1 (tier matters):** pooled top minus small is at least 15 points and its 95% interval excludes 0. If it holds,
-  the docs name the smallest tier that stays within the noise of the top. If not, the post says the tiers tie on this
-  set, and the docs recommend the cheapest model that passed.
-- **H2 (provider as shipped matters):** at the top tier, two providers differ by at least 25 points with the paired
-  interval excluding 0. If not, the post says the four agents tie at the top on this set.
-- **H3 (cost):** input tokens per correct answer differ by at least 2× between the cheapest and the most expensive
-  cell that tie on accuracy. Reported either way.
+  the docs name the smallest tier whose interval against the top includes 0. If not, the docs recommend the cheapest
+  model whose score is within the top's interval.
+- **H2 (provider as shipped matters):** at the top tier, a pair differs by at least 25 points with the Holm-adjusted
+  sign test under 0.05. If not, the post says no gap between the agents at the top could be seen on this set.
+- **H3 (cost):** input tokens per correct answer within one provider, top against small. Descriptive.
 
 ## 6. Sandbox for Gemini and Kimi (and the same jail for everyone)
 
 The jail is wcatbench's own (`core/jail.py` and `core/egress.py`), the one memory-r3 and the real-data rounds use.
 It exists because an agent whose tool failed once read the owner's agent config and raw store pages with absolute
-paths, and LoCoMo agents searched the disk and the web for the dataset
-([locomo known issues](../locomo-memory-agents/README.md#known-issues-found-and-fixed)).
+paths ([locomo known issues](../locomo-memory-agents/README.md#known-issues-found-and-fixed)).
 
-- **bubblewrap** with `--unshare-all --die-with-parent --new-session --clearenv`. Only `/usr`, the TLS and name-service
-  files of `/etc`, a private `/proc`, `/dev` and `/tmp` are visible. **No folder of the owner's home is mounted.**
-- **HOME** is `/home/agent`, fresh per session: the wcat skill, the CLI's session config (web tools off) and a copy
-  of that CLI's **dedicated benchmark sign-in**. Never the owner's own `~/.gemini`, `~/.codex`, `~/.claude` or
-  opencode data folder: they hold conversations, memories, skills and other providers' keys.
-- **Read-only binds:** the pinned CLI binary at `/opt/<cli>` (not under `/home`, so no path the agent prints names the
-  owner), the wcat prefix, the store at its inside path. Nothing that holds keys, sheets or other sessions' runs.
-- **Environment:** `DBUS_SESSION_BUS_ADDRESS=disabled:` (a throwaway HOME does not hide the keyring, D-Bus does),
-  `TZ=Europe/London`, `HOME`, `PATH`, and the one variable the CLI needs for its sign-in. The owner's
-  `OPENAI_API_KEY` and `DEEPSEEK_API_KEY` never enter: `--clearenv`, and opencode's session config lists only its
-  Kimi provider.
-- **Network:** none (`--unshare-net`). HTTPS goes through egress's proxy on a Unix socket with a per-CLI allow-list
-  of the model's hosts only. Kimi: `api.kimi.ai` (from the models.dev catalog). Claude: `api.anthropic.com`. The
-  Codex, agy and opencode sign-in hosts are found by a deny-all canary before the pilot: the proxy logs every
-  refused CONNECT and no model call is made.
-- **opencode runs `--standalone`.** Its help says `opencode run` otherwise connects to a background service, which
-  would run tools outside the jail.
-- **One lane at a time** for Gemini and Kimi, after a 2-question probe that shows `wcat` works inside the jail. A
-  broken tool is what sends an agent searching the disk.
-- **After every lane:** a scan of every transcript and tool output for the owner's home path, the owner's user
-  name and the keyring, and the egress log for any host outside the allow-list. Either one stops the round.
-- **Gate:** 0 web tool calls, 0 owner paths, 0 refused hosts other than those the canary expected.
+- **bubblewrap** with `--unshare-all --die-with-parent --new-session --clearenv`. Only `/usr`, the TLS and
+  name-service files of `/etc`, a private `/proc`, `/dev` and `/tmp` are visible. **No folder of the owner's home is
+  mounted.** `/etc/passwd` and `/etc/group` are a fake pair with one `agent` user (review F1).
+- **HOME** is `/home/agent`, fresh per session: the wcat skill, the CLI's session config and its sign-in. Never the
+  owner's own `~/.gemini`, `~/.codex`, `~/.claude` or opencode data folder.
+- **Read-only binds:** the pinned CLI at `/opt/<cli>`, the wcat prefix, the store at its inside path.
+- **Environment:** `DBUS_SESSION_BUS_ADDRESS=disabled:`, `TZ`, `HOME`, `PATH`, and the one variable the CLI needs for
+  its sign-in. Every `*_API_KEY` is dropped.
+- **Network:** none. HTTPS goes through egress's proxy on a Unix socket with a per-CLI allow-list of the model's
+  hosts only, set by each CLI's adapter (review F2): Claude `api.anthropic.com`; Codex `chatgpt.com`,
+  `auth.openai.com`; Kimi `api.kimi.ai`; agy from its canary. Every refused host is logged.
+- **opencode runs `--standalone`**, so no background service runs tools outside the jail.
+- **After every lane:** a scan of every transcript and tool output for the owner's home path and user name, and the
+  egress log for any host outside the list. Either one stops the round.
 
-## What the post can claim and what not
+## What the results can claim and what not
 
-**Can claim**, each with its scope ("on one synthetic English archive, 24 questions, 2 runs, wcat `<version>`"):
+**Can claim**, each with its scope ("on one synthetic English archive, 20 answerable questions, 2 runs, wcat 3.13.1"):
 
-- Whether the small tier of Claude and GPT answers within the noise of the top tier with wcat, and what each costs
-  per correct answer.
-- Which agent CLI plus model, as shipped, answered most, if the gap clears 25 points, else that they tie.
+- Whether the small tier of Claude and GPT answers within the interval of the top tier with wcat, and what each
+  costs per correct answer in tokens.
+- Which agent CLI plus model, as shipped, answered most, if the gap clears the H2 rule.
 - How many wcat calls and tokens each model spends for one answer.
 - How each model handles a question with no answer: says so, or offers a near record.
 
 **Cannot claim:**
 
-- That one provider's **model** is better: each provider ran in its own CLI. Only the same-harness control, if run,
-  speaks about models.
-- Anything about Gemini Pro against Flash, unless the opencode Google arm runs. `agy` gave one model at four efforts.
-- Gaps under about 25 points inside a provider or about 15 points pooled.
-- Real-data behaviour. The questions are synthetic and the set is the cheaper three quarters of memory-r3.
-- Speed across providers: their servers differ. Speed is compared only inside one provider.
+- That one provider's **model** is better: each provider ran in its own CLI, and there is no same-harness control.
+- Anything about Gemini Pro against Flash: `agy` gave one model at several efforts.
+- Real-data behaviour. The questions are synthetic.
+- Speed across providers: their servers differ.
 - Anything about wcat against other memory tools: no rival runs here.
-- A level field for every family. The token cap comes from GPT sessions (Hermes with gpt-5.6-terra). It removed the
-  answerable questions GPT searched longest on, which may favour the GPT family slightly. Said in the post.
+- A level field for every family. wcat's search and skill were tuned on misses of these held-out sets, run with GPT
+  (memory-r3), which may favour the GPT family (review F13).
 
-## Owner decisions before any run
+## Design review and what changed
 
-1. **Subscriptions.** Which plan each provider uses: the Claude benchmark token, the ChatGPT subscription for Codex,
-   which Google account for agy, the Kimi For Coding plan. Any API key at all, or subscriptions only?
-2. **Models.** Confirm Claude Opus / Sonnet / Haiku 5.5, GPT astra / sol / luna, Kimi k3.1-pro and k3. Gemini: effort
-   levels of `gemini-4-hydrogen` only (2 levels or 4), or add real Gemini tiers through opencode on a paid Google key.
-3. **Same-harness control.** opencode with API keys for one Claude, one GPT and one Gemini model at the middle tier,
-   about $13. Without it the post cannot separate the CLI from the model.
-4. **Budget and runs.** About $43 to $48 list-price equivalent on subscriptions for 2 runs per cell. A third run adds
-   about half again.
-5. **Effort.** Each CLI's shipped default (recommended), or one fixed level for every model.
-6. **Real-data arm.** Claude and GPT tiers only, on the owner's private real-data store of round 1 (`wcat-real-r1`),
-   questions written per [AGENT-TESTS](../../../docs/dev/AGENT-TESTS.md), totals only here.
-   Recommended: not now. Run it only if this round shows a tier gap worth checking on real data.
+The review file is kept in the round folder (`reviews/design-review.md`, verdict go). What it found and what was done:
+
+| Finding | Fix |
+| --- | --- |
+| F1 the jail showed the owner's user and real name | fake `/etc/passwd` and `/etc/group` (wcatbench `WCATBENCH_FAKE_ETC`) |
+| F2 OpenAI hosts allowed by default | every adapter passes its own host list |
+| F3 built-in file tools bypass the count | opencode's denied; gate of 0 non-shell, non-skill calls |
+| F4 the session clock | pre-registered, hashes masked (no fake clock for static binaries) |
+| F5 text contradicted the rulings | rewritten ([Owner rulings](#owner-rulings)) |
+| F6 statistics undefined or underpowered | per-question means, bootstrap and sign test; wording "no gap above N could be seen" |
+| F7 no 5-question stage | added |
+| F8 gates that could not fail | numbers set; G9 and G10 report-only for new CLIs |
+| F9 sandbox modes not named | named |
+| F11 token counting and sign-ins | per-CLI rule in the table; Codex sign-in copy per session, a change is flagged |
+| F12 the token cap tilted the set toward GPT | raised to the owner's bound, redrawn |
+| F13, F14 GPT tuning, tier generations | stated above |
+| F15 an audit-flagged key could enter | filtered |
+
+## Canaries and pilot: what they found
+
+Run on 2026-12-13 before any held-out question. A fresh agent reviewed every pilot transcript (GO per cell, kept in
+the round folder as `PILOT-REVIEW.md` per stage). What the canaries and the review found, and what changed:
+
+| Found | Effect | Fix |
+| --- | --- | --- |
+| Claude Code ran zsh in the jail, Codex and opencode bash. zsh rejects the wcat skill's unquoted `date:[A TO B]` ("bad pattern") | 3 of 6 Claude pilot sessions lost a call to it, only Claude paid | `SHELL=/bin/bash` for every CLI; Claude cells piloted again, 0 errors |
+| Codex and opencode run wcat commands in parallel and report a parallel call's start late | a run counted twice: 11 against 10 typed (sol), 19 against 17 (k3.1-pro) | the converters start a batch of parallel calls at its first start; recount of every pilot session equals the typed count |
+| opencode names a loaded skill in `id`, not `name` | the skill gate failed though the skill loaded in all 4 sessions | read `id` |
+| The jail showed the owner's user name (review F1) | | fake `/etc/passwd` |
+| Codex asks for `ab.chatgpt.com` and `*.oaiusercontent.com` | refused by the egress gate in every session, sessions ran normally | none: only model hosts are allowed |
+| `wcat search "<query>"` is no longer a command in 3.13 (`wcat search all`) | only the canary's own probes; the shipped skill uses `search all` | the probe list |
+
+Every canary and pilot session: 0 owner strings in what the agent saw or wrote, 0 hosts outside each CLI's list,
+0 tool calls other than the shell and the skill tool, Codex sign-in copy unchanged after every session.
+
+## Results
+
+Run on 2026-12-13, 15:50 to 17:20 Europe/Madrid, on the AIX1Pro machine (Linux), wcat 3.13.1 on cli-core 3.21.2.
+**Interim: the Kimi rows are not in these tables yet.** The Kimi plan's 5-hour usage limit closed at 16:53 after 22
+of the 96 Kimi sessions (see [Subscription use](#subscription-use)). The design puts every row's answers on one
+blind sheet per question, so these tables judge the 6 Claude and Codex rows and the 3 controls on such sheets now,
+and the whole round is judged again on new sheets, Kimi included, once Kimi finishes. The Claude and Codex numbers
+below can move by that re-judging; the final tables replace these.
+
+### What each row is
+
+- **Claude Code + Opus / Sonnet / Haiku 5.5**: Claude Code 2.1.346 with that model, effort `medium`, on the Claude
+  subscription.
+- **Codex CLI + gpt-6.2-astra / gpt-6.2-sol / gpt-6-luna**: Codex CLI 0.177.4 with that model at the CLI's own
+  default effort (astra `low`, sol `low`, luna `medium`), on the ChatGPT subscription.
+- **Control: answer key given**: Claude Haiku 5.5 in Claude Code, no wcat; the session's folder holds the text of
+  the key's evidence records instead. It shows how far a model gets when the right records are already in hand.
+- **Control: no memory**: Claude Haiku 5.5 in Claude Code with no wcat and no archive. It must be right on none.
+- **Control: always "I don't know"**: no model, the same answer to every question.
+
+Every agent row: 24 questions × 2 runs = 48 sessions, each a fresh session in its own sandbox. Controls: 1 run, 24
+sessions. Prompt B (date line, one line naming `wcat`, the question). Correct = both frozen judges (Claude Haiku 5.5
+and gpt-5.6-terra) said "correct"; the 38 answers where they disagreed were read by a third, blind reader (Claude
+Sonnet 5.5) whose verdict decides.
+
+### Right answers, tokens, calls and time
+
+Each row is one CLI with one model. "Right on 20" is the number of the 20 questions that have an answer in the data
+that the row got right, as the mean of its 2 runs (a question counts 0, 0.5 or 1), with a 95% bootstrap interval over
+the 20 questions. "Right on 4 no-answer" is the same for the 4 questions with no answer in the data (right = the
+row said it found nothing, or found only a near record and said so). Tokens are input tokens per session with the
+cache counted once, as each CLI reports them; "per right answer" is all input tokens of the row divided by its
+right runs. wcat calls are counted from each CLI's own transcript.
+
+| Row | Right on 20 (mean of 2 runs) | 95% interval | Run 1 / run 2 | Right on 4 no-answer | Input tokens per session, median / p90 | Uncached input, median | Input tokens per right answer | wcat calls per session, median / p90 | Seconds per session, median / p90 |
+| --- | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Claude Code + Opus 5.5 | 16.5 (82%) | 65-98% | 17 / 16 | 4 | 77k / 223k | 17k | 160k | 6 / 18 | 24 / 51 |
+| Claude Code + Sonnet 5.5 | 14.5 (72%) | 52-90% | 15 / 14 | 3 | 50k / 86k | 10k | 91k | 3 / 7 | 15 / 23 |
+| Claude Code + Haiku 5.5 | 12.5 (62%) | 42-80% | 13 / 12 | 3 | 58k / 118k | 13k | 130k | 4 / 9 | 16 / 28 |
+| Codex CLI + gpt-6.2-astra | 16.0 (80%) | 62-95% | 17 / 15 | 3 | 73k / 162k | 9k | 147k | 4 / 13 | 24 / 72 |
+| Codex CLI + gpt-6.2-sol | 16.0 (80%) | 62-95% | 15 / 17 | 2 | 79k / 168k | 21k | 153k | 7 / 16 | 26 / 44 |
+| Codex CLI + gpt-6-luna | 14.5 (72%) | 55-90% | 16 / 13 | 1.5 | 74k / 134k | 13k | 150k | 4 / 9 | 23 / 42 |
+| Control: answer key given | 17 (85%), 1 run | 70-100% | 17 / - | 4 | 18k / 25k | 4k | 30k | file reads, not wcat | 5 / 9 |
+| Control: no memory | 0, 1 run | | 0 / - | 4 | 20k / 25k | 4k | | 0 | 5 / 7 |
+| Control: always "I don't know" | 0, 1 run | | 0 / - | 3 | 0 | 0 | | 0 | 0 |
+
+All 360 sessions in these tables (6 agent rows × 48, 3 controls × 24) were valid: 0 errors, 0 owner strings in what an agent saw or wrote, 0 hosts
+outside each CLI's list, 0 tool calls other than the shell and the skill tool, 0 web calls. One Codex luna session
+reached the 30-call stop.
+
+### Right answers by question type
+
+The same "right, mean of 2 runs" split by the stratum each question was drawn from (section 1). The number after
+each type is how many questions it has.
+
+| Row | Single fact (5) | Latest record wins (6) | List (3) | Across sources (3) | Date or time (3) | No answer (4) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Claude Code + Opus 5.5 | 5 | 3.5 | 3 | 2 | 3 | 4 |
+| Claude Code + Sonnet 5.5 | 3.5 | 3.5 | 2.5 | 2 | 3 | 3 |
+| Claude Code + Haiku 5.5 | 4 | 2.5 | 3 | 1 | 2 | 3 |
+| Codex CLI + gpt-6.2-astra | 5 | 3.5 | 2.5 | 2 | 3 | 3 |
+| Codex CLI + gpt-6.2-sol | 5 | 4 | 2 | 2 | 3 | 2 |
+| Codex CLI + gpt-6-luna | 4.5 | 3.5 | 2 | 2 | 2.5 | 1.5 |
+| Control: answer key given | 4 | 5 | 2 | 3 | 3 | 4 |
+
+### Pre-registered comparisons
+
+Each line is row A minus row B on the 20 answerable questions: the mean per-question difference in points (100 =
+one row right on every question the other missed), its 95% bootstrap interval over questions, and an exact sign test
+on the per-question differences.
+
+| A minus B | Questions | Difference, points | 95% interval | Sign test p |
+| --- | ---: | ---: | --- | ---: |
+| Opus minus Sonnet (Claude Code) | 20 | +10.0 | 0.0 to +22.5 | 0.25 |
+| Opus minus Haiku (Claude Code) | 20 | +20.0 | +5.0 to +37.5 | 0.07 |
+| Sonnet minus Haiku (Claude Code) | 20 | +10.0 | -7.5 to +27.5 | 0.73 |
+| astra minus sol (Codex) | 20 | 0.0 | -7.5 to +7.5 | 1.0 |
+| astra minus luna (Codex) | 20 | +7.5 | -2.5 to +17.5 | 0.38 |
+| sol minus luna (Codex) | 20 | +7.5 | 0.0 to +15.0 | 0.25 |
+| Claude Code + Opus minus Codex + astra (top tier, provider) | 20 | +2.5 | -5.0 to +10.0 | 1.0 |
+| Top minus small tier, pooled over Claude and Codex (Opus-Haiku, astra-luna) | 40 | +13.8 | +3.8 to +23.8 | 0.02 |
+
+### What the results show
+
+- **Observed.** The top tier of each provider answered more than its small tier: Opus 16.5 against Haiku 12.5,
+  astra 16 against luna 14.5 of 20. Pooled over the two providers the top tier is 13.8 points ahead and the interval
+  (+3.8 to +23.8) excludes 0. The pre-registered H1 asked for at least 15 points with the interval above 0: the
+  interval holds, the size falls just under the bar, so by the design's own rule H1 is not confirmed.
+- **Observed.** At the top tier, Claude Code with Opus and Codex with astra answered the same within 1 question
+  (16.5 and 16 of 20, difference +2.5 points, interval -5 to +10). H2 asked for a gap of at least 25 points: by the
+  pre-registered wording, no gap between the agents at the top could be seen on this set.
+- **Observed.** Inside Codex the middle tier sol matched the top tier astra (16 and 16). Inside Claude Code Sonnet
+  sat between Opus and Haiku and used the fewest tokens per right answer of all rows (91k against 130k to 160k).
+- **Observed.** "Latest record wins" questions were the hardest type for every agent row (2.5 to 4 of 6), while the
+  answer-key control got 5 of 6: the agents found the topic but not always the newest record.
+- **Observed.** No-answer questions split the rows: Opus said "not found" on all 4, gpt-6-luna on 1.5, sol on 2.
+  Where a row missed, both judges ruled the answer wrong because it gave a value from a near record (another trip's
+  handover time, another contract's annual spend). One question with a lookalike record was missed by 5 of the 6
+  agent rows; only Opus said the archive does not give it.
+- **Judging of a bare "I don't know".** The always-"I don't know" control got 3 of 4 no-answer questions only after
+  the third reader: the two judges disagreed on a bare "I don't know" on 3 of 4 sheets (one said correct, the other
+  partial or wrong), and both said partial on the fourth. No agent row answered with a bare "I don't know", so this
+  touches the control only.
+- **Observed.** The answer-key control got 17 of 20, not the 20 the design asked of it. Its misses: twice Haiku said
+  the file did not settle the question (judged "no data"), once it listed the items without saying which were still
+  open (partial). The gate is reported, not met. Interpretation: about 3 of the 20 questions are hard to answer right
+  even with the evidence in hand (one key, "offers made" for a hiring task still marked in progress, is arguable),
+  so 17 is closer to the ceiling of this set than 20.
+- **Interpretation.** On this archive the model tier matters more than the provider at the top: a small model costs
+  about 2 to 4 questions of 20 against its own top model, while Claude Code with Opus and Codex with astra land
+  together. Codex's middle model is as good as its top one here; Claude Code's Sonnet is the cheapest per right
+  answer.
+- **Calibration.** Each judge rejected the planted wrong answers 47 (Claude Haiku) and 46 (GPT) times of 48. Of the
+  runs on answerable questions that ended not correct (33 from Claude rows, 27 from Codex rows), the GPT judge had
+  said "correct" on 2 Claude-row runs and 0 Codex-row runs, the Claude judge on 0 and 0: no sign of a judge favouring
+  its own family. The third reader (Claude Sonnet, itself a contestant model) settled 38 split answers; its reads
+  added 4.5 right answers to the 3 Claude rows together and 4.5 to the 3 Codex rows together (mean of 2 runs, of 60
+  answerable question-rows each), so it did not favour
+  its own family either.
+
+### What was not measured
+
+- Kimi (k3.1-pro, k3): partly run, waiting for the plan's quota window. Gemini (agy): not run (no file sign-in).
+- The model alone. Each provider ran in its own CLI; with subscriptions only there is no same-CLI control.
+- Effort levels other than each CLI's default (Claude `medium` was passed explicitly).
+- Real data, other languages, other archives; more than 2 runs.
+
+### Subscription use
+
+Input tokens with the cache counted once, the full run only (canaries and pilot add about 5% more):
+
+| Provider | Sessions | Input tokens | Of which cache reads | Output tokens | Expected before the run |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Anthropic (Claude subscription) | 192 | 12.2M | 9.9M | 0.24M | about 11.5M |
+| OpenAI (ChatGPT subscription) | 144 | 13.9M | 11.6M | 0.07M | about 15.5M |
+| Moonshot (Kimi plan) | 22 of 96 | 2.8M | 2.3M | 0.07M | about 9M |
+
+Claude and Codex never hit a limit. The Kimi plan's 5-hour limit closed at 16:53 after about 3.2M input tokens over
+the day's 30 Kimi sessions; 74 refused sessions (each refused in seconds, no tokens) were set aside to run again
+after the reset. The estimate gave tokens, not the plan's windows: on this plan one window held about a third of the
+Kimi row.
 
 ## Files
 
 - [select.py](select.py) draws the questions. Run it on the published archive's `sealed/` folder and on memory-r3's
   run folders. The run folders are not published, so its outputs are committed:
-- [pool.json](pool.json): the 82 eligible questions with stratum, shape and the median input of their earlier wcat
+- [pool.json](pool.json): the 90 eligible questions with stratum, shape and the median input of their earlier wcat
   sessions.
-- [selection.json](selection.json): the 24 drawn ids with the seed, cap and quotas.
+- [selection.json](selection.json): the 24 drawn ids with the seed, bound and quotas.
+- The harness: wcatbench `agents/cli_agents.py` (Codex, opencode), `agents/claude.py`, `scripts/provider-tier/`
+  (canary, joint judging and tables).

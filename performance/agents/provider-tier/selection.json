@@ -1,6 +1,6 @@
 {
   "seed": 20261211,
-  "cap_median_input_tokens": 100000,
+  "cap_median_input_tokens": 1000000,
   "quotas": {
     "single": 5,
     "latest": 6,
@@ -11,27 +11,35 @@
   },
   "questions": [
     {
+      "id": "qa807116a",
+      "stratum": "single"
+    },
+    {
+      "id": "qa6583d3b",
+      "stratum": "single"
+    },
+    {
+      "id": "qdd78b0f0",
+      "stratum": "single"
+    },
+    {
+      "id": "qbd7447dd",
+      "stratum": "single"
+    },
+    {
       "id": "q0300eb40",
       "stratum": "single"
     },
     {
-      "id": "qd99c6a49",
-      "stratum": "single"
+      "id": "qd287d617",
+      "stratum": "latest"
     },
     {
-      "id": "q63fb181a",
-      "stratum": "single"
+      "id": "q72279e1b",
+      "stratum": "latest"
     },
     {
-      "id": "qaaf578c2",
-      "stratum": "single"
-    },
-    {
-      "id": "qa76ae3e7",
-      "stratum": "single"
-    },
-    {
-      "id": "qab4b0a9c",
+      "id": "q0e81ca9a",
       "stratum": "latest"
     },
     {
@@ -39,71 +47,63 @@
       "stratum": "latest"
     },
     {
-      "id": "q1e7016d8",
+      "id": "qb8ac67d2",
       "stratum": "latest"
     },
     {
-      "id": "q5217cd7d",
+      "id": "q57fdb19e",
       "stratum": "latest"
     },
     {
-      "id": "q5c8de2b4",
-      "stratum": "latest"
+      "id": "qd5672e54",
+      "stratum": "list"
     },
     {
-      "id": "qecbf8e78",
-      "stratum": "latest"
+      "id": "q09f36597",
+      "stratum": "list"
     },
     {
       "id": "qdd7dcaad",
       "stratum": "list"
     },
     {
-      "id": "q632d7e19",
-      "stratum": "list"
-    },
-    {
-      "id": "qdba310f9",
-      "stratum": "list"
+      "id": "qed98b21a",
+      "stratum": "multi"
     },
     {
       "id": "q102ae1b9",
       "stratum": "multi"
     },
     {
-      "id": "qd917ac9e",
+      "id": "qcf17a7d5",
       "stratum": "multi"
-    },
-    {
-      "id": "q19100137",
-      "stratum": "multi"
-    },
-    {
-      "id": "q3670b467",
-      "stratum": "date"
-    },
-    {
-      "id": "q777b2510",
-      "stratum": "date"
     },
     {
       "id": "qbb907d2d",
       "stratum": "date"
     },
     {
-      "id": "q05cf8c42",
+      "id": "q3670b467",
+      "stratum": "date"
+    },
+    {
+      "id": "q64db7357",
+      "stratum": "date"
+    },
+    {
+      "id": "qf21ecedc",
       "stratum": "none"
     },
     {
-      "id": "q91204651",
+      "id": "qfb0841de",
       "stratum": "none"
     },
     {
-      "id": "qea8a30f3",
+      "id": "q5b36df28",
       "stratum": "none"
     },
     {
-      "id": "q64b7ff1b",
+      "id": "q534f8e92",
       "stratum": "none"
     }
   ]

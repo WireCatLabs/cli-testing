@@ -3,10 +3,12 @@
 The rule is fixed here and the draw is seeded, so the same inputs always give the same set:
 
 - Keys: keys-reviewed.json where a set has one (the post-run key review of 2026-12-06), else keys.json. A key the
-  review touched (`key_review`), dropped, or listed in scoring-exclusions*.json is out.
-- Token cap: the median input tokens of the question's earlier wcat sessions (memory-r3 rows whose name starts with
-  `wcat`, Hermes with gpt-5.6-terra) must be under CAP. It keeps a session from costing hundreds of thousands of
-  tokens. The no-answer stratum is exempt; the 30-call guard bounds its cost. Earlier correctness is never read.
+  review touched (`key_review`), dropped, flagged by an audit (`audit_flag`), or listed in scoring-exclusions*.json
+  is out.
+- Token bound: the median input tokens of the question's earlier wcat sessions (memory-r3 rows whose name starts with
+  `wcat`, Hermes with gpt-5.6-terra) must be under CAP, the owner's "no question that needs millions of tokens".
+  A tighter cap (100,000, the first draft) removed the questions GPT searched longest on, which GPT also answered
+  less often: it tilted the set toward GPT (design review F12, 2026-12-13). Earlier correctness is never read.
 - Strata and quotas: QUOTAS below. Inside a stratum the ids are sorted, shuffled with SEED and the first n taken.
 
   python3 -I select.py --data <memory-r3 sealed folder> --runs <memory-r3 runs/v3/1x folder> --out <folder>
@@ -22,7 +24,7 @@ from collections import Counter
 from pathlib import Path
 
 SETS = ("heldout-1", "heldout-2", "heldout-3", "unans-1")
-CAP = 100_000
+CAP = 1_000_000
 SEED = 20261211
 QUOTAS = {"single": 5, "latest": 6, "list": 3, "multi": 3, "date": 3, "none": 4}
 STRATUM = {
@@ -46,7 +48,7 @@ def load_keys(data: Path) -> dict[str, dict]:
         for extra in folder.glob("scoring-exclusions*.json"):
             excluded |= set(json.loads(extra.read_text())["ids"])
         for key in json.loads(path.read_text()):
-            if key["id"] in excluded or key.get("key_review"):
+            if key["id"] in excluded or key.get("key_review") or key.get("audit_flag"):
                 continue
             keys[key["id"]] = key | {"set": name}
     return keys
@@ -83,9 +85,7 @@ def main() -> None:
             continue
         median = statistics.median(sessions)
         kind = "none" if not key.get("answerable", True) else STRATUM.get(key.get("type", ""), "")
-        # The cap tracks how long GPT searched before. On a question with no answer that is how long it kept
-        # looking, so capping that stratum would keep only the ones GPT gave up on early.
-        if kind and (median < CAP or kind == "none"):
+        if kind and median < CAP:
             pool.append({
                 "id": qid,
                 "set": key["set"],
