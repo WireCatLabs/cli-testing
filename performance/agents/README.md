@@ -18,8 +18,9 @@ A test on the owner's real data follows [Testing agents on real data](../../docs
 
 - [search-page-shape](search-page-shape/README.md) — what `wcat search all` prints for the agent, on the owner's real
   Telegram archive, totals only: the agent ran a fold's "+N more" command 0 times in 7 sessions (2 of 7 correct with
-  the fold, 5 of 7 without); the answer is on the page for 53 of 65 questions with 20 hits in rank order, 50 with
-  the fold, 46 with 10 hits; the wcat row on the 20-hit build 63 of 79 against 58 (p = 0.30) (2026-12-11).
+  the fold, 5 of 7 without); the answer is on the page for 55 of 65 questions with 20 hits in rank order, 50 with
+  the fold, 52 with 10 hits (recounted 2026-12-13); the wcat row on the 20-hit build 63 of 79 against 58
+  (p = 0.30) (2026-12-11).
 
 - [retrieval-lanes](retrieval-lanes/README.md) — where `wcat search all` puts the answer message for a whole question,
   on the owner's real Telegram archive, no agent, totals only: the words lane returned nothing for 33 of 65 questions

@@ -6,6 +6,7 @@ through a throwaway overlay, network unshared), and the store is read by sqlite 
   python3 -I idea6.py run <label> [qid,…]       one CLI pass in the jail; labels come from builds.json
   <python with numpy> -I idea6.py lanes <build>-embed   raw word, stem, message-vector and conversation ranks
   python3 -I idea6.py report                    totals of the raw lanes (counts only)
+  python3 -I idea6.py selftest                  the page scorer on synthetic pages (normal, one-chat grouped, fold)
 
 Inputs, all private and under WORK:
   keys.json     {"<qid>": {"question": "…", "messages": [{"chat": <chat id>, "message_id": <id>}, …]}, …}
@@ -276,6 +277,10 @@ def lanes(embed_label: str) -> None:
 HIT = re.compile(r"^msg:telegram/\d+/(-?\d+)/(\d+) ")
 LATER = re.compile(r"^\s+later: msg:telegram/\d+/(-?\d+)/(\d+) ")
 FOLD = re.compile(r"^\s+more_in_chat: (\d+) more hits from this chat .*chat:\\?\"telegram/\d+/(-?\d+)\\?\"")
+# When every hit is from one chat, wcat prints the chat once in a `# ref:` header and each hit as `#<id>`.
+GROUP_REF = re.compile(r"^# ref: msg:telegram/\d+/(-?\d+)/<id> ")
+GROUP_HIT = re.compile(r"^#(\d+) · ")
+GROUP_LATER = re.compile(r"^\s+later: #(\d+) · ")
 
 
 def page_cell(label: str, qid: str, keys: set[tuple[str, str]]) -> dict:
@@ -283,16 +288,26 @@ def page_cell(label: str, qid: str, keys: set[tuple[str, str]]) -> dict:
   r = json.loads((OUT / label / f"{qid}.json").read_text())
   if r["exit"] != 0:
     return {"state": f"exit {r['exit']}"}
-  hits, later, folds = [], set(), {}
-  for line in r["stdout"].splitlines():
+  return score_page(r["stdout"], keys) | {"seconds": r["seconds"]}
+
+
+def score_page(stdout: str, keys: set[tuple[str, str]]) -> dict:
+  hits, later, folds, group = [], set(), {}, None
+  for line in stdout.splitlines():
     if m := HIT.match(line):
       hits.append((m[1], m[2]))
     elif m := LATER.match(line):
       later.add((m[1], m[2]))
     elif m := FOLD.match(line):
       folds[m[2]] = int(m[1])
+    elif m := GROUP_REF.match(line):
+      group = m[1]
+    elif group and (m := GROUP_HIT.match(line)):
+      hits.append((group, m[1]))
+    elif group and (m := GROUP_LATER.match(line)):
+      later.add((group, m[1]))
   places = [i + 1 for i, h in enumerate(hits) if h in keys]
-  cell = {"hits": len(hits), "seconds": r["seconds"], "people_only": not hits}
+  cell = {"hits": len(hits), "people_only": not hits}
   if places:
     return cell | {"state": "hit", "place": min(places)}
   if keys & later:
@@ -301,6 +316,42 @@ def page_cell(label: str, qid: str, keys: set[tuple[str, str]]) -> dict:
   if folded:
     return cell | {"state": "chat folded", "fold_more": sum(folds[c] for c in folded)}
   return cell | {"state": "absent", "chat_on_page": any(chat in {c for c, _ in hits} for chat, _ in keys)}
+
+
+def selftest() -> None:
+  """score_page on synthetic printed pages: one per layout wcat prints."""
+  normal = ("# kind: message · 2020-01-01…2020-02-01 · Europe/London\n"
+            "msg:telegram/1/-100/11 · 2020-01-01 10:00 +00:00 · Chat A · Ann · first\n"
+            "  later: msg:telegram/1/-100/12 · 2020-01-01 10:01 +00:00 · reply\n"
+            "msg:telegram/1/-200/21 · 2020-02-01 10:00 +00:00 · Chat B · Bob · second\n"
+            "# more: change the words\n")
+  grouped = ("# ref: msg:telegram/1/-100/<id> · kind: message · title: Chat A · 2020-01-01…2020-03-01 · Europe/London\n"
+             "#11 · 2020-01-01 10:00 +00:00 · Ann · first\n"
+             "  later: #12 · 2020-01-01 10:01 +00:00 · reply\n"
+             "#13 · 2020-03-01 10:00 +00:00 · Ann · third\n"
+             "  more_in_chat: 9 more hits from this chat · wcat search all 'chat:\"telegram/1/-100\" words' --only "
+             "messages\n"
+             "# more: change the words\n")
+  folded = ("# kind: message · 2020-01-01…2020-02-01 · Europe/London\n"
+            "msg:telegram/1/-100/11 · 2020-01-01 10:00 +00:00 · Chat A · Ann · first\n"
+            "  more_in_chat: 40 more hits from this chat · wcat search all 'chat:\"telegram/1/-100\" words' --only "
+            "messages\n"
+            "msg:telegram/1/-200/21 · 2020-02-01 10:00 +00:00 · Chat B · Bob · second\n")
+  cases = [
+    (normal, {("-200", "21")}, {"state": "hit", "place": 2, "hits": 2}),
+    (normal, {("-100", "12")}, {"state": "later"}),
+    (normal, {("-300", "1")}, {"state": "absent", "chat_on_page": False}),
+    (grouped, {("-100", "13")}, {"state": "hit", "place": 2, "hits": 2}),
+    (grouped, {("-100", "12")}, {"state": "later"}),
+    (grouped, {("-100", "99")}, {"state": "chat folded", "fold_more": 9}),
+    (grouped, {("-200", "13")}, {"state": "absent", "chat_on_page": False}),
+    (folded, {("-100", "15")}, {"state": "chat folded", "fold_more": 40}),
+    (folded, {("-200", "21")}, {"state": "hit", "place": 2}),
+  ]
+  for n, (page, keys, want) in enumerate(cases, 1):
+    got = score_page(page, keys)
+    assert all(got.get(k) == v for k, v in want.items()), (n, got, want)
+  print(f"selftest: {len(cases)} cases passed")
 
 
 def json_cell(label: str, qid: str, keys: set[tuple[str, str]]) -> dict:
@@ -347,3 +398,5 @@ if __name__ == "__main__":
     lanes(sys.argv[2])
   elif sys.argv[1] == "report":
     report()
+  elif sys.argv[1] == "selftest":
+    selftest()

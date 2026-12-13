@@ -9,9 +9,9 @@ the owner's private repository.
 - **A per-chat fold hid answers, and the agent never opened it.** With at most 3 hits per chat and a
   `+N more in this chat` line that printed the command to list the rest, the agent ran that command 0 times in 7
   sessions. On those 7 questions both judges said correct 2 times with the fold and 5 times without it.
-- **Without a fold, page size decides.** On 65 questions, searched as written, the answer is on the page for 46 with
-  10 hits in rank order, 50 with the fold, 48 with a softer fold and 53 with 20 hits in rank order. 20 hits cost about
-  1.7× the characters (median 7.8k).
+- **Every page variant showed more answers than the fold.** On 65 questions, searched as written, the answer is on
+  the page for 50 with the fold, 52 with 10 hits in rank order, 54 with a softer fold and 55 with 20 hits in rank
+  order. 20 hits cost about 1.7× the characters (median 7.8k).
 - **The full wcat row on the 20-hit build:** 63 of 79 both judges correct, against 58 for the published run (exact
   McNemar p = 0.30, not significant). qmd's published 55 was not rerun. Input per correct answer 76.8k, against 88.9k
   and qmd's 214.0k. The build changed more than the page, so the page's share of the gain is not isolated.
@@ -82,23 +82,28 @@ first, fewer tokens are a bonus and never a reason to lose answers.
 `wcat search all '<question>' --compact`, the question as written, default page. "Shown" = an answer message is on the
 page as a hit or as the `later:` line under a hit. No model call, no agent.
 
+**Corrected 2026-12-13.** When all hits come from one chat, wcat prints the chat once and each hit as `#<id>`. The
+first scorer read only the usual `msg:` lines, so it counted such a page as "not on the page". The table below is
+recounted from the same saved pages with the fixed scorer ([idea6.py](../retrieval-lanes/idea6.py) `selftest`). Before
+the fix it read 50 / 46 / 53 / 48 / 28 shown. The pick and the agent runs are unchanged.
+
 | Page | Shown | As a hit in the first 10 | Hidden by a fold | Not on the page | Characters, median / max |
 | --- | ---: | ---: | ---: | ---: | --- |
 | fold: 3 per chat, best chat 5, stretch to 25 | 50 | 48 | 10 | 5 | 4,601 / 11,213 |
-| no fold, 10 hits in rank order | 46 | 42 | 0 | 19 | 4,267 / 11,024 |
-| **no fold, 20 hits in rank order** | **53** | 46 | 0 | 12 | 7,775 / 20,544 |
-| soft fold: 6 per chat, best chat 10, stretch to 25 | 48 | 42 | 9 | 8 | 4,498 / 11,024 |
-| Published run's page (older build) | 28 | 28 | 0 | 37 | 4,021 / 11,024 |
+| no fold, 10 hits in rank order | 52 | 48 | 0 | 13 | 4,267 / 11,024 |
+| **no fold, 20 hits in rank order** | **55** | 48 | 0 | 10 | 7,775 / 20,544 |
+| soft fold: 6 per chat, best chat 10, stretch to 25 | 54 | 48 | 3 | 8 | 4,498 / 11,024 |
+| Published run's page (older build) | 37 | 36 | 0 | 28 | 4,021 / 11,024 |
 
-- **10 hits in rank order lose most.** One busy chat fills the 10 lines and pushes the answer from another chat off
-  the page, even an answer the fold build showed first.
-- **The soft fold** reaches its 6-line cap on 9 questions, and its fold lines take the place of answers the fold build
-  showed in the first 4.
-- **20 hits** show 5 answers the fold hid and lose 2 that the fold build showed. The other 5 hidden answers rank past
-  20.
+- **The fold shows the fewest answers.** Every variant without it, or with a softer one, shows more.
+- **10 hits in rank order** show 4 answers the fold hid and lose 2 that the fold build showed at places 10 and 13.
+- **The soft fold** still hides an answer on 3 questions. It shows 4 answers the fold hid and loses none.
+- **20 hits** show 5 answers the fold hid and lose none. The other 5 hidden answers rank past 20.
+- The answer as a hit in the first 10 is the same, 48, for all four variants. They differ in what they show below
+  place 10.
 - Median search time 4.5 to 4.9 s for every variant.
 - The pick rule, written before the passes: the most answers shown, ties broken by fewer characters. It picked 20
-  hits in rank order.
+  hits in rank order, by 1 answer over the soft fold, whose page is about 1.7× shorter.
 
 ### 3. The same 7 questions on the 20-hit page
 
@@ -138,8 +143,8 @@ The 20-hit build, every question once: 10 drawn at random (seed written before t
 
 1. **A command printed on the page is not a page.** The agent read what was printed and did not run the fold's
    command once in 7 sessions. An answer behind a fold was lost for this agent.
-2. **Rank order needs room.** Without a per-chat cap, 10 hits let one chat take the page. 20 hits kept the most
-   answers on the page, at 1.7× the characters.
+2. **The fold cost answers on the page too.** Every variant showed more answers than the fold. 20 hits in rank order
+   kept the most, at 1.7× the characters; the soft fold came 1 answer short at the fold's size.
 3. **More characters on the page did not mean more input.** On the full rerun the page was longer, and mean input per
    session fell from 65.3k to 61.2k and calls from 7.2 to 6.0. The other changes in the build (below) could explain
    that too.
