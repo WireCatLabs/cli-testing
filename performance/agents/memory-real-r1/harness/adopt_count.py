@@ -34,7 +34,7 @@ FOLD = re.compile(r"^\s+(?:more_in_chat: (\d+) more hits from this chat · |not_
                   r"(wcat search all .*)$")
 THREAD = re.compile(r"^(?:# next: (\d+) hits from .+?|\s+conversation: (\d+) hits of this chat) on \S+ lie within "
                     r".*?: (wcat messages show (msg:\S+).*)$")
-PERIOD = re.compile(r"^# next: \".+?\" was read as .*?: (wcat search all .*)$")
+PERIOD = re.compile(r"^(?:# next: |\s+period: )\".+?\" was read as .*?: (wcat search all .*)$")
 LATER = re.compile(r"^\s+later: (msg:telegram/\d+/(-?\d+)/(\d+)) ")
 HIT = re.compile(r"^(msg:telegram/\d+/(-?\d+)/(\d+)) · [^·]+ · ([^·]+?) · ")
 CHAT_ID = re.compile(r"(?:chat:\\?\"|--chat '?)telegram/\d+/(-?\d+)")
@@ -140,6 +140,18 @@ def session(run: str, qid: str) -> dict:
       inst.append({"call": it["call"] + 1, "used": used, "own": own, "noticed": noticed, "key": hits_key,
                    "calls_after": len(later_calls)})
     res["features"][feat] = inst
+  # Moves made with or without a hint (skill-variant study, 2026-12-13), so an arm with no hints has a comparison.
+  key_refs = [f"/{c}/{m}" for c, m in keys]
+  key_chat_refs = [f"/{c}/" for c in key_chats]
+  res["moves"] = {
+    "searches": sum("search all" in c for c, _ in calls),
+    "date_queries": sum("search all" in c and "date:" in c for c, _ in calls),
+    "chat_flag": sum("--chat" in c for c, _ in calls),
+    "windows": sum("messages show" in c and ("--before-n" in c or "--after-n" in c) for c, _ in calls),
+    "opens": sum("messages show" in c for c, _ in calls),
+    "key_chat_opens": sum("messages show" in c and any(k in c for k in key_chat_refs) for c, _ in calls),
+    "key_in_output": any(any(k + " " in o or k + "\n" in o or k + ")" in o for k in key_refs) for _, o in calls),
+  }
   return res
 
 
@@ -166,6 +178,12 @@ def main() -> None:
             f"{sum(any(i['used'] for i in s) for s in ss)} | {sum(any(i['own'] for i in s) for s in ss)} | "
             f"{len(inst)}/{sum(i['noticed'] for i in inst)}/{sum(i['used'] for i in inst)} | "
             f"{len(keyi)}/{sum(i['used'] for i in keyi)}")
+  print("run | sessions | searches | date: queries | --chat | windows | opens | key-chat opens | key ref in output")
+  for run in runs:
+    ms = [r["moves"] for r in rows if r["run"] == run]
+    tot = lambda k: sum(m[k] for m in ms)  # noqa: E731
+    print(f"{run} | {len(ms)} | {tot('searches')} | {tot('date_queries')} | {tot('chat_flag')} | {tot('windows')} | "
+          f"{tot('opens')} | {tot('key_chat_opens')} | {tot('key_in_output')}")
   if out_json:
     Path(out_json).write_text(json.dumps(rows, indent=1))
 

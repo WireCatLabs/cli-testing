@@ -64,6 +64,12 @@ Later reruns of the wcat row on local builds:
 - Hint adoption: `adopt_run.py`, `adopt_follow.py`, `adopt_count.py`, `adopt_moves.py`, `adopt_dump.py`,
   `adopt_table.py`, `fold_reach.py`.
 - P-changes: `p_pages.py`, `p_cmd.py`, `p1_leg1.py`, `on_local_core.py`.
+- Skill and hint variants (2026-12-13): `sv_build_prefix.py` (one prefix for every arm, plus npm's 3.14.1 as the
+  control's proof), `sv_compare.py` (two page passes, page by page), `sv_pick.py` (the question rule and the cost
+  cut), `sv_run.py` (`folders`, `homes`, `estimate`, `run`; arms in [sv-arms.json](sv-arms.json): output switch
+  `WIRECAT_EXPERIMENT_HINTS` and a local wirecat skill branch per arm), `sv_homes.py` (one arm's home and its skill
+  sha256), `sv_table.py` (judging, the per-arm table, the best-2 ranking). `adopt_count.py` also counts `period:`
+  lines and the moves an agent makes with or without a hint. Builds and skill texts stay on local branches.
 - The `later:` gate: `lgc_pages.py`, `lgc_paired.py`, `lgc_table.py`.
 - Reranker: `rr_run.py`, `rr_table.py`, and the free checks in `rr/` (pages, timing, mMARCO scores in the jail).
 - Synonyms: `yarn_synsets.py` turns the public YARN synsets into cli-core's synonym file.

@@ -1,0 +1,10 @@
+{
+ "1": {
+  "C": {"hints": null, "skill": null, "factor": 1.2},
+  "V1": {"hints": "inline", "skill": "bench/skill-v1-always", "factor": 1.5},
+  "V2": {"hints": "off", "skill": "bench/skill-v2-never", "factor": 1.2},
+  "V3": {"hints": "inline", "skill": "bench/skill-v3-decide", "factor": 1.2},
+  "V4": {"hints": null, "skill": "bench/skill-v4-steps", "factor": 1.5},
+  "V5": {"hints": null, "skill": "bench/skill-v5-minimal", "factor": 1.2}
+ }
+}
