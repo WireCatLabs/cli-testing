@@ -1,0 +1,9 @@
+[
+  ["off-page", "page", null],
+  ["merged-page", "page", { "STAGE": "merged" }],
+  ["d30-page", "page", { "DEPTH": "30" }],
+  ["prot3-page", "page", { "PROTECT": "3:10" }],
+  ["rrf05-page", "page", { "FUSION": "rrf:0.5" }],
+  ["short-page", "page", { "SHORT": "2:15" }],
+  ["merged-msgs", "msgs", { "STAGE": "merged" }]
+]

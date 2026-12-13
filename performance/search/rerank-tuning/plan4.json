@@ -1,0 +1,6 @@
+[
+  ["cos-page", "page", { "STAGE": "cosine" }],
+  ["cosprot3-page", "page", { "STAGE": "cosine", "PROTECT": "3:10" }],
+  ["cosprot3-msgs", "msgs", { "STAGE": "cosine", "PROTECT": "3:10" }],
+  ["cosprot3d30-page", "page", { "STAGE": "cosine", "PROTECT": "3:10", "DEPTH": "30" }]
+]
