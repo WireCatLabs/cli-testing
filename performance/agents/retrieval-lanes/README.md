@@ -185,7 +185,10 @@ them with `python3 -I`; the ones that read vectors need numpy.
   and where a key holds only the synonym. [idea9_moves.py](idea9_moves.py): how many questions moved up or down between
   two builds.
 - [idea10_pages.py](idea10_pages.py): page passes side by side, for [search-page-shape](../search-page-shape/README.md).
+- [idea7_fold.py](idea7_fold.py), [idea7_fuse.py](idea7_fuse.py): fold rules and lane fusions simulated on a build's
+  saved lists. [idea9_foldcalls.py](idea9_foldcalls.py), [idea9_session.py](idea9_session.py): what the agent did
+  with a fold line in the sessions (they import memory-real-r1's `find1_measure.py`). Added 2026-12-13.
 
-`stopflags.json` (which question terms the question plan treats as stop words) and the build prefixes are made by the
-owner's private harness, as in memory-real-r1. The harness itself is
+`stopflags.json` (which question terms the question plan treats as stop words) and the build prefixes are made by
+memory-real-r1's [harness](../memory-real-r1/harness/README.md). The runner under it is
 [wcatbench](https://github.com/WireCatLabs/wcatbench).
