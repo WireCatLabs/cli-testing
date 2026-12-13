@@ -21,6 +21,12 @@ A test on the owner's real data follows [Testing agents on real data](../../docs
   the fold, 5 of 7 without); the answer is on the page for 53 of 65 questions with 20 hits in rank order, 50 with
   the fold, 46 with 10 hits; the wcat row on the 20-hit build 63 of 79 against 58 (p = 0.30) (2026-12-11).
 
+- [retrieval-lanes](retrieval-lanes/README.md) — where `wcat search all` puts the answer message for a whole question,
+  on the owner's real Telegram archive, no agent, totals only: the words lane returned nothing for 33 of 65 questions
+  and 1 after the fix; the answer in its first 100 16 → 40, in its first 10 9 → 26 → 28 (with other-alphabet
+  spellings); the merged list's first 10 45 → 47 → 48. Conversation chunks, synonyms and one vote per message were
+  tried and dropped (2026-12-10 to 2026-12-11).
+
 - [meeting-workflows](meeting-workflows/README.md) — full meeting searches, alias pagination and cited passage reads: process count, time, output and retained evidence, plus reviewed Zoom/Memo findings acceptance.
 
 - [meeting-communications](meeting-communications/README.md) — published-package preparation over explicitly selected messages, mail and documents, with citations, conflicts, coverage and an unchanged database.
