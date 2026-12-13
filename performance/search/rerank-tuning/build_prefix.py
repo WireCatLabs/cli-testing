@@ -18,6 +18,7 @@ from fold_gate import MARKER, TOOLS, head_of, sha256_of  # noqa: E402
 CORE = Path("/home/leemour/Projects/AI/cli-core-wt-rerank")
 # adoptA's own tarball folder is gone; the f710a2c prefix holds byte copies of the same two tarballs.
 ADOPT_A = TOOLS / "wcat-fold-f710a2c-c016a8d-reused-tarballs"
+CLI_BASE = "3.7.1"
 REUSED = {"wirecat": ADOPT_A / "wirecat-wirecat-3.13.1.tgz", "tg-cli": ADOPT_A / "wirecat-tg-cli-0.147.2.tgz"}
 
 
@@ -46,7 +47,8 @@ def main() -> None:
       "@wirecat/tg-cli": f"file:{packs / REUSED['tg-cli'].name}",
       "@wirecat/cli-core": f"file:{core}",
     },
-    "pnpm": {"overrides": {"@wirecat/cli-core": f"file:{core}"}},
+    # cli-core 3.21.5+ takes cli-base ^3.7.1 as a peer; wirecat 3.13.1's tarball would give it 3.6.1.
+    "pnpm": {"overrides": {"@wirecat/cli-core": f"file:{core}", "@wirecat/cli-base": CLI_BASE}},
   }, indent=2))
   run([PNPM, "install", "--config.node-linker=isolated"], prefix)
   if not (prefix / MARKER).exists():

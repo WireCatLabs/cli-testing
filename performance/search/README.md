@@ -167,7 +167,8 @@ vectors at cosine 0.99 or more to WebAssembly's.
 merge re-sorted its order by inherited cosine: only 5 of its first 10 survived) and tests thirteen variants on 65 real
 questions: keeping the original top 3 in the first 10, or carrying the cosines in the reranked order, shows the
 answer on 56 pages and first on 29 (switch off: 55 and 21). Warm native scoring of 50 pairs is ~0.6 s; the L6 model and the VNNI file lose first places
-(2026-12-13).
+(2026-12-13). With an agent on the 19 questions where the arms differ, carrying the cosines gets both judges' "correct"
+in 35 of 38 sessions (switch off: 14 of 21), with a fifth less input.
 
 [Notes and documents through the vector index](notes-index/README.md) replaces a scan of every chunk in the store
 with the sqlite-vec index for documents and notes: 5.2–5.5 s → 0.03–0.13 s for the same 20 results on a 612k-chunk

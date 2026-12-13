@@ -98,6 +98,42 @@ depth 50 **5.9 s** (+1.4 s), keep-top-3 at depth 30 **5.5 s** (+1.0 s).
 No usable GPU for training (integrated Radeon only). One training step of the L12 cross-encoder (batch 16, 256
 tokens, synthetic Cyrillic text, AdamW) takes **2.7–3.0 s** on 8–12 CPU threads ([ft_speed.py](ft_speed.py)).
 
+### Agent round: the two fixes with an agent (19 questions, 2026-12-13)
+
+Why: the page check cannot tell whether an agent answers better. The owner picked both fixes for one paid round.
+
+- Arms, all on one build: cli-core `feat/search-all-rerank-main` (local, not released) = origin/main at 3.21.7 (warm
+  models in the MCP server) plus the experiment and the knobs (commit `ea3342c`), wirecat 3.13.1, tg-cli 0.147.2,
+  cli-base 3.7.1 ([build_prefix.py](build_prefix.py)).
+  - **switch off**: no reranker. The page is the same as on 3.21.4 for all 65 questions (checked after the rebase),
+    so the 17 earlier switch-off sessions (1 per question, same model, same day, cli-core 3.21.4) are the control
+    there. For the two new questions, 2 new switch-off sessions each.
+  - **keep top 3**: reranker on, the original first 3 hits end in the first 10 (`_PROTECT=3:10`).
+  - **carry cosines**: reranker on, the lane's cosines handed back in the reranked order (`_STAGE=cosine`).
+- Agent: Hermes with Codex gpt-5.6-terra (subscription), 2 sessions per question per arm, at most 2 at a time,
+  in the no-network sandbox, through the shared harness
+  ([memory-real-r1](../../agents/memory-real-r1/README.md)). Driver: [rr2_run.py](rr2_run.py), stop at 3.7M input.
+- Canary first: one session per arm, then [canary2.py](canary2.py) replays the session's first `search all` with that
+  arm's settings and with the switch off. It passed: each session's page equals its own replay and differs from off.
+- Questions: the 17 of the 65 where the reranker moved a key message the most on the page check, plus the 2 where
+  "carry cosines" lost and gained an answer. They were picked because the arms differ there, not at random.
+- Judging: two judges (Claude and GPT) with the frozen judge text and keys; "correct" = both judges say correct.
+  Table: [rr2_table.py](rr2_table.py).
+
+Rows are arms; every count is over that arm's sessions on the 19 questions.
+
+| Arm | Sessions | Both judges correct | Either judge correct | Key message on the first `search all` page | Input tokens, mean | Tool calls, mean | Seconds, mean |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| switch off | 21 | 14 (67%) | 19 | 18 | 44.1k | 4.24 | 45 |
+| keep top 3 | 38 | 32 (84%) | 34 | 36 | 35.9k | 3.37 | 41 |
+| carry cosines | 38 | **35 (92%)** | 35 | 36 | **35.7k** | **3.32** | **40** |
+
+Per question (share of sessions with both judges correct, arm against switch off): "carry cosines" is better on
+7 questions and worse on 1; "keep top 3" better on 6, worse on 1 (sign test, two-sided: p = 0.07 and p = 0.13).
+The one loss is the same question in both arms: the reranker puts a newer, longer message on the same topic first
+and the true answer second, and the agent quotes the first. That is the reranker's own order, not the merge.
+Total input for the round: 2.99M tokens (80 new sessions), under the 3.09M estimate.
+
 ## What it showed
 
 - **The main error was integration, not the model.** Reranking inside the lane and then merging by inherited cosine
@@ -112,10 +148,14 @@ tokens, synthetic Cyrillic text, AdamW) takes **2.7–3.0 s** on 8–12 CPU thre
   and int8 hurts it more. The VNNI file is 17% faster but moves first places (27 vs 31). Cutting input to 256 tokens
   (the model was trained at 250) changed no total and saved little, because the median pair is short.
 - **Length bias was not the cause here.** A bonus for short messages lost two answers and three first places.
+- **With an agent, "carry cosines" answers best.** On the 19 questions where the arms differ, both judges call its
+  answer correct in 35 of 38 sessions, against 14 of 21 with the switch off, with a fifth less input and one call
+  fewer. "Keep top 3" is close (32 of 38). Both lose the same one question, where the reranker's first message is a
+  plausible but wrong answer.
 
 ## Not measured
 
-- An agent on these variants (the next paid round decides).
+- An agent on the other 46 questions, where the page barely changed; the control there had 1 session per question.
 - The MCP server's warm path end to end; warm numbers here are one process scoring in a loop.
 - Other rerankers the research found (Horizon-Labs multilingual-reranker-small, ru-reranker-edge-150m): larger
   than L12 per token, so not faster.
@@ -126,4 +166,6 @@ tokens, synthetic Cyrillic text, AdamW) takes **2.7–3.0 s** on 8–12 CPU thre
 
 `python3 -I pages.py <label> page '<env json>'`, or `python3 -I queue.py plan1.json`, then
 `python3 -I table.py off-page <labels…>`; speed: `python3 -I rr2.py score <label> pairs-cur <model> [threads]` and
-`python3 -I speed.py s-l12-t8 <labels…>`. The scripts expect the private store copy and paths of the owner's machine.
+`python3 -I speed.py s-l12-t8 <labels…>`; agent round: `python3 -I rr2_run.py H10 keep3-1,carry-1` (canary),
+`python3 -I canary2.py H10 keep3-1,carry-1`, `python3 -I rr2_run.py`, the harness's `judge.py full rr2-<arm>-<n>`,
+then `python3 -I rr2_table.py`. The scripts expect the private store copy and paths of the owner's machine.
