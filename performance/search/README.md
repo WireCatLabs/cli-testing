@@ -292,3 +292,7 @@ records who is in a private chat, so the person lane found nobody, and its conta
 account per contact (1.8 s a word). The fix reads a private chat by its partner's id and leads by the member index
 (11 ms), and the GGUF model stays in the warm worker. Synthetic store with 22,000 contacts: 6.0 → 1.4 s short,
 14.1 → 1.9 s long.
+
+[Warm models in wcat's long-running processes](warm-models/README.md) (13 December, cli-core #3949): wcat's MCP
+server and Desktop's command server loaded the meaning model for each `search all` call where the warm worker does
+not run. Kept in a child process with a 10-minute idle close, a call takes 100–160 ms instead of 470–890 ms.

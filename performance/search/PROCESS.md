@@ -634,3 +634,11 @@ int8 warm, 3× cold with its library cached (0.26 against 0.81 s) and 1.2× with
 10,000 new vectors takes 0.27 s, after a fix the run prompted (one id list made SQLite walk every embedding: 158 s for
 5,000 ids)
 ([lancedb-backend](lancedb-backend/README.md), 2026-12-11).
+
+## Warm models in long-running processes
+
+The owner ruled that models load on demand and unload after about 10 idle minutes. wcat's MCP server and the command
+server Desktop keeps had no model holder of their own. Where the warm embedding worker runs (Linux with
+`XDG_RUNTIME_DIR`), it already kept queries warm. Elsewhere each `search all` loaded EmbeddingGemma again: 470–890 ms
+a call. cli-core's `keepModelsWarm()` keeps one copy in a child process, as the tg MCP server does: 100–160 ms after
+the first call, and the child exits after the idle time ([warm-models](warm-models/README.md), 2026-12-13).
