@@ -150,9 +150,27 @@ def session(run: str, qid: str) -> dict:
     "windows": sum("messages show" in c and ("--before-n" in c or "--after-n" in c) for c, _ in calls),
     "opens": sum("messages show" in c for c, _ in calls),
     "key_chat_opens": sum("messages show" in c and any(k in c for k in key_chat_refs) for c, _ in calls),
-    "key_in_output": any(any(k + " " in o or k + "\n" in o or k + ")" in o for k in key_refs) for _, o in calls),
+    "key_in_output": any(key_seen(o, keys, key_refs) for _, o in calls),
   }
   return res
+
+
+GROUP_REF = re.compile(r"^# ref: msg:telegram/\d+/(-?\d+)/<id> ")
+GROUP_ID = re.compile(r"^(?:\s+later: )?#(\d+) · ")
+
+
+def key_seen(out: str, keys: set, key_refs: list[str]) -> bool:
+  """A key message printed in one output: as a full reference, or in a one-chat page's grouped layout (a `# ref:`
+  header with `<id>`, then `#<id>` lines), which the page scorer once read as absent (2026-12-13)."""
+  if any(k + " " in out or k + "\n" in out or k + ")" in out for k in key_refs):
+    return True
+  group = None
+  for line in out.splitlines():
+    if m := GROUP_REF.match(line):
+      group = m[1]
+    elif group and (m := GROUP_ID.match(line)) and (group, m[1]) in keys:
+      return True
+  return False
 
 
 def main() -> None:
