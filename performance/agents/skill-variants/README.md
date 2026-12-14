@@ -101,6 +101,62 @@ Each row is one arm, 10 questions. "Answer's chat opened" is out of the 9 answer
 - Every difference is one question with one session each. No variant beats the control clearly; X2 is the best
   candidate for the next small round, with W4 second.
 
+**Caveats (added after an independent review).**
+
+- **X2's example window was July, and the hard period question asks about July.** The shipped skill's example is
+  August. X2 never typed the example range: on that question it used a July window of its own, because the question
+  names July. The example may still have helped, so the next round set it back to August.
+- **Fresh and reused sessions differ.** On five of the ten questions the control's and W4's rows are reused batch
+  sessions, and those questions were picked as hard partly because of them. On the five questions where every arm
+  ran fresh, both judges correct: W4 5, X2 5, X1 4, control 3, X4 2. On the five with reused rows: control 3, every
+  other arm 2.
+- **The spread finding rests on one session.** The control's correct answer on that spread question is the only
+  correct answer in four sessions on it before this round, so it does not show that the control handles spread
+  questions better.
+
+## Round y: the date rule with and without the shipped hints (2026-12-14)
+
+**Why.** The refinement round left X2 (W4 plus a date-window rule) as the best candidate. This round checks it with
+the example window set back to August, and whether the shipped reading hints help or hurt on top of it.
+
+**Arms.** The control (shipped skill, shipped page). X2a: X2 with the August example, reading hints off. X2h: the
+same skill with the shipped hints on. Same reranking build as before.
+
+**Setup.** The refinement round's 10 questions plus the 2 hardest period questions not in it, by the same rule. All
+36 sessions fresh, one per question per arm, Codex gpt-5.6-terra. 2.17M input. Correct = both judges.
+
+Each row is one arm over 12 questions. "Answer's chat opened" is out of the 11 answerable ones.
+
+| Arm | Both judges correct | Either judge correct | Answer's chat opened | Date-limited searches | Input mean |
+|---|---:|---:|---:|---:|---:|
+| Control | 5 | 5 | 10 | 6 | 61.3k |
+| X2a, date rule, hints off | 5 | 7 | 9 | 13 | 64.8k |
+| X2h, date rule, hints on | 6 | 6 | 10 | 10 | 55.1k |
+
+By question type, both judges correct:
+
+| Type | Control | X2a | X2h |
+|---|---:|---:|---:|
+| Read on (2) | 1 | 1 | 1 |
+| Period (4) | 2 | 1 | 2 |
+| Direct lookup (2) | 1 | 1 | 1 |
+| Spread (3) | 1 | 2 | 2 |
+| Unanswerable (1) | 0 | 0 | 0 |
+
+**What it showed.**
+
+- **No arm beats the control by more than one question.** The arms differ on two questions: one spread question
+  both X2 arms got right and the control did not, and one period question where X2a's judges split.
+- **The date rule changes behaviour, not verdicts.** X2a and X2h ran date-limited searches 13 and 10 times against
+  the control's 6, without a period question turning correct.
+- **The shipped hints did not hurt the date rule** (X2h 6, X2a 5) and cost less input.
+- **Repeat noise is as large as the effects.** Two questions answered right in earlier sessions were wrong in all
+  three arms this time.
+- **The remaining misses are about composing the answer.** On three of them every arm had the answer message in
+  its output and the answer's chat open, and still answered partially or wrongly.
+
+**Not measured.** More than one session per question and arm; other agents; questions outside these 12.
+
 ## Why it was run
 
 Earlier rounds put reading hints on wcat's search page: a `# next:` footer with the command that opens the best
