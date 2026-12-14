@@ -209,6 +209,42 @@ keys go to a key review.
 **Not measured.** Misses with no key in any output (out of scope); other agents; whether a longer read helps an agent
 (needs a paid round after the free check).
 
+### Free replay of the reads (2026-12-15)
+
+**Why.** The study found 62 sessions where the agent did not read on to the message that settles the answer. Before
+any page change, this replays their reads with no model, to see where the reads stop.
+
+**Setup.** The pinned build, in a jail with no network, over a throwaway copy of the bench store. The 62 sessions on
+6 questions. For each session, the reads the page offered for the answer's chat (a `# next:` thread line or a
+`later:` reference) and the agent's own last read there; 83 distinct reads. Then two fix ideas tried with today's
+commands, and the control page of the 6 questions checked.
+
+| What was run | Sessions with it | Missing later message in the output |
+|---|---:|---:|
+| Read the page offered | 56 of 62 | 0 |
+| The agent's own last read in that chat | 59 of 62 | 0 |
+| Same search words, narrowed to that chat | 62 of 62 | 2 (newest hit: 0) |
+| 30 messages forward from the last key message the agent saw | 62 of 62 | 39 (the chat's last key message: 26) |
+
+**What it showed.**
+
+- **Every read stopped short or sat elsewhere.** No offered and no own read held a missing later message. Where the
+  read ended before it, the gap was a median 49 messages (8 days) for offered reads and 260 (10 days) for own ones.
+- **"The latest message with the same words" does not work.** The later turn uses other words: the narrowed search
+  found it in 2 of 62, and never as the newest hit.
+- **Two groups.** In 26 sessions (4 questions) the chat's last key message sat within 10 messages of a key message the
+  agent saw, the same day; in one question it is a direct reply to that hit. In 36 (3 questions, all private chats)
+  it sat 56 to 1,144 messages and 9 to 68 days later.
+- **The page skips the near reply.** On the 6 questions' pages, a `later:` line never points at a key message. Under
+  the hit whose direct reply settles one question there is no `later:` line at all.
+
+**Fix sketch (not built).** Under a hit, the `later:` line lists direct replies to that hit first, then the following
+messages of the same exchange. The free check says this would have put the settling reply on the page for 2 of the 6
+questions (24 of the 62 sessions). For the far group no general page change is proven yet; the read output already
+says the chat continues.
+
+**Not measured.** Whether an agent uses the new line (needs a paid round); other questions.
+
 ## Why it was run
 
 Earlier rounds put reading hints on wcat's search page: a `# next:` footer with the command that opens the best
