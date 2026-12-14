@@ -48,6 +48,9 @@ question W4 ran 12 searches and opened no conversation, so the answer message ne
 the answer's chat three times with its own command. Batch 2 alone was a tie, 9 of 10 each, with the same question
 missed by both. The stop rule (W4 behind by 2 or more) is not hit.
 
+**Stopped after two batches (2026-12-14), superseded.** The owner stopped the batch test here: W4 showed no gain
+on untouched questions, so the next step refines W4 by question type in small runs instead of a full run.
+
 ## Why it was run
 
 Earlier rounds put reading hints on wcat's search page: a `# next:` footer with the command that opens the best
