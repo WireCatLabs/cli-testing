@@ -17,6 +17,10 @@ Cause rule, first match (written in PILOT before any session was labelled):
   O other message: the answer is built on a different message, an older record included.
   M mixed up: the key is used, but a date, person or amount is wrong, or messages are merged wrongly.
   S skipped: the key text was shown whole and the answer ignores it (no data, or a generic answer).
+
+As reported (2026-12-15, after review): K is a flag column, like the judge split, not a cause, so every miss keeps
+what the agent did (misses are memory failures first). A row whose answer holds the key's facts gets F (one judge
+disagreed). The first-match view with K first is printed too.
 """
 import gzip
 import json
@@ -24,7 +28,6 @@ import math
 import os
 import re
 import shutil
-import sqlite3
 import sys
 import tempfile
 from collections import Counter, defaultdict
@@ -46,9 +49,13 @@ LATER = re.compile(r"^\s+later: msg:telegram/\d+/(-?\d+)/(\d+)\b")
 GROUP_REF = re.compile(r"^# ref: msg:telegram/\d+/(-?\d+)/<id> ")
 GROUP = re.compile(r"^(?:\s+later: )?#(\d+) · ")
 REF = re.compile(r"msg:telegram/\d+/(-?\d+)/(\d+)")
-CAUSES = "KTWPOMS"
+CAUSES = "TWPOMSF"
 LEVER = {"K": "key problem", "T": "output format", "W": "output format or skill text", "P": "skill text",
-         "O": "skill text or model limit", "M": "model limit", "S": "model limit or skill text"}
+         "O": "skill text or model limit", "M": "model limit", "S": "model limit or skill text", "F": "key or grading"}
+NAME = {"K": "key questionable", "T": "key text cut or ref only", "W": "chat opened, no key shown",
+        "P": "partial: stopped before the rest of the key", "O": "built on a different message",
+        "M": "key used, a detail mixed up", "S": "key shown whole and ignored",
+        "F": "answer holds the key facts, one judge disagreed"}
 
 
 def source(run: str) -> str:
@@ -118,8 +125,9 @@ def session(run: str, q: str, letters: str) -> dict:
       else:
         seen_ref.add(k)
       if first is None:
-        first = {"call": i + 1, "kind": "search" if "search all" in cmd else "show" if "messages show" in cmd
-                 else "other", "rank": rank + 1, "of": len(occ), "edge": o["kind"] == "window" and rank in (0, len(occ) - 1),
+        kind = "search" if "search all" in cmd else "show" if "messages show" in cmd else "other"
+        first = {"call": i + 1, "kind": kind, "rank": rank + 1, "of": len(occ),
+                 "edge": o["kind"] == "window" and rank in (0, len(occ) - 1),
                  "whole": bool(o["text"]) and whole(o["text"], keys[k])}
     for m in REF.finditer(out):
       if (m[1], m[2]) in keys and (m[1], m[2]) not in seen_text:
@@ -189,70 +197,86 @@ def wilson(k: int, n: int) -> str:
   return f"{100 * max(0, c - h):.0f}–{100 * min(1, c + h):.0f}%"
 
 
-def cause(r: dict, label: dict) -> str:
-  if label.get("key_questionable"):
+def cause(r: dict, label: dict, key_first: bool = False) -> str:
+  if key_first and label.get("key_questionable"):
     return "K"
   if r["seen_text"] == 0 and r["ref_only"] or r["seen_text"] and not r["seen_whole"] or label.get("pruned_after"):
     return "T"
   if r["seen_text"] == 0:
     return "W"
-  return label["next"]
+  return "F" if label["next"] == "-" else label["next"]
+
+
+def read_on(r: dict) -> bool:
+  """An unseen key message sits later, at any distance, in a chat whose key message the agent was shown."""
+  msgs = {str(m["message_id"]): (str(m["chat"]), m["sent_at_ms"]) for m in KEYS[r["q"]]["messages"]}
+  seen = [msgs[i] for i in r["seen_ids"] if i in msgs]
+  last = {c: max(t for cc, t in seen if cc == c) for c, _ in seen}
+  return any(c in last and t > last[c] for i, (c, t) in msgs.items() if i not in r["seen_ids"])
+
+
+def hint_lines(r: dict) -> dict:
+  """On the current page: did a fold, thread or later line point at a key chat or key message, and was it run."""
+  feats = adopt_count.session(r["run"], r["q"])["features"]
+  pointed = [i for f in ("fold", "thread", "later") for i in feats[f] if i["key"]]
+  return {"pointed": bool(pointed), "used": any(i["used"] for i in pointed)}
 
 
 def tally() -> None:
   rows = json.loads(OUT.read_text())
   labels = json.loads(LABELS.read_text())
   for r in rows:
-    r["cause"] = cause(r, labels[f"{r['run']}/{r['q']}"])
+    label = labels[f"{r['run']}/{r['q']}"]
+    r["cause"], r["key_q"], r["first_k"] = cause(r, label), bool(label.get("key_questionable")), cause(r, label, True)
   n, qs = len(rows), {r["q"] for r in rows}
-  print(f"| cause | lever | sessions (of {n}) | 95% CI | questions (of {len(qs)}) | judge split decided |")
-  print("|---|---|---:|---:|---:|---:|")
+  print("Intervals treat sessions as independent; sessions cluster on few questions, so the real spread is wider.\n")
+  print(f"| cause | lever | sessions (of {n}) | 95% CI | questions (of {len(qs)}) | key questioned | "
+        "judge split decided |")
+  print("|---|---|---:|---:|---:|---:|---:|")
   for c in CAUSES:
     rs = [r for r in rows if r["cause"] == c]
-    print(f"| {c} | {LEVER[c]} | {len(rs)} | {wilson(len(rs), n)} | {len({r['q'] for r in rs})} | "
-          f"{sum(r['split'] for r in rs)} |")
+    print(f"| {NAME[c]} | {LEVER[c]} | {len(rs)} | {wilson(len(rs), n)} | {len({r['q'] for r in rs})} | "
+          f"{sum(r['key_q'] for r in rs)} | {sum(r['split'] for r in rs)} |")
+  kq = [r for r in rows if r["key_q"]]
+  print(f"\nkey questioned: {len(kq)} of {n} sessions, {len({r['q'] for r in kq})} of {len(qs)} questions. "
+        f"First-match view with K first (the rule as written): "
+        f"{dict(Counter(r['first_k'] for r in rows))}")
+  ro = [r for r in rows if r["first"] and read_on(r)]
+  print(f"did not read on (an unseen key message later in a chat whose key was shown, any distance): {len(ro)} of "
+        f"{n} sessions, {len({r['q'] for r in ro})} of {len(qs)} questions; "
+        f"by cause {dict(Counter(r['cause'] for r in ro))}")
+  cur = [r for r in rows if r["source"] in ("round x", "round y") and r["arm"] != "X2a" and r["cause"] in "POMS"]
+  hl = [hint_lines(r) for r in cur]
+  print(f"current page, hints on, causes P/O/M/S: {len(cur)} sessions; a fold, thread or later line pointed at a key "
+        f"chat or message in {sum(h['pointed'] for h in hl)}, and was run in {sum(h['used'] for h in hl)}")
   srcs = ["tournament", "batches", "round x", "round y"]
   print("\nby source (sessions):\n| cause | " + " | ".join(srcs) + " |\n|---|" + "---:|" * len(srcs))
   for c in CAUSES:
     print(f"| {c} | " + " | ".join(str(sum(r["cause"] == c and r["source"] == s for r in rows)) for s in srcs) + " |")
   print("| all | " + " | ".join(str(sum(r["source"] == s for r in rows)) for s in srcs) + " |")
-  ks = [r for r in rows if r["cause"] == "K"]
-  nexts = Counter(labels[f"{r['run']}/{r['q']}"]["next"] for r in ks)
-  print(f"\nK rows by what the agent did ('-' = the answer holds the key facts): {dict(nexts)}")
   print("\nwhere a key first appeared (sessions with a key in output):")
-  print("| cause | by search | by read | first page rank median | key on first page top 5 | calls after, median |")
-  print("|---|---:|---:|---:|---:|---:|")
+  print("| cause | first page rank median | key in the page's top 5 | calls after, median |")
+  print("|---|---:|---:|---:|")
   for c in CAUSES:
     rs = [r for r in rows if r["cause"] == c and r["first"]]
     if not rs:
       continue
     ranks = sorted(r["first"]["rank"] for r in rs)
     after = sorted(r["after_first"] for r in rs)
-    print(f"| {c} | {sum(r['first']['kind'] == 'search' for r in rs)} | {sum(r['first']['kind'] == 'show' for r in rs)} | "
-          f"{ranks[len(ranks) // 2]} | {sum(x <= 5 for x in ranks)} of {len(rs)} | {after[len(after) // 2]} |")
+    print(f"| {NAME[c]} | {ranks[len(ranks) // 2]} | {sum(x <= 5 for x in ranks)} of {len(rs)} | "
+          f"{after[len(after) // 2]} |")
   cut = sum(r["seen_text"] and not r["seen_whole"] for r in rows)
   part = sum(r["seen_whole"] < r["seen_text"] for r in rows)
   print(f"\nkey text cut on every copy: {cut} of {n}; some key cut, another whole: {part} of {n}; "
         f"key as a bare ref only: {sum(r['seen_text'] == 0 and r['ref_only'] > 0 for r in rows)} of {n}; "
         f"share of the key's messages shown, median: "
         f"{sorted(r['seen_text'] / r['keys'] for r in rows)[n // 2]:.2f}")
-  later = 0
-  ps = [r for r in rows if r["cause"] == "P"]
-  for r in ps:
-    msgs = {str(m["message_id"]): (str(m["chat"]), m["sent_at_ms"]) for m in KEYS[r["q"]]["messages"]}
-    seen = [msgs[i] for i in r["seen_ids"] if i in msgs]
-    unseen = [v for i, v in msgs.items() if i not in r["seen_ids"]]
-    last_seen = {c: max(t for cc, t in seen if cc == c) for c, _ in seen}
-    later += any(c in last_seen and t > last_seen[c] + 86_400_000 for c, t in unseen)
-  print(f"\nP rows where an unseen key message sits more than a day later in a chat whose key message was already "
-        f"shown: {later} of {len(ps)}")
   by_q = defaultdict(Counter)
   for r in rows:
     by_q[r["q"]][r["cause"]] += 1
   print("\nper question (private): " + "; ".join(f"{q} {TYPES[q]}: {dict(c)}" for q, c in sorted(by_q.items())))
-  print(f"\njudge split on {sum(r['split'] for r in rows)} of {n}; first sight by search {sum((r['first'] or {}).get('kind') == 'search' for r in rows)}, "
-        f"by read {sum((r['first'] or {}).get('kind') == 'show' for r in rows)}; largest session input "
-        f"{max(r['input'] for r in rows)}")
+  print(f"\njudge split on {sum(r['split'] for r in rows)} of {n}; "
+        f"largest session input {max(r['input'] for r in rows)}")
 
 
 if __name__ == "__main__":

@@ -169,43 +169,45 @@ from both judges, on an answerable question, where a key message reached a tool 
 
 **Method.** A script (`miss_study.py`) records per miss where the first key appeared (call, page rank, whole or cut
 text), how many key messages reached the agent, and what the answer cites. I then read each question's key, the
-answers and the stored judge notes, and labelled what the agent did. Causes follow a rule written before labelling,
-first match. One deviation: "key questionable" was applied also to grading narrowness (the answer holds the key's
-facts, and one judge wants a restatement or the same fact from the key's own message).
+answers and the stored judge notes, and labelled what the agent did. Every miss keeps what the agent did; a
+questionable key or grading is a flag column, like the judge split, so no miss is set aside. The rule was written
+before labelling with "key questionable" as the first cause; the first-match view with it is in the script's
+output. A new cause was added after reading: the answer holds the key's facts and one judge disagreed.
 
-Each cause counts sessions of 104 (95% Wilson interval) and distinct questions of 9.
+Each cause counts sessions of 104 (95% Wilson interval) and distinct questions of 9. The intervals treat sessions
+as independent; they cluster on 9 questions, so the real spread is wider.
 
-| Cause | What could fix it | Sessions | Interval | Questions | Decided by a judge split |
-|---|---|---:|---:|---:|---:|
-| Key or grading questionable | the key | 36 | 26–44% | 3 | 32 |
-| Key text cut, or shown only as a reference | output format | 0 | 0–4% | 0 | 0 |
-| Answer's chat opened, no key message shown | output format or skill | 5 | 2–11% | 1 | 0 |
-| Partial: stopped before the rest of the key | output format or skill | 46 | 35–54% | 4 | 7 |
-| Built on a different message | skill or model | 12 | 7–19% | 3 | 0 |
-| Key used, a detail mixed up | model | 4 | 2–9% | 2 | 0 |
-| Key shown whole and ignored | model or skill | 1 | 0–5% | 1 | 0 |
+| Cause | What could fix it | Sessions | Interval | Questions | Key questioned | Decided by a judge split |
+|---|---|---:|---:|---:|---:|---:|
+| Partial: stopped before the rest of the key | output format or skill | 46 | 35–54% | 4 | 0 | 7 |
+| Built on a different message | skill or model | 38 | 28–46% | 4 | 26 | 22 |
+| Answer holds the key's facts, one judge disagreed | the key or grading | 10 | 5–17% | 1 | 10 | 10 |
+| Answer's chat opened, no key message shown | output format or skill | 5 | 2–11% | 1 | 0 | 0 |
+| Key used, a detail mixed up | model | 4 | 2–9% | 2 | 0 | 0 |
+| Key shown whole and ignored | model or skill | 1 | 0–5% | 1 | 0 | 0 |
+| Key text cut, or shown only as a reference | output format | 0 | 0–4% | 0 | 0 | 0 |
 
 **What it showed.**
 
-- **The output never hid the answer.** In no session was a key's text cut on every copy, or shown only as a bare
-  reference. Every first sight of a key was on a search page.
-- **A third of these misses are about the key or its grading**, not the agent: 36 sessions on 3 questions, 32 of
-  them decided by one judge saying correct and the other not.
-- **The largest real cause is stopping at the first part of a conversation.** In 28 of the 46 partial answers, a key
-  message the agent never saw sat more than a day later in a chat whose earlier key message was already on its page.
-  The agent answered from the first turn and did not read on to the one that settles it. In those partial answers the
-  first key sat low on the page (median rank 20 of about 25).
-- **On the current page (rounds x and y, 23 misses)** the split is similar: key or grading 7, chat opened without the
-  key 5, partial 7, other message 2, mixed up 2.
+- **The agent did not read on.** In 62 of 104 sessions (6 of 9 questions), a key message the agent never saw sat
+  later in a chat whose earlier key message it had been shown. It answered from the first turn of the conversation.
+  In one question, every session saw the question message and never the reply under it.
+- **Existing reading lines are seen and used, but stop short.** On the current page (rounds x and y, hints on, 14
+  of these sessions), a fold, thread or `later:` line pointed at the answer's chat or message in 12, and the agent
+  ran it in 8. What those lines opened did not reach the later turn.
+- **No key the agent was shown was cut on every copy or reduced to a bare reference** (0 of 104).
+- **Key or grading questioned in 36 of 104 sessions (3 questions)**, 32 of them decided by one judge saying correct
+  and the other not. These are kept in the table under what the agent did.
 
-**What comes next (proposed).** A free output check first: for the 28 partial answers with a later turn, run with no
-model the chat-scoped search the agent could have run with its own words, and a forward read from the key it saw, and
-count how often the missing later message appears. If it does in most, try a general page change: under a hit, name
-the latest message in that chat that matches the same words, so the later turn is one read away. The questionable
-keys go to a key review, not to wcat.
+**What comes next (proposed).** A free output check first: for the 62 sessions that did not read on, replay with no
+model the exact fold, thread or `later:` command the page offered and the agent's own last read, and count how often
+the missing later message is in that output and how far past the window's end it sits. If the windows stop short, try
+a general change: a read that runs to the chat's latest message matching the question's words, instead of a fixed
+count around the hit, checked with the free page proof on these 6 questions before any paid round. The questioned
+keys go to a key review.
 
-**Not measured.** Misses with no key in any output (out of scope); other agents; whether the proposed page line
-helps an agent (needs a paid round after the free check).
+**Not measured.** Misses with no key in any output (out of scope); other agents; whether a longer read helps an agent
+(needs a paid round after the free check).
 
 ## Why it was run
 
