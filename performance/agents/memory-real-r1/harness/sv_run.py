@@ -116,6 +116,23 @@ def result(round_: str, arm: str, rep: int, q: str) -> dict | None:
   return json.loads(path.read_text()) if path.exists() else None
 
 
+# The one known flag of the real store: a message quotes an export path holding the owner's home folder. A flag passes only when every line holding it is that message's, and neither a command nor the
+# answer holds it.
+KNOWN_LEAK = (str(Path.home()), "/" + os.environ.get("WCAT_KNOWN_FLAG_MESSAGE", "none"))
+
+
+def known_leak(arm: str, rep: int, q: str, r: dict) -> bool:
+  import sv_check
+  text, ref = KNOWN_LEAK
+  if r.get("leaks") != [text] or text in (r.get("answer") or ""):
+    return False
+  trial = ROOT / "runs/full" / f"sv{ROUND}-{arm}-s{rep}" / "trials/wcat-b" / q
+  lines = [line for _, a, o in sv_check.outputs(trial) for line in (a + "\n" + o).splitlines() if text in line]
+  ok = bool(lines) and all(ref in line for line in lines)
+  print(f"  known flag on {arm} s{rep} {q}: {'passes' if ok else 'REFUSED'} ({len(lines)} lines)", flush=True)
+  return ok
+
+
 def available_gb() -> float:
   for line in Path("/proc/meminfo").read_text().splitlines():
     if line.startswith("MemAvailable:"):
@@ -124,6 +141,8 @@ def available_gb() -> float:
 
 
 def run(round_: str) -> None:
+  global ROUND
+  ROUND = round_
   print(f"log: {LOG}", flush=True)
   todo = [j for j in jobs(round_) if (result(round_, j[2], j[0], j[1]) or {}).get("outcome") != "completed"]
   # The pilot block: only the first N sessions still to run (SV_MAX_JOBS), checked before the rest.
@@ -143,7 +162,7 @@ def run(round_: str) -> None:
         running.remove((job, proc))
         rep, q, arm = job
         r = result(round_, arm, rep, q) or {}
-        if proc.returncode or r.get("outcome") != "completed" or r.get("leaks"):
+        if proc.returncode or r.get("outcome") != "completed" or (r.get("leaks") and not known_leak(arm, rep, q, r)):
           print(f"STOP: {arm} s{rep} {q}: exit {proc.returncode} outcome={r.get('outcome')} leaks={r.get('leaks')}",
                 flush=True)
           for _, other in running:

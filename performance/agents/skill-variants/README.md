@@ -1,0 +1,112 @@
+# Which wcat skill text makes the agent read on: eleven variants, two sessions each
+
+Run 2026-12-13 to 2026-12-14 on the owner's real Telegram archive, the same store, keys, agent and judges as
+[memory-real-r1](../memory-real-r1/README.md). Totals only: questions, keys, chats and per-question rows stay in the
+owner's private repository.
+
+## Summary
+
+- **A skill that tells the agent to write every search and read itself beat the shipped skill.** Both judges said
+  correct in 8 of 12 sessions for the best text, against 4 of 12 for the shipped wcat 3.14.1 skill on the same
+  questions. Paired by question and repeat it gained 4 and lost 0 (exact McNemar p = 0.125).
+- **The four session sets that used this "NEVER wait for wcat" text scored 28 of 48 together**, across two rounds,
+  with and without the printed reading hints. Every other text scored 4 to 6 of 12, except a minimal skill (2).
+- **Running the printed hint is not the same as answering right.** A skill that said ALWAYS run the printed command
+  got it run in 10 of 12 sessions (shipped skill: 6), but scored 5 of 12. A step list got the command run 3 to 7 times
+  and scored 4 to 6.
+- **The hidden `--chat` filter added nothing measurable.** The NEVER text without it scored 8; with it 6 and 7.
+
+## Why it was run
+
+Earlier rounds put reading hints on wcat's search page: a `# next:` footer with the command that opens the best
+chat around a hit, and one that narrows to a named period. A bundled change (a fold, an exact `not_shown:` command and
+a skill rule) was then tested deeply: the agent ran 0 of 63 printed commands. The owner asked to test wide instead:
+many really different skill texts with two sessions each, keep the best two, mix them, run once more. His words:
+"play with completely different prompts: say ALWAYS do this, or NEVER do this, or decide yourself".
+
+**The question.** Which skill text and page form make the agent read on in the right chat and answer right? **The
+decision it feeds:** which variant gets the big test on the whole question set.
+
+## Setup
+
+- **Agent:** Codex gpt-5.6-terra through Hermes, on the subscription. One session per question and repeat, two
+  repeats, at most two sessions at a time.
+- **Build:** one local build of wirecat 3.14.1 on cli-core 3.21.5 with two bench-only additions: an output switch
+  (`WIRECAT_EXPERIMENT_HINTS`: hints as shipped, `off`, or `inline` under the hit) and a hidden `--chat` filter (one
+  chat's hits in the same ranked order). With the switch unset, the page equals npm's 3.14.1 on 65 of 65 questions,
+  checked with no agent. Nothing was released or pushed to the product repositories.
+- **Skill delivery:** each arm's `SKILL.md` was copied byte for byte into its own home. A transcript check showed
+  every session opened its arm's skill and saw its arm's page form.
+- **Questions:** 6 real questions, picked by a rule written before any run: the page held a reading hint that pointed
+  at the answer chat, and earlier sessions missed the answer. A cost cut to stay under 4M input per round removed 4
+  more. They favour arms that read on; the result holds for such questions only.
+- **Correct:** both judges (Claude and GPT, frozen judge text) said correct against the extended keys.
+- **The shared prompt** carries no search procedure; only the skill and wcat's output change.
+- **Cost:** round 1 2,943,291 input tokens, round 2 2,963,940 (72 sessions each).
+
+## The variants
+
+All texts keep 3.14.1's front matter and are 878 to 3,617 characters (shipped: 3,936). V1 to V4 share a shorter core
+(the checking and answering rules of 3.14.1). The full texts are in the private repository and on local wirecat
+branches `bench/skill-*`.
+
+| Variant | Page form | What its skill says about reading on |
+|---|---|---|
+| C, control | as 3.14.1 (`# next:` footer) | shipped 3.14.1 skill |
+| V1 ALWAYS | inline hints | "ALWAYS, after every search and before anything else: run every command printed on a `conversation:` or `period:` line, exactly as printed. Do it even when a hit already looks like the answer." |
+| V2 NEVER | hints off | "NEVER wait for wcat to tell you what to run next: write every search and every read yourself, in your own words. Found the chat the answer is in: read on in it to the end of the asked period, with `wcat messages show <msg:ref> --before-n 10 --after-n 10 --compact` around a hit, or that chat's hits for your words in the same order: `wcat search all '<words>' --chat <provider/account/chat> --limit 30 --compact`" |
+| V3 DECIDE | inline hints | "The indented lines under a hit say what the page left out. You decide, for this question, whether to run their command", with one line per hint kind |
+| V4 STEPS | as 3.14.1 | six numbered steps: search; open the best hit's conversation; run the `# next:` command again and again; check; no line found → search again (at most 8); answer |
+| V5 MINIMAL | as 3.14.1 | five sentences: search, open a hit, answer only from a record, cite it, say "There is no record of …" |
+| W1 steps + NEVER + chat | hints off | V4's steps opened by V2's NEVER sentence; step 3 reads on with `--chat` instead of `# next:` |
+| W2 NEVER, hints shown | as 3.14.1 | V2's text unchanged |
+| W3 steps + chat | as 3.14.1 | V4 with `--chat` offered beside `# next:` in step 3 |
+| W4 NEVER without chat | hints off | V2 without the `--chat` sentence: read on "around a hit or `chat:"<title>" <word>`" |
+
+Inline hints print under the hit, for example `conversation: N hits of this chat on <day> lie within H h; the
+messages between them are not on this page: wcat messages show <ref> --before-n 10 --after-n 10 --compact`.
+
+## Results
+
+Each row is one variant in one round, 12 sessions (6 questions × 2 repeats). "Thread hint run" counts sessions
+where the agent ran the printed chat-reading command, out of sessions where it was shown.
+
+| Round | Variant | Both judges correct (of 12) | Either judge (of 12) | Thread hint run | `--chat` runs | Input mean | Calls mean |
+|---|---|---:|---:|---|---:|---:|---:|
+| 1 | C control | 4 | 7 | 6 of 12 | 0 | 38,660 | 4.1 |
+| 1 | V1 ALWAYS | 5 | 8 | 10 of 12 | 0 | 52,018 | 5.6 |
+| 1 | V2 NEVER | **7** | **10** | not shown | 10 | 37,930 | 4.3 |
+| 1 | V3 DECIDE | 4 | 7 | 2 of 12 | 0 | 44,857 | 5.2 |
+| 1 | V4 STEPS | 6 | 8 | 3 of 11 | 0 | 37,070 | 3.5 |
+| 1 | V5 MINIMAL | 2 | 7 | 7 of 12 | 0 | 34,740 | 3.9 |
+| 2 | V2 NEVER again | 6 | 9 | not shown | 9 | 45,258 | 4.8 |
+| 2 | V4 STEPS again | 4 | 7 | 7 of 12 | 0 | 38,576 | 3.9 |
+| 2 | W1 steps + NEVER + chat | 6 | 8 | not shown | 13 | 42,832 | 5.0 |
+| 2 | W2 NEVER, hints shown | 7 | 9 | 6 of 12 | 4 | 43,740 | 4.8 |
+| 2 | W3 steps + chat | 6 | 10 | 6 of 10 | 3 | 37,603 | 3.9 |
+| 2 | W4 NEVER without chat | **8** | **11** | not shown | 0 | 38,986 | 4.8 |
+
+Paired with the control (same question and repeat), exact McNemar: W4 gained 4, lost 0, p = 0.125; V2 round 1 4/1,
+p = 0.375; W2 4/1, p = 0.375. With 12 sessions per row no single comparison is significant.
+
+## What it showed
+
+- **Observed:** the NEVER text won both rounds' ranking (V2 in round 1, W4 in round 2) and scored 28 of 48 over its
+  four session sets; the control scored 4 of 12.
+- **Observed:** making the agent run the printed hint (ALWAYS, STEPS) raised hint use but not correct answers.
+- **Interpretation:** the gain comes from the skill text telling the agent to own its searches and read to the end of
+  the asked period, not from the hints or from `--chat`: W2 (hints shown) and W4 (no `--chat`) match or beat V2.
+- **Interpretation:** a minimal skill loses the checking rules and answers worst (2 of 12).
+
+## What was not measured
+
+- Questions where no reading on is needed: the set was picked for reading on. The big test on the whole set answers
+  that.
+- More than two repeats per variant; repeat noise is visible (V2 7 then 6, V4 6 then 4).
+- Other agents and models.
+
+## Files
+
+The harness is in [memory-real-r1/harness](../memory-real-r1/harness/README.md): `sv_run.py` (arms, homes, the
+estimate and the run), `sv_check.py` (which skill and page each session saw), `sv_table.py` (judging and the
+table), `adopt_count.py` (hint shown, noticed and used), arms in `sv-arms.json`.

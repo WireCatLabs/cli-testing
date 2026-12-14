@@ -68,7 +68,9 @@ Later reruns of the wcat row on local builds:
   control's proof), `sv_compare.py` (two page passes, page by page), `sv_pick.py` (the question rule and the cost
   cut), `sv_run.py` (`folders`, `homes`, `estimate`, `run`; arms in [sv-arms.json](sv-arms.json): output switch
   `WIRECAT_EXPERIMENT_HINTS` and a local wirecat skill branch per arm), `sv_homes.py` (one arm's home and its skill
-  sha256), `sv_table.py` (judging, the per-arm table, the best-2 ranking). `adopt_count.py` also counts `period:`
+  sha256), `sv_check.py` (which skill and page form each session saw, by the marker sentences in
+  [sv-markers.json](sv-markers.json)), `sv_table.py` (judging, the per-arm table, the best-2 ranking). Results:
+  [skill-variants](../../skill-variants/README.md). `adopt_count.py` also counts `period:`
   lines and the moves an agent makes with or without a hint. Builds and skill texts stay on local branches.
 - The `later:` gate: `lgc_pages.py`, `lgc_paired.py`, `lgc_table.py`.
 - Reranker: `rr_run.py`, `rr_table.py`, and the free checks in `rr/` (pages, timing, mMARCO scores in the jail).

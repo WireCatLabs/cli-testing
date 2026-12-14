@@ -28,6 +28,12 @@ A test on the owner's real data follows [Testing agents on real data](../../docs
   the fold, 52 with 10 hits (recounted 2026-12-13); the wcat row on the 20-hit build 63 of 79 against 58
   (p = 0.30) (2026-12-11).
 
+- [skill-variants](skill-variants/README.md) — which wcat skill text makes the agent read on, on the owner's real
+  Telegram archive, totals only: eleven texts, two sessions per question each, on 6 questions picked for reading on;
+  a "NEVER wait for wcat, write every search and read yourself" text 8 of 12 both judges correct against 4 of 12
+  for the shipped 3.14.1 skill (4 gained, 0 lost, p = 0.125); an ALWAYS-run-the-hint text got the hint run in 10 of
+  12 sessions but scored 5 (2026-12-13 to 2026-12-14).
+
 - [retrieval-lanes](retrieval-lanes/README.md) — where `wcat search all` puts the answer message for a whole question,
   on the owner's real Telegram archive, no agent, totals only: the words lane returned nothing for 33 of 65 questions
   and 1 after the fix; the answer in its first 100 16 → 40, in its first 10 9 → 26 → 28 (with other-alphabet
