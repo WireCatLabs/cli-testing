@@ -5,6 +5,8 @@ idea6's jail (network unshared, models bound read-only), then fusion variants ar
   python3 -I rr2.py score <label> <pairs> <model> [threads] [wasm]
                                                           model: a key of MODELS
   python3 -I rr2.py sim <label> [<label>…]               variant table for those score labels (totals only)
+  python3 -I rr2.py breakdown <prefix> <threads> <none|save|use|nospin> <seq|batch<N>|par<N>> <pair files…>
+                                                          one fresh process: load and scoring times (breakdown.mjs)
 
 Per-question files stay in OUT; the tables print totals and the ids of questions that lost a key.
 """
@@ -60,8 +62,25 @@ def score(label: str, pairs: str, model: str, threads: str | None, wasm: bool) -
   return subprocess.run([*args[:i], *extra, *args[i:]]).returncode
 
 
+def breakdown(prefix: str, rest: list[str]) -> int:
+  root = ROOT / "tools" / prefix
+  idea6.BUILDS["rr2"] = {"prefix": root, "bin": root / "node_modules/.bin", "env": {}}
+  inner = ["/opt/node/bin/node", "/opt/rr2/breakdown.mjs", *rest]
+  args = idea6.jail("rr2", False, inner)
+  folder = MODELS["mmarco"][0]
+  extra = ["--ro-bind", str(HERE / "breakdown.mjs"), "/opt/rr2/breakdown.mjs",
+           "--ro-bind", str(folder), "/opt/models/text/mmarco",
+           "--ro-bind", str(RUNTIME), f"{idea6.INSIDE_MODELS}/runtime/{RUNTIME.name}"]
+  for name in ("@wirecat", "@huggingface"):
+    extra += ["--ro-bind", str(ENGINES / name), f"{idea6.INSIDE_MODELS}/../engines/{name}"]
+  i = args.index("--chdir")
+  return subprocess.run([*args[:i], *extra, *args[i:]]).returncode
+
+
 if __name__ == "__main__":
   command = sys.argv[1]
+  if command == "breakdown":
+    sys.exit(breakdown(sys.argv[2], sys.argv[3:]))
   if command == "prep":
     prep()
   elif command == "score":
