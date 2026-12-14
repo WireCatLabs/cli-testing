@@ -1,0 +1,41 @@
+{
+  "step": "warm",
+  "results": {
+    "lancedb": {
+      "none": {
+        "recall": 1,
+        "warmMedianMs": 89.8
+      },
+      "broad": {
+        "recall": 0.9975,
+        "warmMedianMs": 95
+      },
+      "selective": {
+        "recall": 1,
+        "warmMedianMs": 76.6
+      },
+      "medium": {
+        "recall": 0.9625,
+        "warmMedianMs": 76.9
+      }
+    },
+    "sqlite": {
+      "none": {
+        "recall": 1,
+        "warmMedianMs": 854.6
+      },
+      "broad": {
+        "recall": 1,
+        "warmMedianMs": 734
+      },
+      "selective": {
+        "recall": 1,
+        "warmMedianMs": 90.3
+      },
+      "medium": {
+        "recall": 1,
+        "warmMedianMs": 509.9
+      }
+    }
+  }
+}

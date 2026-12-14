@@ -1,0 +1,45 @@
+{
+  "step": "build",
+  "environment": {
+    "node": "v24.19.0",
+    "platform": "linux 7.0.0-48-generic",
+    "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+    "cores": 24,
+    "memoryGb": 59
+  },
+  "vectors": 988000,
+  "dims": 768,
+  "filterRows": {
+    "none": 988000,
+    "broad": 328950,
+    "selective": 3328,
+    "medium": 88612
+  },
+  "saveMs": 699100,
+  "buildMs": 77159,
+  "buildSteps": [
+    {
+      "ms": 104,
+      "line": "copying the vectors of local:synthetic:768 into <datasets>/lancedb-backend-1m/vectors.lance/local_synthetic_768-550f4de4"
+    },
+    {
+      "ms": 52282,
+      "line": "indexing 988000 vectors of local:synthetic:768 (IVF_PQ, 121 partitions)"
+    }
+  ],
+  "status": [
+    {
+      "model": "local:synthetic:768",
+      "folder": "<datasets>/lancedb-backend-1m/vectors.lance/local_synthetic_768-550f4de4",
+      "bytes": 6257699424,
+      "rows": 988000,
+      "state": "ready",
+      "behind": 0,
+      "partitions": 121
+    }
+  ],
+  "bytes": {
+    "store": 5374758912,
+    "lance": 6257699424
+  }
+}

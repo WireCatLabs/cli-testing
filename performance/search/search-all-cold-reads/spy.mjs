@@ -2,6 +2,7 @@
 // (/proc/self/io) and, once per slow statement, its EXPLAIN QUERY PLAN, as JSON lines in $SPY_OUT. Values are never
 // written there; SPY_CAPTURE=<regex> also writes matching statements with their parameters to $SPY_OUT.capture,
 // which holds the owner's words: keep it outside the repository. SPY_CACHE=<n> sets PRAGMA cache_size on each connection.
+// SPY_PLAN_ALL=1 plans every statement, not only the slow ones.
 import { appendFileSync, readFileSync } from "node:fs"
 import sqlite from "node:sqlite"
 
@@ -44,7 +45,7 @@ proto.prepare = function (sql, ...rest) {
         method,
         sql: shape(sql),
       }
-      if ((ms > 30 || read > 1e6) && !planned.has(sql) && /^\s*(WITH|SELECT)/i.test(sql)) {
+      if ((process.env.SPY_PLAN_ALL || ms > 30 || read > 1e6) && !planned.has(sql) && /^\s*(WITH|SELECT)/i.test(sql)) {
         planned.add(sql)
         try {
           entry.plan = prepare

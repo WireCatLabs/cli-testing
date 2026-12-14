@@ -1,0 +1,60 @@
+{
+  "step": "cold",
+  "libraryDropped": true,
+  "queriesPerFilter": 5,
+  "load": "5.92 6.08 5.84 15/4094 2148090",
+  "results": {
+    "lancedb": {
+      "none": {
+        "processMedianMs": 1004,
+        "searchMedianMs": 729,
+        "readMedianMb": 177.1,
+        "recall": 1
+      },
+      "broad": {
+        "processMedianMs": 1038,
+        "searchMedianMs": 753,
+        "readMedianMb": 180.7,
+        "recall": 0.98
+      },
+      "selective": {
+        "processMedianMs": 1020,
+        "searchMedianMs": 720,
+        "readMedianMb": 176.8,
+        "recall": 1
+      },
+      "medium": {
+        "processMedianMs": 985,
+        "searchMedianMs": 723,
+        "readMedianMb": 177.9,
+        "recall": 0.96
+      }
+    },
+    "sqlite": {
+      "none": {
+        "processMedianMs": 3791,
+        "searchMedianMs": 3538,
+        "readMedianMb": 963.5,
+        "recall": 1
+      },
+      "broad": {
+        "processMedianMs": 3795,
+        "searchMedianMs": 3505,
+        "readMedianMb": 981.1,
+        "recall": 1
+      },
+      "selective": {
+        "processMedianMs": 2988,
+        "searchMedianMs": 2725,
+        "readMedianMb": 981.1,
+        "recall": 1
+      },
+      "medium": {
+        "processMedianMs": 3451,
+        "searchMedianMs": 3164,
+        "readMedianMb": 972.1,
+        "recall": 1
+      }
+    }
+  }
+}
