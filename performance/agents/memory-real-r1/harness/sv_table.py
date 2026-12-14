@@ -14,7 +14,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(os.environ["WCAT_REAL_R1_DIR"])
+ROOT = Path(os.environ.get("WCAT_REAL_R1_DIR") or Path(__file__).resolve().parent)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import adopt_count  # noqa: E402
 import sv_run  # noqa: E402
@@ -23,7 +23,7 @@ LETTER = {"correct": "R", "partial": "P", "wrong": "W", "no_data": "N"}
 
 
 def runs_of(round_: str, arm: str) -> list[str]:
-  return [f"sv{round_}-{arm}-s{rep}" for rep in sv_run.REPEATS]
+  return [f"sv{round_}-{arm}-s{rep}" for rep in sv_run.reps(round_)]
 
 
 def judge(round_: str) -> None:
@@ -33,7 +33,7 @@ def judge(round_: str) -> None:
       folder = ROOT / "runs/full" / run
       if not folder.exists() or (folder / "judging-newkeys/verdicts.csv").exists():
         continue
-      done = subprocess.run([str(sv_run.PYTHON), "-I", str(ROOT / "judge.py"), "full", run], cwd=ROOT, env=env,
+      done = subprocess.run([str(sv_run.PYTHON), "-I", str(Path(__file__).resolve().parent / "judge.py"), "full", run], cwd=ROOT, env=env,
                             capture_output=True, text=True)
       print(run, "exit", done.returncode, done.stdout.strip().splitlines()[-1:] if done.stdout else done.stderr[-300:],
             flush=True)
@@ -50,7 +50,7 @@ def verdicts(run: str) -> dict:
 
 def arm_rows(round_: str, arm: str) -> list[dict]:
   rows = []
-  questions = json.loads(sv_run.PICKS.read_text())["questions"]
+  questions = sv_run.questions(round_)
   for run in runs_of(round_, arm):
     v = verdicts(run)
     for q in questions:

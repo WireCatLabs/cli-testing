@@ -14,7 +14,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-ROOT = Path(os.environ["WCAT_REAL_R1_DIR"])
+ROOT = Path(os.environ.get("WCAT_REAL_R1_DIR") or Path(__file__).resolve().parent)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sv_run  # noqa: E402
 
@@ -22,6 +22,8 @@ import sv_run  # noqa: E402
 MARKERS = json.loads((ROOT / "sv-markers.json").read_text())
 FOOTER = re.compile(r"^# next: (?:\d+ hits from .+ lie within |\".+?\" was read as )", re.M)
 INLINE = re.compile(r"^\s+(?:conversation: \d+ hits|period: \".+?\" was read as )", re.M)
+# A missing or failing reranker never fails the search: it keeps the order and prints one note (cli-core #3964).
+MODEL_NOTE = re.compile(r"mmarco|not downloaded|models download|rerank", re.I)
 
 
 def outputs(trial: Path) -> list[tuple[str, str, str]]:
@@ -54,7 +56,7 @@ def main() -> None:
   round_ = sys.argv[1]
   arms = sys.argv[2].split(",") if len(sys.argv) > 2 else list(sv_run.arms(round_))
   for arm in arms:
-    for rep in sv_run.REPEATS:
+    for rep in sv_run.reps(round_):
       base = ROOT / "runs/full" / f"sv{round_}-{arm}-s{rep}" / "trials/wcat-b"
       if not base.exists():
         continue
@@ -64,7 +66,8 @@ def main() -> None:
         searches = [c for n, a, c in rows if n == "terminal" and "search all" in a]
         print(f"{arm} s{rep} {trial.name}: skill read {len(skill)}, marker {any(MARKERS[arm] in c for c in skill)}; "
               f"searches {len(searches)}, footer hints {sum(len(FOOTER.findall(c)) for c in searches)}, "
-              f"inline hints {sum(len(INLINE.findall(c)) for c in searches)}")
+              f"inline hints {sum(len(INLINE.findall(c)) for c in searches)}, "
+              f"model notes {sum(bool(MODEL_NOTE.search(c)) for c in searches)}")
 
 
 if __name__ == "__main__":

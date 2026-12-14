@@ -9,7 +9,7 @@ import re
 import sys
 from pathlib import Path
 
-PAGES = Path(os.environ["WCAT_REAL_R1_DIR"]) / "reviews/idea6"
+PAGES = Path(os.environ.get("WCAT_REAL_R1_DIR") or Path(__file__).resolve().parent) / "reviews/idea6"
 KINDS = {
   "thread footer": re.compile(r"^# next: \d+ hits from .+ lie within "),
   "period footer": re.compile(r'^# next: ".+?" was read as '),
@@ -19,7 +19,8 @@ KINDS = {
 
 
 def outs(label: str) -> dict:
-  return {p.stem: json.loads(p.read_text()).get("stdout") or "" for p in (PAGES / label).glob("*.json")}
+  folder = Path(label) if "/" in label else PAGES / label
+  return {p.stem: json.loads(p.read_text()).get("stdout") or "" for p in folder.glob("*.json")}
 
 
 def main() -> None:

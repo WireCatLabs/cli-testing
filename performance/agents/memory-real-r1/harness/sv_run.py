@@ -17,7 +17,8 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(os.environ["WCAT_REAL_R1_DIR"])
+ROOT = Path(os.environ.get("WCAT_REAL_R1_DIR") or Path(__file__).resolve().parent)
+REPOS_DIR = Path(os.environ.get("WCAT_REPOS_DIR") or Path.home() / "Projects/AI")
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import sv_build_prefix  # noqa: E402
@@ -30,7 +31,7 @@ PICKS = ROOT / "sv-picks.json"
 SKILLS = ROOT / "sv-skills"
 LOG = ROOT / "sv-run.log"
 PREFIX = ROOT / "tools" / "wcat-sv-bec560d-a795278"
-WIRECAT = Path(os.environ["WCAT_REPOS_DIR"]) / "wirecat-wt-skill-texts"
+WIRECAT = REPOS_DIR / "wirecat-wt-skill-texts"
 CONTROL_HOME = ROOT / "stores/full/wcat-gpu/homes/home-sv-C"
 SKILL_FOLDER = ".agents/skills/wcat"
 VERSION = "3.14.1"
@@ -40,31 +41,62 @@ AT_ONCE = 2
 REPEATS = (1, 2)
 
 
+# NEED-76 (2026-12-14): rounds b1, b2, … are W4's batches against the control on the reranking build; their arms are
+# sv-arms.json's "w4", their questions w4-batches.json's batch, one session each.
+BATCHES = ROOT / "w4-batches.json"
+W4_PREFIX = ROOT / "tools" / "wcat-w4-2d8b113-6d25aa3"
+W4_VERSION = "3.15.0"
+RR_STATE = Path("/var/tmp/wcat-audit/stores/w1x/wirecat-state")
+W4_OVERLAYS = [
+  [str(RR_STATE / "models/text/mmarco"), "models/text/mmarco"],
+  [str(RR_STATE / "engines/@wirecat"), "engines/@wirecat"],
+  [str(RR_STATE / "engines/@huggingface"), "engines/@huggingface"],
+  [str(RR_STATE / "models/runtime/onnxruntime-1.30.0-linux-x64"), "models/runtime/onnxruntime-1.30.0-linux-x64"],
+]
+STAGGER_S = 20
+
+
+def batch(round_: str) -> bool:
+  return round_.startswith("b") and round_[1:].isdigit()
+
+
 def arms(round_: str) -> dict:
-  return json.loads(ARMS.read_text())[round_]
+  return json.loads(ARMS.read_text())["w4" if batch(round_) else round_]
+
+
+def home_name(round_: str, arm: str) -> str:
+  return f"home-w4-{arm}" if batch(round_) else f"home-sv-{arm}"
+
+
+def skills_dir(round_: str) -> Path:
+  return ROOT / "sv-skills-w4" if batch(round_) else SKILLS
 
 
 def arm_env(round_: str, arm: str) -> dict:
   spec = arms(round_)[arm]
-  env = {**os.environ, "WCAT_REAL_PREFIX": str(PREFIX),
-         "WCAT_FOLD_REPOS": json.dumps(sv_build_prefix.gate_repos("local")),
-         "WCAT_REAL_CODEX_ONLY": "1", "WCAT_REAL_HOME": f"home-sv-{arm}"}
+  w4 = batch(round_)
+  env = {**os.environ, "WCAT_REAL_PREFIX": str(W4_PREFIX if w4 else PREFIX),
+         "WCAT_FOLD_REPOS": json.dumps(sv_build_prefix.gate_repos("w4" if w4 else "local")),
+         "WCAT_REAL_CODEX_ONLY": "1", "WCAT_REAL_HOME": home_name(round_, arm)}
+  if w4:
+    env["WCAT_REAL_EXTRA_OVERLAYS"] = json.dumps(W4_OVERLAYS)
   if spec.get("skill"):
-    env["WCAT_REAL_SKILL_DIR"] = str(SKILLS / arm)
+    env["WCAT_REAL_SKILL_DIR"] = str(skills_dir(round_) / arm)
   if spec.get("hints"):
     env["WCAT_REAL_EXTRA_ENV"] = json.dumps({"WIRECAT_EXPERIMENT_HINTS": spec["hints"]})
   return env
 
 
-def with_version_line(skill: str) -> str:
+def with_version_line(skill: str, version: str) -> str:
   head = "metadata:\n"
   if head not in skill:
     sys.exit("a variant has no metadata: block")
-  return skill.replace(head, f'{head}  version: "{VERSION}"\n', 1)
+  return skill.replace(head, f'{head}  version: "{version}"\n', 1)
 
 
 def folders(round_: str) -> None:
-  if not (CONTROL_HOME / SKILL_FOLDER).exists():
+  control = ROOT / "stores/full/wcat-gpu/homes" / home_name(round_, "C")
+  if not (control / SKILL_FOLDER).exists():
     sys.exit(f"make the control home first: sv_run.py homes {round_} (arm C)")
   for arm, spec in arms(round_).items():
     if not spec.get("skill"):
@@ -73,11 +105,11 @@ def folders(round_: str) -> None:
                           capture_output=True, text=True, check=True).stdout
     if len(text) > 4000:
       sys.exit(f"{arm}: {len(text)} characters, over 4,000")
-    into = SKILLS / arm
+    into = skills_dir(round_) / arm
     if into.exists():
       shutil.rmtree(into)
-    shutil.copytree(CONTROL_HOME / SKILL_FOLDER, into)
-    (into / "SKILL.md").write_text(with_version_line(text))
+    shutil.copytree(control / SKILL_FOLDER, into)
+    (into / "SKILL.md").write_text(with_version_line(text, W4_VERSION if batch(round_) else VERSION))
     sha = subprocess.run(["git", "-C", str(WIRECAT), "rev-parse", "--short", spec["skill"]],
                          capture_output=True, text=True, check=True).stdout.strip()
     print(f"{arm}: {spec['skill']} {sha}, {len(text)} characters")
@@ -93,21 +125,34 @@ def homes(round_: str) -> None:
       sys.exit(f"{arm}: home failed")
 
 
+def reps(round_: str) -> tuple[int, ...]:
+  return (1,) if batch(round_) else REPEATS
+
+
+def questions(round_: str) -> list[str]:
+  if batch(round_):
+    return json.loads(BATCHES.read_text())["batches"][round_]
+  return json.loads(PICKS.read_text())["questions"]
+
+
 def jobs(round_: str) -> list[tuple[int, str, str]]:
-  questions = json.loads(PICKS.read_text())["questions"]
-  return [(rep, q, arm) for rep in REPEATS for q in questions for arm in arms(round_)]
+  return [(rep, q, arm) for rep in reps(round_) for q in questions(round_) for arm in arms(round_)]
 
 
 def estimate_of(round_: str, arm: str, q: str) -> float:
-  prior = json.loads(PICKS.read_text())["mean_input"][q]
+  prior = json.loads((BATCHES if batch(round_) else PICKS).read_text())["mean_input"][q]
   return prior * arms(round_)[arm].get("factor", 1.2)
+
+
+def cap(round_: str) -> float:
+  return 1.5 * sum(estimate_of(round_, arm, q) for _, q, arm in jobs(round_)) if batch(round_) else CAP
 
 
 def estimate(round_: str) -> float:
   total = sum(estimate_of(round_, arm, q) for _, q, arm in jobs(round_))
   per_arm = {arm: sum(estimate_of(round_, a, q) for _, q, a in jobs(round_) if a == arm) for arm in arms(round_)}
   print(json.dumps({"sessions": len(jobs(round_)), "estimate": round(total),
-                    "per_arm": {a: round(v) for a, v in per_arm.items()}, "cap": CAP}))
+                    "per_arm": {a: round(v) for a, v in per_arm.items()}, "cap": round(cap(round_))}))
   return total
 
 
@@ -116,9 +161,12 @@ def result(round_: str, arm: str, rep: int, q: str) -> dict | None:
   return json.loads(path.read_text()) if path.exists() else None
 
 
-# The one known flag of the real store: a message quotes an export path holding the owner's home folder. A flag passes only when every line holding it is that message's, and neither a command nor the
-# answer holds it.
-KNOWN_LEAK = (str(Path.home()), "/" + os.environ.get("WCAT_KNOWN_FLAG_MESSAGE", "none"))
+# The one known flag of the real store: a stored message quotes an export path holding the owner's home folder. A
+# flag passes only when every line holding it is that message's, and neither a command nor the answer holds it. The
+# message id lives in the run folder's known-flag.json (private).
+KNOWN_FLAG = ROOT / "known-flag.json"
+KNOWN_LEAK = (str(Path.home()),
+              "/" + (json.loads(KNOWN_FLAG.read_text())["message"] if KNOWN_FLAG.exists() else "no-known-flag"))
 
 
 def known_leak(arm: str, rep: int, q: str, r: dict) -> bool:
@@ -177,8 +225,9 @@ def run(round_: str) -> None:
         ratio = max(1.0, spent / est_done) if est_done else 1.0
         in_flight = sum(estimate_of(round_, a, qq) for (_, qq, a), _ in running) * ratio
         projected = spent + in_flight + estimate_of(round_, arm, q) * ratio
-        if projected >= CAP:
-          print(f"STOP before {arm} s{rep} {q}: projected {projected:.0f} >= {CAP} (ratio {ratio:.2f})", flush=True)
+        if projected >= cap(round_):
+          print(f"STOP before {arm} s{rep} {q}: projected {projected:.0f} >= {cap(round_):.0f} (ratio {ratio:.2f})",
+                flush=True)
           for _, other in running:
             other.wait()
           sys.exit(2)
@@ -191,7 +240,8 @@ def run(round_: str) -> None:
         running.append(((rep, q, arm), subprocess.Popen(
           [str(PYTHON), "-I", str(PILOT), "full", f"sv{round_}-{arm}-s{rep}", q, "wcat-b"],
           cwd=ROOT, env=arm_env(round_, arm), stdout=log, stderr=subprocess.STDOUT)))
-        time.sleep(5)
+        # Two pilot.py starts at once collide on the launcher's and the bin folder's temp files (PILOT, NEED-71 C).
+        time.sleep(STAGGER_S)
         continue
       time.sleep(10)
   print(f"all done: input {spent:.0f}", flush=True)

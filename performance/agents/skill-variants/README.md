@@ -15,6 +15,41 @@ owner's private repository.
   got it run in 10 of 12 sessions (shipped skill: 6), but scored 5 of 12. A step list got the command run 3 to 7 times
   and scored 4 to 6.
 - **The hidden `--chat` filter added nothing measurable.** The NEVER text without it scored 8; with it 6 and 7.
+- **On untouched questions the winner has not shown a gain yet.** After two batches of the follow-up test (below,
+  20 questions not used to pick it, reranking build) it scored 17 of 20 against the shipped skill's 18.
+
+## Follow-up: the winner in batches on untouched questions (from 2026-12-14)
+
+**Why.** The tournament picked the winner (W4: the NEVER text without `--chat`, reading hints off) on 6 questions,
+so those 6 cannot confirm it. The owner asked for a test in batches of 10 on the other questions, stopping after
+each batch, so a full run is not spent if W4 is worse.
+
+**Setup.** Both arms run on the coming default build: cli-core PR #3964's head (reranking on by default) with wcat
+3.15.0. The control is the shipped skill with the shipped page. W4 differs only in its skill text and in the page's
+reading steps being off. A free page check showed the control's page equals the reranker study's build on all 10
+first-batch questions, and W4's page differs from it only in the `# next:` lines. Questions: the 59 keyed questions
+the tournament did not use, in a random order fixed by a written seed ([w4-batches.json](../memory-real-r1/harness/w4-batches.json)),
+then the 14 unanswerable ones. One Codex gpt-5.6-terra session per question per arm; correct = both judges.
+
+Each row is one arm, running totals over the finished batches.
+
+"Answer's chat opened" counts sessions that opened the chat holding the answer by any command (a read, a listing, a
+search scoped to that chat), out of sessions whose question has an answer.
+
+| Batches | Arm | Both judges correct | Either judge correct | Answer's chat opened | Input mean |
+|---|---|---:|---:|---:|---:|
+| 1 | Control, shipped skill and page | 9 of 10 | 9 of 10 | 9 of 10 | 49.1k |
+| 1 | W4 | 8 of 10 | 8 of 10 | 7 of 10 | 44.1k |
+| 1–2 | Control, shipped skill and page | 18 of 20 | 18 of 20 | 18 of 20 | 42.6k |
+| 1–2 | W4 | 17 of 20 | 17 of 20 | 16 of 20 | 40.9k |
+
+Paired by question over batches 1–2: W4 alone correct on 0, the control alone on 1 (exact McNemar p = 1.0). On that
+question W4 ran 12 searches and opened no conversation, so the answer message never reached it; the control opened
+the answer's chat three times with its own command. Batch 2 alone was a tie, 9 of 10 each, with the same question
+missed by both. The stop rule (W4 behind by 2 or more) is not hit.
+
+**Stopped after two batches (2026-12-14), superseded.** The owner stopped the batch test here: W4 showed no gain
+on untouched questions, so the next step refines W4 by question type in small runs instead of a full run.
 
 ## Why it was run
 
