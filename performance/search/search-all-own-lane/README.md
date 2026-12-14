@@ -118,3 +118,78 @@ With a date SQLite led by the time index and read the rows again, so the index i
 - What is left in the own lane: about 200 MB and 3.5 s cold of full vectors to rank 14k own messages exactly, for a
   few slots on the page. Ranking them through the int8 index instead is a design decision, not made here.
 - The 3.13.2 slowdown from 6–7 s to 10 s with the same bytes.
+
+## Does `search all` scan where an index would do? (follow-up, same day)
+
+### Why
+
+The owner asked: "why don't we use indexes — there should be no scan". Three questions: which statements of a cold
+`search all` scan a table, how the 2 GB read splits into vectors, words and tables, and what the LanceDB vector
+backend (cli-core [#3941](https://github.com/WireCatLabs/cli-core/pull/3941), `vector_backend: lancedb`, IVF_PQ)
+would give at the owner's vector count, to decide whether to switch.
+
+### Answer
+
+1. **Before #3969 there was one scan that mattered, and it hid behind an index.** The own-message keys statement
+   used `messages_by_account`, then read each message row to test `outgoing`: 763 MB of the 1,072 MB the table
+   statements read, in a plan without the word `SCAN`. The chunk count beside it (155 MB) did the same through
+   `chunks_by_account_id`. Both are fixed in #3969.
+2. **Every other table read goes through an index or is small.** Plans of all 258 distinct statements of one cold
+   run: the `SCAN` lines are FTS5 and vec0 virtual tables, `json_each`, temporary sets built in the same statement,
+   and whole reads of small tables (deals 39.5 MB in 0.02 s, organizations 1.5 MB, tasks, finance records, under
+   0.5 MB each). Two more reads are large without a scan: the word counts of `later` (49 MB, 0.5 s, FTS5's vocabulary
+   table walks each word's list to count it) and meetings' readiness count (23 MB, 0.5 s, every transcript chunk and
+   its vector key). Neither has a missing index.
+3. **The vector scan has no index to use.** cli-core ships sqlite-vec v0.1.9 (`vec_version()`), whose `vec0` only
+   scans: a table with `indexed by diskann(…)` or `indexed by ivf(…)` is refused ("could not parse vector column").
+   DiskANN and IVF exist on sqlite-vec's main branch, IVF behind an experimental build flag, in no release we ship.
+4. **LanceDB at the owner's scale (988,000 vectors of 768 dimensions, synthetic):** one cold search in a fresh process
+   0.72–0.75 s and 177–181 MB read, against 2.7–3.5 s and 963–981 MB for the int8 index; warm 77–95 ms against
+   90–855 ms. Recall@10 against the exact answer: 0.96–1.00 (worst: the big group, 0.96) against 1.00. Its copy is
+   6.26 GB right after the build (the store with float vectors and int8 index: 5.37 GB), built in 77 s.
+
+### Where one cold `search all` reads (wcat 3.15.2, query without date, before #3969)
+
+| Stage | Calls | Read MB | s (spy adds time) |
+|---|---|---|---|
+| Table reads by index (the own-message keys 763 MB and its chunk count 155 MB among them) | 3,356 | 1,072 | 10.5 |
+| int8 vector scan (vec0, brute force) | 92 | 614 | 2.5 |
+| Full vectors by key (rescoring, the own lane's ranking, readiness counts) | 195 | 268 | 4.8 |
+| Words (FTS5) | 97 | 123 | 1.7 |
+| All | 3,740 | 2,077 | 19.5 |
+
+After #3969, by the replays above, the table reads drop by about 0.9 GB and the full vectors by about 0.15 GB.
+
+### LanceDB against int8 at 988,000 vectors
+
+cli-core's `nearestMessages` through each backend, on a synthetic store built as
+[lancedb-backend](../lancedb-backend/README.md) builds it (same script, 988,000 vectors: about the 987,591 Gemma
+vectors of the owner's `vector_indexes`), cli-core at #3969's branch. Cold: store, Lance folder and LanceDB's library
+dropped from the page cache, a new process per search, 5 queries per filter; load 5.8–6.1.
+
+| Filter (rows) | LanceDB cold search | int8 cold search | LanceDB warm | int8 warm | Recall@10 LanceDB (int8) |
+|---|---|---|---|---|---|
+| none (988,000) | 0.73 s, 177 MB | 3.54 s, 964 MB | 90 ms | 855 ms | 1.00 (1.00) |
+| last 30 days (328,950) | 0.75 s, 181 MB | 3.51 s, 981 MB | 95 ms | 734 ms | 0.98–1.00 (1.00) |
+| one chat, 30 days (3,328) | 0.72 s, 177 MB | 2.73 s, 981 MB | 77 ms | 90 ms | 1.00 (1.00) |
+| big group (88,612) | 0.72 s, 178 MB | 3.16 s, 972 MB | 77 ms | 510 ms | 0.96 (1.00) |
+
+A fresh process with everything cold: LanceDB 0.99–1.04 s, int8 3.0–3.8 s. Raw output:
+[build](lancedb-1m-build.json), [warm](lancedb-1m-warm.json), [cold](lancedb-1m-cold.json).
+
+```sh
+SPY_PLAN_ALL=1 SPY_OUT=s.jsonl NODE_OPTIONS="--import ../search-all-cold-reads/spy.mjs" wcat search all '<words>' --compact
+python3 -I stages.py s.jsonl
+CLI_CORE=<cli-core, built> node ../lancedb-backend/bench.mjs build <folder> 988000 768   # then warm, cold <folder> 5
+```
+
+### What it showed, and what it does not
+
+- No index is missing. The slow table reads were indexes that led the wrong way, and #3969 fixed the two large ones.
+- What remains is the vectors: about 0.6 GB of brute-force int8 scan and 0.1–0.3 GB of full vectors per cold search.
+  sqlite-vec offers no index for it in the version shipped; LanceDB reads about 5× less and is 4–5× faster per
+  cold search at this scale, at 0.96–1.00 recall, 6 GB more disk and a 240 MB library (no build for Intel Macs).
+- One `search all` makes about 90 vector searches over several kinds and accounts; this run timed one message search.
+  The synthetic vectors are easier than real ones in some ways ([int8-vector-index](../int8-vector-index/README.md)).
+- Not measured: `search all` end to end with LanceDB on the owner's store (a switch is the owner's decision; his
+  config was not changed), and Lance's settled size after replaced files are cleaned (half the first size at 200,000).
