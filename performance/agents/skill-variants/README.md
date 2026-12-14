@@ -15,6 +15,32 @@ owner's private repository.
   got it run in 10 of 12 sessions (shipped skill: 6), but scored 5 of 12. A step list got the command run 3 to 7 times
   and scored 4 to 6.
 - **The hidden `--chat` filter added nothing measurable.** The NEVER text without it scored 8; with it 6 and 7.
+- **On untouched questions the winner has not shown a gain yet.** In the first batch of the follow-up test (below,
+  10 questions not used to pick it, reranking build) it scored 8 of 10 against the shipped skill's 9.
+
+## Follow-up: the winner in batches on untouched questions (from 2026-12-14)
+
+**Why.** The tournament picked the winner (W4: the NEVER text without `--chat`, reading hints off) on 6 questions,
+so those 6 cannot confirm it. The owner asked for a test in batches of 10 on the other questions, stopping after
+each batch, so a full run is not spent if W4 is worse.
+
+**Setup.** Both arms run on the coming default build: cli-core PR #3964's head (reranking on by default) with wcat
+3.15.0. The control is the shipped skill with the shipped page. W4 differs only in its skill text and in the page's
+reading steps being off. A free page check showed the control's page equals the reranker study's build on all 10
+first-batch questions, and W4's page differs from it only in the `# next:` lines. Questions: the 59 keyed questions
+the tournament did not use, in a random order fixed by a written seed ([w4-batches.json](../memory-real-r1/harness/w4-batches.json)),
+then the 14 unanswerable ones. One Codex gpt-5.6-terra session per question per arm; correct = both judges.
+
+Each row is one arm, running totals over the finished batches.
+
+| Batches | Arm | Both judges correct | Either judge correct | Input mean |
+|---|---|---:|---:|---:|
+| 1 | Control, shipped skill and page | 9 of 10 | 9 of 10 | 49.1k |
+| 1 | W4 | 8 of 10 | 8 of 10 | 44.1k |
+
+Paired by question: W4 alone correct on 0, the control alone on 1 (exact McNemar p = 1.0). On that question W4 ran
+12 searches and opened no conversation, so the answer message never reached it; the control opened the answer's
+chat three times with its own command. The stop rule (W4 behind by 2 or more) is not hit.
 
 ## Why it was run
 

@@ -13,20 +13,25 @@ import shutil
 import sys
 from pathlib import Path
 
+ROOT = Path(os.environ.get("WCAT_REAL_R1_DIR") or Path(__file__).resolve().parent)
+REPOS_DIR = Path(os.environ.get("WCAT_REPOS_DIR") or Path.home() / "Projects/AI")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_fold_prefix import CHECKED, NPM, PNPM, build_on_local_core, run  # noqa: E402
 from fold_gate import MARKER, TOOLS, head_of, sha256_of  # noqa: E402
 
-REPOS_DIR = Path(os.environ["WCAT_REPOS_DIR"])
 CORE = REPOS_DIR / "cli-core-wt-skill-variants"
 WIRECAT = REPOS_DIR / "wirecat-wt-skill-variants"
 TG = TOOLS / "wcat-fold-f710a2c-c016a8d-reused-tarballs" / "wirecat-tg-cli-0.147.2.tgz"
+# NEED-76 (2026-12-14), mode w4: the same worktrees on cli-core PR #3964's head and wirecat v3.15.0 + the hints-off
+# switch; tg-cli is npm's 0.149.0 (byte copy in the reranker's ship prefix); cli-base 3.8.2 is the PR's own pin.
+TG_W4 = TOOLS / "wcat-fold-bec3fda-wcat315-ship-tarballs" / "wirecat-tg-cli-0.149.0.tgz"
+CLI_BASE_W4 = "3.8.2"
 RELEASED = {"cli-core": "@wirecat/cli-core@3.21.5", "wirecat": "@wirecat/wirecat@3.14.1"}
 NOWHERE = "/nonexistent/sv"
 
 
 def gate_repos(mode: str) -> dict:
-  if mode == "local":
+  if mode in ("local", "w4"):
     return {"cli-core": str(CORE), "wirecat": str(WIRECAT), "tg-cli": f"{NOWHERE}/tg-cli"}
   return {name: f"{NOWHERE}/{name}" for name in ("cli-core", "wirecat", "tg-cli")}
 
@@ -50,11 +55,12 @@ def main() -> None:
       manifest["repos"][name] = reused(packs, tarball) | {"npm": spec}
     core_version = "3.21.5"
     manifest["wirecat_built_on_core"] = "3.21.5 (npm)"
-  elif mode == "local":
+  elif mode in ("local", "w4"):
     heads = {"cli-core": head_of(CORE), "wirecat": head_of(WIRECAT)}
     if any(h["dirty"] for h in heads.values()):
       sys.exit("uncommitted changes in a worktree: commit locally first")
-    prefix = TOOLS / f"wcat-sv-{heads['cli-core']['sha'][:7]}-{heads['wirecat']['sha'][:7]}"
+    tag = "sv" if mode == "local" else "w4"
+    prefix = TOOLS / f"wcat-{tag}-{heads['cli-core']['sha'][:7]}-{heads['wirecat']['sha'][:7]}"
     packs = prefix.with_name(prefix.name + "-tarballs")
     packs.mkdir(parents=True, exist_ok=False)
     run([PNPM, "build"], CORE)
@@ -67,8 +73,11 @@ def main() -> None:
     manifest["wirecat_built_on_core"] = f"{core_version} (local {heads['cli-core']['sha'][:9]})"
   else:
     sys.exit("mode: released | local")
-  manifest["repos"]["tg-cli"] = reused(packs, TG)
+  manifest["repos"]["tg-cli"] = reused(packs, TG_W4 if mode == "w4" else TG)
   core_tgz = str(packs / manifest["repos"]["cli-core"]["tarball"])
+  overrides = {"@wirecat/cli-core": f"file:{core_tgz}"}
+  if mode == "w4":
+    overrides["@wirecat/cli-base"] = CLI_BASE_W4
   prefix.mkdir()
   (prefix / "package.json").write_text(json.dumps({
     "name": f"wcat-real-r1-sv-{mode}", "private": True,
@@ -77,18 +86,18 @@ def main() -> None:
       "@wirecat/tg-cli": f"file:{packs / manifest['repos']['tg-cli']['tarball']}",
       "@wirecat/cli-core": f"file:{core_tgz}",
     },
-    "pnpm": {"overrides": {"@wirecat/cli-core": f"file:{core_tgz}"}},
+    "pnpm": {"overrides": overrides},
   }, indent=2))
   run([PNPM, "install", "--config.node-linker=isolated"], prefix)
   # npm's cli-core is bundled (dist/bundle), so the local-build marker exists only in the local mode; the released
   # prefix is for page passes, never for pilot.py.
-  if mode == "local" and not (prefix / MARKER).exists():
+  if mode != "released" and not (prefix / MARKER).exists():
     sys.exit(f"{prefix / MARKER} is missing")
   core_dir = prefix / "node_modules/@wirecat/cli-core"
   installed = json.loads((core_dir / "package.json").read_text())["version"]
   if installed != core_version:
     sys.exit(f"installed cli-core {installed}, expected {core_version}")
-  if mode == "local" and sha256_of(core_dir / CHECKED) != sha256_of(CORE / CHECKED):
+  if mode != "released" and sha256_of(core_dir / CHECKED) != sha256_of(CORE / CHECKED):
     sys.exit("the installed cli-core is not the worktree's build")
   manifest["installed_cores"] = sorted(
     p.name for p in (prefix / "node_modules" / ".pnpm").iterdir() if p.name.startswith("@wirecat+cli-core@"))
