@@ -157,6 +157,94 @@ By question type, both judges correct:
 
 **Not measured.** More than one session per question and arm; other agents; questions outside these 12.
 
+## Misses where the agent had the answer (2026-12-15)
+
+**Why.** Round y ended the skill-text rounds: the arms stayed within one question of the control, and several misses
+happened with the answer in front of the agent. This study asks why, from the transcripts alone, with no model calls,
+so the next change targets the real cause.
+
+**Scope.** Every session of the tournament, the batches, round x and round y (260) whose verdict was not "correct"
+from both judges, on an answerable question, where a key message reached a tool output or the key's chat was opened:
+104 sessions on 9 questions. The tournament's 79 of them ran on an older page.
+
+**Method.** A script (`miss_study.py`) records per miss where the first key appeared (call, page rank, whole or cut
+text), how many key messages reached the agent, and what the answer cites. I then read each question's key, the
+answers and the stored judge notes, and labelled what the agent did. Every miss keeps what the agent did; a
+questionable key or grading is a flag column, like the judge split, so no miss is set aside. The rule was written
+before labelling with "key questionable" as the first cause; the first-match view with it is in the script's
+output. A new cause was added after reading: the answer holds the key's facts and one judge disagreed.
+
+Each cause counts sessions of 104 (95% Wilson interval) and distinct questions of 9. The intervals treat sessions
+as independent; they cluster on 9 questions, so the real spread is wider.
+
+| Cause | What could fix it | Sessions | Interval | Questions | Key questioned | Decided by a judge split |
+|---|---|---:|---:|---:|---:|---:|
+| Partial: stopped before the rest of the key | output format or skill | 46 | 35–54% | 4 | 0 | 7 |
+| Built on a different message | skill or model | 38 | 28–46% | 4 | 26 | 22 |
+| Answer holds the key's facts, one judge disagreed | the key or grading | 10 | 5–17% | 1 | 10 | 10 |
+| Answer's chat opened, no key message shown | output format or skill | 5 | 2–11% | 1 | 0 | 0 |
+| Key used, a detail mixed up | model | 4 | 2–9% | 2 | 0 | 0 |
+| Key shown whole and ignored | model or skill | 1 | 0–5% | 1 | 0 | 0 |
+| Key text cut, or shown only as a reference | output format | 0 | 0–4% | 0 | 0 | 0 |
+
+**What it showed.**
+
+- **The agent did not read on.** In 62 of 104 sessions (6 of 9 questions), a key message the agent never saw sat
+  later in a chat whose earlier key message it had been shown. It answered from the first turn of the conversation.
+  In one question, every session saw the question message and never the reply under it.
+- **Existing reading lines are seen and used, but stop short.** On the current page (rounds x and y, hints on, 14
+  of these sessions), a fold, thread or `later:` line pointed at the answer's chat or message in 12, and the agent
+  ran it in 8. What those lines opened did not reach the later turn.
+- **No key the agent was shown was cut on every copy or reduced to a bare reference** (0 of 104).
+- **Key or grading questioned in 36 of 104 sessions (3 questions)**, 32 of them decided by one judge saying correct
+  and the other not. These are kept in the table under what the agent did.
+
+**What comes next (proposed).** A free output check first: for the 62 sessions that did not read on, replay with no
+model the exact fold, thread or `later:` command the page offered and the agent's own last read, and count how often
+the missing later message is in that output and how far past the window's end it sits. If the windows stop short, try
+a general change: a read that runs to the chat's latest message matching the question's words, instead of a fixed
+count around the hit, checked with the free page proof on these 6 questions before any paid round. The questioned
+keys go to a key review.
+
+**Not measured.** Misses with no key in any output (out of scope); other agents; whether a longer read helps an agent
+(needs a paid round after the free check).
+
+### Free replay of the reads (2026-12-15)
+
+**Why.** The study found 62 sessions where the agent did not read on to the message that settles the answer. Before
+any page change, this replays their reads with no model, to see where the reads stop.
+
+**Setup.** The pinned build, in a jail with no network, over a throwaway copy of the bench store. The 62 sessions on
+6 questions. For each session, the reads the page offered for the answer's chat (a `# next:` thread line or a
+`later:` reference) and the agent's own last read there; 83 distinct reads. Then two fix ideas tried with today's
+commands, and the control page of the 6 questions checked.
+
+| What was run | Sessions with it | Missing later message in the output |
+|---|---:|---:|
+| Read the page offered | 56 of 62 | 0 |
+| The agent's own last read in that chat | 59 of 62 | 0 |
+| Same search words, narrowed to that chat | 62 of 62 | 2 (newest hit: 0) |
+| 30 messages forward from the last key message the agent saw | 62 of 62 | 39 (the chat's last key message: 26) |
+
+**What it showed.**
+
+- **Every read stopped short or sat elsewhere.** No offered and no own read held a missing later message. Where the
+  read ended before it, the gap was a median 49 messages (8 days) for offered reads and 260 (10 days) for own ones.
+- **"The latest message with the same words" does not work.** The later turn uses other words: the narrowed search
+  found it in 2 of 62, and never as the newest hit.
+- **Two groups.** In 26 sessions (4 questions) the chat's last key message sat within 10 messages of a key message the
+  agent saw, the same day; in one question it is a direct reply to that hit. In 36 (3 questions, all private chats)
+  it sat 56 to 1,144 messages and 9 to 68 days later.
+- **The page skips the near reply.** On the 6 questions' pages, a `later:` line never points at a key message. Under
+  the hit whose direct reply settles one question there is no `later:` line at all.
+
+**Fix sketch (not built).** Under a hit, the `later:` line lists direct replies to that hit first, then the following
+messages of the same exchange. The free check says this would have put the settling reply on the page for 2 of the 6
+questions (24 of the 62 sessions). For the far group no general page change is proven yet; the read output already
+says the chat continues.
+
+**Not measured.** Whether an agent uses the new line (needs a paid round); other questions.
+
 ## Why it was run
 
 Earlier rounds put reading hints on wcat's search page: a `# next:` footer with the command that opens the best
@@ -250,4 +338,5 @@ p = 0.375; W2 4/1, p = 0.375. With 12 sessions per row no single comparison is s
 
 The harness is in [memory-real-r1/harness](../memory-real-r1/harness/README.md): `sv_run.py` (arms, homes, the
 estimate and the run), `sv_check.py` (which skill and page each session saw), `sv_table.py` (judging and the
-table), `adopt_count.py` (hint shown, noticed and used), arms in `sv-arms.json`.
+table), `adopt_count.py` (hint shown, noticed and used), `miss_study.py` (the study of misses with the answer
+shown), arms in `sv-arms.json`. The study's per-session labels stay private.
