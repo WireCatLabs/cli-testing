@@ -20,6 +20,11 @@ def mcnemar(b: int, c: int) -> float:
   return 1.0 if n == 0 else min(1.0, 2 * sum(comb(n, k) for k in range(min(b, c) + 1)) / 2 ** n)
 
 
+def opened(rs: list[dict]) -> str:
+  known = [r["adopt"]["moves"]["key_chat_read"] for r in rs if r["adopt"]["moves"]["key_chat_read"] is not None]
+  return f"{sum(known)} of {len(known)}"
+
+
 def main() -> None:
   batches = sys.argv[1].split(",")
   rows = {arm: {} for arm in ARMS}
@@ -29,15 +34,16 @@ def main() -> None:
         rows[arm][r["q"]] = r | {"batch": b}
   paired = sorted(set(rows["C"]) & set(rows["W4"]))
   print(f"batches {','.join(batches)}: {len(paired)} questions with both arms finished")
-  print("| arm | sessions | both judges correct | either judge correct | input total | input mean | thread hint s/n/u |")
-  print("|---|---:|---:|---:|---:|---:|---|")
+  print("| arm | sessions | both judges correct | either judge correct | input total | input mean | thread hint s/n/u |"
+        " answer's chat opened |")
+  print("|---|---:|---:|---:|---:|---:|---|---:|")
   both = {}
   for arm in ARMS:
     rs = [rows[arm][q] for q in paired]
     both[arm] = sum(r["v"] == "RR" for r in rs)
     total = sum(r["input"] for r in rs)
     print(f"| {arm} | {len(rs)} | {both[arm]} | {sum('R' in r['v'] for r in rs)} | {total} | "
-          f"{total / max(1, len(rs)):.0f} | {sv_table.hint_cell(rs, 'thread')} |")
+          f"{total / max(1, len(rs)):.0f} | {sv_table.hint_cell(rs, 'thread')} | {opened(rs)} |")
   gain = [q for q in paired if rows["W4"][q]["v"] == "RR" and rows["C"][q]["v"] != "RR"]
   loss = [q for q in paired if rows["C"][q]["v"] == "RR" and rows["W4"][q]["v"] != "RR"]
   print(f"\npaired: W4 only correct {len(gain)} {gain}; control only correct {len(loss)} {loss}; "

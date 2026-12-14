@@ -151,6 +151,12 @@ def session(run: str, qid: str) -> dict:
     "opens": sum("messages show" in c for c, _ in calls),
     "key_chat_opens": sum("messages show" in c and any(k in c for k in key_chat_refs) for c, _ in calls),
     "key_in_output": any(key_seen(o, keys, key_refs) for _, o in calls),
+    # NEED-76 (2026-12-14): the answer's chat opened by any command: a read or listing that names it by ref
+    # (`messages show`, `--chat`, a message ref) or a search scoped to its title (`chat:"<title>`). None when the
+    # question has no key chat (unanswerable).
+    "key_chat_read": (any(any(f"/{k}/" in c or f"/{k}\"" in c.replace('\\"', '"') or c.rstrip().endswith(f"/{k}")
+                              or f'chat:"{titles.get(k, chr(0))}' in c.replace('\\"', '"') for k in key_chats)
+                          for c, _ in calls) if key_chats else None),
   }
   return res
 
