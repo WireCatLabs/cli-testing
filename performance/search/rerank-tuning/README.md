@@ -229,6 +229,25 @@ one.
   and keeping the reranker in the warm embedding worker across CLI calls. The MCP server's warm reranker was not
   timed again: it already kept the model loaded, and now scores the same way.
 
+## Known issue: a rare shorter page under load
+
+Once in about 600 timed calls of the new builds (cli-core with the reranker in its own process, before the 3.22.4
+release), `search all` returned a different page than every other call of the same question: 20 hits instead of 22,
+a different set from the first line, and no note on stderr. It came with the reranker on, two searches at once, on a
+busy machine (13.4 s against the usual 8-12 s for that question). The same question gave the usual page in the next
+36 calls, alone and two at once, and the shipped build without the speed work never showed it in about 300 calls.
+
+The cause is not known. The likely one is a source lane cut by its share of the search's time limit while the
+reranker's process loads beside it, which would drop hits without a note; not checked. It does not change the
+totals above, and release was not held for it.
+
+To reproduce: build wcat on cli-core 3.22.4 or later, then run one question many times two at once with other load
+on the machine, and compare the pages byte for byte:
+`RR_PREFIX=<build> python3 -I paired2.py run <label> 2 20 <question>,<another question>`, then compare each row's
+`stdout` with the page of the first call. A call whose page differs and whose time is well above the others is the
+case. Next step when it is seen again: run with the lane timing lines of a trace build (`WIRECAT_RR_TRACE=1`, see
+[trace.py](trace.py)) and look for a lane that stopped at its deadline.
+
 ## Reproduce
 
 `python3 -I pages.py <label> page '<env json>'`, or `python3 -I queue.py plan1.json`, then
