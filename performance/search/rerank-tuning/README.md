@@ -134,6 +134,66 @@ The one loss is the same question in both arms: the reranker puts a newer, longe
 and the true answer second, and the agent quotes the first. That is the reranker's own order, not the merge.
 Total input for the round: 2.99M tokens (80 new sessions), under the 3.09M estimate.
 
+### One-shot speed: load and score while the other sources are searched (2026-12-14)
+
+Why: the owner chose to ship "carry cosines" on by default, but only once a one-shot CLI call costs under 0.5 s
+more than with `--no-rerank`. The shipped candidate (cli-core PR #3964 as first pushed) cost 2.5 s more in the
+65-question page check (7.6 → 10.1 s median, two calls at once). The question: where does the time go, and which
+general fix brings it under 0.5 s without changing a single page.
+
+Where the time went (shipped candidate, one call at a time, 12 questions, a local build with timing lines
+([trace.py](trace.py)); fresh-process breakdown ([breakdown.mjs](breakdown.mjs) through `rr2.py breakdown`)):
+
+- The model loaded only after the messages lane was done: tokenizer 0.49 s (mMARCO's is a 250k-piece Unigram
+  tokenizer that Core's tokenizer cache does not cover; it covers BPE only), ONNX session 0.22 s.
+- Scoring 50 pairs took 0.69 s, and mail, notes and events waited for it.
+- Process start, the words and meaning lanes and the merge were the same in both arms.
+
+Fixes tried, each measured as on/off pairs per question, arms alternating, one sandbox, a warm-up call first
+([paired2.py](paired2.py), [paired_inner.py](paired_inner.py)). Rows are builds (local commits on cli-core
+`feat/search-all-rerank-default`); "extra" is the median over questions of (default − `--no-rerank`) wall seconds,
+24 pairs per row (12 questions × 2 rounds); "two at once" runs two questions in parallel, as two agents do.
+
+Each cell is one run of 24 pairs; a second number is the second question set (12 other questions). Two-at-once
+cells use each call's own time: a first version of the runner waited on the two calls in turn and gave the second
+the slower one's time, so its two-at-once numbers were dropped and rerun.
+
+| Build | Extra, one at a time | Extra, two at once |
+|---|---:|---:|
+| shipped candidate (load and score after the messages lane) | 2.14 s | 1.63 s |
+| + model loads when the search starts, scores while the later lanes search, in this process | 1.51 s | not run |
+| + the model in its own process | 0.75 s | not run |
+| + every chunk sent to that process at once | 0.16 s | 0.45 s |
+| same + ONNX threads block instead of spinning when idle (tried, dropped) | 0.16 s | 0.65 s, 0.39 s; 0.44 s |
+| final: chunks at once, threads spinning as before, rebased on cli-core 3.22.2 | **0.32 s** | **0.34 s; 0.54 s** |
+
+Across the seven runs of the last three rows: 0.16–0.32 s one at a time, 0.34–0.65 s two at once (median of the
+runs 0.45 s), against 2.14 s and 1.63 s. The spread between runs of one build (up to 0.26 s) is larger than the
+difference between blocking and spinning threads, so the setting was dropped. A side test had suggested otherwise
+(two processes scoring 4 × 50 pairs at once, [breakdown.mjs](breakdown.mjs): 8.9–9.5 s spinning, 4.4 s blocking),
+but it ran while two timing runs used the machine, and end to end the difference did not show.
+
+Dropped too: batching pairs (8 per run 1.5×, 50 per run 3–4× slower, from padding); ORT's optimised-model file on
+disk (session creation is 0.14–0.22 s, the file saved under 0.05 s, and ORT warns that it holds CPU-specific
+layouts); 6 threads instead of 12 in the side test (not faster; the CLI uses 8).
+
+Page check on the rebased build (cli-core `c4564a7` local, wirecat 3.15.0 branch with `--no-rerank`, tg-cli
+0.149.0), 65 keyed questions, both arms two at once, no model calls ([pages.py](pages.py), [table.py](table.py)).
+Rows are arms; counts are questions out of 65.
+
+| Arm | Key on the page | Key first | Key in first 10 | Median s | p90 s |
+|---|---:|---:|---:|---:|---:|
+| `--no-rerank` | 55 | 21 | 48 | 5.1 | 7.6 |
+| default (reranked) | **56** | **29** | **50** | 5.1 | 8.0 |
+
+Every page of both arms is byte for byte the page the shipped candidate gave (65 of 65 each): the speed work moved
+no result. The default still gains the page on two questions and loses it on one, gains first place on 11 and loses
+it on 4, as before. The final build (threads spinning again, no change to the scores) gave the same pages in all
+144 calls of its timing runs. Across all timing runs of the new builds, one call of about 600 returned a different
+page: one question, two at once, under load, 20 hits instead of 22 with no note on stderr; the same question gave
+the usual page in the next 36 calls. The cause was not found; a lane cut by its time limit under load is the likely
+one.
+
 ## What it showed
 
 - **The main error was integration, not the model.** Reranking inside the lane and then merging by inherited cosine
@@ -147,6 +207,9 @@ Total input for the round: 2.99M tokens (80 new sessions), under the 3.09M estim
   the answer first in 8 of 56 against 31; [l6_check.py](l6_check.py) shows its fp32 logits already separate weakly
   and int8 hurts it more. The VNNI file is 17% faster but moves first places (27 vs 31). Cutting input to 256 tokens
   (the model was trained at 250) changed no total and saved little, because the median pair is short.
+- **A one-shot call now pays 0.16–0.32 s for the reranker (0.34–0.65 s two at once, median 0.45 s), down from
+  2.1 s (1.6 s).** Loading the model in its own process when the search starts, and scoring while mail, notes and
+  events are searched, hid most of it, with every page unchanged.
 - **Length bias was not the cause here.** A bonus for short messages lost two answers and three first places.
 - **With an agent, "carry cosines" answers best.** On the 19 questions where the arms differ, both judges call its
   answer correct in 35 of 38 sessions, against 14 of 21 with the switch off, with a fifth less input and one call
@@ -161,6 +224,10 @@ Total input for the round: 2.99M tokens (80 new sessions), under the 3.09M estim
   than L12 per token, so not faster.
 - Fine-tuning quality: no training data was built. The 65 questions are the test set and must stay out of training.
 - Tuning was done on the same 65 questions it is reported on; the grid was kept coarse (three rounds, thirteen arms).
+- One-shot speed: Linux only, this 24-thread machine, under other benchmarks' load. Not tried: a tokenizer cache for
+  mMARCO's Unigram tokenizer (0.5 s of one core in the reranker's process, now spent while the other lanes search),
+  and keeping the reranker in the warm embedding worker across CLI calls. The MCP server's warm reranker was not
+  timed again: it already kept the model loaded, and now scores the same way.
 
 ## Reproduce
 
@@ -168,4 +235,8 @@ Total input for the round: 2.99M tokens (80 new sessions), under the 3.09M estim
 `python3 -I table.py off-page <labels…>`; speed: `python3 -I rr2.py score <label> pairs-cur <model> [threads]` and
 `python3 -I speed.py s-l12-t8 <labels…>`; agent round: `python3 -I rr2_run.py H10 keep3-1,carry-1` (canary),
 `python3 -I canary2.py H10 keep3-1,carry-1`, `python3 -I rr2_run.py`, the harness's `judge.py full rr2-<arm>-<n>`,
-then `python3 -I rr2_table.py`. The scripts expect the private store copy and paths of the owner's machine.
+then `python3 -I rr2_table.py`; one-shot speed: `RR_PREFIX=<build> python3 -I paired2.py run <label> <1|2> 2
+<questions>`, then `python3 -I paired2.py sum <label>`, and
+`python3 -I rr2.py breakdown <build> 12 <none|nospin> seq <pair files>`. [trace.py](trace.py) reads timing lines
+that only a local trace build writes (`WIRECAT_RR_TRACE=1`). The scripts expect the private store copy and paths of
+the owner's machine.
