@@ -1,61 +1,34 @@
 {
   "1": {
     "C": { "hints": null, "skill": null, "factor": 1.2 },
-    "V1": {
-      "hints": "inline",
-      "skill": "bench/skill-v1-always",
-      "factor": 1.5
-    },
+    "V1": { "hints": "inline", "skill": "bench/skill-v1-always", "factor": 1.5 },
     "V2": { "hints": "off", "skill": "bench/skill-v2-never", "factor": 1.2 },
-    "V3": {
-      "hints": "inline",
-      "skill": "bench/skill-v3-decide",
-      "factor": 1.2
-    },
+    "V3": { "hints": "inline", "skill": "bench/skill-v3-decide", "factor": 1.2 },
     "V4": { "hints": null, "skill": "bench/skill-v4-steps", "factor": 1.5 },
     "V5": { "hints": null, "skill": "bench/skill-v5-minimal", "factor": 1.2 }
   },
+  "y": {
+    "C": { "hints": null, "skill": null, "factor": 1.2 },
+    "X2a": { "hints": "off", "skill": "bench/skill-x2a-w4-dates-aug", "factor": 1.2 },
+    "X2h": { "hints": null, "skill": "bench/skill-x2a-w4-dates-aug", "factor": 1.2 }
+  },
   "x": {
     "C": { "hints": null, "skill": null, "factor": 1.2 },
-    "W4": {
-      "hints": "off",
-      "skill": "bench/skill-w4-never-nochat",
-      "factor": 1.2
-    },
+    "W4": { "hints": "off", "skill": "bench/skill-w4-never-nochat", "factor": 1.2 },
     "X1": { "hints": "off", "skill": "bench/skill-x1-w4-open", "factor": 1.2 },
     "X2": { "hints": "off", "skill": "bench/skill-x2-w4-dates", "factor": 1.2 },
-    "X4": {
-      "hints": null,
-      "skill": "bench/skill-x4-shipped-never",
-      "factor": 1.2
-    }
+    "X4": { "hints": null, "skill": "bench/skill-x4-shipped-never", "factor": 1.2 }
   },
   "w4": {
     "C": { "hints": null, "skill": null, "factor": 1.2 },
-    "W4": {
-      "hints": "off",
-      "skill": "bench/skill-w4-never-nochat",
-      "factor": 1.2
-    }
+    "W4": { "hints": "off", "skill": "bench/skill-w4-never-nochat", "factor": 1.2 }
   },
   "2": {
     "V2": { "hints": "off", "skill": "bench/skill-v2-never", "factor": 1.2 },
     "V4": { "hints": null, "skill": "bench/skill-v4-steps", "factor": 1.2 },
-    "W1": {
-      "hints": "off",
-      "skill": "bench/skill-w1-steps-never-chat",
-      "factor": 1.2
-    },
+    "W1": { "hints": "off", "skill": "bench/skill-w1-steps-never-chat", "factor": 1.2 },
     "W2": { "hints": null, "skill": "bench/skill-v2-never", "factor": 1.2 },
-    "W3": {
-      "hints": null,
-      "skill": "bench/skill-w3-steps-chat",
-      "factor": 1.2
-    },
-    "W4": {
-      "hints": "off",
-      "skill": "bench/skill-w4-never-nochat",
-      "factor": 1.2
-    }
+    "W3": { "hints": null, "skill": "bench/skill-w3-steps-chat", "factor": 1.2 },
+    "W4": { "hints": "off", "skill": "bench/skill-w4-never-nochat", "factor": 1.2 }
   }
 }

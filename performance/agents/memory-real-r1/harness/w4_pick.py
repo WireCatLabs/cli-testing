@@ -13,6 +13,7 @@ BATCH_LOSS = "5"
 import csv
 import json
 import os
+import sys
 from pathlib import Path
 
 ROOT = Path(os.environ.get("WCAT_REAL_R1_DIR") or Path(__file__).resolve().parent)
@@ -68,5 +69,20 @@ def main() -> None:
     print(t, [(q, f"fail {s[q]['fail']}/{s[q]['n']}", f"{mean[q] / 1000:.0f}k") for q in picks[t]])
 
 
+def round_y() -> None:
+  """NEED-79 A (2026-12-14): round x's 10 questions plus the 2 hardest period questions not in it, by the same rule."""
+  s = stats()
+  x = json.loads(OUT.read_text())
+  share = {q: v["fail"] / v["n"] for q, v in s.items()}
+  mean = {q: v["input"] / v["n"] for q, v in s.items()}
+  extra = sorted((q for q in s if TYPES[q] == "b" and q not in x["questions"]),
+                 key=lambda q: (-share[q], -s[q]["n"], mean[q]))[:2]
+  questions = x["questions"] + extra
+  (ROOT / "w4-picks-y.json").write_text(json.dumps({
+    "questions": questions, "added": extra, "mean_input": {q: mean[q] for q in questions},
+    "fail": {q: f"{s[q]['fail']}/{s[q]['n']}" for q in questions}}, indent=1))
+  print("added", [(q, f"fail {s[q]['fail']}/{s[q]['n']}", f"{mean[q] / 1000:.0f}k") for q in extra])
+
+
 if __name__ == "__main__":
-  main()
+  round_y() if sys.argv[1:] == ["y"] else main()

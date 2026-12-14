@@ -58,12 +58,13 @@ STAGGER_S = 20
 
 # Owner ruling 2026-12-14: the batches stop; round x refines W4 on the same build, on w4-picks.json's questions.
 # The control's and W4's batch sessions on those questions are reused, not run again.
-REFINE_PICKS = ROOT / "w4-picks.json"
-REFINE_CAP = 2_800_000
+# Round y (NEED-79 A): every session fresh, no reuse, auto-stop 2.5M.
+REFINE = {"x": {"picks": ROOT / "w4-picks.json", "reuse": True, "cap": 2_800_000},
+          "y": {"picks": ROOT / "w4-picks-y.json", "reuse": False, "cap": 2_500_000}}
 
 
 def refine(round_: str) -> bool:
-  return round_ == "x"
+  return round_ in REFINE
 
 
 def batch(round_: str) -> bool:
@@ -149,7 +150,7 @@ def reps(round_: str) -> tuple[int, ...]:
 
 def questions(round_: str) -> list[str]:
   if refine(round_):
-    return json.loads(REFINE_PICKS.read_text())["questions"]
+    return json.loads(REFINE[round_]["picks"].read_text())["questions"]
   if batch(round_):
     return json.loads(BATCHES.read_text())["batches"][round_]
   return json.loads(PICKS.read_text())["questions"]
@@ -159,21 +160,22 @@ def jobs(round_: str) -> list[tuple[int, str, str]]:
   every = [(rep, q, arm) for rep in reps(round_) for q in questions(round_) for arm in arms(round_)]
   if not refine(round_):
     return every
-  todo = [j for j in every if not reused(j[2], j[1])]
+  reuse = REFINE[round_]["reuse"]
+  todo = [j for j in every if not (reuse and reused(j[2], j[1]))]
   # The canary first: one session per arm on the cheapest question no arm has run yet.
-  fresh = [q for q in questions(round_) if not any(reused(a, q) for a in arms(round_))]
+  fresh = [q for q in questions(round_) if not (reuse and any(reused(a, q) for a in arms(round_)))]
   canary = min(fresh, key=lambda q: estimate_of(round_, "C", q))
   return sorted(todo, key=lambda j: j[1] != canary)
 
 
 def estimate_of(round_: str, arm: str, q: str) -> float:
-  source = REFINE_PICKS if refine(round_) else BATCHES if batch(round_) else PICKS
+  source = REFINE[round_]["picks"] if refine(round_) else BATCHES if batch(round_) else PICKS
   return json.loads(source.read_text())["mean_input"][q] * arms(round_)[arm].get("factor", 1.2)
 
 
 def cap(round_: str) -> float:
   if refine(round_):
-    return REFINE_CAP
+    return REFINE[round_]["cap"]
   return 1.5 * sum(estimate_of(round_, arm, q) for _, q, arm in jobs(round_)) if batch(round_) else CAP
 
 
