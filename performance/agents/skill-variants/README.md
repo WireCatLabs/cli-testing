@@ -157,6 +157,56 @@ By question type, both judges correct:
 
 **Not measured.** More than one session per question and arm; other agents; questions outside these 12.
 
+## Misses where the agent had the answer (2026-12-15)
+
+**Why.** Round y ended the skill-text rounds: the arms stayed within one question of the control, and several misses
+happened with the answer in front of the agent. This study asks why, from the transcripts alone, with no model calls,
+so the next change targets the real cause.
+
+**Scope.** Every session of the tournament, the batches, round x and round y (260) whose verdict was not "correct"
+from both judges, on an answerable question, where a key message reached a tool output or the key's chat was opened:
+104 sessions on 9 questions. The tournament's 79 of them ran on an older page.
+
+**Method.** A script (`miss_study.py`) records per miss where the first key appeared (call, page rank, whole or cut
+text), how many key messages reached the agent, and what the answer cites. I then read each question's key, the
+answers and the stored judge notes, and labelled what the agent did. Causes follow a rule written before labelling,
+first match. One deviation: "key questionable" was applied also to grading narrowness (the answer holds the key's
+facts, and one judge wants a restatement or the same fact from the key's own message).
+
+Each cause counts sessions of 104 (95% Wilson interval) and distinct questions of 9.
+
+| Cause | What could fix it | Sessions | Interval | Questions | Decided by a judge split |
+|---|---|---:|---:|---:|---:|
+| Key or grading questionable | the key | 36 | 26–44% | 3 | 32 |
+| Key text cut, or shown only as a reference | output format | 0 | 0–4% | 0 | 0 |
+| Answer's chat opened, no key message shown | output format or skill | 5 | 2–11% | 1 | 0 |
+| Partial: stopped before the rest of the key | output format or skill | 46 | 35–54% | 4 | 7 |
+| Built on a different message | skill or model | 12 | 7–19% | 3 | 0 |
+| Key used, a detail mixed up | model | 4 | 2–9% | 2 | 0 |
+| Key shown whole and ignored | model or skill | 1 | 0–5% | 1 | 0 |
+
+**What it showed.**
+
+- **The output never hid the answer.** In no session was a key's text cut on every copy, or shown only as a bare
+  reference. Every first sight of a key was on a search page.
+- **A third of these misses are about the key or its grading**, not the agent: 36 sessions on 3 questions, 32 of
+  them decided by one judge saying correct and the other not.
+- **The largest real cause is stopping at the first part of a conversation.** In 28 of the 46 partial answers, a key
+  message the agent never saw sat more than a day later in a chat whose earlier key message was already on its page.
+  The agent answered from the first turn and did not read on to the one that settles it. In those partial answers the
+  first key sat low on the page (median rank 20 of about 25).
+- **On the current page (rounds x and y, 23 misses)** the split is similar: key or grading 7, chat opened without the
+  key 5, partial 7, other message 2, mixed up 2.
+
+**What comes next (proposed).** A free output check first: for the 28 partial answers with a later turn, run with no
+model the chat-scoped search the agent could have run with its own words, and a forward read from the key it saw, and
+count how often the missing later message appears. If it does in most, try a general page change: under a hit, name
+the latest message in that chat that matches the same words, so the later turn is one read away. The questionable
+keys go to a key review, not to wcat.
+
+**Not measured.** Misses with no key in any output (out of scope); other agents; whether the proposed page line
+helps an agent (needs a paid round after the free check).
+
 ## Why it was run
 
 Earlier rounds put reading hints on wcat's search page: a `# next:` footer with the command that opens the best
@@ -250,4 +300,5 @@ p = 0.375; W2 4/1, p = 0.375. With 12 sessions per row no single comparison is s
 
 The harness is in [memory-real-r1/harness](../memory-real-r1/harness/README.md): `sv_run.py` (arms, homes, the
 estimate and the run), `sv_check.py` (which skill and page each session saw), `sv_table.py` (judging and the
-table), `adopt_count.py` (hint shown, noticed and used), arms in `sv-arms.json`.
+table), `adopt_count.py` (hint shown, noticed and used), `miss_study.py` (the study of misses with the answer
+shown), arms in `sv-arms.json`. The study's per-session labels stay private.
