@@ -20,7 +20,8 @@ indexes missing, or what else is read? This page answers it statement by stateme
    SQLite reads one 4 KB page per call. The store's pages are scattered: 2.57 GB of its 10.9 GB are free pages, and
    the int8 vector table, filled two seconds per open between other writes, lies in 2,533 pieces across the whole
    file. The same 353 MB of vectors read **4–7× faster from a compact copy** (0.34–0.48 s against 1.55–2.53 s).
-   Compacting the store (`VACUUM`) is the owner's decision (below).
+   Compacted, the owner's store went from 10.9 to 8.9 GB and a cold `search all` from 15–17 s to 6–7 s; `store
+   compact` now does it ([below](#compacting-the-store-find-2)).
 3. **Fixed in #3940, measured per statement with the same inputs and the same rows:**
    - the messages words statement: cold 2.3 s → 0.4–0.5 s, warm 0.6 s → 0.09 s;
    - the note links read once per note found: cold 0.5 s → 0.03 s, warm 0.37 s → 0.01 s;
@@ -156,16 +157,77 @@ SQL too (the store was receiving synced messages meanwhile).
 - **A larger SQLite page cache did not help.** `PRAGMA cache_size = -65536` halved system time (0.85 → 0.40 s warm)
   but not wall time under this load (Q1 warm 4.4–4.7 s against 4.5–6.2 s), so it was not changed.
 
-## For the owner to decide
+## Compacting the store (FIND-2)
 
-**Compact the store.** `wcat store backup <new file>` writes a compact copy (`VACUUM INTO`); the copy then replaces the
-store while no WireCat process runs. It needs about 8.3 GB free next to the store (the store minus its 2.57 GB of free
-pages); `/home` had 9.1 GB free on 2026-12-11. Expected: the vector scan and the other tables read in order, the int8
-partition about 4–7× faster cold (blob read above). Not measured end to end: there was no room for a full copy.
+### Why
+
+FIND-2 above: half of the cold vector scan is page order, and 2.57 GB of the store were free pages. The owner compacted
+his store by hand and then decided that every CLI gets `store compact` and that `serve` compacts weekly at night
+(cli-core [#3962](https://github.com/WireCatLabs/cli-core/pull/3962)). Two questions: what the compact gave
+on the real store, and whether the command in cli-core gives the same on a store made out of order on purpose.
+
+### The owner's store, by hand (2026-12-13, totals only)
+
+`tg personal store backup <new file>` (`VACUUM INTO`, 99 s), `quick_check` of the copy: ok, `tg serve` stopped, no
+process holding the file, the copy put in place, serve started again.
+
+| | Before | After |
+|---|---|---|
+| Store file | 10.9 GB | 8.9 GB |
+| Cold `wcat search all '<words> date>=…' --compact` | 15–17 s | 6–7 s |
+| Cold `--only messages` | 6–7 s | 2.5–2.8 s |
+| Warm | unchanged | unchanged |
+
+### A synthetic store through cli-core's `compactStore`
+
+[compact-synthetic.py](compact-synthetic.py) builds a 1.5 GB SQLite file the way a sync fills one: rounds of 200
+messages, then their chunks, then their vectors (768 random bytes, as an int8 vector), and a second model's vectors
+beside them; then it deletes a quarter of the chats and drops the second model, as a model change does. It times four
+cold reads three times each (store dropped from the page cache with `posix_fadvise(DONTNEED)` after `sync`, checked
+with `fincore`), runs [compact.mjs](compact.mjs) (cli-core's `compactStore` from the branch build, the code
+`store compact` and serve run), and times them again. Synthetic data only: random bytes and made-up words.
+
+```sh
+python3 -I compact-synthetic.py <cli-testing>/datasets/store-compact-synthetic <cli-core checkout, built> 1500
+```
+
+Machine: AMD Ryzen AI 9 HX 370, NVMe (ext4), Linux 7.0, Node v24.19.0 (SQLite 3.53.3) for the compact, Python's
+SQLite 3.46.1 for the reads, load 3–7 (other agents ran). Raw output: [compact-synthetic.jsonl](compact-synthetic.jsonl).
+
+| | Before | After |
+|---|---|---|
+| File | 1.57 GB, 14.0% free pages | 1.03 GB (−34%), 0 free |
+| Pages in order (next page in tree order is the next on disk): messages / chunks / vectors | 91% / 94% / 96% | 99% / 99% / 99% |
+| Cold scan of every vector | 1.69–1.73 s | 0.18–0.30 s |
+| Cold scan of every chunk | 1.22–1.23 s | 0.11–0.17 s |
+| Cold read of one chat's messages by index | 0.12–0.13 s | 0.11–0.11 s |
+| Cold read of 2,000 random messages by id | 0.13–0.14 s | 0.12–0.13 s |
+| Compact itself | | 7.6 s |
+
+### What it showed
+
+- **Scans gain the most: 6–9× on the vectors, 7–11× on the chunks.** Before, a scan read pages a quarter empty and
+  jumped every ~20 pages, which defeats the disk's read-ahead; after, it reads one run. This is the brute-force vector
+  scan of `search all`, the largest cold cost above.
+- **Point reads barely move** (2,000 random rows, one chat by index): each is one page whichever order the file has.
+- **Free pages undercount what a compact gives back.** The file shrank 34% with only 14% free pages: deleting a quarter
+  of the rows left pages partly empty, which `freelist_count` does not see. Serve's weekly rule therefore also counts
+  the share of pages added since the last compact (25% or more), and a store never compacted is compacted once from
+  256 MB.
+- The owner's store, end to end: about 2.5× on a cold `search all` and on `--only messages`, 2 GB back.
+
+## What `store compact` does now
+
+Details in cli-core's [ARCHITECTURE, "Compaction"](https://github.com/WireCatLabs/cli-core/blob/main/docs/dev/ARCHITECTURE.md#compaction):
+the write lock held from before the copy until after the swap, a writer elsewhere gets `store.busy`, the path never
+stands empty, refused while another process has the store open or when the copy would not fit. `serve` runs it between
+2:00 and 5:00, at most weekly, when 20% of pages are free or a quarter were added since; `store_compact: off` stops it.
 
 ## What was not measured
 
 - End-to-end `search all` with #3940: it reaches wcat with the next cli-core release.
-- A compacted store end to end (no disk room for a 8 GB copy).
+- `store compact` itself on the owner's store: the 10.9 → 8.9 GB result is from his hand-made copy, the same
+  `VACUUM INTO`. The command was measured on the synthetic store only.
+- The synthetic store's tables are plain SQLite, not the WireCat schema with its word and vector indexes.
 - int8 rescoring for meaning inside a notes filter (a design change, above).
 - Other queries' shapes: questions without a field, `--exact`, other lanes alone.
