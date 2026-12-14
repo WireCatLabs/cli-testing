@@ -51,6 +51,56 @@ missed by both. The stop rule (W4 behind by 2 or more) is not hit.
 **Stopped after two batches (2026-12-14), superseded.** The owner stopped the batch test here: W4 showed no gain
 on untouched questions, so the next step refines W4 by question type in small runs instead of a full run.
 
+## Refinement: one hypothesis per variant, by question type (2026-12-14)
+
+**Why.** W4 won the tournament but not the first 20 untouched questions. The owner asked where the NEVER texts win
+and lose, by question type, and for a few variants that each test one fix, in small runs.
+
+**Question types**, by a rule on the question and its key only, written before outcomes were read
+([w4_types.py](../memory-real-r1/harness/w4_types.py)): (a) read on, 2+ answer messages in one chat; (b) the
+question names a period or asks when; (c) direct lookup, one answer message; (d) spread, answer messages in 2+
+chats; (e) unanswerable.
+
+**Free analysis of every earlier session (no model calls).** In the tournament the NEVER texts won on period
+questions (13 of 16 sessions both correct, control 1 of 4) and spread questions (7 of 16, control 1 of 4). On the
+reranking build, W4 ran no date-limited search on period questions (control: 7) and lost one spread question where
+it opened no conversation.
+
+**Variants.** Each adds one sentence to W4, except X4:
+
+| Variant | Page | Change | Hypothesis |
+|---|---|---|---|
+| X1 W4 + open | hints off | "Before you answer, open the conversation of your best hit that way, even when the hit already looks like the answer: the lines around it may change or complete it." | W4 loses when it answers from search pages without reading |
+| X2 W4 + dates | hints off | "The question names a period (a month, a season, "last week") or asks when: your second search keeps the words and adds that period as a window, `date:[2026-07-01 TO 2026-07-31]`; then read that chat to the period's end." | period questions need a date window |
+| X4 shipped + NEVER | hints as shipped | the shipped skill, step 3 opened by "NEVER wait for wcat to tell you what to run next: write every search and read yourself." | the NEVER rule alone lifts the shipped skill |
+
+**Setup.** The same reranking build. 10 questions: per type one hard (most failures over earlier sessions) and one
+easy guard, one more spread question (W4's batch loss) and one unanswerable. One Codex gpt-5.6-terra session per
+question per arm. The control's and W4's batch sessions on five of the questions were reused. 40 new sessions,
+2.36M input. Correct = both judges.
+
+Each row is one arm, 10 questions. "Answer's chat opened" is out of the 9 answerable ones.
+
+| Arm | Both judges correct | Answer's chat opened | Date-limited searches | Input mean |
+|---|---:|---:|---:|---:|
+| Control, shipped skill and page | 6 | 8 | 7 | 73.4k |
+| W4 | 7 | 6 | 0 | 60.4k |
+| X1 W4 + open | 6 | 7 | 4 | 59.6k |
+| X2 W4 + dates | 7 | 8 | 8 | 64.4k |
+| X4 shipped + NEVER | 4 | 8 | 9 | 54.3k |
+
+**What it showed.**
+
+- **The date rule worked as aimed.** X2 ran date-limited searches 8 times where W4 ran none, opened the answer's
+  chat as often as the control, and on the hard period question gave a partial answer like the control where W4
+  had no answer.
+- **Opening the conversation is not enough on spread questions.** On the spread question only the control
+  answered: X1 opened the answer's chat three times, but its windows sat around other hits and the answer message
+  never reached its output.
+- **The NEVER rule on the shipped page with hints on scored worst** (4 of 10).
+- Every difference is one question with one session each. No variant beats the control clearly; X2 is the best
+  candidate for the next small round, with W4 second.
+
 ## Why it was run
 
 Earlier rounds put reading hints on wcat's search page: a `# next:` footer with the command that opens the best
