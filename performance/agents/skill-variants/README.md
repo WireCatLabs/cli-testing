@@ -6,11 +6,10 @@ owner's private repository.
 
 ## Summary
 
-**Re-scored 2026-12-15 (keys-v3), no new judge calls.** Two keys were widened by the owner's ruling and 4
-underspecified questions left the main set; the totals below keep the old keys.
-[Question audit and the re-score](#question-audit-and-the-keys-v3-re-score-2026-12-15) gives the new table. The winner
-holds: on the main set it scores 8 of 10 against the shipped skill's 5 of 10 (round 1's shipped arm), tied on both
-correct with one other "NEVER wait" text and ahead on the written tie-break.
+**Note 2026-12-15: the keys are under review** (an explicit accept rule per question). The totals below are the
+current numbers until every round is recounted after the review. The "underspecified" re-score published earlier
+the same day is withdrawn (see the note in
+[its section](#question-audit-and-the-keys-v3-re-score-2026-12-15)).
 
 - **A skill that tells the agent to write every search and read itself beat the shipped skill.** Both judges said
   correct in 8 of 12 sessions for the best text, against 4 of 12 for the shipped wcat 3.14.1 skill on the same
@@ -291,7 +290,7 @@ gpt-tokenizer 4.1.0, o200k_base. No agent.
   sessions: 21 of the 26 near ones, 0 of the 36 far ones. 20 of the 21 are one reply on one question whose key is
   under review; that gain stands only if the review keeps it. **Correction 2026-12-15:** the owner ruled the agents'
   answer on that question correct and widened its key, so those 20 sessions now count as correct without fix A. Of
-  the 42 read-on misses left on the main set, fix A puts the missed message on the page in 1.
+  the 42 read-on misses left, fix A puts the missed message on the page in 1.
 - **Where the other near sessions stop:** 3 have the message 7 to 8 messages into one continuous exchange, past the
   cap of 2; in 2 no hit of that chat sits shortly before it on the page.
 - **The cost** is about 28% more tokens per page, mostly from the one record under hits 6 to 30. No slowdown measured
@@ -310,6 +309,12 @@ measured from the last key message the agent saw.)
 for the owner. Other stores.
 
 ## Question audit and the keys-v3 re-score (2026-12-15)
+
+**Withdrawn the same day.** The owner rejected this audit's rule: a missing person, year or chat does not make a
+question unfair, because real users rarely name them; a question is bad only when nothing says what would count as an
+answer. The 4-question cut and the re-scored totals below are not current. The keys are being reviewed per question
+(an explicit accept rule each), and every round will be recounted after that. The two key rulings (the agents'
+answer accepted on two questions) stand. Kept below as the record of what was done.
 
 **Why.** The owner judged one held-out question bad: a few keywords with no person, year or chat, while its key
 wanted one specific message. Such a question has no single right answer in a ten-year archive, so a miss on it says
