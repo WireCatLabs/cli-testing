@@ -73,6 +73,9 @@ Later reruns of the wcat row on local builds:
   [skill-variants](../../skill-variants/README.md). `adopt_count.py` also counts `period:`
   lines and the moves an agent makes with or without a hint. Builds and skill texts stay on local branches.
 - The `later:` gate: `lgc_pages.py`, `lgc_paired.py`, `lgc_table.py`.
+- Replies under a hit (fix A, 2026-12-15): `w4_pages.py` (the page pass; `W4_PREFIX` picks another prefix),
+  `replies_check.py` (65-question totals of two page passes, and whether the messages the read-on misses skipped are
+  on the page), `page_tokens.mjs` (tokens per page, o200k_base, with a local gpt-tokenizer).
 - Reranker: `rr_run.py`, `rr_table.py`, and the free checks in `rr/` (pages, timing, mMARCO scores in the jail).
 - Synonyms: `yarn_synsets.py` turns the public YARN synsets into cli-core's synonym file.
 - Machine: `measure_embed.py`, `measure_runs.py`, `gpu_watch.py`, `disk_watch.py`, `wait_disk.py`, `wait_log.py`,
