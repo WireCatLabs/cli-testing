@@ -6,6 +6,12 @@ owner's private repository.
 
 ## Summary
 
+**Re-scored 2026-12-15 (keys-v3), no new judge calls.** Two keys were widened by the owner's ruling and 4
+underspecified questions left the main set; the totals below keep the old keys.
+[Question audit and the re-score](#question-audit-and-the-keys-v3-re-score-2026-12-15) gives the new table. The winner
+holds: on the main set it scores 8 of 10 against the shipped skill's 5 of 10 (round 1's shipped arm), tied on both
+correct with one other "NEVER wait" text and ahead on the written tie-break.
+
 - **A skill that tells the agent to write every search and read itself beat the shipped skill.** Both judges said
   correct in 8 of 12 sessions for the best text, against 4 of 12 for the shipped wcat 3.14.1 skill on the same
   questions. Paired by question and repeat it gained 4 and lost 0 (exact McNemar p = 0.125).
@@ -283,7 +289,9 @@ gpt-tokenizer 4.1.0, o200k_base. No agent.
 - **The settling reply reaches the page.** Of the 32 distinct messages the 62 read-on sessions skipped, 2 are now on
   the page, each in a `later:` line under its question's key hit (2 of the 6 questions). That covers 21 of the 62
   sessions: 21 of the 26 near ones, 0 of the 36 far ones. 20 of the 21 are one reply on one question whose key is
-  under review; that gain stands only if the review keeps it.
+  under review; that gain stands only if the review keeps it. **Correction 2026-12-15:** the owner ruled the agents'
+  answer on that question correct and widened its key, so those 20 sessions now count as correct without fix A. Of
+  the 42 read-on misses left on the main set, fix A puts the missed message on the page in 1.
 - **Where the other near sessions stop:** 3 have the message 7 to 8 messages into one continuous exchange, past the
   cap of 2; in 2 no hit of that chat sits shortly before it on the page.
 - **The cost** is about 28% more tokens per page, mostly from the one record under hits 6 to 30. No slowdown measured
@@ -300,6 +308,74 @@ measured from the last key message the agent saw.)
 
 **Not measured.** Whether agents read the new records and answer better: no agent sessions ran; a paid round waits
 for the owner. Other stores.
+
+## Question audit and the keys-v3 re-score (2026-12-15)
+
+**Why.** The owner judged one held-out question bad: a few keywords with no person, year or chat, while its key
+wanted one specific message. Such a question has no single right answer in a ten-year archive, so a miss on it says
+nothing about memory. The owner also ruled that the agents' answer was correct on two questions the judges split
+on. This audit asks which other keyed questions share the first problem, and what every result so far looks like
+without them.
+
+**Rule (written before any question was read).** A question is underspecified when both hold: its text lacks a
+detail the key's answer depends on (a person, a time, a chat), and another message in the archive answers the text as
+well, with a different answer. Not underspecified: the competitors give the same answer (the key is just narrow), or
+a detail in the text rules them out. A question in the first person points to the owner's own messages.
+
+**Method.** Free, no model calls in the decision. All 65 keyed questions (old 30, held 20, fresh 15); the 14
+unanswerable questions have no key and were not audited. Evidence per question: its text, its key and the pinned
+build's search page for the question text over a store copy (candidates come from that one page). Verdicts and judge
+results were not looked at while deciding; the author had seen verdict summaries of 12 questions in earlier steps
+(miss study and key review). A second opinion from a fresh Claude subagent, given the rule, the question, the key and
+the full page but not the first verdict, read every flagged question, every borderline "not" and 10 drawn by seed.
+Only questions both opinions flagged were moved; disagreements went to the owner.
+
+| Set | Questions | First opinion flagged | Second opinion read | Second flagged | Moved | Disagreements |
+|---|---:|---:|---:|---:|---:|---:|
+| old | 30 | 3 | 12 | 3 | 2 | 2 |
+| held | 20 | 4 | 7 | 2 | 2 | 2 |
+| fresh | 15 | 0 | 3 | 0 | 0 | 0 |
+| all | 65 | 7 | 22 | 5 | 4 | 4 |
+
+Agreement: 4 of the 7 first-opinion flags; 14 of the 15 first-opinion "not" verdicts the second read (10 of 10 drawn,
+4 of 5 borderline). The splits are mostly on whether one qualifier in the question text (a price word, a document
+type, a kind of time) is enough to rule competitors out. The second opinion read the full page and the first only its top 10, which may
+explain part of them.
+
+**keys-v3.** The two keys the owner ruled on now accept the agents' answer; the 4 agreed questions move to a separate
+`underspecified` set (main set: 61), kept for a later test of whether a model makes an answer up where none is
+determined. Re-scoring needed no judge call: on the two widened questions a session counts correct when at least one
+judge said correct (the owner sided with the judge who accepted it), and no session in the skill rounds had both
+judges against it (3 in other runs, which stay not correct).
+
+**Re-score, both judges correct.** "Widened" applies only the two rulings to the same sessions; "main" also drops the
+moved questions. Moving them lowers totals, because agents mostly got them right.
+
+| Round, arm | keys-v2 | Widened | keys-v3 main |
+|---|---:|---:|---:|
+| Round 1, shipped skill | 4 of 12 | 7 of 12 | 5 of 10 |
+| Round 1, best text | 7 of 12 | 9 of 12 | 7 of 10 |
+| Round 2, winner ("NEVER wait") | 8 of 12 | 10 of 12 | 8 of 10 |
+| Round 2, runner-up on keys-v3 | 6 of 12 | 10 of 12 | 8 of 10 |
+| Batches, shipped skill | 18 of 20 | 18 of 20 | 17 of 19 |
+| Batches, winner | 17 of 20 | 17 of 20 | 16 of 19 |
+| Round y, shipped skill | 5 of 12 | 5 of 12 | 5 of 11 |
+| Round y, date rule, hints off | 5 of 12 | 6 of 12 | 6 of 11 |
+| Round y, date rule, hints on | 6 of 12 | 6 of 12 | 6 of 11 |
+
+- **Rankings by the written best-2 rule** (both correct, then either judge, then key in output, then fewer tokens):
+  every round keeps its first place. The round 2 winner now ties another "NEVER wait" text on both correct and leads
+  on either judge; round y's hints-on arm ties hints-off and leads on the tie-break, so "hints on helps" is no longer
+  a both-correct difference.
+- **The published full run** ([memory-real-r1](../memory-real-r1/README.md), 65 keyed + 14 unanswerable): wcat 58 → 54
+  of 75, qmd 55 → 54 of 75, grep reference 43 → 43 of 75. All 4 moved questions were wcat correct (qmd 1), so wcat's
+  3-question lead becomes a tie (paired: 9 only wcat, 9 only qmd).
+- **Fix A's page check, main set:** key on the page 52 → 53 of 61, first 28 → 28, top 10 46 → 46, pinned build →
+  fix A (the 4 moved questions: 4 of 4 on both).
+- **The 62 read-on misses:** none on a moved question; 20 now count correct by the ruling; 42 remain.
+
+**Not done.** The 4 disagreements stay in the main set until the owner rules. The underspecified set has no grading
+yet. The 14 unanswerable questions were not audited.
 
 ## Why it was run
 

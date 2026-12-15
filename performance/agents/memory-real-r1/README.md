@@ -5,6 +5,16 @@ judged by two judges. Scores are given twice: with the answer keys as written be
 extended and corrected after it. The last version of this page gave wcat 55, qmd 51 and grep 41 with the extended
 keys. [Why the totals changed](#why-the-totals-changed) lists every change since.
 
+**Re-scored 2026-12-15 (keys-v3), no new judge calls: wcat 54 of 75, qmd 54 of 75, grep reference 43 of 75.** The
+owner ruled on three questions, and an audit by a written rule (the question text must pick the key's answer out of
+the archive) moved 4 underspecified questions out of the main set, into a separate set for a later test of whether a
+model makes answers up. Two questions had their key widened to accept the answer the agents gave. All 4 moved
+questions were ones wcat got right (qmd 1 of 4), so wcat's 3-question lead becomes a tie: paired, 9 questions only
+wcat got right and 9 only qmd. By set (old, held, fresh, unanswerable): wcat 19 of 28, 15 of 18, 12 of 15, 8 of 14;
+qmd 20, 13, 13, 8; grep 12, 14, 10, 7. Method and the audit's counts:
+[skill-variants, "Question audit"](../skill-variants/README.md#question-audit-and-the-keys-v3-re-score-2026-12-15).
+The tables below keep the 2026-12-09 scoring.
+
 ## Summary
 
 - **Data.** The real Telegram archive of one person: 954,242 messages in 376 chats, January 2016 to November 2026,
