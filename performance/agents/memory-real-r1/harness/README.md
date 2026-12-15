@@ -76,6 +76,12 @@ Later reruns of the wcat row on local builds:
 - Replies under a hit (fix A, 2026-12-15): `w4_pages.py` (the page pass; `W4_PREFIX` picks another prefix),
   `replies_check.py` (65-question totals of two page passes, and whether the messages the read-on misses skipped are
   on the page), `page_tokens.mjs` (tokens per page, o200k_base, with a local gpt-tokenizer).
+- Question audit and keys-v3 (2026-12-15): `audit_input.py` (one evidence file per question: text, key, search page),
+  `audit_compact.py` (a short view of the same), `audit_sample.py` (`mine`, `sample <dir>` for the second opinion,
+  `tally`), `keys_v3.py` (writes keys-v3 once; the widened lines come from a private file), `audit_list.py` (the
+  owner's private list), `rescore.py` (every judged run and page pass under keys-v3, no model calls),
+  `need86_pick.py` (the question pick for the next agent round). Results:
+  [skill-variants](../../skill-variants/README.md#question-audit-and-the-keys-v3-re-score-2026-12-15).
 - Reranker: `rr_run.py`, `rr_table.py`, and the free checks in `rr/` (pages, timing, mMARCO scores in the jail).
 - Synonyms: `yarn_synsets.py` turns the public YARN synsets into cli-core's synonym file.
 - Machine: `measure_embed.py`, `measure_runs.py`, `gpu_watch.py`, `disk_watch.py`, `wait_disk.py`, `wait_log.py`,
