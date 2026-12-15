@@ -245,6 +245,62 @@ says the chat continues.
 
 **Not measured.** Whether an agent uses the new line (needs a paid round); other questions.
 
+### Fix A built: what answers a hit, in its later line (2026-12-15)
+
+**Why.** The replay above found the settling message close to a hit the agent saw in 26 sessions, and the page's
+`later:` line skipped it. This builds the sketched fix and checks, with no model, that it puts those messages on the
+page without losing anything on the 65 keyed questions, and what it costs in page size.
+
+**Change** (local cli-core branch
+[`bench/later-answers`](https://github.com/WireCatLabs/cli-core/tree/bench/later-answers), on the pinned build; not
+merged, not released). In `search all`'s `later:` records:
+
+- under each of the first 5 hits: the hit's direct replies first, then the next messages of its exchange (each within
+  10 minutes of the one before, ending at the first that does not go with the hit by the existing group rule), then
+  the rare-word records as before; still at most 2;
+- hits ranked 6 to 30, which had no `later:` line, get one record: their first answer in the chat;
+- a record already shown on the page is not repeated under hits 6 to 30.
+
+**Setup.** Both builds' pages on the 65 keyed questions, in the jail over a throwaway store copy (store unchanged
+after every run), the shipped hints on. The control is the pinned build, run the same day. Tokens counted with
+gpt-tokenizer 4.1.0, o200k_base. No agent.
+
+| Measure (65 questions) | Pinned build | Fix A |
+|---|---:|---:|
+| Key message on the page (as a hit or a `later:` record) | 56 of 65 | 57 of 65 |
+| Key message first | 29 of 65 | 29 of 65 |
+| Key message in the top 10 | 50 of 65 | 50 of 65 |
+| Tokens per page, mean | 2,760 | 3,541 (+28%) |
+| Characters per page, mean | 8,406 | 10,566 (+26%) |
+| Lines per page, mean | 27.0 | 40.2 |
+| `later:` records, all pages | 259 | 1,121 |
+| `later:` records repeated within a page | 16 | 22 |
+
+**What it showed.**
+
+- **Nothing lost.** Key on the page, first and in the top 10 held; one more question has its key on the page, as a
+  `later:` record.
+- **The settling reply reaches the page.** Of the 32 distinct messages the 62 read-on sessions skipped, 2 are now on
+  the page, each in a `later:` line under its question's key hit (2 of the 6 questions). That covers 21 of the 62
+  sessions: 21 of the 26 near ones, 0 of the 36 far ones. 20 of the 21 are one reply on one question whose key is
+  under review; that gain stands only if the review keeps it.
+- **Where the other near sessions stop:** 3 have the message 7 to 8 messages into one continuous exchange, past the
+  cap of 2; in 2 no hit of that chat sits shortly before it on the page.
+- **The cost** is about 28% more tokens per page, mostly from the one record under hits 6 to 30. No slowdown measured
+  (6.97 s per page on the control, which ran first on a cold cache, 6.24 s on the fix).
+- **A first build was on the wrong path:** it changed a follow-up feature `search all` turns off, and its 65 pages
+  came out byte-identical to the control. It was removed.
+
+**Far group, free check: dropped.** The read output already ends with "this chat has later messages, the next on …,
+the last on …" and a ready command on plain reads (103 of 126 offered reads in the answer's chat), but the windowed
+reads agents run do not print it (1 of their 35 last reads). Measured from the end of the agent's own last read, the
+skipped message sat 20 to 2,981 messages on (median 260); one forward page of 30 reaches it in 1 of 35 sessions, 100
+in 15 of 35. A "chat continues: N more" line with a next-page command would not reach it. (The 56 to 1,144 above is
+measured from the last key message the agent saw.)
+
+**Not measured.** Whether agents read the new records and answer better: no agent sessions ran; a paid round waits
+for the owner. Other stores.
+
 ## Why it was run
 
 Earlier rounds put reading hints on wcat's search page: a `# next:` footer with the command that opens the best

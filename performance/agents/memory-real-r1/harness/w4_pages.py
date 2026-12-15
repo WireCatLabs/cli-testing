@@ -17,7 +17,8 @@ ROOT = Path(os.environ.get("WCAT_REAL_R1_DIR") or Path(__file__).resolve().paren
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import idea6  # noqa: E402
 
-PREFIX = ROOT / "tools" / "wcat-w4-2d8b113-6d25aa3"
+# W4_PREFIX names another prefix under tools/ (the replies-under-a-hit fix, 2026-12-15); unset, the pinned build.
+PREFIX = ROOT / "tools" / os.environ.get("W4_PREFIX", "wcat-w4-2d8b113-6d25aa3")
 STATE = Path("/var/tmp/wcat-audit/stores/w1x/wirecat-state")
 MMARCO = STATE / "models/text/mmarco"
 ENGINES = STATE / "engines"
