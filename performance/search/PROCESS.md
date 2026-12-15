@@ -635,6 +635,14 @@ int8 warm, 3× cold with its library cached (0.26 against 0.81 s) and 1.2× with
 5,000 ids)
 ([lancedb-backend](lancedb-backend/README.md), 2026-12-11).
 
+On the owner's store LanceDB then lost to int8 (16-17 s against 13-15 s for a cold `search all`, a 7.2 GB folder). An
+audit of his folder found cli-core's use of it at fault: refine 100 over four times the limit, widening with the same
+refine (1.6 GB for one query), 45 of 83 queries on empty kind and account pairs, and a cleanup that kept the versions a
+compaction had just replaced (3.5 GB). cli-core now refines 20, skips empty pairs and keeps one version. On a 253,000
+vector replay of `search all` LanceDB reads 788 → 512 MB (83 → 37 queries) and a folder shrinks 3.2 → 0.8 GB on its
+next upkeep; int8 still reads less there (351 MB), and the replay on the owner's store decides
+([lancedb-settings](lancedb-settings/README.md), 2026-12-15).
+
 ## Warm models in long-running processes
 
 The owner ruled that models load on demand and unload after about 10 idle minutes. wcat's MCP server and the command
