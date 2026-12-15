@@ -1,0 +1,31 @@
+               total        used        free      shared  buff/cache   available
+Mem:               5           0           3           0           1           4
+Swap:              2           0           2
+02:30:42 START e5-large
+03:33:30 END e5-large exit 0
+               total        used        free      shared  buff/cache   available
+Mem:               5           0           3           0           2           4
+Swap:              2           0           2
+03:33:30 START gemma-onnx-8t-512
+03:39:41 END gemma-onnx-8t-512 exit 0
+               total        used        free      shared  buff/cache   available
+Mem:               5           0           2           0           2           4
+Swap:              2           0           2
+03:39:41 START e5-small-8t-512
+03:41:17 END e5-small-8t-512 exit 0
+               total        used        free      shared  buff/cache   available
+Mem:               5           0           2           0           2           4
+Swap:              2           0           2
+03:41:17 START e5-small-2t-a76-512
+03:42:52 END e5-small-2t-a76-512 exit 0
+               total        used        free      shared  buff/cache   available
+Mem:               5           0           2           0           2           4
+Swap:              2           0           2
+03:42:52 START gemma-gpu-8t-256
+03:48:48 END gemma-gpu-8t-256 exit 0
+               total        used        free      shared  buff/cache   available
+Mem:               5           0           2           0           2           4
+Swap:              2           0           2
+03:48:48 START gemma-gpu-2t-a76-256
+03:53:44 END gemma-gpu-2t-a76-256 exit 0
+03:53:44 QUEUE DONE

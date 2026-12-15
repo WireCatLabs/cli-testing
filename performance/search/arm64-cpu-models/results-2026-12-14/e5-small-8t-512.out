@@ -1,0 +1,1 @@
+{"id":"e5-small","threads":8,"chunksLimit":512,"openSeconds":3.8,"rssBeforeMb":235,"sets":{"short":{"texts":200,"seconds":5,"perSecond":39.45,"load":"8.2 → 8.2","rssMb":673},"queries":{"texts":45,"seconds":1,"perSecond":47.13,"load":"8.2 → 8.2","rssMb":673},"chunks":{"texts":512,"seconds":81,"perSecond":6.32,"load":"8.2 → 8.0","rssMb":535}},"dims":384,"peakRssMb":766}

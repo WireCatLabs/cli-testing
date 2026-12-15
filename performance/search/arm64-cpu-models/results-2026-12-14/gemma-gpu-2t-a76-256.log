@@ -1,0 +1,9 @@
+[node-llama-cpp] A prebuilt binary was not found, falling back to using no GPU
+embeddinggemma-gpu short: 128/200 in 14s, rss 998 MB
+embeddinggemma-gpu short: 200/200 in 23s, rss 999 MB
+embeddinggemma-gpu short: {"texts":200,"seconds":23,"perSecond":8.84,"load":"6.8 → 5.4","rssMb":999}
+embeddinggemma-gpu queries: 45/45 in 4s, rss 1000 MB
+embeddinggemma-gpu queries: {"texts":45,"seconds":4,"perSecond":11.83,"load":"5.4 → 5.1","rssMb":1000}
+embeddinggemma-gpu chunks: 128/256 in 154s, rss 1000 MB
+embeddinggemma-gpu chunks: 256/256 in 259s, rss 1000 MB
+embeddinggemma-gpu chunks: {"texts":256,"seconds":259,"perSecond":0.99,"load":"5.1 → 2.0","rssMb":1000}

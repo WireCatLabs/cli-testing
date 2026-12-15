@@ -1,0 +1,10 @@
+e5-small short: 128/200 in 3s, rss 697 MB
+e5-small short: 200/200 in 5s, rss 694 MB
+e5-small short: {"texts":200,"seconds":5,"perSecond":36.65,"load":"6.9 → 6.5","rssMb":694}
+e5-small queries: 45/45 in 1s, rss 694 MB
+e5-small queries: {"texts":45,"seconds":1,"perSecond":47.55,"load":"6.5 → 6.5","rssMb":694}
+e5-small chunks: 128/512 in 33s, rss 506 MB
+e5-small chunks: 256/512 in 56s, rss 524 MB
+e5-small chunks: 384/512 in 73s, rss 525 MB
+e5-small chunks: 512/512 in 84s, rss 536 MB
+e5-small chunks: {"texts":512,"seconds":84,"perSecond":6.07,"load":"6.5 → 3.4","rssMb":536}
