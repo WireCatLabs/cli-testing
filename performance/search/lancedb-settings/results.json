@@ -1,0 +1,1114 @@
+{
+  "build_before": {
+    "rows": 253000,
+    "saveSeconds": 66.959733469,
+    "lanceBuildSeconds": 14.576464737000002,
+    "storeBytes": 1305714688,
+    "lanceBytes": 1598176740,
+    "lanceVersions": 21,
+    "environment": {
+      "node": "v24.19.0",
+      "platform": "linux 7.0.0-48-generic",
+      "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+      "cores": 24,
+      "memoryGb": 59
+    }
+  },
+  "upkeep_after": {
+    "before": {
+      "lanceBytes": 3196797611,
+      "lanceVersions": 42
+    },
+    "after": {
+      "lanceBytes": 799247652,
+      "lanceVersions": 1
+    },
+    "seconds": 0.079686641
+  },
+  "cold": {
+    "before": {
+      "label": "before",
+      "summary": [
+        {
+          "backend": "lancedb",
+          "runs": 5,
+          "secondsMedian": 3.2339304980000003,
+          "readMBMedian": 788.082688,
+          "lanceQueries": 83,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "sqlite",
+          "runs": 5,
+          "secondsMedian": 2.040695672,
+          "readMBMedian": 350.408704,
+          "lanceQueries": 0,
+          "lanceFellBack": 0,
+          "results": 3890
+        }
+      ],
+      "runs": [
+        {
+          "backend": "lancedb",
+          "query": 0,
+          "seconds": 3.220301414,
+          "readMB": 786.894848,
+          "lanceQueries": 83,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "sqlite",
+          "query": 0,
+          "seconds": 2.042798319,
+          "readMB": 350.625792,
+          "lanceQueries": 0,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "lancedb",
+          "query": 1,
+          "seconds": 3.2339304980000003,
+          "readMB": 787.521536,
+          "lanceQueries": 83,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "sqlite",
+          "query": 1,
+          "seconds": 2.0079257320000004,
+          "readMB": 349.302784,
+          "lanceQueries": 0,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "lancedb",
+          "query": 2,
+          "seconds": 3.265544475,
+          "readMB": 789.823488,
+          "lanceQueries": 83,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "sqlite",
+          "query": 2,
+          "seconds": 2.018118194,
+          "readMB": 350.80192,
+          "lanceQueries": 0,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "lancedb",
+          "query": 3,
+          "seconds": 3.176580872,
+          "readMB": 788.082688,
+          "lanceQueries": 83,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "sqlite",
+          "query": 3,
+          "seconds": 2.040695672,
+          "readMB": 350.33088,
+          "lanceQueries": 0,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "lancedb",
+          "query": 4,
+          "seconds": 3.293582132,
+          "readMB": 788.3776,
+          "lanceQueries": 83,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "sqlite",
+          "query": 4,
+          "seconds": 2.1646043959999997,
+          "readMB": 350.408704,
+          "lanceQueries": 0,
+          "lanceFellBack": 0,
+          "results": 3890
+        }
+      ],
+      "environment": {
+        "node": "v24.19.0",
+        "platform": "linux 7.0.0-48-generic",
+        "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+        "cores": 24,
+        "memoryGb": 59
+      }
+    },
+    "before-3": {
+      "label": "before-3",
+      "summary": [
+        {
+          "backend": "lancedb",
+          "runs": 3,
+          "secondsMedian": 5.697974842,
+          "readMBMedian": 787.951616,
+          "lanceQueries": 83,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "sqlite",
+          "runs": 3,
+          "secondsMedian": 3.71980788,
+          "readMBMedian": 350.625792,
+          "lanceQueries": 0,
+          "lanceFellBack": 0,
+          "results": 3890
+        }
+      ],
+      "runs": [
+        {
+          "backend": "lancedb",
+          "query": 0,
+          "seconds": 5.555442864,
+          "readMB": 787.013632,
+          "lanceQueries": 83,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "sqlite",
+          "query": 0,
+          "seconds": 3.60507369,
+          "readMB": 350.625792,
+          "lanceQueries": 0,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "lancedb",
+          "query": 1,
+          "seconds": 5.697974842,
+          "readMB": 787.951616,
+          "lanceQueries": 83,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "sqlite",
+          "query": 1,
+          "seconds": 3.7203860800000004,
+          "readMB": 349.302784,
+          "lanceQueries": 0,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "lancedb",
+          "query": 2,
+          "seconds": 5.7014094140000005,
+          "readMB": 788.84864,
+          "lanceQueries": 83,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "sqlite",
+          "query": 2,
+          "seconds": 3.71980788,
+          "readMB": 350.80192,
+          "lanceQueries": 0,
+          "lanceFellBack": 0,
+          "results": 3890
+        }
+      ],
+      "environment": {
+        "node": "v24.19.0",
+        "platform": "linux 7.0.0-48-generic",
+        "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+        "cores": 24,
+        "memoryGb": 59
+      }
+    },
+    "after-3": {
+      "label": "after-3",
+      "summary": [
+        {
+          "backend": "lancedb",
+          "runs": 3,
+          "secondsMedian": 4.492429693,
+          "readMBMedian": 512.012288,
+          "lanceQueries": 37,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "sqlite",
+          "runs": 3,
+          "secondsMedian": 3.716884519,
+          "readMBMedian": 350.625792,
+          "lanceQueries": 0,
+          "lanceFellBack": 0,
+          "results": 3890
+        }
+      ],
+      "runs": [
+        {
+          "backend": "lancedb",
+          "query": 0,
+          "seconds": 4.495753365,
+          "readMB": 512.012288,
+          "lanceQueries": 37,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "sqlite",
+          "query": 0,
+          "seconds": 3.716884519,
+          "readMB": 350.625792,
+          "lanceQueries": 0,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "lancedb",
+          "query": 1,
+          "seconds": 4.462780234,
+          "readMB": 512.565248,
+          "lanceQueries": 37,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "sqlite",
+          "query": 1,
+          "seconds": 3.7561114690000004,
+          "readMB": 349.302784,
+          "lanceQueries": 0,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "lancedb",
+          "query": 2,
+          "seconds": 4.492429693,
+          "readMB": 511.619072,
+          "lanceQueries": 37,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "sqlite",
+          "query": 2,
+          "seconds": 3.7116352380000004,
+          "readMB": 350.80192,
+          "lanceQueries": 0,
+          "lanceFellBack": 0,
+          "results": 3890
+        }
+      ],
+      "environment": {
+        "node": "v24.19.0",
+        "platform": "linux 7.0.0-48-generic",
+        "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+        "cores": 24,
+        "memoryGb": 59
+      }
+    },
+    "before-4": {
+      "label": "before-4",
+      "summary": [
+        {
+          "backend": "lancedb",
+          "runs": 3,
+          "secondsMedian": 5.671992466000001,
+          "readMBMedian": 787.853312,
+          "lanceQueries": 83,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "sqlite",
+          "runs": 3,
+          "secondsMedian": 3.745634321,
+          "readMBMedian": 350.625792,
+          "lanceQueries": 0,
+          "lanceFellBack": 0,
+          "results": 3890
+        }
+      ],
+      "runs": [
+        {
+          "backend": "lancedb",
+          "query": 0,
+          "seconds": 5.671992466000001,
+          "readMB": 787.68128,
+          "lanceQueries": 83,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "sqlite",
+          "query": 0,
+          "seconds": 3.7778339620000003,
+          "readMB": 350.625792,
+          "lanceQueries": 0,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "lancedb",
+          "query": 1,
+          "seconds": 5.613657349,
+          "readMB": 787.853312,
+          "lanceQueries": 83,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "sqlite",
+          "query": 1,
+          "seconds": 3.745634321,
+          "readMB": 349.302784,
+          "lanceQueries": 0,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "lancedb",
+          "query": 2,
+          "seconds": 5.68659215,
+          "readMB": 788.393984,
+          "lanceQueries": 83,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "sqlite",
+          "query": 2,
+          "seconds": 3.728335609,
+          "readMB": 350.80192,
+          "lanceQueries": 0,
+          "lanceFellBack": 0,
+          "results": 3890
+        }
+      ],
+      "environment": {
+        "node": "v24.19.0",
+        "platform": "linux 7.0.0-48-generic",
+        "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+        "cores": 24,
+        "memoryGb": 59
+      }
+    },
+    "after-4": {
+      "label": "after-4",
+      "summary": [
+        {
+          "backend": "lancedb",
+          "runs": 3,
+          "secondsMedian": 4.439979396000001,
+          "readMBMedian": 511.983616,
+          "lanceQueries": 37,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "sqlite",
+          "runs": 3,
+          "secondsMedian": 3.741787523,
+          "readMBMedian": 350.625792,
+          "lanceQueries": 0,
+          "lanceFellBack": 0,
+          "results": 3890
+        }
+      ],
+      "runs": [
+        {
+          "backend": "lancedb",
+          "query": 0,
+          "seconds": 4.498010710000001,
+          "readMB": 511.983616,
+          "lanceQueries": 37,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "sqlite",
+          "query": 0,
+          "seconds": 3.585174882,
+          "readMB": 350.625792,
+          "lanceQueries": 0,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "lancedb",
+          "query": 1,
+          "seconds": 4.2028533029999995,
+          "readMB": 512.684032,
+          "lanceQueries": 37,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "sqlite",
+          "query": 1,
+          "seconds": 3.990887508,
+          "readMB": 349.302784,
+          "lanceQueries": 0,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "lancedb",
+          "query": 2,
+          "seconds": 4.439979396000001,
+          "readMB": 511.541248,
+          "lanceQueries": 37,
+          "lanceFellBack": 0,
+          "results": 3890
+        },
+        {
+          "backend": "sqlite",
+          "query": 2,
+          "seconds": 3.741787523,
+          "readMB": 350.80192,
+          "lanceQueries": 0,
+          "lanceFellBack": 0,
+          "results": 3890
+        }
+      ],
+      "environment": {
+        "node": "v24.19.0",
+        "platform": "linux 7.0.0-48-generic",
+        "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+        "cores": 24,
+        "memoryGb": 59
+      }
+    }
+  },
+  "grid": [
+    {
+      "group": "message 1 (110000 rows, limit 100)",
+      "filter": "all kept",
+      "policy": "refine 100, k to 4096 (before)",
+      "containment": 0.9970000000000001,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 40000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 184.3243875999998
+    },
+    {
+      "group": "message 1 (110000 rows, limit 100)",
+      "filter": "all kept",
+      "policy": "refine 20, k to 4096",
+      "containment": 0.8909999999999998,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 8000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 74.25467149999986
+    },
+    {
+      "group": "message 1 (110000 rows, limit 100)",
+      "filter": "all kept",
+      "policy": "refine 20, k to 1600, then int8",
+      "containment": 0.8909999999999998,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 8000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 72.74350500000037
+    },
+    {
+      "group": "message 1 (110000 rows, limit 100)",
+      "filter": "all kept",
+      "policy": "refine 20, k to 800, then int8",
+      "containment": 0.8909999999999998,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 8000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 72.93572140000033
+    },
+    {
+      "group": "message 1 (110000 rows, limit 100)",
+      "filter": "all kept",
+      "policy": "refine 20, pool kept",
+      "containment": 0.8909999999999998,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 8000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 73.0568042999992
+    },
+    {
+      "group": "message 1 (110000 rows, limit 100)",
+      "filter": "all kept",
+      "policy": "refine 20, none once widened",
+      "containment": 0.8909999999999998,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 8000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 73.75698630000188
+    },
+    {
+      "group": "message 1 (110000 rows, limit 100)",
+      "filter": "all kept",
+      "policy": "refine 10, k to 4096",
+      "containment": 0.8089999999999999,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 4000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 44.02193850000185
+    },
+    {
+      "group": "message 1 (110000 rows, limit 100)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 100, k to 4096 (before)",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 150000,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 589.0238715000014
+    },
+    {
+      "group": "message 1 (110000 rows, limit 100)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 20, k to 4096",
+      "containment": 0.933,
+      "containmentTop10": 0.99,
+      "fullVectorsPerQuery": 40000,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 228.99156569999758
+    },
+    {
+      "group": "message 1 (110000 rows, limit 100)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 20, k to 1600, then int8",
+      "containment": 0.933,
+      "containmentTop10": 0.99,
+      "fullVectorsPerQuery": 40000,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 224.3091606999995
+    },
+    {
+      "group": "message 1 (110000 rows, limit 100)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 20, k to 800, then int8",
+      "containment": 0.958,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 24000,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 10,
+      "warmMsPerQuery": 472.61259710000013
+    },
+    {
+      "group": "message 1 (110000 rows, limit 100)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 20, pool kept",
+      "containment": 0.655,
+      "containmentTop10": 0.89,
+      "fullVectorsPerQuery": 16000,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 139.77060639999982
+    },
+    {
+      "group": "message 1 (110000 rows, limit 100)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 20, none once widened",
+      "containment": 0.295,
+      "containmentTop10": 0.6,
+      "fullVectorsPerQuery": 9600,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 91.16613900000084
+    },
+    {
+      "group": "message 1 (110000 rows, limit 100)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 10, k to 4096",
+      "containment": 0.817,
+      "containmentTop10": 0.9300000000000003,
+      "fullVectorsPerQuery": 20000,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 145.8159624999971
+    },
+    {
+      "group": "message 3 (20000 rows, limit 100)",
+      "filter": "all kept",
+      "policy": "refine 100, k to 4096 (before)",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 20000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 66.32677390000026
+    },
+    {
+      "group": "message 3 (20000 rows, limit 100)",
+      "filter": "all kept",
+      "policy": "refine 20, k to 4096",
+      "containment": 0.982,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 8000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 50.33385640000051
+    },
+    {
+      "group": "message 3 (20000 rows, limit 100)",
+      "filter": "all kept",
+      "policy": "refine 20, k to 1600, then int8",
+      "containment": 0.982,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 8000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 49.47564600000042
+    },
+    {
+      "group": "message 3 (20000 rows, limit 100)",
+      "filter": "all kept",
+      "policy": "refine 20, k to 800, then int8",
+      "containment": 0.982,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 8000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 50.98494820000051
+    },
+    {
+      "group": "message 3 (20000 rows, limit 100)",
+      "filter": "all kept",
+      "policy": "refine 20, pool kept",
+      "containment": 0.982,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 8000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 49.04244400000171
+    },
+    {
+      "group": "message 3 (20000 rows, limit 100)",
+      "filter": "all kept",
+      "policy": "refine 20, none once widened",
+      "containment": 0.982,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 8000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 46.888691000001565
+    },
+    {
+      "group": "message 3 (20000 rows, limit 100)",
+      "filter": "all kept",
+      "policy": "refine 10, k to 4096",
+      "containment": 0.916,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 4000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 35.405284599997685
+    },
+    {
+      "group": "message 3 (20000 rows, limit 100)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 100, k to 4096 (before)",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 40000,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 132.7284197999994
+    },
+    {
+      "group": "message 3 (20000 rows, limit 100)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 20, k to 4096",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 28000,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 113.52288720000361
+    },
+    {
+      "group": "message 3 (20000 rows, limit 100)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 20, k to 1600, then int8",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 28000,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 114.14189659999684
+    },
+    {
+      "group": "message 3 (20000 rows, limit 100)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 20, k to 800, then int8",
+      "containment": 0.9899999999999999,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 24000,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 9,
+      "warmMsPerQuery": 167.46999389999982
+    },
+    {
+      "group": "message 3 (20000 rows, limit 100)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 20, pool kept",
+      "containment": 0.9299999999999999,
+      "containmentTop10": 0.99,
+      "fullVectorsPerQuery": 16000,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 96.35577780000021
+    },
+    {
+      "group": "message 3 (20000 rows, limit 100)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 20, none once widened",
+      "containment": 0.485,
+      "containmentTop10": 0.7500000000000001,
+      "fullVectorsPerQuery": 9600,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 61.48822459999792
+    },
+    {
+      "group": "message 3 (20000 rows, limit 100)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 10, k to 4096",
+      "containment": 0.999,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 20000,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 95.17172940000019
+    },
+    {
+      "group": "email_thread 8 (6000 rows, limit 200)",
+      "filter": "all kept",
+      "policy": "refine 100, k to 4096 (before)",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 6000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 40.33961599999748
+    },
+    {
+      "group": "email_thread 8 (6000 rows, limit 200)",
+      "filter": "all kept",
+      "policy": "refine 20, k to 4096",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 6000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 37.54945799999696
+    },
+    {
+      "group": "email_thread 8 (6000 rows, limit 200)",
+      "filter": "all kept",
+      "policy": "refine 20, k to 1600, then int8",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 6000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 32.19068989999941
+    },
+    {
+      "group": "email_thread 8 (6000 rows, limit 200)",
+      "filter": "all kept",
+      "policy": "refine 20, k to 800, then int8",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 6000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 35.26420409999846
+    },
+    {
+      "group": "email_thread 8 (6000 rows, limit 200)",
+      "filter": "all kept",
+      "policy": "refine 20, pool kept",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 6000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 36.18454639999836
+    },
+    {
+      "group": "email_thread 8 (6000 rows, limit 200)",
+      "filter": "all kept",
+      "policy": "refine 20, none once widened",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 6000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 33.9093990000023
+    },
+    {
+      "group": "email_thread 8 (6000 rows, limit 200)",
+      "filter": "all kept",
+      "policy": "refine 10, k to 4096",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 6000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 33.399200899999414
+    },
+    {
+      "group": "email_thread 8 (6000 rows, limit 200)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 100, k to 4096 (before)",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 12000,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 65.8884973999986
+    },
+    {
+      "group": "email_thread 8 (6000 rows, limit 200)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 20, k to 4096",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 12000,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 63.96705729999958
+    },
+    {
+      "group": "email_thread 8 (6000 rows, limit 200)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 20, k to 1600, then int8",
+      "containment": 0.999,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 12000,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 10,
+      "warmMsPerQuery": 88.52533669999684
+    },
+    {
+      "group": "email_thread 8 (6000 rows, limit 200)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 20, k to 800, then int8",
+      "containment": 0.999,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 6000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 10,
+      "warmMsPerQuery": 61.2662743000008
+    },
+    {
+      "group": "email_thread 8 (6000 rows, limit 200)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 20, pool kept",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 12000,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 55.58841110000067
+    },
+    {
+      "group": "email_thread 8 (6000 rows, limit 200)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 20, none once widened",
+      "containment": 0.8390000000000001,
+      "containmentTop10": 0.9700000000000001,
+      "fullVectorsPerQuery": 9200,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 41.49496929999877
+    },
+    {
+      "group": "email_thread 8 (6000 rows, limit 200)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 10, k to 4096",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 12000,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 64.34696700000059
+    },
+    {
+      "group": "note 13 (2000 rows, limit 50)",
+      "filter": "all kept",
+      "policy": "refine 100, k to 4096 (before)",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 2000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 13.381661899999017
+    },
+    {
+      "group": "note 13 (2000 rows, limit 50)",
+      "filter": "all kept",
+      "policy": "refine 20, k to 4096",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 2000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 12.32968130000081
+    },
+    {
+      "group": "note 13 (2000 rows, limit 50)",
+      "filter": "all kept",
+      "policy": "refine 20, k to 1600, then int8",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 2000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 11.873288400001183
+    },
+    {
+      "group": "note 13 (2000 rows, limit 50)",
+      "filter": "all kept",
+      "policy": "refine 20, k to 800, then int8",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 2000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 12.417964299998129
+    },
+    {
+      "group": "note 13 (2000 rows, limit 50)",
+      "filter": "all kept",
+      "policy": "refine 20, pool kept",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 2000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 11.910941600002115
+    },
+    {
+      "group": "note 13 (2000 rows, limit 50)",
+      "filter": "all kept",
+      "policy": "refine 20, none once widened",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 2000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 11.12408159999759
+    },
+    {
+      "group": "note 13 (2000 rows, limit 50)",
+      "filter": "all kept",
+      "policy": "refine 10, k to 4096",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 2000,
+      "asksPerQuery": 1,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 11.978744000001461
+    },
+    {
+      "group": "note 13 (2000 rows, limit 50)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 100, k to 4096 (before)",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 4000,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 19.73058940000046
+    },
+    {
+      "group": "note 13 (2000 rows, limit 50)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 20, k to 4096",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 4000,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 20.45883930000273
+    },
+    {
+      "group": "note 13 (2000 rows, limit 50)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 20, k to 1600, then int8",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 4000,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 20.103268299996852
+    },
+    {
+      "group": "note 13 (2000 rows, limit 50)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 20, k to 800, then int8",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 4000,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 18.870281200001774
+    },
+    {
+      "group": "note 13 (2000 rows, limit 50)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 20, pool kept",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 4000,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 19.574021799999173
+    },
+    {
+      "group": "note 13 (2000 rows, limit 50)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 20, none once widened",
+      "containment": 0.752,
+      "containmentTop10": 0.9100000000000001,
+      "fullVectorsPerQuery": 2800,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 14.643396500000382
+    },
+    {
+      "group": "note 13 (2000 rows, limit 50)",
+      "filter": "1 in 10 kept",
+      "policy": "refine 10, k to 4096",
+      "containment": 1,
+      "containmentTop10": 1,
+      "fullVectorsPerQuery": 4000,
+      "asksPerQuery": 2,
+      "int8Fallbacks": 0,
+      "warmMsPerQuery": 18.561352999998782
+    }
+  ]
+}
