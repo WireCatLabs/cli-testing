@@ -640,8 +640,9 @@ audit of his folder found cli-core's use of it at fault: refine 100 over four ti
 refine (1.6 GB for one query), 45 of 83 queries on empty kind and account pairs, and a cleanup that kept the versions a
 compaction had just replaced (3.5 GB). cli-core now refines 20, skips empty pairs and keeps one version. On a 253,000
 vector replay of `search all` LanceDB reads 788 → 512 MB (83 → 37 queries) and a folder shrinks 3.2 → 0.8 GB on its
-next upkeep; int8 still reads less there (351 MB), and the replay on the owner's store decides
-([lancedb-settings](lancedb-settings/README.md), 2026-12-15).
+next upkeep; int8 still reads less there (351 MB). On the owner's store after the release (cli-core 3.22.6) a cold
+`search all` took the same time with either backend (12-20 s) and LanceDB read 150-350 MB more, so int8 stays the
+default and LanceDB an option ([lancedb-settings](lancedb-settings/README.md), 2026-12-15).
 
 ## Warm models in long-running processes
 
