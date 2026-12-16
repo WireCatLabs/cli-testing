@@ -597,6 +597,15 @@ message attachment (2.3 → 0.45 s cold), the note links scanned the table per n
 notes filter checked liveness per chunk (1.0 → 0.3 s warm). Compacting the store is the owner's decision
 ([search-all-cold-reads](search-all-cold-reads/README.md), 2026-12-11).
 
+With wcat 3.15.7 (cli-core 3.22.6) a cold `search all` took 13.7–19.6 s and read 1.7–1.9 GB. The vectors (int8 scan
+2.4 s / 630 MB, rescore 1.7–2.9 s) were under a third of it. Five statements read 0.56–0.72 GB for rows they never
+kept: the page's people ties ran for an empty page and listed every outgoing mail's recipients (330–600 MB), a chat
+count read message rows, the messages lane counted hits nobody shows, the meetings lane counted vectors to learn
+whether one exists, and the later lane read whole FTS vocabularies. cli-core #3974: 10.1–16.7 s, 1.0–1.3 GB, same
+output. A 1-bit prefilter on the owner's 530,000 message vectors needs about 3,200 candidates to keep today's
+recall@10 (0.995); rescoring them cold (0.9–1.0 s) takes back most of the saved scan, so it was not built
+([cold-search-all-breakdown](cold-search-all-breakdown/README.md), 2026-12-16).
+
 ## Search by meaning without reading every vector
 
 sqlite-vec's `vec0` is brute force: a search reads every vector of its partition, and the chat and date filters are
