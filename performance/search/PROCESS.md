@@ -660,3 +660,13 @@ server Desktop keeps had no model holder of their own. Where the warm embedding 
 `XDG_RUNTIME_DIR`), it already kept queries warm. Elsewhere each `search all` loaded EmbeddingGemma again: 470–890 ms
 a call. cli-core's `keepModelsWarm()` keeps one copy in a child process, as the tg MCP server does: 100–160 ms after
 the first call, and the child exits after the idle time ([warm-models](warm-models/README.md), 2026-12-13).
+
+## One search on the owner's real questions
+
+The paid agent rounds on the owner's Telegram archive mix search and reading. A free bench sends each of the 63
+answerable questions to wcat and qmd once, with no agent, and scores by script whether an answer message is on the
+first page or in the reads it offers. wcat (3.15.8 on cli-core 3.22.7) put an answer on the first page for 47 of 63,
+qmd 2.9.0 with script-built queries for 9 (22 with its top 3 files read). Neither returned a whole list (0 of 5 lists,
+wcat 3 of 23 items) or the latest value on the one question asking for it. Lists and latest values are the next wcat
+fixes. One-to-one chats also pass less often (15 of 20 against 33 of 37 in groups, lists and latest left out), a gap
+that needs more questions ([real-search-bench](real-search-bench/README.md), 2026-12-16).
