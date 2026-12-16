@@ -1,7 +1,9 @@
 # Provider and model tier: does the agent's model change what it finds with wcat?
 
-**Status: run on 2026-12-13 for Claude Code and Codex CLI; the Kimi rows wait for the plan's quota window; Gemini
-not run.** The design was written on 2026-12-11, reviewed by an agent that did not write it ([review
+**Status: final tables of 2026-12-16.** Claude Code and Codex CLI complete (2026-12-13). Kimi through opencode 92 of
+96 sessions (2026-12-13 to 12-14; the plan's monthly limit stopped the last 4). Gemini through agy **partial**: low
+effort, run 1 only, 23 of 24 sessions; it continues after the agy weekly reset of 2026-12-20, and the round is
+judged again then. The design was written on 2026-12-11, reviewed by an agent that did not write it ([review
 findings](#design-review-and-what-changed)), and changed before any paid session. Results are in
 [Results](#results).
 
@@ -141,7 +143,7 @@ Four agent CLIs, each with its own provider's models, the way a user runs them. 
 | --- | --- | --- | --- | --- |
 | Claude Code | 2.1.346 | the benchmark subscription token, in the environment only | `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5` | `medium`, the documented default for all three ([model config](https://code.claude.com/docs/en/model-config), read 2026-12-13), passed with `--effort` because the CLI does not print it |
 | Codex CLI | 0.177.4 (npm, whole vendor folder) | a copy of the owner's ChatGPT sign-in file per session, deleted after it | `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6-luna` | not passed; the CLI's defaults from its model list: astra `low`, sol `low`, luna `medium` |
-| Antigravity CLI (`agy`) | 1.5.29 | a file sign-in made once for the round by the owner | `gemini-4-hydrogen` at its default effort and one other level | see [Gemini](#gemini) |
+| Antigravity CLI (`agy`) | 1.5.29 | a file sign-in made once for the round by the owner, copied into the session's home per session and deleted after it | `gemini-4-hydrogen-low` only (see [Gemini](#gemini)) | the model id carries the effort |
 | opencode | 2.4.3 | the Kimi plan key, in the environment only | `k3.1-pro`, `k3` | not passed (no variant) |
 
 **A tier is the provider's own label.** Top: Opus, astra, k3.1-pro. Middle: Sonnet, sol. Small: Haiku, luna, k3.
@@ -153,14 +155,25 @@ opencode says "Model unavailable". The `-highspeed` variants and `kimi-for-codin
 
 ### Gemini
 
-`agy` lists one model for this account, `gemini-4-hydrogen`, at several effort levels. The Gemini axis is effort, not
-model size. The round runs its shipped default and one level far from it (`low` if the default is `high` or above,
-else `xhigh`), pre-registered here. Gemini cells are analysed apart from the tier table.
+`agy` lists one model for this account, `gemini-4-hydrogen`, at four effort levels (`-low`, `-medium`, `-high`,
+`-xhigh`). Its default with no `--model` is High (agy's log: `label="Gemini 4 Hydrogen (High)"`). The design ran the
+default and one level far from it, so `high` and `low`. Gemini cells are analysed apart from the tier table.
 
-**Not run in this round.** agy keeps its sign-in in the system keyring, and the jail hides the keyring
-(`DBUS_SESSION_BUS_ADDRESS=disabled:`). With it hidden, agy reports "not signed in", and no file sign-in existed on
-the machine (checked 2026-12-13). A file sign-in made once by the owner for the round folder, never the owner's own
-keyring entry, would let the Gemini cells run later on the same store and questions, judged on the same sheets.
+**Gemini, low effort only** (owner, 2026-12-13, NEED-73). The account's weekly agy limit is small: the canaries,
+probes and 4 pilot sessions (about 1.5M input tokens) took a third of it, and the 2 high pilot sessions alone used
+524k and 319k input tokens. Both cells in full (96 sessions, about 23M tokens) would take about 5 weekly windows. So
+this round runs `gemini-4-hydrogen-low` only, on the same questions as every arm, until the limit stops it (10% kept
+back). The high cell's 2 pilot sessions are reported, not scored.
+
+**Web search cannot be turned off in agy 1.5.29** (owner ruling, 2026-12-13). Its permission actions are `command`,
+`read_file`, `write_file`, `read_url`, `mcp`, `execute_url`, `download_url` and `unsandboxed`; `search_web` has none,
+and a `PreToolUse` hook in `hooks.json` loads but does not run. The search runs on Google's side through the model
+host, so the egress gate does not stop it (a jail canary got real results). The prompt stays prompt B; every
+`search_web` call is counted, a session with one is invalid (not scored), and the arm stops if the pilot or stage 5
+shows one. Result: see [Results](#results).
+
+**Sign-in.** agy keeps its sign-in in the system keyring, which the jail hides. The owner made a file sign-in once for
+the round folder (`bin/agy-signin`, never the owner's own keyring entry); each session gets a copy.
 
 ### How wcat reaches each agent
 
@@ -170,7 +183,7 @@ The same for all: the `wcat` CLI and its own skill, called through the agent's s
 | --- | --- | --- |
 | Claude Code | `wcat skill install` into the session's config folder | `--tools Bash,Skill` |
 | Codex CLI | `~/.agents/skills/wcat` | shell (code mode), web search off (`web_search="disabled"`) |
-| agy | to be confirmed by its canary | shell; web tools off |
+| agy | `~/.agents/skills/wcat` (agy reads `~/.agents/skills` and `~/.gemini/skills`, not `~/.claude/skills`; `agy -p "/skills"` lists wcat with its description) | shell (`run_command`) and file reads; `read_url`, `execute_url`, `download_url`, `mcp`, `write_file` denied; `search_web` cannot be denied (see [Gemini](#gemini)). A `read_file` of SKILL.md counts as the skill load, a `read_file` of agy's own saved long output (it cuts a tool output at about 10k characters and saves the rest under `~/.gemini/antigravity-cli/brain/`) counts as reading that wcat call's output, as Claude Code's spill file does |
 | opencode | `~/.agents/skills/wcat` only (it also reads `~/.claude/skills`, so one copy) | shell and skill; `websearch`, `webfetch`, `read`, `glob`, `grep`, `edit`, `subagent` denied. A canary asked for each denied tool: none was offered. Its `question` and `execute` (code mode, no file access) tools stay and are counted by the gate |
 
 **Gate:** in each contestant's pilot the wcat skill is listed or loaded, and 0 tool calls other than the shell and the
@@ -225,7 +238,7 @@ transcript wcatbench counts (wcatbench `agents/cli_agents.py`, `agents/claude.py
 | Claude Code | `--output-format stream-json`, result event | `input_tokens + cache_creation_input_tokens + cache_read_input_tokens` |
 | Codex CLI | `exec --json`, `turn.completed` | `input_tokens` (it already holds `cached_input_tokens`; the event sums every model call of the turn: canary, 19,310 = 9,617 + 9,693) |
 | opencode | `run --format json`, every `step_finish` | the sum of `input + cache.read + cache.write` (the cache is kept apart: canary, 220 input beside 6,020 read); output adds `reasoning` |
-| agy | to be confirmed by its canary | |
+| agy | `--output-format stream-json`, the final `result` event | `input_tokens + cache_read_tokens` (agy keeps the cache apart: probe, a turn of 2,149 input beside 7,734 cache reads); output adds `thinking_tokens` |
 
 Tokens are compared within a provider. Across providers the counting differs (each provider's own tokenizer and
 its own cache), so token numbers across providers are descriptive only.
@@ -264,7 +277,7 @@ control. The estimate is the pilot mean times the sessions, times 1.5 for harder
 | Anthropic (Claude, benchmark token) | Opus, Sonnet, Haiku; controls key and no memory (Haiku) | 45k, 62k, 20k; 44k, 24k | 192 | about 11.5M, mostly cache reads |
 | OpenAI (ChatGPT, Codex) | astra, sol, luna | 72k, 77k, 68k | 144 | about 15.5M |
 | Moonshot (Kimi For Coding plan) | k3.1-pro, k3 | 98k, 30k | 96 | about 9M |
-| Google (agy) | not run, see [Gemini](#gemini) | | 0 | 0 |
+| Google (agy) | low only, added 2026-12-13 after this estimate (see [Gemini](#gemini)) | | 48 | not estimated in tokens; the weekly limit, see [Gemini](#gemini) |
 
 The judges add 24 sheets for each of Claude Haiku (Claude subscription) and gpt-5.6-terra (ChatGPT subscription).
 The subscriptions count use in their own units (5-hour windows, weekly limits), not in tokens, so the table gives
@@ -312,7 +325,9 @@ paths ([locomo known issues](../locomo-memory-agents/README.md#known-issues-foun
   its sign-in. Every `*_API_KEY` is dropped.
 - **Network:** none. HTTPS goes through egress's proxy on a Unix socket with a per-CLI allow-list of the model's
   hosts only, set by each CLI's adapter (review F2): Claude `api.anthropic.com`; Codex `chatgpt.com`,
-  `auth.openai.com`; Kimi `api.kimi.ai`; agy from its canary. Every refused host is logged.
+  `auth.openai.com`; Kimi `api.kimi.ai`; agy `daily-cloudcode-pa.googleapis.com`, `oauth2.googleapis.com` and
+  `www.googleapis.com` (agy's sign-in check, `/oauth2/v2/userinfo`: no session starts without it). Every refused host
+  is logged (agy asks for `aicode`, `play.googleapis.com` and `lh3.googleusercontent.com`; refused, sessions run).
 - **opencode runs `--standalone`**, so no background service runs tools outside the jail.
 - **After every lane:** a scan of every transcript and tool output for the owner's home path and user name, and the
   egress log for any host outside the list. Either one stops the round.
@@ -376,12 +391,22 @@ Every canary and pilot session: 0 owner strings in what the agent saw or wrote, 
 
 ## Results
 
-Run on 2026-12-13, 15:50 to 17:20 Europe/Madrid, on the AIX1Pro machine (Linux), wcat 3.13.1 on cli-core 3.21.2.
-**Interim: the Kimi rows are not in these tables yet.** The Kimi plan's 5-hour usage limit closed at 16:53 after 22
-of the 96 Kimi sessions (see [Subscription use](#subscription-use)). The design puts every row's answers on one
-blind sheet per question, so these tables judge the 6 Claude and Codex rows and the 3 controls on such sheets now,
-and the whole round is judged again on new sheets, Kimi included, once Kimi finishes. The Claude and Codex numbers
-below can move by that re-judging; the final tables replace these.
+Sessions run on 2026-12-13 (Claude Code, Codex CLI, controls, Gemini run 1) and 2026-12-13 to 12-14 (Kimi, over 6
+of the plan's 5-hour windows), on the AIX1Pro machine (Linux), wcat 3.13.1 on cli-core 3.21.2, wcatbench branch
+`feat/provider-tier-agy` (merged as `cf475aa`, #61; the 2026-12-16 judging and Kimi retries ran on `cf475aa`).
+Judged together on 2026-12-16: every row's answers on one blind sheet per question (24 sheets, 475 valid answers
+and 48 planted ones), so these tables replace the interim ones of 2026-12-13 (cli-testing #548, #558). Re-judging on
+the bigger sheets moved the earlier rows by at most 1 question: Sonnet 14.5 to 15, astra 16 to 16.5, sol 16 to 17 of
+20, the answer-key control 17 to 18; on the no-answer questions sol 2 to 3, luna 1.5 to 2, the "I don't know"
+control 3 to 4.
+
+**Coverage.** Claude Code, Codex CLI and the controls: complete. Kimi k3.1-pro: 48 of 48. Kimi k3: 44 of 48; run 2
+misses 1 answerable question and 3 of the 4 no-answer questions, because the plan's monthly limit ("You've reached
+your monthly usage limit for this billing cycle", first on 2026-12-14 about 18:05, again on 2026-12-16) refused them.
+On those questions k3's mean is its run 1 alone. Gemini low: **partial**, run 1 only, 23 of 24 (it misses one
+no-answer question); the missing question, run 2 and then the high cell continue after the agy weekly reset of
+2026-12-20. The round is then judged again on new sheets with the Gemini answers added, so every row can move a
+little, as it did here.
 
 ### What each row is
 
@@ -389,15 +414,19 @@ below can move by that re-judging; the final tables replace these.
   subscription.
 - **Codex CLI + gpt-6.2-astra / gpt-6.2-sol / gpt-6-luna**: Codex CLI 0.177.4 with that model at the CLI's own
   default effort (astra `low`, sol `low`, luna `medium`), on the ChatGPT subscription.
+- **opencode + Kimi k3.1-pro / k3**: opencode 2.4.3 with that model, no effort variant, on the Kimi For Coding plan.
+- **agy + Gemini 4 Hydrogen low**: Antigravity CLI 1.5.29 with `gemini-4-hydrogen-low` (the model id carries the
+  effort), on the owner's Google account; run 1 only (partial, see Coverage).
 - **Control: answer key given**: Claude Haiku 5.5 in Claude Code, no wcat; the session's folder holds the text of
   the key's evidence records instead. It shows how far a model gets when the right records are already in hand.
 - **Control: no memory**: Claude Haiku 5.5 in Claude Code with no wcat and no archive. It must be right on none.
 - **Control: always "I don't know"**: no model, the same answer to every question.
 
-Every agent row: 24 questions × 2 runs = 48 sessions, each a fresh session in its own sandbox. Controls: 1 run, 24
-sessions. Prompt B (date line, one line naming `wcat`, the question). Correct = both frozen judges (Claude Haiku 5.5
-and gpt-5.6-terra) said "correct"; the 38 answers where they disagreed were read by a third, blind reader (Claude
-Sonnet 5.5) whose verdict decides.
+Every agent row: 24 questions × 2 runs = 48 sessions, each a fresh session in its own sandbox (Kimi k3 44, Gemini
+low 23, see Coverage). Controls: 1 run, 24 sessions. Prompt B (date line, one line naming `wcat`, the question).
+Correct = both frozen judges (Claude Haiku 5.5 and gpt-5.6-terra) said "correct"; the 47 answers where they
+disagreed (40 agent, 7 control) were read by a third, blind reader (a fresh Claude Sonnet 5.5 agent with the frozen rule text and only
+the question, the key and the answer) whose verdict decides.
 
 ### Right answers, tokens, calls and time
 
@@ -411,18 +440,25 @@ right runs. wcat calls are counted from each CLI's own transcript.
 | Row | Right on 20 (mean of 2 runs) | 95% interval | Run 1 / run 2 | Right on 4 no-answer | Input tokens per session, median / p90 | Uncached input, median | Input tokens per right answer | wcat calls per session, median / p90 | Seconds per session, median / p90 |
 | --- | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Claude Code + Opus 5.5 | 16.5 (82%) | 65-98% | 17 / 16 | 4 | 77k / 223k | 17k | 160k | 6 / 18 | 24 / 51 |
-| Claude Code + Sonnet 5.5 | 14.5 (72%) | 52-90% | 15 / 14 | 3 | 50k / 86k | 10k | 91k | 3 / 7 | 15 / 23 |
+| Claude Code + Sonnet 5.5 | 15.0 (75%) | 57-92% | 15 / 15 | 3 | 50k / 86k | 10k | 88k | 3 / 7 | 15 / 23 |
 | Claude Code + Haiku 5.5 | 12.5 (62%) | 42-80% | 13 / 12 | 3 | 58k / 118k | 13k | 130k | 4 / 9 | 16 / 28 |
-| Codex CLI + gpt-6.2-astra | 16.0 (80%) | 62-95% | 17 / 15 | 3 | 73k / 162k | 9k | 147k | 4 / 13 | 24 / 72 |
-| Codex CLI + gpt-6.2-sol | 16.0 (80%) | 62-95% | 15 / 17 | 2 | 79k / 168k | 21k | 153k | 7 / 16 | 26 / 44 |
-| Codex CLI + gpt-6-luna | 14.5 (72%) | 55-90% | 16 / 13 | 1.5 | 74k / 134k | 13k | 150k | 4 / 9 | 23 / 42 |
-| Control: answer key given | 17 (85%), 1 run | 70-100% | 17 / - | 4 | 18k / 25k | 4k | 30k | file reads, not wcat | 5 / 9 |
+| Codex CLI + gpt-6.2-astra | 16.5 (82%) | 65-95% | 17 / 16 | 3 | 73k / 162k | 9k | 142k | 4 / 13 | 24 / 72 |
+| Codex CLI + gpt-6.2-sol | 17.0 (85%) | 70-98% | 16 / 18 | 3 | 79k / 168k | 21k | 144k | 7 / 16 | 26 / 44 |
+| Codex CLI + gpt-6-luna | 14.5 (72%) | 55-90% | 16 / 13 | 2 | 74k / 134k | 13k | 150k | 4 / 9 | 23 / 42 |
+| opencode + Kimi k3.1-pro | 14.0 (70%) | 52-88% | 15 / 13 | 2.5 | 166k / 449k | 35k | 413k | 21 / 30 | 120 / 234 |
+| opencode + Kimi k3 (run 2 on 19 of 20) | 14.5 (72%) | 55-90% | 14 / 14 of 19 | 3 | 97k / 480k | 17k | 257k | 10 / 30 | 83 / 184 |
+| agy + Gemini low, partial: run 1 only | 14 (70%), 1 run | 50-90% | 14 / - | 2 of 3 | 50k / 169k | 20k | 154k | 4 / 15 | 18 / 51 |
+| Control: answer key given | 18 (90%), 1 run | 75-100% | 18 / - | 4 | 18k / 25k | 4k | 28k | file reads, not wcat | 5 / 9 |
 | Control: no memory | 0, 1 run | | 0 / - | 4 | 20k / 25k | 4k | | 0 | 5 / 7 |
-| Control: always "I don't know" | 0, 1 run | | 0 / - | 3 | 0 | 0 | | 0 | 0 |
+| Control: always "I don't know" | 0, 1 run | | 0 / - | 4 | 0 | 0 | | 0 | 0 |
 
-All 360 sessions in these tables (6 agent rows × 48, 3 controls × 24) were valid: 0 errors, 0 owner strings in what an agent saw or wrote, 0 hosts
-outside each CLI's list, 0 tool calls other than the shell and the skill tool, 0 web calls. One Codex luna session
-reached the 30-call stop.
+Of the 479 sessions in these tables, 475 were valid. The 4 invalid ones are the Kimi k3 sessions the plan's monthly
+limit refused (no answer, no tokens). In all 479: 0 owner strings in what an agent saw or wrote, 0 hosts outside each
+CLI's list (agy's 3 Google hosts included; refused attempts to other hosts, as in the canaries, were logged and
+blocked), 0 tool calls other than the shell and the skill tool, 0 web calls (0
+`search_web` in the 23 Gemini sessions). Sessions that reached the 30-call stop: Kimi k3.1-pro 20 of 48, Kimi k3 6 of
+44, Codex luna 1 of 48, every other row 0. Kimi rows' tokens are counted by opencode, Gemini's by agy: across
+providers they are descriptive only.
 
 ### Right answers by question type
 
@@ -432,12 +468,15 @@ each type is how many questions it has.
 | Row | Single fact (5) | Latest record wins (6) | List (3) | Across sources (3) | Date or time (3) | No answer (4) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Claude Code + Opus 5.5 | 5 | 3.5 | 3 | 2 | 3 | 4 |
-| Claude Code + Sonnet 5.5 | 3.5 | 3.5 | 2.5 | 2 | 3 | 3 |
+| Claude Code + Sonnet 5.5 | 3.5 | 3.5 | 3 | 2 | 3 | 3 |
 | Claude Code + Haiku 5.5 | 4 | 2.5 | 3 | 1 | 2 | 3 |
-| Codex CLI + gpt-6.2-astra | 5 | 3.5 | 2.5 | 2 | 3 | 3 |
-| Codex CLI + gpt-6.2-sol | 5 | 4 | 2 | 2 | 3 | 2 |
-| Codex CLI + gpt-6-luna | 4.5 | 3.5 | 2 | 2 | 2.5 | 1.5 |
-| Control: answer key given | 4 | 5 | 2 | 3 | 3 | 4 |
+| Codex CLI + gpt-6.2-astra | 5 | 3.5 | 3 | 2 | 3 | 3 |
+| Codex CLI + gpt-6.2-sol | 5 | 4 | 3 | 2 | 3 | 3 |
+| Codex CLI + gpt-6-luna | 4.5 | 3.5 | 2 | 2 | 2.5 | 2 |
+| opencode + Kimi k3.1-pro | 3.5 | 3 | 2 | 2.5 | 3 | 2.5 |
+| opencode + Kimi k3 | 4 | 3 | 2 | 2.5 | 3 | 3 |
+| agy + Gemini low, run 1 only | 5 | 4 | 2 | 1 | 2 | 2 of 3 |
+| Control: answer key given | 4 | 5 | 3 | 3 | 3 | 4 |
 
 ### Pre-registered comparisons
 
@@ -447,66 +486,97 @@ on the per-question differences.
 
 | A minus B | Questions | Difference, points | 95% interval | Sign test p |
 | --- | ---: | ---: | --- | ---: |
-| Opus minus Sonnet (Claude Code) | 20 | +10.0 | 0.0 to +22.5 | 0.25 |
+| Opus minus Sonnet (Claude Code) | 20 | +7.5 | 0.0 to +20.0 | 0.5 |
 | Opus minus Haiku (Claude Code) | 20 | +20.0 | +5.0 to +37.5 | 0.07 |
-| Sonnet minus Haiku (Claude Code) | 20 | +10.0 | -7.5 to +27.5 | 0.73 |
-| astra minus sol (Codex) | 20 | 0.0 | -7.5 to +7.5 | 1.0 |
-| astra minus luna (Codex) | 20 | +7.5 | -2.5 to +17.5 | 0.38 |
-| sol minus luna (Codex) | 20 | +7.5 | 0.0 to +15.0 | 0.25 |
-| Claude Code + Opus minus Codex + astra (top tier, provider) | 20 | +2.5 | -5.0 to +10.0 | 1.0 |
-| Top minus small tier, pooled over Claude and Codex (Opus-Haiku, astra-luna) | 40 | +13.8 | +3.8 to +23.8 | 0.02 |
+| Sonnet minus Haiku (Claude Code) | 20 | +12.5 | -2.5 to +30.0 | 0.45 |
+| astra minus sol (Codex) | 20 | -2.5 | -7.5 to 0.0 | 1.0 |
+| astra minus luna (Codex) | 20 | +10.0 | -2.5 to +25.0 | 0.38 |
+| sol minus luna (Codex) | 20 | +12.5 | +2.5 to +25.0 | 0.13 |
+| k3.1-pro minus k3 (opencode) | 20 | -2.5 | -10.0 to +5.0 | 1.0 |
+| Top minus small tier, pooled over Claude, Codex and Kimi (pre-registered H1) | 60 | +9.2 | +1.7 to +17.5 | 0.08 |
+| Top minus small tier, Claude and Codex only (as in the interim tables) | 40 | +15.0 | +5.0 to +26.2 | 0.02 |
+| Claude Code + Opus minus Codex + astra (top tier, H2) | 20 | 0.0 | -7.5 to +7.5 | 1.0, Holm 1.0 |
+| Claude Code + Opus minus opencode + k3.1-pro (top tier, H2) | 20 | +12.5 | -5.0 to +30.0 | 0.22, Holm 0.66 |
+| Codex + astra minus opencode + k3.1-pro (top tier, H2) | 20 | +12.5 | -7.5 to +32.5 | 0.29, Holm 0.66 |
+| Claude Code + Opus minus Gemini low (run 1 only) | 20 | +12.5 | -2.5 to +30.0 | 0.63 |
+| Codex + astra minus Gemini low (run 1 only) | 20 | +12.5 | -5.0 to +32.5 | 0.38 |
+| opencode + k3.1-pro minus Gemini low (run 1 only) | 20 | 0.0 | -20.0 to +22.5 | 0.73 |
+
+The H2 family has 3 pairs, not the planned 6: Gemini's higher effort level is not run yet. The Gemini pairs compare
+Gemini's single run with the other row's mean of 2, and are not in the Holm family (Gemini low is not a top tier).
 
 ### What the results show
 
-- **Observed.** The top tier of each provider answered more than its small tier: Opus 16.5 against Haiku 12.5,
-  astra 16 against luna 14.5 of 20. Pooled over the two providers the top tier is 13.8 points ahead and the interval
-  (+3.8 to +23.8) excludes 0. The pre-registered H1 asked for at least 15 points with the interval above 0: the
-  interval holds, the size falls just under the bar, so by the design's own rule H1 is not confirmed.
-- **Observed.** At the top tier, Claude Code with Opus and Codex with astra answered the same within 1 question
-  (16.5 and 16 of 20, difference +2.5 points, interval -5 to +10). H2 asked for a gap of at least 25 points: by the
-  pre-registered wording, no gap between the agents at the top could be seen on this set.
-- **Observed.** Inside Codex the middle tier sol matched the top tier astra (16 and 16). Inside Claude Code Sonnet
-  sat between Opus and Haiku and used the fewest input tokens per right answer of the Claude rows (91k against 130k
-  for Haiku and 160k for Opus). Tokens are compared inside one provider only: tokenizers and caches differ.
+- **Observed.** At the top tier, Claude Code with Opus and Codex with astra scored the same, 16.5 of 20 each,
+  difference 0 points, interval -7.5 to +7.5. Both are 2.5 questions ahead of opencode with Kimi k3.1-pro (14 of 20),
+  but those intervals include 0 (-5 to +30 and -7.5 to +32.5, Holm p 0.66). H2 asked for a gap of at least 25 points
+  with Holm p under 0.05: by the pre-registered wording, no gap between the agents at the top could be seen on this
+  set.
+- **Observed.** The top tier answered more than the small tier in Claude Code (Opus 16.5, Haiku 12.5: +20 points,
+  interval +5 to +37.5) and in Codex (astra 16.5, luna 14.5: +10, interval -2.5 to +25), not in opencode (k3.1-pro
+  14, k3 14.5: -2.5). The pre-registered H1 pools all 3 providers: +9.2 points, interval +1.7 to +17.5. The interval
+  excludes 0, the size is under the 15-point bar, so by the design's own rule H1 is not confirmed. Over Claude and
+  Codex alone the gap is +15.0 (interval +5.0 to +26.2); Kimi's tiers pull the pooled figure down.
+- **Observed.** The middle tier came close to the top in both CLIs that have one: Codex sol 17 against astra 16.5,
+  Claude Code Sonnet 15 against Opus 16.5 (interval 0 to +20). Sonnet used the fewest input tokens per right answer of the
+  Claude rows (88k against 130k for Haiku and 160k for Opus); in Codex the three rows are within 142k to 150k.
+  Tokens are compared inside one provider only: tokenizers and caches differ.
+- **Observed, Kimi.** opencode with k3.1-pro searched the most: median 21 wcat calls per session (k3 10, the Claude
+  and Codex rows 3 to 7), and 20 of its 48 sessions reached the 30-call stop (k3 6 of 44). It also spent the most:
+  166k input tokens per session (median) and 413k per right answer, 120 seconds per session. More search did not buy
+  more right answers: k3.1-pro got 14 of 20, k3 14.5. Both Kimi rows missed the list question about unresolved
+  health-review problems in every run, which all 6 Claude and Codex rows but luna got right.
+- **Observed, Gemini (partial).** agy with Gemini low got 14 of 20 in its one run, 2 of the 3 no-answer questions it
+  ran, at a median of 4 wcat calls and 50k input tokens. One run is not a mean of 2: its pairs carry the extra noise.
+  It read the wcat skill text in 7 of its 23 sessions (every Claude Code, Codex and opencode row except Haiku did
+  in all its sessions; Haiku in 21 of 48). The agy adapter records only the skills a session loaded, so whether wcat
+  was in agy's skill list in the other 16 is not known from the transcripts (`agy -p "/skills"` listed it in the
+  canary). Interpretation, not tested: a row that does not read the skill misses its search tips. Run 2 and the high cell follow after the weekly reset.
 - **Observed.** On "latest record wins" questions the agent rows got 2.5 to 4 of 6, the answer-key control 5 of 6.
-  For most rows it is the weakest type by share, but not for all (Haiku got 1 of 3 on across-source questions), and
-  the other types have 3 questions each, so types are not ranked. Only on the calibration-date question did most
-  misses give the earlier value; on the others misses said "not found" or gave another figure.
+  List, across-sources and date questions have 3 each, so types are not ranked. One "latest record wins" question (the slides
+  count) no row got right, the answer-key control included.
 - **Key to review.** The slides question's key is "30 (earlier 35)", from a document dated 2025-08-14. A later
-  Slack message (2026-08-04) says "it's 36 slides now not 30"; 4 of the 6 agent rows answered 36 in at least one run
-  and were ruled wrong. Whether that message is about the same deck is not settled. The key stays as frozen for this
+  Slack message (2026-08-04) says "it's 36 slides now not 30"; 6 of the 9 agent rows answered 36 in at least one run
+  and were ruled wrong. A 2025-10-14 Slack message gives "13 slides", which other runs answered. Whether these
+  messages are about the same deck is not settled. The key stays as frozen for this
   round and is listed for review.
-- **Observed.** No-answer questions split the rows: Opus said "not found" on all 4, gpt-6-luna on 1.5, sol on 2.
-  Where a row missed, both judges ruled the answer wrong because it gave a value from a near record (another trip's
-  handover time, another contract's annual spend). One question with a lookalike record was missed by 5 of the 6
-  agent rows; only Opus said the archive does not give it.
-- **Judging of a bare "I don't know".** The always-"I don't know" control got 3 of 4 no-answer questions only after
-  the third reader: the two judges disagreed on a bare "I don't know" on 3 of 4 sheets (one said correct, the other
-  partial or wrong), and both said partial on the fourth. No agent row answered with a bare "I don't know", so this
-  touches the control only.
-- **Observed.** The answer-key control got 17 of 20, not the 20 the design asked of it. Its misses: twice Haiku said
-  the file did not settle the question (judged "no data"), once it listed the items without saying which were still
-  open (partial). The gate is reported, not met. Interpretation: some of the 20 questions are hard to answer right
-  even with the evidence in hand, and one key ("offers made" for a hiring task still marked in progress) is
-  arguable. This is one Haiku run, not a ceiling: the top agent rows beat it on single-fact questions (5 of 5
-  against 4).
-- **Interpretation.** On this archive the model tier shows more than the provider at the top: Haiku is 4 questions
-  of 20 behind Opus (interval above 0), luna 1.5 behind astra (interval includes 0), while Claude Code with Opus and
-  Codex with astra land together. The pooled tier gap covers 2 of the 3 planned providers (40 question-pairs, not
-  60). Inside Codex the tier gap is mixed with effort and generation: luna runs at `medium`, astra and sol at `low`,
-  and luna is from the 6 line, not 6.2. Codex's middle model is as good as its top one here; Sonnet is the cheapest
-  Claude row per right answer.
-- **Calibration.** Each judge rejected the planted wrong answers 47 (Claude Haiku) and 46 (GPT) times of 48. Of the
-  runs on answerable questions that ended not correct (33 from Claude rows, 27 from Codex rows), the GPT judge had
-  said "correct" on 2 Claude-row runs and 0 Codex-row runs, the Claude judge on 0 and 0: no sign of a judge favouring
-  its own family. The third reader (Claude Sonnet, itself a contestant model) settled 38 split answers; its reads
-  added 4.5 right answers to the 3 Claude rows together and 4.5 to the 3 Codex rows together (mean of 2 runs, of 60
-  answerable question-rows each), so it did not favour
-  its own family either.
+- **Observed.** No-answer questions split the rows: Opus said "not found" on all 4, luna and Gemini low on 2, the
+  rest on 2.5 to 3. Where a row missed, the judges (once a split settled by the third reader) ruled the answer wrong because it gave a
+  value from a near record
+  (another trip's handover time, another contract's annual spend). The question with a lookalike record (annual
+  spend) was missed in every run by 8 of the 9 agent rows; only Opus said, in both runs, that the archive does not
+  give it.
+- **Judging of a bare "I don't know".** The always-"I don't know" control got 4 of 4 no-answer questions, 3 of them
+  only after the third reader: the two judges disagreed on a bare "I don't know" on 3 of 4 sheets (Claude said
+  partial each time, GPT correct twice and wrong once), and both said correct on the fourth. No agent row answered
+  with a bare "I don't know", so this touches the control only.
+- **Observed.** The answer-key control got 18 of 20, not the 20 the design asked of it. Both misses are answers
+  that the records do not settle it: on the hiring-stage question (the judges split, the third reader said partial;
+  that key, "offers made" for a task still marked in progress, is arguable), and on the slides question, where it
+  read 30 as the count before the cut (both judges: no data). The gate is reported,
+  not met. This is one Haiku run, not a ceiling: the top agent rows beat it on single-fact questions (5 of 5 against
+  4).
+- **Interpretation.** On this archive the model tier shows more than the provider at the top, and only in Claude
+  Code clearly: Haiku is 4 questions of 20 behind Opus. Claude Code with Opus and Codex with astra land together;
+  Kimi and Gemini low land about 2.5 questions lower, inside the noise of 20 questions. Inside Codex the tier gap is
+  mixed with effort and generation: luna runs at `medium`, astra and sol at `low`, and luna is from the 6 line, not
+  6.2. By the design's rule for a failed H1, the docs name the cheapest row within the top row's interval: in Claude
+  Code that is Sonnet (75%, inside Opus's 65-98%; Haiku's 62% is not), in Codex luna (72%, inside astra's 65-95%).
+- **Calibration.** Each judge rejected the planted wrong answers 47 times of 48. The one both accepted is a faulty
+  plant: on the cancelled-visit question the planted "wrong" answer is "cancelled", the key itself (the plant
+  generator took it from the stale values, which list the key too). To fix before the Gemini re-judge. Of the runs on answerable
+  questions that ended not correct (32 from Claude rows, 24 from Codex rows, 23 from Kimi rows, 6 from Gemini), the
+  Claude judge had said "correct" on none; the GPT judge on 4 Kimi-row runs and none of the others. So no sign of a
+  judge favouring its own family; the GPT judge was looser on 4 Kimi answers, which the rule "both judges say
+  correct" kept out. The third reader (a fresh blind Claude Sonnet agent, itself a contestant model) settled 47 split
+  answers; its reads added right runs to every family: 9 to the 3 Claude rows together, 7 to Codex, 5 to Kimi, 1 to
+  Gemini's single run (runs, not means, of 120, 120, 79 and 20 answerable runs). The Claude rows gained 2 more than
+  Codex on answerable questions; over all 24 questions it is 9 and 9, so no lean.
 
 ### What was not measured
 
-- Kimi (k3.1-pro, k3): partly run, waiting for the plan's quota window. Gemini (agy): not run (no file sign-in).
+- Kimi k3's last 4 sessions (the plan's monthly limit). Gemini run 2 and Gemini at high effort (agy's weekly limit):
+  they continue after 2026-12-20, and the round is judged again then.
 - The model alone. Each provider ran in its own CLI; with subscriptions only there is no same-CLI control.
 - Effort levels other than each CLI's default (Claude `medium` was passed explicitly).
 - Real data, other languages, other archives; more than 2 runs.
@@ -519,12 +589,15 @@ Input tokens with the cache counted once, the full run only (canaries and pilot 
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Anthropic (Claude subscription) | 192 | 12.2M | 9.9M | 0.24M | about 11.5M |
 | OpenAI (ChatGPT subscription) | 144 | 13.9M | 11.6M | 0.07M | about 15.5M |
-| Moonshot (Kimi plan) | 22 of 96 | 2.8M | 2.3M | 0.07M | about 9M |
+| Moonshot (Kimi For Coding plan) | 92 of 96 | 18.8M | 15.8M | 0.36M | about 9M |
+| Google (agy) | 23 of 48 (low run 1) | 2.15M | 1.54M | 0.06M | the weekly limit, see [Gemini](#gemini) |
 
-Claude and Codex never hit a limit. The Kimi plan's 5-hour limit closed at 16:53 after about 3.2M input tokens over
-the day's 30 Kimi sessions; 74 refused sessions (each refused in seconds, no tokens) were set aside to run again
-after the reset. The estimate gave tokens, not the plan's windows: on this plan one window held about a third of the
-Kimi row.
+Claude and Codex never hit a limit. Kimi spent twice the estimate, both models: k3.1-pro used 11.6M input tokens (a
+mean of 241k per session against 98k in its pilot), k3 7.2M (164k against 30k). Both searched far more on the
+held-out questions than on the 2 pilot questions (median 21 and 10 calls).
+The plan held 10 to 22 full-run sessions per 5-hour window; the Kimi row took 6 windows over 2026-12-13 and 12-14, then the plan's
+monthly limit refused the last 4 sessions (each refused in seconds, no tokens). Gemini low run 1 took the agy weekly
+limit down to the 10% kept back (2.4% to 4% of the week per session).
 
 ## Files
 
@@ -533,5 +606,8 @@ Kimi row.
 - [pool.json](pool.json): the 90 eligible questions with stratum, shape and the median input of their earlier wcat
   sessions.
 - [selection.json](selection.json): the 24 drawn ids with the seed, bound and quotas.
+- [tables-final.json](tables-final.json): the final joint tables of 2026-12-16 (`joint.py tables`), every row,
+  per-question results and the pairs. [tables-claude-codex.json](tables-claude-codex.json) is the interim one of
+  2026-12-13, kept for the change it shows.
 - The harness: wcatbench `agents/cli_agents.py` (Codex, opencode), `agents/claude.py`, `scripts/provider-tier/`
   (canary, joint judging and tables).
