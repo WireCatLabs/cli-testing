@@ -22,7 +22,9 @@ decision it fed: what to fix in cli-core, and whether a smaller vector code (1 b
    1.7–2.9 s / 77–119 MB. The rest went to statements that read rows they never kept, words search, and JavaScript.
 3. **Five statements read 0.56–0.72 GB for nothing.** Fixed in cli-core
    [#3974](https://github.com/WireCatLabs/cli-core/pull/3974): cold 13.7 → 10.1 s, 19.6 → 16.7 s, 17.4 → 11.7 s;
-   read 1.74 → 1.02 GB, 1.86 → 1.30 GB, 1.93 → 1.32 GB; same output byte for byte.
+   read 1.74 → 1.02 GB, 1.86 → 1.30 GB, 1.93 → 1.32 GB; same output byte for byte. The released build (wcat
+   3.15.8, cli-core 3.22.7) matches the replay: 10.0, 16.2 and 11.6 s cold, 1.02, 1.30 and 1.28 GB read
+   ([after the release](#after-the-release-wcat-3158-cli-core-3227)).
 4. **A 1-bit prefilter does not clearly win, so it was not built.** On the owner's 530,000 message vectors with 40
    real query vectors, matching today's recall@10 (0.995) needs about 3,200 candidates from the bit codes. The bit
    scan would read 51 MB instead of 407 MB (about 1 s less cold), but rescoring 3,200 candidates cold costs 0.9–1.0 s
@@ -140,6 +142,35 @@ sqlite-vec's `unit` scale): recall@10 0.972 / 0.993 / 0.995 / 0.995 / 0.997 at t
 coverage of the int8 top 200/400 is far lower (0.37–0.69 / 0.22–0.56) than on the real vectors: the synthetic
 clusters are flatter than real text embeddings, so the real-vector table is the one to trust.
 
+### After the release (wcat 3.15.8, cli-core 3.22.7)
+
+The same three questions on the released build, installed with `wcat upgrade`, no profiler, 2026-12-16. The store
+had grown to 9.9 GB; `vector_backend: sqlite`, the embed worker warm, the reranker on. Method as above (fadvise on
+`wirecat.db*`, the process tree's `read_bytes`), one discarded run first, then 3 cold and 2 warm runs per question.
+
+```sh
+python3 -I after.py queries.json 3          # queries.json stays private
+python3 -I after.py queries.json 3 q2       # one question again
+```
+
+| Question | Cold, runs (s) | Cold median | Read cold (MB) | Warm (s) | Replay predicted, cold | Before, cold (no profiler) | Before, warm |
+|---|---|---|---|---|---|---|---|
+| q1 | 9.6, 10.0, 10.0 | 10.0 s | 1,017–1,020 | 3.0, 3.0 | 10.1 s / 1,018 MB | 12–13.4 s / 1,600–1,700 MB | 3.7 |
+| q2 | 16.2, 16.4, 16.2 | 16.2 s | 1,298–1,299 | 5.4, 5.6 | 16.7 s / 1,298 MB | 18.8 s / 1,860 MB | 6.5 |
+| q3 | 13.2, 11.6, 11.6 | 11.6 s | 1,248–1,324 | 4.0, 4.4 | 11.7 s / 1,322 MB | 17.4 s / 1,920 MB | 5.5 |
+
+- **Bytes match the replay** (1,017–1,020 / 1,298–1,299 / 1,248–1,324 MB against 1,018 / 1,298 / 1,322): the
+  released statements read what the SQL-level replay read. Bytes are the clean comparison, since the profiler does
+  not change reads.
+- **Times are not like for like with the replay.** The replay's before and after both ran under the profiler, which
+  adds time to every statement; these runs have none. Against the owner's own unprofiled before, the release saves
+  2.0–3.4 s on q1, 2.6 s on q2 and 5.8 s on q3; the replay predicted 3.6, 2.9 and 5.7 s.
+- Warm: 3.7 → 3.0 s, 6.5 → 5.5 s, 5.5 → 4.2 s (medians of 2; the replay predicted 3.5, 6.25 and 4.45).
+- q2 was noisy in the first two batches: of six cold runs three took 16.4–16.6 s and three 26.1–38.1 s (1,172–1,302
+  MB), and one warm-up 23.9 s. The owner's five-minute notes and mail import ran during one of the slow runs and a
+  Drive mirror sync had just ended before another; the cause of the third is not known. The row above is a third
+  batch, run right after an import finished.
+
 ## What it showed
 
 - The vector index is not where most of a cold search goes. int8 already reads 1 byte per dimension; the scan is
@@ -161,6 +192,8 @@ clusters are flatter than real text embeddings, so the real-vector table is the 
 
 ## Not measured
 
-- A branch build end to end (not allowed on the real store); the "after" is the SQL-level replay above.
+- A branch build end to end (not allowed on the real store); the "after" is the SQL-level replay above, checked end
+  to end on the released build.
+- The released build's stages: it ran without the profiler, so only its totals are known.
 - vec0's own Hamming scan speed: no bit index was built. The bit ranking ran in JavaScript.
 - Other stores, other machines, the LanceDB backend.
