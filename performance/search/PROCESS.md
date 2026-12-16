@@ -602,7 +602,7 @@ With wcat 3.15.7 (cli-core 3.22.6) a cold `search all` took 13.7–19.6 s and re
 kept: the page's people ties ran for an empty page and listed every outgoing mail's recipients (330–600 MB), a chat
 count read message rows, the messages lane counted hits nobody shows, the meetings lane counted vectors to learn
 whether one exists, and the later lane read whole FTS vocabularies. cli-core #3974: 10.1–16.7 s, 1.0–1.3 GB, same
-output. A 1-bit prefilter on the owner's 530,000 message vectors needs about 3,200 candidates to keep today's
+output; released in wcat 3.15.8 (cli-core 3.22.7), it measured 10.0–16.2 s cold and the replay's bytes. A 1-bit prefilter on the owner's 530,000 message vectors needs about 3,200 candidates to keep today's
 recall@10 (0.995); rescoring them cold (0.9–1.0 s) takes back most of the saved scan, so it was not built
 ([cold-search-all-breakdown](cold-search-all-breakdown/README.md), 2026-12-16).
 
