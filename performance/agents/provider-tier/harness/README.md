@@ -13,6 +13,9 @@ counts or move refused sessions aside. They call no model.
 | `strata.py` | Right answers per question type per cell, from a joint `tables.json` and [selection.json](../selection.json) |
 | `render.py` | A joint `tables.json` as the README's Markdown tables |
 | `cellq.py` | One cell's answers and both judges' verdicts for given questions (needs `WT`) |
+| `skill_table.py` | Per arm: wcat skill in the recorded skill index, loaded, loaded before the first wcat call |
+| `pooled.py` | Top minus small tier pooled over Claude and Codex, Kimi, and all 3, from a joint `tables.json` (needs `WT`) |
+| `thirds_effect.py` | Right runs the third reads added per cell, on answerable and no-answer questions (needs `WT`, `PT_DIR`) |
 | `agy-signin` | Signs the Antigravity CLI into a file inside `PT_DIR`, never the keyring; prints only yes or no |
 
 ```sh
