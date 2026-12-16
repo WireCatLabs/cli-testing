@@ -30,6 +30,10 @@ half to embed. Mostly the load on the machine: EmbeddingGemma ran 17.8 chunks a 
 More threads or sessions did not help; texts of one token count in one call did, 1.2-1.7x with the same vectors, and
 cli-core now does that for EmbeddingGemma. e5-small's 8-bit file drifts even then, so it stays one text a call.
 
+The [search bench on real data](real-search-bench/README.md) (16 December) sends each of 63 real questions to wcat
+and qmd once, no agent, and scores by script whether the answer is on the page: wcat 47 of 63, qmd 9 with queries
+built for it by script. Neither returns a whole list in one search, or the latest value on the one question asking.
+
 The [tool review](TOOL-RESEARCH.md) examines QMD, Meilisearch and Typesense. The
 [lightweight matrix](matrix/README.md) records 23 tested approaches, fresh held-out results and
 small-model resource measurements.

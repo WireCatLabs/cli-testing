@@ -48,6 +48,23 @@ A result is only as wide as its questions and data. Each rule below comes from o
 - **Never only direct questions.** A question that shares its rare words with the answer measures keyword search, and
   every rival has one.
 
+### Answer shape (2026-12-16)
+
+- **Every question has an accept rule, written before the data is read:** one message, any of several, the latest
+  value, a share of a list (all of it is 100%), several explanations, or no answer in the data. List every valid
+  message for it, by two independent opinions; a message only one opinion found waits for the owner.
+- **The wording matches the rule.** A question scored as "the latest" says latest or now; a full list says all or
+  every; "any" asks for one example. A user who asks for "the sum" and is scored on all payments was asked a different
+  question.
+- **A missing chat, year or person is normal.** Users rarely name them, and the hard-case list above asks for such
+  questions. Remove a question only when its answer is undefined: two readers of the data cannot agree what counts.
+- **Balance the shapes.** A set of mostly one-message questions measures lookup. Keep a few each of latest, full list,
+  "when" and several explanations next to a realistic share of one and any.
+- **The search bench is separate from the agent bench.** A search bench sends each question to each tool once, with
+  no agent and no model, and scores by script whether the valid messages are on the first page (L1) and in the reads
+  that page offers (L2). It is free and finds where search fails to return what matches. The agent bench scores the
+  answer an agent writes. Fix what the search bench finds before a paid agent round.
+
 ## Data
 
 - **Use the scope the user has.** The whole account, or say which part and why. A small scope favours plain files and
