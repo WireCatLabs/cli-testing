@@ -1,0 +1,166 @@
+# Where a cold `search all` spends its time, and whether a 1-bit vector prefilter helps
+
+Measured on the owner's real store, read-only; totals only here. Query texts, hits, names and per-query rows are not
+published (cli-testing rule 3): they are in cli-private `reports/2026-12-16-cold-search-all-breakdown.md`.
+
+## Why it was run
+
+With wcat 3.15.7 (cli-core 3.22.6, `vector_backend: sqlite`) the owner measured a cold
+`wcat search all "<query>" --compact` at 12–19 s and 1.6–1.9 GB read, warm 3.6–6.0 s, on three ordinary questions.
+The int8 index ([int8-vector-index](../int8-vector-index/README.md)) was expected to bring that down. The owner's
+question: where does the rest go? And aren't the vectors quantized first (int4?), shouldn't that be much faster? The
+decision it fed: what to fix in cli-core, and whether a smaller vector code (1 bit per dimension) is worth a migration.
+
+## Answer
+
+1. **Vectors are quantized to int8** (`vec_quantize_int8(v, 'unit')`, 1 byte per dimension, 768 bytes a vector), in
+   sqlite-vec 0.1.9 `vec0` tables partitioned by kind and account. There is no int4 and no binary vector index in
+   cli-core: the 4-bit file on disk (`model_q4.onnx`) is the model's weights, not vectors. A `bit[768]` index was
+   tried before and left unmerged ([bit-vector-index](../bit-vector-index/README.md)). Full float vectors stay in
+   `embeddings` (3.2 GB) and rescore the candidates.
+2. **The vector part was under a third of a cold search (27–31 %)**: the int8 scan 2.4 s / 630 MB, the rescore by full vectors
+   1.7–2.9 s / 77–119 MB. The rest went to statements that read rows they never kept, words search, and JavaScript.
+3. **Five statements read 0.56–0.72 GB for nothing.** Fixed in cli-core
+   [#3974](https://github.com/WireCatLabs/cli-core/pull/3974): cold 13.7 → 10.1 s, 19.6 → 16.7 s, 17.4 → 11.7 s;
+   read 1.74 → 1.02 GB, 1.86 → 1.30 GB, 1.93 → 1.32 GB; same output byte for byte.
+4. **A 1-bit prefilter does not clearly win, so it was not built.** On the owner's 530,000 message vectors with 40
+   real query vectors, matching today's recall@10 (0.995) needs about 3,200 candidates from the bit codes. The bit
+   scan would read 51 MB instead of 407 MB (about 1 s less cold), but rescoring 3,200 candidates cold costs 0.9–1.0 s
+   against 0.2 s for today's 400. Net 0.2–0.4 s on a 10–17 s search, for a migration and a backfill.
+5. **Query embedding is not the cost**: about 0 ms through the warm embed worker. Without the worker
+   (`WIRECAT_EMBED_WORKER=0`) loading the model and embedding takes 0.34 s warm and 0.48 s cold (220–237 MB read).
+
+## Setup
+
+- Machine: AMD Ryzen AI 9 HX 370, 24 threads, 59 GB RAM, NVMe (ext4), Linux 7.0, Node 24, SQLite 3.53.3 through
+  `node:sqlite`. Shared with other agents; one-minute load 3–6 during the runs.
+- Store: the owner's `wirecat.db`, 9.7 GB, page size 4 KB, opened only by wcat itself and by read-only scripts
+  (`readOnly: true`, `PRAGMA query_only`). No copy was made.
+- Build: wcat 3.15.7 with cli-core 3.22.6 from npm, the embed worker warm, the mMARCO reranker on disk.
+- Cold: `posix_fadvise(DONTNEED)` on `wirecat.db*` before each run; bytes are the process tree's `read_bytes`.
+- Profile: [hook.mjs](hook.mjs), loaded with `NODE_OPTIONS=--import`, wraps every `node:sqlite` statement and records
+  its time, the main thread's `read_bytes` delta, the row count and the call stack (statement shapes only, no values).
+  It captures two stacks per statement over about 4,400 statements, so it adds some time to every row; both sides of
+  each comparison ran with it.
+- "After": the cli-core branch cannot open the real store (cli-core rule), so `PROF_EMULATE=1` makes the hook replay
+  the five changes at the SQL level on the installed build: the same statements the branch issues, or for
+  `countTotal: false` no statement. Its `search all` output was byte-identical to the unmodified run for all three
+  questions.
+- Questions: three ordinary ones, by shape only: q1 a two-word "looking for a <role>"; q2 a question about one's own
+  promises this week (goes through discovery); q3 a three-word topic.
+- Each cold figure is the median of 3 runs, warm of 2, the before and after runs interleaved.
+
+```sh
+python3 -I run.py queries.json q1 cold out                     # before; queries.json stays private
+python3 -I run.py queries.json q1 cold out PROF_EMULATE=1      # after
+python3 -I stages.py out/q1-cold-*.jsonl                        # stage medians
+python3 -I analyze.py out/<one>.jsonl                           # slowest statements, timeline, gaps
+PROF_FULL=200 ... ; node replay.mjs <out>.full <n> [params] [sql-file]   # replay one statement, edited or not
+PROF_QVEC=1 ...                                                 # capture the query vectors of each knn (private)
+VEC0=<vec0.so> node --max-old-space-size=8000 recall-owner.mjs <qvec dir> <account>
+node --max-old-space-size=8000 synth.mjs 530000 40
+node rescore-cost.mjs <account> 3200                            # after dropping the page cache
+```
+
+`out/*.full` (statement values) and `*.qvec` (query vectors) hold private data; they stay on the machine.
+
+## Results
+
+### Stages of one cold `search all`, before → after (seconds / MB read)
+
+| Stage | q1 | q2 | q3 |
+|---|---|---|---|
+| Startup: launcher and program to the first statement | 0.34 | 0.34 | 0.35 |
+| People ties of the page (`shownReasons`) | 1.97 / 597 → 0 | 2.45 / 525 → 0 | 2.81 / 328 → 0 |
+| Chat named in the question (`namedChat`) | 1.17 / 79 → 0.03 / 2 | not run | 1.68 / 226 → 0.06 / 8 |
+| Count of every message hit (`countLucene`) | 0.06 / 0 → 0 | not run | 0.97 / 74 → 0 |
+| Meetings: any vectors? (`status`) | 0.52 / 26 → ~0 | 0.37 / 21 → ~0 | 0.34 / 20 → ~0 |
+| Later lane (`withLater`) | 0.50 / 43 → 0.31 / 10 | 0.41 / 35 → 0.24 / 9 | 0.45 / 44 → 0.25 / 9 |
+| **int8 vector scan** (vec0 knn, every lane) | 2.48 / 630 | 2.46 / 631 | 2.41 / 630 |
+| **Rescore by full vectors** | 1.73 / 77 | 2.75 / 112 | 2.55 / 103 |
+| Messages by meaning, other statements | 0.94 / 44 | 0.96 / 47 | 0.91 / 43 |
+| Messages by words and discovery | 1.81 / 116 | 5.46 / 341 | 2.37 / 331 |
+| Mail and documents, notes, meetings, events, people lanes | 0.6 / 71 | 1.0 / 91 | 0.7 / 70 |
+| Other statements | 0.15 / 55 | 0.18 / 56 | 0.21 / 56 |
+| JavaScript and waits between statements | 1.37 | 3.08 | 1.63 |
+| After the last statement (print, exit) | ~0 | ~0 | ~0 |
+| **Total before** | **13.7 / 1,737** | **19.6 / 1,861** | **17.4 / 1,926** |
+| **Total after** | **10.1 / 1,018** | **16.7 / 1,298** | **11.7 / 1,322** |
+
+Beside the lanes the reranker child process loads mMARCO (about 0.7 s: tokenizer 0.5 s, ONNX session 0.2 s) and
+scores the first 50 messages; it is alive 5–8 s cold but no time shows after the last statement, so it is off the
+critical path. The query is embedded by the warm worker in about 0 ms.
+
+End to end, all runs (wall seconds / MB):
+
+| Question | Before, cold | After, cold | Before, warm | After, warm |
+|---|---|---|---|---|
+| q1 | 13.8, 13.5, 13.8 / 1,640–1,737 | 10.3, 10.2, 10.0 / 997–1,018 | 3.7, 3.9 | 3.6, 3.5 |
+| q2 | 19.7, 19.7, 19.6 / 1,861 | 16.8, 16.7, 17.3 / 1,298 | 6.6, 6.6 | 6.1, 6.5 |
+| q3 | 17.5, 16.3, 17.5 / 1,832–1,926 | 11.8, 11.7, 11.8 / 1,259–1,322 | 5.5, 5.6 | 4.4, 4.6 |
+
+The owner's own numbers without the profiler: 12–13.4 s / 1.6–1.7 GB, 18.8 s / 1.86 GB, 17.4 s / 1.92 GB cold.
+
+### The five statements, replayed alone (cold, read-only)
+
+| Statement | Cause | Before | After |
+|---|---|---|---|
+| Mail tie of the people on a page | listed every outgoing mail's recipients, whoever was asked about; with an empty page too | 2.35 s / 623 MB (20 people) | 23 ms / 1 MB; worst person (117,000 received mails) 1.58 s → 1.40 s, 623 → 104 MB |
+| Word matches counted by chat | read each match's message row for its chat | 1.2–2.2 s / 75 MB | 53–158 ms / 3–27 MB, same rows |
+| Count of every message hit | `search all` cuts the page itself and shows no total | up to 0.97 s / 74 MB | not run |
+| Meetings: any passage with vectors | counted them all | up to 1.12 s / 32 MB | 18 ms / 0.6 MB |
+| Later lane: rare words | read four FTS vocabularies whole | 0.45–0.63 s / 37–44 MB | 0.28–0.43 s / 9–11 MB, same rare set |
+
+### A 1-bit (sign) prefilter on the owner's message vectors
+
+The largest partition: 530,241 message vectors of one account, 523 chunks. 40 query vectors captured from real
+`search all` runs of generic questions. "Exact" ranks every full vector; today's path is the int8 top 400 rescored by
+the full vectors; the bit path ranks by Hamming distance over sign bits and rescores its top N.
+
+| Bit candidates N | Share of int8 top 200 kept | Share of int8 top 400 kept | recall@10 vs exact | Same top 10 as today |
+|---|---|---|---|---|
+| 400 | 0.633 | 0.476 | 0.955 | 0.950 |
+| 800 | 0.772 | 0.648 | 0.980 | 0.975 |
+| 1,600 | 0.873 | 0.788 | 0.993 | 0.988 |
+| 3,200 | 0.928 | 0.876 | 0.995 | 0.990 |
+| 6,400 | 0.963 | 0.936 | 1.000 | 0.995 |
+
+Today's path: recall@10 0.995 against exact. Bytes scanned: int8 407 MB, 1-bit 51 MB.
+
+Cold cost of rescoring N candidates (hash lookup plus the full vector, random rows, two runs):
+
+| N | Time | Read |
+|---|---|---|
+| 400 (today) | 0.18–0.26 s | 5–6 MB |
+| 1,600 | 0.57–0.59 s | 17–19 MB |
+| 3,200 | 0.91–1.02 s | 31 MB |
+
+Synthetic check (530,000 clustered 768-d unit vectors, 3,000 clusters, 40 noisy-centre queries, int8 emulated as
+sqlite-vec's `unit` scale): recall@10 0.972 / 0.993 / 0.995 / 0.995 / 0.997 at the same N, int8 path 1.000. Its
+coverage of the int8 top 200/400 is far lower (0.37–0.69 / 0.22–0.56) than on the real vectors: the synthetic
+clusters are flatter than real text embeddings, so the real-vector table is the one to trust.
+
+## What it showed
+
+- The vector index is not where most of a cold search goes. int8 already reads 1 byte per dimension; the scan is
+  2.4 s of 10–17 s after the fixes, and the rescore another 1.7–2.9 s of random 3 KB reads.
+- A bit prefilter trades scan bytes for rescore reads. At the depth that keeps today's answers, the two nearly cancel
+  on a cold disk; warm, the scan is 1.0 s for all lanes and bits would cut most of that, but not cold time.
+- The same pattern as the earlier cold pages: statements whose plans look fine read whole lists to keep a few rows.
+  The page's people ties ran for an empty page and read 330–600 MB.
+
+## What is left
+
+- Messages by words and discovery: 1.8–5.5 s / 116–341 MB, most of it in building the words page (`pageFromCut`,
+  3.7 s / 247 MB for q2).
+- The int8 scan (2.4 s / 630 MB) and the rescore (1.7–2.9 s); the rescore could read fewer full vectors.
+- JavaScript between statements: 1.4–3.1 s.
+- `namedChat` in wcat is scoped to the notes account only, so it can never match a chat there; the count was fixed,
+  the scope is a separate bug.
+- The mail tie for the owner's own person still takes 1.4 s cold; an index on outgoing mails would need a migration.
+
+## Not measured
+
+- A branch build end to end (not allowed on the real store); the "after" is the SQL-level replay above.
+- vec0's own Hamming scan speed: no bit index was built. The bit ranking ran in JavaScript.
+- Other stores, other machines, the LanceDB backend.
