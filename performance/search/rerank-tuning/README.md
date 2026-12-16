@@ -206,7 +206,8 @@ one.
 - **Smaller models cost answers.** The only multilingual L6 mMARCO agrees poorly with L12 (Spearman 0.42) and puts
   the answer first in 8 of 56 against 31; [l6_check.py](l6_check.py) shows its fp32 logits already separate weakly
   and int8 hurts it more. The VNNI file is 17% faster but moves first places (27 vs 31). Cutting input to 256 tokens
-  (the model was trained at 250) changed no total and saved little, because the median pair is short.
+  (the model was trained at 250) kept first places at 31 and moved answers in the first 10 from 49 to 51, but saved
+  no time (0.59 s median for 50 pairs, as now), because the median pair is short.
 - **A one-shot call now pays 0.16–0.32 s for the reranker (0.34–0.65 s two at once, median 0.45 s), down from
   2.1 s (1.6 s).** Loading the model in its own process when the search starts, and scoring while mail, notes and
   events are searched, hid most of it, with every page unchanged.
@@ -218,7 +219,8 @@ one.
 
 ## Not measured
 
-- An agent on the other 46 questions, where the page barely changed; the control there had 1 session per question.
+- An agent on the other 46 of the 65 questions, where the page barely changed: the agent round ran only on the 19
+  where the arms differ.
 - The MCP server's warm path end to end; warm numbers here are one process scoring in a loop.
 - Other rerankers the research found (Horizon-Labs multilingual-reranker-small, ru-reranker-edge-150m): larger
   than L12 per token, so not faster.
