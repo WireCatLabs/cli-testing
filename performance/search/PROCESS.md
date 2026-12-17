@@ -670,3 +670,11 @@ qmd 2.9.0 with script-built queries for 9 (22 with its top 3 files read). Neithe
 wcat 3 of 23 items) or the latest value on the one question asking for it. Lists and latest values are the next wcat
 fixes. One-to-one chats also pass less often (15 of 20 against 33 of 37 in groups, lists and latest left out), a gap
 that needs more questions ([real-search-bench](real-search-bench/README.md), 2026-12-16).
+
+Round 2 rewrote the keys (80 answerable questions, 9 lists and 5 latest values) and held 17 new questions out of wcat
+development. With 100 hits instead of 20 most list items still did not appear while the right chat ranked 1 to 3: the
+answers sat a few messages after a hit, sharing no word with the question. Of four settings tried on the development
+set, the next 5 messages under each of the 20 hits did best (47 to 53 of 63). Run once on the shipped build, the
+held-out set went from 11 to 14 of 17, none lost, at about 2.5 times the page tokens. Lists (4 of 9) and latest values
+(3 of 5) moved little: what is left is reach, not page length (cli-core 3.22.10,
+[real-search-bench](real-search-bench/README.md#round-2-keys-v5-and-the-messages-after-a-hit), 2026-12-17).

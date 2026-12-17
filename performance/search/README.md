@@ -33,6 +33,9 @@ cli-core now does that for EmbeddingGemma. e5-small's 8-bit file drifts even the
 The [search bench on real data](real-search-bench/README.md) (16 December) sends each of 63 real questions to wcat
 and qmd once, no agent, and scores by script whether the answer is on the page: wcat 47 of 63, qmd 9 with queries
 built for it by script. Neither returns a whole list in one search, or the latest value on the one question asking.
+Round 2 (17 December, 80 questions, 17 of them held out) showed wcat's misses sit a few messages after a hit; showing
+the next 5 messages under every hit (cli-core 3.22.10) took the held-out set from 11 to 14 of 17 and all 80 from 58
+to 67, none lost.
 
 The [tool review](TOOL-RESEARCH.md) examines QMD, Meilisearch and Typesense. The
 [lightweight matrix](matrix/README.md) records 23 tested approaches, fresh held-out results and
