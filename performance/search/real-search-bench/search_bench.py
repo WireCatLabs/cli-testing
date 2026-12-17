@@ -43,6 +43,7 @@ qmd ranks count documents.
 import concurrent.futures
 import hashlib
 import json
+import os
 import re
 import shlex
 import sqlite3
@@ -57,11 +58,17 @@ import find1_measure as f1  # noqa: E402
 import idea6  # noqa: E402
 import w4_pages  # noqa: E402
 
-OUT = ROOT / "reviews" / "search-bench"
-KEYS = ROOT / "keys-v4.json"
+# SB_KEYS=v5 scores keys-v5 (94 questions, 2026-12-16) into reviews/search-bench-v5; the default is the v4 run.
+KEY_SET = os.environ.get("SB_KEYS", "v4")
+OUT = ROOT / "reviews" / ("search-bench" if KEY_SET == "v4" else f"search-bench-{KEY_SET}")
+KEYS = ROOT / f"keys-{KEY_SET}.json"
+# Extra wcat builds under test, as name=prefix pairs (SB_WCAT="wcat-cand1=wcat-sv-…,…"); never ranked.
+EXTRA_WCAT = dict(p.split("=", 1) for p in os.environ.get("SB_WCAT", "").split(",") if p)
+# Their bench switches, as JSON {contestant: {VAR: value}} (SB_WCAT_ENV); the candidate builds read WCAT_BENCH_*.
+WCAT_ENV = json.loads(os.environ.get("SB_WCAT_ENV", "{}"))
 TOOLS = ROOT / "tools"
 WCAT = {"wcat-main": "wcat-sv-574aaba-f36a19c", "wcat-pinned": "wcat-w4-2d8b113-6d25aa3",
-        "wcat-fixA": "wcat-w4-3535e72-6d25aa3"}
+        "wcat-fixA": "wcat-w4-3535e72-6d25aa3", **EXTRA_WCAT}
 QMD = ("qmd-query", "qmd-search")
 RANKED = ("wcat-main", "qmd-query", "qmd-search")
 QMD_PREFIX = TOOLS / "r3-more" / "qmd-2.9.0"
@@ -78,7 +85,10 @@ WORKERS = 3
 HARNESS_SHA = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:16]  # the code this process loaded
 # list>=N% questions: the key's accept_items, item index → its message ids (written from the keys, before any page;
 # private, next to the keys).
-ITEMS = json.loads((ROOT / "items.json").read_text())
+ITEMS = json.loads((ROOT / ("items.json" if KEY_SET == "v4" else f"items-{KEY_SET}.json")).read_text())
+# keys-v5's new latest questions list the current value's messages as valid and the superseded ones as `older`, so
+# reaching any valid message passes; question 5 (from v4) lists every value as valid, so it needs the newest one.
+LATEST_CURRENT_ONLY = {q for q, v in json.loads(KEYS.read_text()).items() if "older" in v}
 STOP = set("что как кто где когда это был была было были есть или для про его она они мне меня там тут вот так уже еще "
            "ещё может можно который которая которые если чтобы тоже какой какая какие какую вроде кто-то писал "
            "the and for with that this what who how when from".split())
@@ -182,9 +192,9 @@ def queries() -> None:
 # ---------------------------------------------------------------- running
 
 
-def wcat_jail(prefix: str, argv: list[str]) -> list[str]:
+def wcat_jail(prefix: str, argv: list[str], env: dict | None = None) -> list[str]:
   path = TOOLS / prefix
-  idea6.BUILDS[prefix] = {"prefix": path, "bin": path / "node_modules/.bin", "env": {}}
+  idea6.BUILDS[prefix] = {"prefix": path, "bin": path / "node_modules/.bin", "env": env or {}}
   cmd = idea6.jail(prefix, False, argv)
   extra = ["--ro-bind", str(w4_pages.MMARCO), f"{idea6.INSIDE_MODELS}/text/mmarco"]
   for name in ("@wirecat", "@huggingface"):
@@ -248,8 +258,10 @@ def run_one(contestant: str, q: str, text: str, query: str) -> None:
     return
   if contestant in WCAT:
     argv = ["wcat", "search", "all", query, "--compact"]
-    page = execute(wcat_jail(WCAT[contestant], argv)) | {"argv": argv}
-    page["next"] = [execute(wcat_jail(WCAT[contestant], nxt)) | {"argv": nxt} for nxt in next_commands(page["stdout"])]
+    env = WCAT_ENV.get(contestant, {})
+    page = execute(wcat_jail(WCAT[contestant], argv, env)) | {"argv": argv, "env": env}
+    page["next"] = [execute(wcat_jail(WCAT[contestant], nxt, env)) | {"argv": nxt}
+                    for nxt in next_commands(page["stdout"])]
   else:
     argv = [contestant.split("-")[1], query, "-n", "20"]
     page = execute(qmd_jail(argv)) | {"argv": ["qmd", *argv]}
@@ -380,6 +392,9 @@ def rule_pass(q: str, rule: str, valid: list[dict], reached: set) -> bool:
     ref_of = {v["message_id"]: f"{v['chat']}/{v['message_id']}" for v in valid}
     got = sum(any(ref_of.get(m) in reached for m in item) for item in items)
     return got / len(items) * 100 >= n
+  if rule == "latest" and q in LATEST_CURRENT_ONLY:
+    # keys-v5's new latest questions list only messages carrying the current value; older ones sit in "older".
+    return any(r in reached for r in refs)
   if rule == "latest":
     newest = max(valid, key=lambda v: (v["date"], int(v["message_id"])))
     return f"{newest['chat']}/{newest['message_id']}" in reached
@@ -418,6 +433,7 @@ def score(only: str | None) -> None:
   all_refs = {f"{v['chat']}/{v['message_id']}" for item in qs.values() for v in item["valid"]}
   all_refs |= {r for refs in pending.values() for r in refs}
   where, texts = where_index(all_refs)
+  frozen = json.loads((OUT / "queries.json").read_text())
   rows: dict = {}
   for contestant in [*WCAT, *QMD]:
     pages = {}
@@ -427,10 +443,11 @@ def score(only: str | None) -> None:
         page = json.loads(path.read_text())
         if page.get("question_sha") != hashlib.sha256(qs[q]["question"].encode()).hexdigest()[:16]:
           sys.exit(f"{path}: made for another question text")
-        want = stamp(contestant, qs[q]["question"], page["query"])
-        for field in ("keys_sha", "build_sha"):
-          if page.get(field) != want[field]:
-            sys.exit(f"{path}: {field} differs from the current keys or build")
+        # A page depends on the build, the question text and (qmd) the frozen query, not on the keys.
+        if page.get("build_sha") != stamp(contestant, qs[q]["question"], page["query"])["build_sha"]:
+          sys.exit(f"{path}: build_sha differs from the current build")
+        if contestant in QMD and page["query"] != frozen[q][contestant]:
+          sys.exit(f"{path}: query differs from the frozen queries.json")
         if page["exit"] != 0:
           sys.exit(f"{path}: exit {page['exit']}: a setup error, not a miss")
         pages[q] = page
@@ -457,6 +474,7 @@ def score(only: str | None) -> None:
                               for r in pending[q]]
       rows.setdefault(contestant, {})[q] = {
         "rule": item["accept"], "valid": len(refs), "owner_review": item.get("owner_review", False),
+        "held_out": item.get("set") == "new17",
         "L1": rule_pass(q, item["accept"], valid, l1), "L2": rule_pass(q, item["accept"], valid, l2),
         "L1+pending": rule_pass(q, item["accept"], with_pending, l1) if item["accept"] != "latest" else None,
         "first_rank": next((i + 1 for i, s in enumerate(ranks) if s & set(refs)), None),
@@ -512,6 +530,26 @@ def table(rows: dict, qs: dict) -> None:
       sub = [x for x in cells.values() if x["owner_review"] == flag]
       parts.append(f"{sum(x['L1'] for x in sub)} of {len(sub)}")
     print(f"| {c} | " + " | ".join(parts) + " |")
+  if any(x.get("held_out") for cells in rows.values() for x in cells.values() if isinstance(x, dict)):
+    print("\nDevelopment set / held-out set (new17), L1 and L2 pass, list items reached at L2, tokens L1+L2 mean:\n")
+    print("| contestant | dev L1 | dev L2 | held-out L1 | held-out L2 | dev items | held-out items | dev tokens | "
+          "held-out tokens |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+    for c in [*WCAT, *QMD]:
+      cells = rows.get(c, {})
+      if not cells:
+        continue
+      parts = []
+      for flag in (False, True):
+        sub = [x for x in cells.values() if x["held_out"] == flag]
+        parts += [f"{sum(x['L1'] for x in sub)} of {len(sub)}", f"{sum(x['L2'] for x in sub)} of {len(sub)}"]
+      parts = [parts[0], parts[1], parts[2], parts[3]]
+      for flag in (False, True):
+        it = [x["items_L2"] for x in cells.values() if x["held_out"] == flag and x["items_L2"]]
+        parts.append(f"{sum(a for a, _ in it)} of {sum(b for _, b in it)}")
+      for flag in (False, True):
+        sub = [x for x in cells.values() if x["held_out"] == flag]
+        parts.append(f"{sum(x['tokens_L1'] + x['tokens_L2'] for x in sub) / max(len(sub), 1):,.0f}")
+      print(f"| {c} | " + " | ".join(parts) + " |")
   for c in QMD:
     cells = rows.get(c, {})
     if cells:

@@ -1,6 +1,7 @@
 # Search bench on real data: does one search put the answer where an agent can reach it?
 
-**Status: 2026-12-16, one run, scored by script. No agent and no model call.**
+**Status: round 1 2026-12-16 (keys-v4, 63 questions); round 2 2026-12-17 (keys-v5, 80 questions) and a wcat fix it
+led to, in [Round 2](#round-2-keys-v5-and-the-messages-after-a-hit). Scored by script. No agent and no model call.**
 
 ## Why it was run
 
@@ -99,6 +100,100 @@ Tokens are means per question.
 Agent behaviour and answer quality; questions without an answer; repeated qmd structured runs (it uses a local
 model that reorders results, one run each); latency; other stores or tools. The per-question rows, question texts and the queries stay
 private.
+
+## Round 2: keys-v5 and the messages after a hit
+
+### Why it was run
+
+Round 1 had 5 list questions and 1 latest-value question, too few to tell whether wcat fails on them. The owner
+approved a rewrite of the keys (keys-v5): 7 questions reworded, 2 dropped, and 17 new questions from one-to-one and
+small-group chats with their accept rules and full answer lists. The 17 were written after the wcat work on round 1,
+so they serve as a held-out set: a wcat change is developed on the old 63 and judged on the 17. The question: does
+one search reach lists and latest values, and does a general wcat fix move them?
+
+### What changed in the set
+
+80 questions have an answer: one 40, any 21, list 9, latest 5, explanations 5 (14 more have none and are not
+scored). 63 are the development set (round 1's, 7 reworded), 17 are held out. Rows, machine, jail and scoring are
+round 1's; a new latest question passes when the current value is reached (its older values are kept apart in the
+key).
+
+### Baseline on keys-v5
+
+| Row | L1 pass | L2 pass | first answer at rank 1 | tokens, page | tokens, page + reads |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| wcat (main, 3.15.8 on cli-core 3.22.8) | **58 of 80** | **59 of 80** | 35 of 80 | 2,694 | 3,599 |
+| qmd structured | 10 of 80 | 31 of 80 | 2 of 80 | 3,237 | 14,690 |
+| qmd keyword | 11 of 80 | 16 of 80 | 3 of 80 | 3,472 | 10,234 |
+
+By accept rule, L1 / L2:
+
+| Row | one (40) | any (21) | list (9) | latest (5) | explanations (5) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| wcat (main) | 34 / 35 | 16 / 16 | 3 / 3 | 2 / 2 | 3 / 3 |
+| qmd structured | 7 / 19 | 2 / 5 | 0 / 3 | 0 / 0 | 1 / 4 |
+| qmd keyword | 7 / 8 | 3 / 3 | 0 / 2 | 1 / 1 | 0 / 2 |
+
+Across the 9 lists, wcat's page and reads reached 18 of their 46 items, qmd structured 16, qmd keyword 9.
+
+### Why lists fail
+
+With 100 hits instead of 20, most list items still did not appear, while the right chat ranked 1 to 3. The missing
+answers sat 1 to 15 messages after a hit in the same dialog: the hit is the question, the answer follows and shares
+no word with it. wcat showed one next message, and only under the first 5 hits. A longer page does not help; showing
+what follows each hit might.
+
+### The fix and how it was chosen
+
+Four settings of the messages shown after a hit were compared on the 63 development questions only (L1; main 47):
+
+| Setting | L1 pass | tokens, page |
+| --- | ---: | ---: |
+| next 5 messages, first 5 hits | 48 of 63 | 3,547 |
+| next 3 messages, all 20 hits | 50 of 63 | 5,237 |
+| **next 5 messages, all 20 hits** | **53 of 63** | 6,968 |
+| next 10 messages, all 20 hits | 53 of 63 | 11,072 |
+
+Next 5 under every hit was chosen and the ship rule written before any held-out page: ship only if the held-out L1
+rises by more than the tie (from 11 to at least 14 of 17) with no development question lost. A code review then
+tightened it (in a big group the owner's or the same sender's message counts only until another post comes; a
+record shows once, under its best-ranked hit), the development set was rerun on that build, and the held-out set
+was run once on it. The fix shipped in cli-core 3.22.10
+([cli-core#3983](https://github.com/WireCatLabs/cli-core/pull/3983)).
+
+### Before and after
+
+| Set | wcat main | wcat with the fix |
+| --- | ---: | ---: |
+| development, L1 | 47 of 63 | **53 of 63** |
+| development, L2 | 48 of 63 | 53 of 63 |
+| held out, L1 | 11 of 17 | **14 of 17** |
+| held out, L2 | 11 of 17 | 14 of 17 |
+| all 80, L1 | 58 of 80 | 67 of 80 |
+| questions lost | | 0 |
+| list items reached (page and reads), development / held out | 4 of 22 / 14 of 24 | 6 of 22 / 19 of 24 |
+| by rule, L1: list / latest | 3 of 9 / 2 of 5 | 4 of 9 / 3 of 5 |
+| tokens, page + reads, development / held out | 3,686 / 3,276 | 8,113 / 7,468 |
+
+Median wall time per page in the jail: 11.7 s main, 11.3 s with the fix (both ran beside another bench run).
+
+### What it means
+
+- **Observed:** showing what follows each hit lifts wcat's first page from 47 to 53 of 63 on the development set
+  and from 11 to 14 of 17 on the held-out set, with no question lost; the held-out gain is exactly the bar set
+  before the run.
+- **Observed:** lists and latest values moved little: 4 of 9 lists and 3 of 5 latest questions pass. The gains are
+  mostly questions whose single answer follows the hit.
+- **Interpretation:** what is left of the list gap is reach, not page length. Some items sit tens to hundreds of
+  messages after any hit, and the round-1 latest question's answer about 840 messages after. That needs a different
+  mechanism, not a bigger page.
+- **Cost:** pages are about 2.5 times the tokens. The owner's rule puts recall first; folding the repeated chat
+  context could cut it without losing answers, and was not tried.
+
+### Not measured
+
+Cold-cache time and a page of 20 long documents (more lookups per page now). Agent answers. Repeats of the held-out
+run (it was run once, by design). The questions, keys and per-question rows stay private.
 
 ## Files
 
