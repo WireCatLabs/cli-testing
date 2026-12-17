@@ -9,8 +9,8 @@
 - [mail](mail/README.md): reading a mailbox into the store — Gmail import speed and limits, the sender score
   against Gmail's Spam, and re-indexing after a large rules change.
 - [store](store/README.md): the shared SQLite store — filters, migrations, write-lock contention, table sizes.
-- [tg](tg/README.md): tg-cli's own commands — importing a Telegram Desktop export of any size, and finding public
-  chats without joining them.
+- [tg](tg/README.md): tg-cli's own commands — importing a Telegram Desktop export of any size, finding public
+  chats without joining them, and ranking what `discover` found by words and meaning together.
 - [people](people/README.md): cli-core's people list — telling people the owner knows from background ones.
 - [crm](crm/README.md): cli-core's CRM sync — how saving deals scales with a portal's size, and how fast a narrowed copy drops a whole portal's contacts. Whether `b24 search all` finds the right deal.
 - [output](output/README.md): what each output form costs an agent — `--compact` against JSON, in bytes and
