@@ -11,6 +11,8 @@ the page's first 20 message hits, what the mechanism would show, and rescores wi
   question's content words (5-letter stems, prefix match), with no time window, and `next` messages after it.
 Every added record costs one line (ref, time, excerpt cut to 200 characters); tokens are counted on those lines.
 Never reads a held-out page: new17 questions are skipped before any page is opened.
+This public copy differs from the one that ran only in the account part of the added lines' refs, a 9-digit
+placeholder (the same token count).
 """
 import itertools
 import json
@@ -160,7 +162,7 @@ def simulate(store: Store, hits: list[str], shown: set, stems: list[str], v: dic
         add(chat_ext, row)
         for nxt in store.around(crow[0], row[1], row[6], v["next"], False) if v["next"] else []:
           add(chat_ext, nxt)
-  lines = [f"  later: msg:telegram/220195113/{r} · 2026-01-01 00:00 +00:00 · {t}" for r, t in added.items()]
+  lines = [f"  later: msg:telegram/123456789/{r} · 2026-01-01 00:00 +00:00 · {t}" for r, t in added.items()]
   return seen, lines
 
 
