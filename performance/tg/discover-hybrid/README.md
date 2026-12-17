@@ -67,7 +67,7 @@ node posts-score.mjs <work>       # reads labels.txt: "<pool id> <0|1|2>" a line
 ### 3. Chats
 
 - The #1044 branch, built on tg 0.149.9 and cli-core 3.22.8. Each candidate chat gets a profile (title, description,
-  its 5 newest kept posts, minus texts posted in more than one chat), embedded with e5-small. 2,954 profiles.
+  its 5 newest kept posts, minus texts posted in more than one chat), embedded with e5-small. 2,962 profiles in the judged run.
 - A chat no source ranked is listed when its profile is among the 30 nearest and its cosine is at least 0.85.
 - 6 of the owner's discover topics, each with its extra words.
 - Labels: old ∪ new top 20 per topic, shuffled, no list marks, rated by a fresh agent that had not seen the
@@ -119,7 +119,8 @@ node chats-blind.mjs score <out>/chats-f0.85-n30.json <out>                 # re
 | Off topic in the top 20, of 120 | 38 | 18 |
 
 - 5 of 6 topics gained in the top 20. One lost a chat in the top 10, and another lost one in the top 20.
-- The first run embedded 2,954 chat profiles in 30–55 s, later runs took under 1 s.
+- The first run embedded about 2,960 chat profiles in 30–55 s (34 s in the judged run), later runs took under 1 s
+  per topic.
 - Thresholds: e5 cosines between a topic and the profiles have a median of 0.80–0.82, so the posts' floor of 0.8
   would admit about 80% of chats. Hence 0.85 and at most 30 meaning-only chats.
 
