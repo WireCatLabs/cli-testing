@@ -5,6 +5,7 @@
 <queries.json> maps ids to query texts and stays private ({"q1": "..."}). One discarded warm run first (a new
 version starts its embed worker), then per query the cold runs and two warm runs. Cold drops the page cache of
 wirecat.db* with posix_fadvise(DONTNEED); read is the peak of the process tree's read_bytes. Prints no query text.
+WCAT="<command>" runs another build instead of the installed `wcat`.
 """
 import glob, json, os, subprocess, sys, time
 
@@ -36,7 +37,7 @@ def run(query, cold):
     drop()
   load = os.getloadavg()[0]
   t = time.time()
-  p = subprocess.Popen(["wcat", "search", "all", query, "--compact"],
+  p = subprocess.Popen(os.environ.get("WCAT", "wcat").split() + ["search", "all", query, "--compact"],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
   peak = 0
   while p.poll() is None:
