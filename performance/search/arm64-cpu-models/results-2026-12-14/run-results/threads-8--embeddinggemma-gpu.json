@@ -1,0 +1,32 @@
+{
+  "id": "embeddinggemma-gpu",
+  "threads": 8,
+  "chunksLimit": 256,
+  "openSeconds": 5.3,
+  "rssBeforeMb": 235,
+  "sets": {
+    "short": {
+      "texts": 200,
+      "seconds": 20,
+      "perSecond": 10.24,
+      "load": "3.3 → 4.7",
+      "rssMb": 1642
+    },
+    "queries": {
+      "texts": 45,
+      "seconds": 4,
+      "perSecond": 10.49,
+      "load": "4.7 → 5.0",
+      "rssMb": 1528
+    },
+    "chunks": {
+      "texts": 256,
+      "seconds": 323,
+      "perSecond": 0.79,
+      "load": "5.0 → 7.8",
+      "rssMb": 1002
+    }
+  },
+  "dims": 768,
+  "peakRssMb": 1649
+}

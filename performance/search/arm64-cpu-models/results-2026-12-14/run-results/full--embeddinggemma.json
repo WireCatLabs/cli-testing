@@ -1,0 +1,32 @@
+{
+  "id": "embeddinggemma",
+  "threads": 2,
+  "chunksLimit": null,
+  "openSeconds": 4.4,
+  "rssBeforeMb": 235,
+  "sets": {
+    "short": {
+      "texts": 200,
+      "seconds": 14,
+      "perSecond": 14,
+      "load": "0.6 → 1.0",
+      "rssMb": 716
+    },
+    "queries": {
+      "texts": 45,
+      "seconds": 3,
+      "perSecond": 17.36,
+      "load": "1.0 → 1.4",
+      "rssMb": 491
+    },
+    "chunks": {
+      "texts": 3136,
+      "seconds": 1353,
+      "perSecond": 2.32,
+      "load": "1.4 → 2.3",
+      "rssMb": 781
+    }
+  },
+  "dims": 768,
+  "peakRssMb": 781
+}

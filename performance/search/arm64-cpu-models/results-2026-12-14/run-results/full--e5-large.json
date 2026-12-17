@@ -1,0 +1,32 @@
+{
+  "id": "e5-large",
+  "threads": 8,
+  "chunksLimit": null,
+  "openSeconds": 10.6,
+  "rssBeforeMb": 235,
+  "sets": {
+    "short": {
+      "texts": 200,
+      "seconds": 46,
+      "perSecond": 4.35,
+      "load": "6.5 → 7.6",
+      "rssMb": 1057
+    },
+    "queries": {
+      "texts": 45,
+      "seconds": 7,
+      "perSecond": 6.31,
+      "load": "7.6 → 7.7",
+      "rssMb": 1057
+    },
+    "chunks": {
+      "texts": 3136,
+      "seconds": 3701,
+      "perSecond": 0.85,
+      "load": "7.7 → 8.2",
+      "rssMb": 1140
+    }
+  },
+  "dims": 1024,
+  "peakRssMb": 1722
+}
