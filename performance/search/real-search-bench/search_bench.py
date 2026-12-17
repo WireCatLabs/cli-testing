@@ -60,7 +60,8 @@ import w4_pages  # noqa: E402
 
 # SB_KEYS=v5 scores keys-v5 (94 questions, 2026-12-16) into reviews/search-bench-v5; the default is the v4 run.
 KEY_SET = os.environ.get("SB_KEYS", "v4")
-OUT = ROOT / "reviews" / ("search-bench" if KEY_SET == "v4" else f"search-bench-{KEY_SET}")
+# v5.1 (owner ruling on question 6, 2026-12-17) changed no question text, so it reads and writes v5's pages.
+OUT = ROOT / "reviews" / ("search-bench" if KEY_SET == "v4" else f"search-bench-{KEY_SET.split('.')[0]}")
 KEYS = ROOT / f"keys-{KEY_SET}.json"
 # Extra wcat builds under test, as name=prefix pairs (SB_WCAT="wcat-cand1=wcat-sv-…,…"); never ranked.
 EXTRA_WCAT = dict(p.split("=", 1) for p in os.environ.get("SB_WCAT", "").split(",") if p)

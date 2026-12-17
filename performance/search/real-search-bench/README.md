@@ -1,7 +1,10 @@
 # Search bench on real data: does one search put the answer where an agent can reach it?
 
 **Status: round 1 2026-12-16 (keys-v4, 63 questions); round 2 2026-12-17 (keys-v5, 80 questions) and a wcat fix it
-led to, in [Round 2](#round-2-keys-v5-and-the-messages-after-a-hit). Scored by script. No agent and no model call.**
+led to, in [Round 2](#round-2-keys-v5-and-the-messages-after-a-hit); round 3 2026-12-17, two reach mechanisms
+(simulated, not shipped) and a faster newer-copy lookup, in
+[Round 3](#round-3-two-reach-mechanisms-for-lists-and-latest-values-2026-12-17). Scored by script. No agent and no
+model call.**
 
 ## Why it was run
 
@@ -195,11 +198,140 @@ Median wall time per page in the jail: 11.7 s main, 11.3 s with the fix (both ra
 Cold-cache time and a page of 20 long documents (more lookups per page now). Agent answers. Repeats of the held-out
 run (it was run once, by design). The questions, keys and per-question rows stay private.
 
+## Round 3: two reach mechanisms for lists and latest values (2026-12-17)
+
+### Why it was run
+
+After round 2, wcat's first page held an answer for 67 of 80 questions, but only 4 of 9 lists and 3 of 5 latest
+values passed. The missing answers sit far from any hit. The owner asked for two general mechanisms that could reach
+them:
+
+- **A, the dialog around a hit:** what comes before a hit and its reply chains, not only the next 5 messages.
+- **B, the newest value:** the newest records on the same subject, past the later lane's 30-day window.
+
+The question: does either one, or both together, pass the round-2 release bar on the held-out set without losing a
+development question? The owner also asked for the time of the later lane's newer-copy lookup (`newestOfSame`), cold
+and warm, and a fix if it is slow.
+
+### Setup
+
+- **Baseline:** wcat main, 3.15.10 on cli-core 3.22.10, built locally. It ran on all 80 questions, with the same
+  machine, jail and scoring as rounds 1 and 2.
+- **Development set:** 53 of 63 at L1. **Held-out set:** 14 of 17.
+- **Keys:** keys-v5.1. This is keys-v5 with the owner's ruling of 2026-12-17 on one payment-list question: the list
+  must be complete and exact, from the Telegram data only. That question fails under both keys, so every total is
+  the same under v5 and v5.1.
+- **Release bar,** written and committed before any candidate page: held-out L1 at least main's + 3 (the round-2
+  rule, a gain above the tie of 2). Here that is 17 of 17, with no development question lost.
+
+### How the arms were tried
+
+Both mechanisms were simulated on main's development pages: no build, no agent. A script added what each arm would
+show under each of a page's first 20 hits, read from the store copy, and scored the result with the bench's accept
+rules. Every added record costs one page line (reference, time, up to 200 characters), and its tokens are counted.
+
+- **A:** the reply chain above a hit (up to 3 steps), up to 3 replies to it, and 3, 5, 10 or 20 messages before it.
+  In a big group only the reply chain, replies and the same sender's run count, as in the later lane.
+- **B:** in the page's first 3 or 5 chats (all chats, or only one-to-one dialogs), the newest message holding each
+  question word, with no time window, and 0, 3 or 5 messages after it.
+
+A simulation reaches at least what a build with the same gates would. Since it gained one development question, no
+build was made.
+
+### Development set (63 questions, L1)
+
+| Arm | L1 pass | gained | lost | list (5) | latest (1) | valid messages reached | tokens, median | tokens, p90 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| main | 53 | | | 1 | 0 | 88 of 167 | 7,154 | 8,477 |
+| A: replies and reply chain | 53 | 0 | 0 | 1 | 0 | 94 of 167 | 8,343 | 10,363 |
+| A: + 3 before | 53 | 0 | 0 | 1 | 0 | 96 of 167 | 10,561 | 12,457 |
+| A: + 5 before | 53 | 0 | 0 | 1 | 0 | 97 of 167 | 11,949 | 13,973 |
+| A: + 10 before | 53 | 0 | 0 | 1 | 0 | 103 of 167 | 15,154 | 18,285 |
+| A: + 20 before | 53 | 0 | 0 | 1 | 0 | 107 of 167 | 21,543 | 27,105 |
+| B: 3 chats, newest only | 53 | 0 | 0 | 1 | 0 | 88 of 167 | 8,240 | 9,742 |
+| B: 3 chats, 3 after | 53 | 0 | 0 | 1 | 0 | 90 of 167 | 10,824 | 13,858 |
+| B: 3 dialogs, 3 after | 53 | 0 | 0 | 1 | 0 | 90 of 167 | 7,667 | 9,944 |
+| B: 3 chats, 5 after | 53 | 0 | 0 | 1 | 0 | 90 of 167 | 12,056 | 16,090 |
+| **A 10 before + B 3 dialogs** | **54** | 1 | 0 | 2 | 0 | 105 of 167 | 15,471 | 19,392 |
+| A 20 before + B 3 dialogs | 54 | 1 | 0 | 2 | 0 | 109 of 167 | 21,964 | 28,043 |
+
+One, any and explanation questions did not move in any arm (33 of 35, 18 of 21, 1 of 1). The cheapest arm at 54
+was chosen and written down before the held-out run.
+
+### Held-out set (17 questions, run once)
+
+| | main | A 10 before + B 3 dialogs |
+| --- | ---: | ---: |
+| L1 pass | 14 of 17 | **15 of 17** |
+| list (4) / latest (4) / explanations (4) | 3 / 3 / 3 | 3 / 3 / 4 |
+| valid messages reached | 31 of 54 | 37 of 54 |
+| questions lost | | 0 |
+| tokens per page, median / p90 | 7,348 / 8,207 | 14,633 / 18,170 |
+
+All 80: main 67, the arm 69. **Bar: 17 of 17. Not met, nothing shipped from A or B.**
+
+### Why they reach so little
+
+- **Observed (development misses):** the missed answers sit dozens to hundreds of messages, and days to weeks, from
+  any hit. They share no word with the question or with the hit.
+  - Answers before a hit (the hit is the follow-up) are the case A reaches. They move list items, but rarely a whole
+    list.
+  - The development latest question's newest value sits 110 messages after the newest message that holds a question
+    word, so B lands on the older value.
+- **Interpretation:** neither proximity nor shared words find these answers. What would is knowing that a later
+  message settles an earlier one: a fact or summary layer, not a wider page.
+
+### newestOfSame: time and the fix
+
+The bench store holds no documents and no mail, so this lookup never runs on the bench. It was timed with the same
+SQL on a copy of a real store's documents and mail. The page has 20 anchors, spread over time. "Cold" means the
+copy's pages were dropped from the cache first.
+
+| Path | documents | before, warm | before, cold | after, warm | after, cold |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| newer copy under the same title | 1,534 | 440 ms | 609 ms | 6 ms | 75 ms |
+| the same, repeated to 46,020 | 46,020 | 7.5 s | 8.3 s (max 29 s) | 0.19 s | 2.1 s |
+| last mail of the thread (unchanged) | 291,136 mails | 0.3 ms | 17 ms | | |
+
+- **Why it was slow:** the title path read every document written after the hit, once per hit. A document's time
+  and metadata sit after its body, so each read walked every body.
+- **The fix:** titles are read once a search, without bodies, and only the documents under the hit's title are
+  opened.
+- **Checked:** on the real store's 1,534 titled documents as anchors, old and new returned the same document for
+  every one, and the full pass took 64 ms instead of 17.4 s.
+- **What is left:** 2.1 s cold at 46,000 documents, once per search with a titled-document hit.
+- **Status:** merged in [cli-core#3987](https://github.com/WireCatLabs/cli-core/pull/3987). It ships with the next
+  cli-core release.
+
+### Page time (main, in the jail)
+
+| | median | p90 |
+| --- | ---: | ---: |
+| the 80-question run | 12.8 s | 23.9 s |
+| 8 development questions, cold (store copy dropped from the cache) | 50.1 s | 64.8 s |
+| the same 8 at once again, warm | 21.8 s | 25.4 s |
+
+The timed runs shared the machine with other work (load average 17 to 38). Every run also starts the jail and loads
+its models, so these are upper bounds. The A and B arms were not timed, since nothing was built.
+
+### Not measured
+
+- A built version of either arm, or its time.
+- Agent answers.
+- Repeats of the held-out run (run once, by design).
+- Tuning of the arms beyond the grid above.
+
+The simulation's list of question words to skip holds 5 generic words first seen in development questions. It can
+only help B, and B gained nothing alone.
+
 ## Files
 
 - [search_bench.py](search_bench.py): the harness (`gates`, `queries`, `run`, `score`); the frozen design is its
   docstring. It imports `w4_pages.py` and `find1_measure.py` from
   [memory-real-r1/harness](../../agents/memory-real-r1/harness/) and the jail from [idea6.py](idea6.py).
 - [sb_build_prefix.py](sb_build_prefix.py): the local build of wcat from cli-core and wirecat main.
+- Round 3: [reach_sim.py](reach_sim.py) (the simulated arms), [reach_eval.py](reach_eval.py) (their scores on one
+  set), [nos_measure.py](nos_measure.py) and [nos_equiv.mjs](nos_equiv.mjs) (newestOfSame's time, and old against
+  new), [time_pages.py](time_pages.py) (page time, cold then warm).
 - The answer keys, the frozen queries, every page and both reviews are private (cli-private,
   `reports/wcat-real-r1/search-bench/`).
