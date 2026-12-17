@@ -35,7 +35,10 @@ and qmd once, no agent, and scores by script whether the answer is on the page: 
 built for it by script. Neither returns a whole list in one search, or the latest value on the one question asking.
 Round 2 (17 December, 80 questions, 17 of them held out) showed wcat's misses sit a few messages after a hit; showing
 the next 5 messages under every hit (cli-core 3.22.10) took the held-out set from 11 to 14 of 17 and all 80 from 58
-to 67, none lost.
+to 67, none lost. Round 3 (17 December) simulated two more reach mechanisms for lists and latest values (the dialog
+before a hit and its replies, and the newest message per question word in the hit's chat): at best held-out 14 to 15
+of 17 at twice the tokens, short of the 17 the bar asked, so nothing shipped. The later lane's newer-copy lookup for
+documents went from 0.6 s to 75 ms cold a page (cli-core#3987).
 
 [Search models on a small arm64 board](arm64-cpu-models/README.md) (17 December) compares every text model on a
 Radxa Cubie A7A's CPU. The 4-bit ONNX EmbeddingGemma finds the same records as the GGUF file within one question of
