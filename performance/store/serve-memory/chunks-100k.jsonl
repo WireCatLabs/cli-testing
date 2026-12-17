@@ -1,0 +1,5 @@
+{"chunk":"1000000000","baseRssMb":138,"stale":10000000,"sizes":{"persons":131185,"identities":131184,"organizations":0,"emails":0},"rounds":[{"ms":5951,"heapTotalMb":188,"maxRssMb":560,"allocatedMb":1547,"peakAboveMb":340}]}
+{"chunk":"20000","baseRssMb":138,"stale":10000000,"sizes":{"persons":131185,"identities":131184,"organizations":0,"emails":0},"rounds":[{"ms":8173,"heapTotalMb":191,"maxRssMb":457,"allocatedMb":1562,"peakAboveMb":138}]}
+{"chunk":"10000","baseRssMb":138,"stale":10000000,"sizes":{"persons":131185,"identities":131184,"organizations":0,"emails":0},"rounds":[{"ms":8874,"heapTotalMb":190,"maxRssMb":395,"allocatedMb":1561,"peakAboveMb":136}]}
+{"chunk":"5000","baseRssMb":139,"stale":10000000,"sizes":{"persons":131185,"identities":131184,"organizations":0,"emails":0},"rounds":[{"ms":11257,"heapTotalMb":169,"maxRssMb":361,"allocatedMb":1570,"peakAboveMb":53}]}
+{"chunk":"2000","baseRssMb":138,"stale":10000000,"sizes":{"persons":131185,"identities":131184,"organizations":0,"emails":0},"rounds":[{"ms":13703,"heapTotalMb":184,"maxRssMb":321,"allocatedMb":1578,"peakAboveMb":52}]}
