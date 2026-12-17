@@ -4,7 +4,8 @@
 
 <queries.json> maps ids to query texts and stays private ({"q1": "..."}). coldall also drops the model, runtime and
 installed package files. Prints wall seconds and the process tree's read_bytes; hook.mjs writes the per-statement
-profile to <outdir>. PROF_EMULATE=1 replays the cli-core change at the SQL level (see hook.mjs).
+profile to <outdir> and the command's output beside it (`.out`, private: it holds hits). PROF_EMULATE=1 replays
+cli-core #3974 at the SQL level, PROF_EMULATE2=1 (with PROF_ACCOUNTS=<accounts.json>) cli-core #3977 (see hook.mjs).
 """
 import glob, json, os, subprocess, sys, time
 
@@ -52,7 +53,7 @@ if mode == "coldall":
 load = os.getloadavg()[0]
 t = time.time()
 p = subprocess.Popen(["wcat", "search", "all", queries[qid], "--compact"], env=env,
-                     stdout=subprocess.DEVNULL, stderr=open(prof + ".err", "w"))
+                     stdout=open(prof + ".out", "w"), stderr=open(prof + ".err", "w"))
 peak = 0
 while p.poll() is None:
   peak = max(peak, tree_read(p.pid))

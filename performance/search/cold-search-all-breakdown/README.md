@@ -31,6 +31,13 @@ decision it fed: what to fix in cli-core, and whether a smaller vector code (1 b
    against 0.2 s for today's 400. Net 0.2–0.4 s on a 10–17 s search, for a migration and a backfill.
 5. **Query embedding is not the cost**: about 0 ms through the warm embed worker. Without the worker
    (`WIRECAT_EMBED_WORKER=0`) loading the model and embedding takes 0.34 s warm and 0.48 s cold (220–237 MB read).
+6. **Round 2: the words lane read rows to drop them, too.** A `from:me` question placed its candidates without the
+   scope index and paged every row: 2.4 s / 194 MB to keep 300. Mail that may name a person read each mail's body:
+   1.2 s / 101–319 MB. Fixed in cli-core [#3977](https://github.com/WireCatLabs/cli-core/pull/3977) with no
+   migration. Released in wcat 3.15.9 (cli-core 3.22.8), side by side with 3.15.8 at the same load: q2 18.5 → 15.7 s
+   and 1,305 → 1,165 MB cold, q3 14.4 → 13.3 s and 1,331 → 1,076 MB, q1 level. The output is the same byte for byte
+   in the replay. The same PR makes `namedChat` read every account `search all` reads, not wcat's notes alone
+   ([round 2](#round-2-the-words-lane-and-the-named-chat-cli-core-3977)).
 
 ## Setup
 
@@ -171,6 +178,95 @@ python3 -I after.py queries.json 3 q2       # one question again
   Drive mirror sync had just ended before another; the cause of the third is not known. The row above is a third
   batch, run right after an import finished.
 
+### Round 2: the words lane and the named chat (cli-core #3977)
+
+Why: after 3.22.7 the words lane was the largest stage left. The q2 page alone took 3.7 s and 247 MB cold. Separately,
+`namedChat` read only wcat's notes account, so it could never name a messenger chat. Question: which statements
+read rows only to drop them, and can they be fixed without a store migration? Decision: what to ship in cli-core.
+
+What the per-statement profile found, all on the installed 3.15.8 (cli-core 3.22.7):
+
+- **q2's page read every candidate's row.** q2 is a question about the owner's own messages, so it holds a `from:me`
+  filter, `m.outgoing = 1`. The scope index (`messages_by_id_scope`) holds no `outgoing`, so `pageFromCut` placed
+  the 19,000 candidates without the filters. Every cut came up short (300 of them are the owner's), and the last
+  step paged all 19,000 by reading their rows. The fix tests `outgoing` with one exact seek per candidate in
+  `messages_by_chat_id_outgoing_sender_identity_id`, keyed by the chat, sender and id the scope index holds. The
+  candidates are then placed in scope, and only the 300 rows kept are read.
+- **Mail read every matching mail's body to check its sender.** A word that may name a mail's person adds a set:
+  mails that hold another word of the question and are from or to that person. Messages already read that set from
+  the scope index; mail read each mail's row, body included. With a common word in the question that was 8,000
+  mails. The fix reads `emails_by_id_scope`. A set that tests the mail's time still reads the row: the index has no
+  `coalesce(sent_at, received_at)`.
+- **`namedChat` dropped the search's `source: "all"`**, so it read only the account running (wcat's notes). It now
+  reads the accounts the search reads. The chat it names is searched with its account, because across accounts a
+  bare chat id can belong to another one.
+
+No index and no migration were needed. Replayed alone, cold, read-only (two runs each, the same ids before and after):
+
+| Statement | Before | After |
+|---|---|---|
+| q2: last page of the words lane (`from:me`) | 2.4–3.4 s / 194 MB | 0.36–0.39 s / 55 MB |
+| q2: mail candidates with the person set | 1.24–1.25 s / 101 MB | 0.19 s / 56 MB |
+| q3: mail candidates with the person set | 1.21–1.29 s / 319 MB | 0.28–0.29 s / 72 MB |
+| q1: named chat, count by chat over every messages account (new work) | 0.03 s / 2 MB (notes only) | 0.33–0.78 s / 36 MB |
+| q3: named chat, the same | 0.06 s / 8 MB (notes only) | 0.47 s / 42 MB |
+
+The named-chat counts are new reads: the fix makes the lookup do the work it always should have done. In these three
+questions no chat passes its tests (the top private chat holds under 5 % of the word's uses, or under twice the next
+one), so the output does not change.
+
+End to end, the branch's SQL replayed in the installed build (`PROF_EMULATE2=1`), profiled. Five profiled runs per
+question and side: 3 cold and 2 warm, interleaved. Stage medians of the 3 cold runs, seconds / MB read:
+
+| Stage | q1 before → after | q2 before → after | q3 before → after |
+|---|---|---|---|
+| Messages by words and discovery | 2.29 / 122 → 1.98 / 96 | 6.33 / 344 → 3.91 / 201 | 2.94 / 396 → 1.91 / 128 |
+| Chat named in the question | 0.03 / 2 → 0.20 / 28 | not run | 0.06 / 8 → 0.36 / 33 |
+| **Read, whole run (median)** | **1,028 → 1,025 MB** | **1,292 → 1,175 MB** | **1,343 → 1,084 MB** |
+
+`wcat search all --compact` printed the same bytes in all ten runs of each question, before and after.
+
+- **Bytes are the clean comparison.** The one-minute load was 8.6–17.3 during these runs (other agents' builds), and
+  the int8 scan alone swung from 3.4 to 6.2 s between identical q2 runs. End-to-end times from this round say
+  nothing; the stage times above come from the same runs and are noisy too.
+- **q1 barely changes:** its words lane saves 26 MB, and the named-chat count now reads 26 MB more.
+- **The q2 replay over-counts "after".** Only the last page is replayed. The unscoped placing (52 MB cold, mostly the
+  same word-index pages the scoped one reads) and two short cut pages still run in the replay but not in the branch.
+
+```sh
+python3 -I run.py queries.json q2 cold out PROF_EMULATE2=1 PROF_ACCOUNTS=accounts.json   # accounts.json: private
+PROF_FULL=100 ... ; node ab.mjs <out>.full <n> <orig|placed-scope-out|placed-noscope|email-people>
+PROF_FULL=-1 ... ; node ncreplay.mjs <out>.full <n> accounts.json    # namedChat's count over every account
+```
+
+#### Round 2 after the release (wcat 3.15.9, cli-core 3.22.8)
+
+The released 3.15.8 and 3.15.9 builds, run side by side with no profiler on 2026-12-17. 3.15.9 was installed with
+`wcat upgrade`. 3.15.8 was installed with npm into a temporary folder and run through its own `wcat-wirecat`
+binary. The store was 10.1 GB. The batches alternated: 3.15.8, 3.15.9, 3.15.8, 3.15.9. Each batch was a discarded
+warm-up, then 3 cold and 2 warm runs per question. Medians are over the 6 cold and 4 warm runs. The one-minute load
+was 4.2–14.7, from other agents' test suites.
+
+| Question | Cold, 3.15.8 → 3.15.9 | Read cold, 3.15.8 → 3.15.9 (median) | Warm, 3.15.8 → 3.15.9 |
+|---|---|---|---|
+| q1 | 11.3 → 11.3 s | 1,029–1,041 → 964–1,031 MB (1,040 → 1,014) | 4.5 → 5.4 s |
+| q2 | 18.5 → 15.7 s | 1,291–1,324 → 1,091–1,175 MB (1,305 → 1,165) | 8.2 → 6.9 s |
+| q3 | 14.4 → 13.3 s | 1,269–1,338 → 1,071–1,118 MB (1,331 → 1,076) | 5.6 → 6.0 s |
+
+```sh
+python3 -I after.py queries.json 3                                   # the installed build
+WCAT="<dir>/node_modules/.bin/wcat-wirecat --wcat-dispatch" python3 -I after.py queries.json 3   # an older one
+```
+
+- **Bytes fell as the replay predicted.** q2 read 140 MB less (median) and q3 255 MB less. q1 is about level: its
+  words lane reads less, and the named-chat lookup now reads 26–28 MB more. One profiled cold run per question on
+  3.15.9 read 94, 202 and 146 MB in the words lane. The replay predicted 96, 201 and 128 MB.
+- **Cold time:** q2 is 2.8 s faster and q3 1.1 s. q1 is level. Some runs of each build took 26–35 s, at random. Those
+  runs moved no median here, but the load is too high for a difference under a second to mean anything.
+- **Warm:** q2 is 1.3 s faster. q1 and q3, the two that now run the named-chat lookup, are 0.4–0.9 s slower. Its
+  statements take 34–37 ms warm (226 of them, mostly one chat-kind lookup per chat until two private chats are
+  found). Most of that difference is load, not the lookup.
+
 ## What it showed
 
 - The vector index is not where most of a cold search goes. int8 already reads 1 byte per dimension; the scan is
@@ -182,12 +278,12 @@ python3 -I after.py queries.json 3 q2       # one question again
 
 ## What is left
 
-- Messages by words and discovery: 1.8–5.5 s / 116–341 MB, most of it in building the words page (`pageFromCut`,
-  3.7 s / 247 MB for q2).
+- Messages by words and discovery, after round 2: 96–201 MB cold. Left in it are the candidate placing over the
+  word index (about 52 MB for q2), `chatCompleteness` (0.3 s / 12 MB) and the own-messages keys of `from:me`
+  (0.25 s / 22 MB).
 - The int8 scan (2.4 s / 630 MB) and the rescore (1.7–2.9 s); the rescore could read fewer full vectors.
 - JavaScript between statements: 1.4–3.1 s.
-- `namedChat` in wcat is scoped to the notes account only, so it can never match a chat there; the count was fixed,
-  the scope is a separate bug.
+- The named-chat lookup now reads every messages account: 0.2–0.5 s and 26–33 MB more cold, for q1 and q3.
 - The mail tie for the owner's own person still takes 1.4 s cold; an index on outgoing mails would need a migration.
 
 ## Not measured
