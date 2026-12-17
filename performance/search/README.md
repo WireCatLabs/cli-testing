@@ -37,6 +37,10 @@ Round 2 (17 December, 80 questions, 17 of them held out) showed wcat's misses si
 the next 5 messages under every hit (cli-core 3.22.10) took the held-out set from 11 to 14 of 17 and all 80 from 58
 to 67, none lost.
 
+[Search models on a small arm64 board](arm64-cpu-models/README.md) (17 December) compares every text model on a
+Radxa Cubie A7A's CPU. The 4-bit ONNX EmbeddingGemma finds the same records as the GGUF file within one question of
+45 and embeds 2.5 times faster in less memory. Indexing is fastest on the 2 big cores with 2 threads.
+
 The [tool review](TOOL-RESEARCH.md) examines QMD, Meilisearch and Typesense. The
 [lightweight matrix](matrix/README.md) records 23 tested approaches, fresh held-out results and
 small-model resource measurements.

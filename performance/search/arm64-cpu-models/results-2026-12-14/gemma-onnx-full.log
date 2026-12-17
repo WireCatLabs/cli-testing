@@ -1,0 +1,31 @@
+embeddinggemma short: 128/200 in 9s, rss 712 MB
+embeddinggemma short: 200/200 in 14s, rss 716 MB
+embeddinggemma short: {"texts":200,"seconds":14,"perSecond":14,"load":"0.6 → 1.0","rssMb":716}
+embeddinggemma queries: 45/45 in 3s, rss 491 MB
+embeddinggemma queries: {"texts":45,"seconds":3,"perSecond":17.36,"load":"1.0 → 1.4","rssMb":491}
+embeddinggemma chunks: 128/3136 in 73s, rss 529 MB
+embeddinggemma chunks: 256/3136 in 123s, rss 560 MB
+embeddinggemma chunks: 384/3136 in 161s, rss 560 MB
+embeddinggemma chunks: 512/3136 in 188s, rss 560 MB
+embeddinggemma chunks: 640/3136 in 229s, rss 561 MB
+embeddinggemma chunks: 768/3136 in 258s, rss 561 MB
+embeddinggemma chunks: 896/3136 in 289s, rss 561 MB
+embeddinggemma chunks: 1024/3136 in 340s, rss 562 MB
+embeddinggemma chunks: 1152/3136 in 386s, rss 563 MB
+embeddinggemma chunks: 1280/3136 in 424s, rss 563 MB
+embeddinggemma chunks: 1408/3136 in 460s, rss 563 MB
+embeddinggemma chunks: 1536/3136 in 519s, rss 567 MB
+embeddinggemma chunks: 1664/3136 in 564s, rss 568 MB
+embeddinggemma chunks: 1792/3136 in 608s, rss 568 MB
+embeddinggemma chunks: 1920/3136 in 635s, rss 568 MB
+embeddinggemma chunks: 2048/3136 in 851s, rss 779 MB
+embeddinggemma chunks: 2176/3136 in 900s, rss 779 MB
+embeddinggemma chunks: 2304/3136 in 939s, rss 779 MB
+embeddinggemma chunks: 2432/3136 in 982s, rss 779 MB
+embeddinggemma chunks: 2560/3136 in 1020s, rss 779 MB
+embeddinggemma chunks: 2688/3136 in 1072s, rss 779 MB
+embeddinggemma chunks: 2816/3136 in 1255s, rss 781 MB
+embeddinggemma chunks: 2944/3136 in 1283s, rss 781 MB
+embeddinggemma chunks: 3072/3136 in 1337s, rss 781 MB
+embeddinggemma chunks: 3136/3136 in 1353s, rss 781 MB
+embeddinggemma chunks: {"texts":3136,"seconds":1353,"perSecond":2.32,"load":"1.4 → 2.3","rssMb":781}
