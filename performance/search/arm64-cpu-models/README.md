@@ -110,6 +110,9 @@ threads; boards other than this one.
 - [`results-2026-12-14/`](results-2026-12-14/): each run's result line (`.out`), its progress log (`.log`), the
   queue log, and `scores.jsonl`. The runs are from 2026-12-14, except `gemma-onnx-full` and the scores
   (2026-12-17).
+- [`results-2026-12-14/run-results/`](results-2026-12-14/run-results/): the full JSON each run wrote on the board
+  (`<out dir>--<model>.json`: `full` for all chunks, `capped`, `threads-8` and `threads-a76` for the first chunks),
+  copied before the board's work folder was deleted.
 - [`results-2026-12-14/queue.sh`](results-2026-12-14/queue.sh): the board's queue, one run at a time, stopped under
   1 GB of free memory. Its input lines (`queue.txt`, `queue-gemma-onnx-full.txt`) are
   `<name> <cpus> <model> <out dir> <threads> [chunks limit]`.
