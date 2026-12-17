@@ -1,0 +1,1 @@
+gemma-onnx-full 6,7 embeddinggemma work/out 2

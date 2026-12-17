@@ -1,0 +1,6 @@
+e5-large - e5-large work/out 8
+gemma-onnx-8t-512 - embeddinggemma work/capped 8 512
+e5-small-8t-512 - e5-small work/threads-8 8 512
+e5-small-2t-a76-512 6,7 e5-small work/threads-a76 2 512
+gemma-gpu-8t-256 - embeddinggemma-gpu work/threads-8 8 256
+gemma-gpu-2t-a76-256 6,7 embeddinggemma-gpu work/threads-a76 2 256

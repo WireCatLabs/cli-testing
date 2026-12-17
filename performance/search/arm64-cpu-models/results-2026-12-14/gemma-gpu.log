@@ -1,0 +1,32 @@
+[node-llama-cpp] A prebuilt binary was not found, falling back to using no GPU
+embeddinggemma-gpu short: 128/200 in 11s, rss 1002 MB
+embeddinggemma-gpu short: 200/200 in 17s, rss 1003 MB
+embeddinggemma-gpu short: {"texts":200,"seconds":17,"perSecond":11.43,"load":"0.4 → 2.5","rssMb":1003}
+embeddinggemma-gpu queries: 45/45 in 3s, rss 1003 MB
+embeddinggemma-gpu queries: {"texts":45,"seconds":3,"perSecond":14.77,"load":"2.5 → 2.5","rssMb":1003}
+embeddinggemma-gpu chunks: 128/3136 in 164s, rss 1003 MB
+embeddinggemma-gpu chunks: 256/3136 in 286s, rss 1004 MB
+embeddinggemma-gpu chunks: 384/3136 in 384s, rss 1005 MB
+embeddinggemma-gpu chunks: 512/3136 in 451s, rss 1005 MB
+embeddinggemma-gpu chunks: 640/3136 in 556s, rss 1005 MB
+embeddinggemma-gpu chunks: 768/3136 in 632s, rss 1006 MB
+embeddinggemma-gpu chunks: 896/3136 in 715s, rss 1006 MB
+embeddinggemma-gpu chunks: 1024/3136 in 851s, rss 1007 MB
+embeddinggemma-gpu chunks: 1152/3136 in 998s, rss 1006 MB
+embeddinggemma-gpu chunks: 1280/3136 in 1103s, rss 1007 MB
+embeddinggemma-gpu chunks: 1408/3136 in 1200s, rss 1007 MB
+embeddinggemma-gpu chunks: 1536/3136 in 1360s, rss 1007 MB
+embeddinggemma-gpu chunks: 1664/3136 in 1486s, rss 1007 MB
+embeddinggemma-gpu chunks: 1792/3136 in 1606s, rss 1007 MB
+embeddinggemma-gpu chunks: 1920/3136 in 1678s, rss 1007 MB
+embeddinggemma-gpu chunks: 2048/3136 in 2090s, rss 1010 MB
+embeddinggemma-gpu chunks: 2176/3136 in 2225s, rss 1010 MB
+embeddinggemma-gpu chunks: 2304/3136 in 2333s, rss 1010 MB
+embeddinggemma-gpu chunks: 2432/3136 in 2452s, rss 1011 MB
+embeddinggemma-gpu chunks: 2560/3136 in 2551s, rss 1011 MB
+embeddinggemma-gpu chunks: 2688/3136 in 2695s, rss 1011 MB
+embeddinggemma-gpu chunks: 2816/3136 in 3048s, rss 1011 MB
+embeddinggemma-gpu chunks: 2944/3136 in 3127s, rss 1011 MB
+embeddinggemma-gpu chunks: 3072/3136 in 3275s, rss 1011 MB
+embeddinggemma-gpu chunks: 3136/3136 in 3320s, rss 1011 MB
+embeddinggemma-gpu chunks: {"texts":3136,"seconds":3320,"perSecond":0.94,"load":"2.5 → 8.1","rssMb":1011}

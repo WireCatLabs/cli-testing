@@ -1,0 +1,4 @@
+{"id":"e5-small","dims":384,"questions":45,"keys":93,"any10":33,"all10":18,"keysIn10":0.559,"first":17}
+{"id":"e5-large","dims":1024,"questions":45,"keys":93,"any10":39,"all10":23,"keysIn10":0.688,"first":18}
+{"id":"embeddinggemma-gpu","dims":768,"questions":45,"keys":93,"any10":40,"all10":26,"keysIn10":0.699,"first":27}
+{"id":"embeddinggemma","dims":768,"questions":45,"keys":93,"any10":39,"all10":25,"keysIn10":0.677,"first":26}

@@ -560,6 +560,14 @@ More threads, more sessions and spinning off did not help. Padded batches moved 
 quantizes a call's texts together and drifts to 0.9927 even with same-length rows
 ([embedding-speed](embedding-speed/README.md), 2026-12-07).
 
+## Which model on a small arm64 board
+
+A Radxa Cubie A7A (2 Cortex-A76 and 6 Cortex-A55 cores, 6 GB) runs every model on the CPU. On 45 synthetic questions
+the GGUF EmbeddingGemma put a key record in the top 10 for 40, the 4-bit ONNX file for 39, e5-large 39, e5-small 33.
+The ONNX file embedded 2.32 chunks a second on the 2 A76 cores against 0.94 for the GGUF file on all 8, in 0.8 GB
+instead of 1.1. 8 threads were at most 4% faster than 2 on the A76 cores, and 1.7 times slower for the ONNX file
+([arm64-cpu-models](arm64-cpu-models/README.md), 2026-12-17).
+
 ## The person lane on a Telegram archive
 
 One `wcat search` on a 954,000-message Telegram archive took 9.7 s, 15.7 s for a long question (a private profile

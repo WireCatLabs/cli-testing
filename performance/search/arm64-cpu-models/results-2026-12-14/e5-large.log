@@ -1,0 +1,31 @@
+e5-large short: 128/200 in 29s, rss 1055 MB
+e5-large short: 200/200 in 46s, rss 1057 MB
+e5-large short: {"texts":200,"seconds":46,"perSecond":4.35,"load":"6.5 → 7.6","rssMb":1057}
+e5-large queries: 45/45 in 7s, rss 1057 MB
+e5-large queries: {"texts":45,"seconds":7,"perSecond":6.31,"load":"7.6 → 7.7","rssMb":1057}
+e5-large chunks: 128/3136 in 227s, rss 1089 MB
+e5-large chunks: 256/3136 in 389s, rss 1090 MB
+e5-large chunks: 384/3136 in 509s, rss 1090 MB
+e5-large chunks: 512/3136 in 590s, rss 1101 MB
+e5-large chunks: 640/3136 in 718s, rss 1101 MB
+e5-large chunks: 768/3136 in 807s, rss 1101 MB
+e5-large chunks: 896/3136 in 902s, rss 1101 MB
+e5-large chunks: 1024/3136 in 1067s, rss 1102 MB
+e5-large chunks: 1152/3136 in 1220s, rss 1102 MB
+e5-large chunks: 1280/3136 in 1344s, rss 1102 MB
+e5-large chunks: 1408/3136 in 1460s, rss 1102 MB
+e5-large chunks: 1536/3136 in 1650s, rss 1108 MB
+e5-large chunks: 1664/3136 in 1799s, rss 1108 MB
+e5-large chunks: 1792/3136 in 1933s, rss 1108 MB
+e5-large chunks: 1920/3136 in 2027s, rss 1108 MB
+e5-large chunks: 2048/3136 in 2363s, rss 1128 MB
+e5-large chunks: 2176/3136 in 2525s, rss 1128 MB
+e5-large chunks: 2304/3136 in 2653s, rss 1128 MB
+e5-large chunks: 2432/3136 in 2807s, rss 1128 MB
+e5-large chunks: 2560/3136 in 2920s, rss 1128 MB
+e5-large chunks: 2688/3136 in 3086s, rss 1128 MB
+e5-large chunks: 2816/3136 in 3384s, rss 1128 MB
+e5-large chunks: 2944/3136 in 3476s, rss 1128 MB
+e5-large chunks: 3072/3136 in 3652s, rss 1128 MB
+e5-large chunks: 3136/3136 in 3701s, rss 1128 MB
+e5-large chunks: {"texts":3136,"seconds":3701,"perSecond":0.85,"load":"7.7 → 8.2","rssMb":1140}
