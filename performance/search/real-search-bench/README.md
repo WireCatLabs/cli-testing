@@ -268,7 +268,19 @@ was chosen and written down before the held-out run.
 | questions lost | | 0 |
 | tokens per page, median / p90 | 7,348 / 8,207 | 14,633 / 18,170 |
 
-All 80: main 67, the arm 69. **Bar: 17 of 17. Not met, nothing shipped from A or B.**
+All 80, L1:
+
+| | main | A 10 before + B 3 dialogs |
+| --- | ---: | ---: |
+| L1 pass | 67 of 80 | 69 of 80 |
+| one (40) / any (21) | 38 / 18 | 38 / 18 |
+| list (9) / latest (5) / explanations (5) | 4 / 3 / 4 | 5 / 3 / 5 |
+| valid messages reached | 119 of 221 | 142 of 221 |
+
+Main's L2 equals its L1 in both sets (dev 53, held out 14). The simulated arms were scored at L1 only, so their L2
+was not computed.
+
+**Bar: 17 of 17. Not met, nothing shipped from A or B.**
 
 ### Why they reach so little
 
