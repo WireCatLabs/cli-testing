@@ -147,5 +147,12 @@ A test on the owner's real data follows [Testing agents on real data](../../docs
   OpenViking with Agent Evolution 54, files with every rule 78). When the agent searches memory itself every engine
   reaches 77 or 78 of 78, and they differ in tokens. Corrections gate (no agent): memo, Hindsight and OpenViking 44
   of 44, Mem0 and AgentMemory 22. Rules learned from conversation: memo 48 of 48 (2026-11-27).
+
+- [vps-2gb-hermes](vps-2gb-hermes/README.md) — WireCat tg, MAX and wcat with Hermes Agent on a 2 GB, 1 vCPU
+  Hetzner VPS with no swap, small accounts, one run per task: at rest 576 MB used, tg serve 226 MB; 6 Hermes tasks
+  per round (gpt-5.6-terra and claude-sonnet-5-5) peak at 1.36 GB used with at least 546 MB available, 1.48 GB
+  and 432 MB with max serve as well; no OOM. Hermes's web interface build was OOM-killed at 1.3 GB during install
+  (2026-12-17).
+
 - [linear-cold-start](linear-cold-start/README.md) — two fresh agents answer five Linear requests from a cold
   start over a synthetic Linear (2026-12-03).
