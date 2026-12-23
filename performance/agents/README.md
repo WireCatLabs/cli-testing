@@ -134,6 +134,10 @@ A test on the owner's real data follows [Testing agents on real data](../../docs
   without an answer. wcat 3.10.36 60 of 90 and qmd 61, inside the noise of each other, Basic Memory 56 and Mem0 55;
   MemPalace and Memory Bank 49, grep over the raw export 50 (the ceiling, not ranked). Every row mostly answers a
   question without an answer from a nearby record; a rerun flips 15 to 20% of verdicts (2026-12-06).
+- [graph-memory](graph-memory/README.md): design, not run. Does a knowledge graph (Graphiti, Cognee keyless, Hindsight
+  with its graph arm on and off) find multi-source, changed-fact and temporal evidence better than wcat, and does
+  wcat get the same by following the links it already stores? Search-only Stage A, then agent and judges for rows
+  that differ (2026-12-09).
 
 - [memory-real-r1](memory-real-r1/README.md): the same agent on one person's real Telegram archive (954,242
   messages, 376 chats, totals only), 79 questions in the owner's words, 14 of them without an answer. wcat 3.10.48 58
