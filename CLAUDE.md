@@ -9,6 +9,8 @@ to touch:
 - [`docs/security/`](docs/security/METHOD.md) — how a security audit of every WireCat repository is
   run and repeated; its scripts are in `scripts/security/` and `scripts/agent/`. Vulnerabilities are
   reported as the [security policy](https://github.com/WireCatLabs/.github/blob/main/SECURITY.md) says.
+- [`docs/correctness/METHOD.md`](docs/correctness/METHOD.md) — the checklist for finding a step a command should take and
+  does not: saving, locks, logs, cursors. How to run and repeat it.
 - [`docs/dev/CONVENTIONS.md`](docs/dev/CONVENTIONS.md) — the shared conventions, and what differs here.
 - [`docs/dev/TESTING.md`](docs/dev/TESTING.md) — the checks and the coverage floor.
 - [`docs/dev/agents.md`](docs/dev/agents.md) — what an agent may change here, and what stops it.
